@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!-- B1 — set cell config, go to content -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  sessionStorage.setItem('nav_config', JSON.stringify({
+    thumbKey:  'thumb_B1',
+    neighbors: {
+      up:    null,
+      down:  '../../B2/index.html',
+      left:  '../../A1/index.html',
+      right: '../../C1/index.html'
+    },
+    home: '../../3x3.html'
+  }))
+  location = 'page/index.html'   // one live product = one product page (catalog archived)
+</script>

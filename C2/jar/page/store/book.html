@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Toaster the Roaster — Ozhunga Books</title>
+  <style>
+    :root {
+      --bg:        #08000f;
+      --bg-nav:    #130020;
+      --bg-nav2:   #1a0030;
+      --bg-card:   #1a0030;
+      --bg-buy:    #200038;
+      --lavender:  #c77dff;
+      --pink:      #ff79c6;
+      --blue:      #67e8f9;
+      --yellow:    #fef08a;
+      --green:     #86efac;
+      --text:      #f0e6ff;
+      --muted:     #a78bfa;
+      --border:    rgba(199,125,255,0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 14px; }
+
+    /* ── ad banner ── */
+    .ad-banner { background: linear-gradient(90deg, #1a0030, #0d001f, #1a0030); border-bottom: 1px solid var(--border); padding: .6rem 2rem; display: flex; align-items: center; gap: 1rem; font-size: .85rem; }
+    .ad-banner strong { color: var(--pink); }
+    .ad-banner em { color: var(--muted); font-style: normal; font-size: .8rem; }
+    .ad-label { margin-left: auto; color: var(--muted); font-size: .7rem; }
+
+    /* ── sample tabs ── */
+    .sample-bar { background: #0d001a; border-bottom: 1px solid var(--border); padding: .4rem 2rem; display: flex; align-items: center; gap: .75rem; }
+    .sample-bar span { font-size: .8rem; color: var(--muted); }
+    .sample-tab { background: var(--bg-card); border: 1px solid var(--border); border-radius: .25rem; padding: .3rem .9rem; font-size: .82rem; color: var(--text); cursor: pointer; transition: all .12s; }
+    .sample-tab.active { background: rgba(199,125,255,.15); border-color: var(--lavender); color: var(--lavender); }
+    .sample-tab:hover:not(.active) { border-color: var(--muted); }
+    .share-link { margin-left: auto; color: var(--muted); font-size: .82rem; cursor: pointer; }
+    .share-link:hover { color: var(--lavender); }
+
+    /* ── breadcrumb ── */
+    .breadcrumb { padding: .6rem 2rem; font-size: .8rem; color: var(--muted); }
+    .breadcrumb a { color: var(--blue); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { margin: 0 .3rem; }
+
+    /* ── product grid ── */
+    .product { display: grid; grid-template-columns: 360px 1fr 300px; gap: 1.5rem; padding: 1rem 2rem 4rem; max-width: 1400px; }
+
+    /* ── gallery ── */
+    .gallery { position: sticky; top: 105px; align-self: start; }
+    .gallery-main { width: 100%; aspect-ratio: .7; background: #0D0D1A; border-radius: .5rem; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 0 32px rgba(199,125,255,.12); }
+    .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-thumbs { display: flex; gap: .5rem; margin-top: .75rem; }
+    .thumb { flex: 1; aspect-ratio: .7; border-radius: .3rem; border: 2px solid transparent; overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; background: #0D0D1A; transition: border-color .15s; }
+    .thumb.active { border-color: var(--lavender); }
+    .thumb:hover { border-color: var(--pink); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    /* text cover fallback */
+    .cover-text { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 1.5rem; text-align: center; background: linear-gradient(160deg, #1a0030 0%, #08000f 100%); border: 1px solid var(--border); border-radius: .4rem; }
+    .cover-text .ct-title { font-family: Impact, sans-serif; font-size: clamp(1.1rem, 3vw, 2rem); letter-spacing: .06em; color: var(--lavender); line-height: 1.1; margin-bottom: .5rem; }
+    .cover-text .ct-sub { font-size: .75rem; font-style: italic; color: var(--muted); }
+    .cover-text .ct-author { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--pink); margin-top: .5rem; }
+
+    .read-sample-btn { display: block; width: 100%; margin-top: .75rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: .3rem; padding: .5rem; font-size: .85rem; color: var(--blue); text-align: center; cursor: pointer; transition: border-color .12s; text-decoration: none; }
+    .read-sample-btn:hover { border-color: var(--lavender); }
+    .audible-btn { display: block; width: 100%; margin-top: .4rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: .3rem; padding: .5rem; font-size: .85rem; color: var(--muted); text-align: center; cursor: pointer; text-decoration: none; }
+
+    /* ── info ── */
+    .product-title { font-size: 1.5rem; font-weight: 400; line-height: 1.35; margin-bottom: .4rem; }
+    .product-sub { font-size: .82rem; color: var(--muted); display: block; margin-top: .25rem; }
+    .brand-link { color: var(--blue); font-size: .9rem; text-decoration: none; }
+    .brand-link:hover { text-decoration: underline; }
+    .ratings-row { display: flex; align-items: center; gap: .75rem; margin: .5rem 0; flex-wrap: wrap; }
+    .stars { color: var(--pink); }
+    .rating-count { color: var(--blue); font-size: .85rem; text-decoration: none; }
+    .bought { color: var(--muted); font-size: .8rem; }
+    hr { border: none; border-top: 1px solid var(--border); margin: .75rem 0; }
+
+    /* format tabs */
+    .format-row { display: flex; gap: .5rem; margin: .75rem 0; }
+    .fmt-btn { background: var(--bg-card); border: 1px solid var(--border); border-radius: .35rem; padding: .5rem .9rem; cursor: pointer; font-size: .8rem; display: flex; flex-direction: column; gap: .1rem; min-width: 110px; transition: all .12s; }
+    .fmt-btn:hover { border-color: var(--lavender); }
+    .fmt-btn.active { border-color: var(--lavender); background: rgba(199,125,255,.1); }
+    .fmt-label { font-size: .72rem; color: var(--muted); }
+    .fmt-price { font-weight: 700; color: var(--green); font-size: .95rem; }
+    .fmt-sub { font-size: .68rem; color: var(--muted); }
+
+    .price-label { font-size: .85rem; color: var(--muted); }
+    .price-big { font-size: 2rem; font-weight: 300; line-height: 1; }
+    .price-big sup { font-size: 1rem; vertical-align: super; }
+    .price-free { font-size: 2rem; font-weight: 700; color: var(--green); line-height: 1; }
+    .prime-row { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--blue); margin-top: .35rem; }
+    .prime-badge { background: var(--blue); color: var(--bg); font-family: Impact, sans-serif; font-size: .7rem; padding: .1rem .4rem; border-radius: .2rem; letter-spacing: .05em; }
+
+    .section-label { font-size: .9rem; font-weight: 700; color: var(--text); margin: 1rem 0 .5rem; }
+    .size-grid { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+    .size-btn { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); border-radius: .35rem; padding: .4rem .9rem; cursor: pointer; font-size: .85rem; transition: all .12s; }
+    .size-btn:hover { border-color: var(--lavender); }
+    .size-btn.active { border-color: var(--lavender); background: rgba(199,125,255,.12); }
+
+    .about-title { font-size: 1rem; font-weight: 700; margin: 1.5rem 0 .5rem; }
+    .about-list { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+    .about-list li { display: flex; gap: .5rem; font-size: .9rem; line-height: 1.5; }
+    .about-list li::before { content: "▸"; color: var(--lavender); flex-shrink: 0; }
+
+    /* series info box */
+    .series-box { background: rgba(199,125,255,.05); border: 1px solid var(--border); border-radius: .4rem; padding: .75rem 1rem; margin: 1rem 0; font-size: .85rem; }
+    .series-box strong { color: var(--lavender); }
+    .series-box a { color: var(--blue); text-decoration: none; }
+
+    /* book metadata row */
+    .meta-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin: 1.25rem 0; border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; }
+    .meta-cell { padding: .6rem .5rem; text-align: center; border-right: 1px solid var(--border); }
+    .meta-cell:last-child { border-right: none; }
+    .meta-icon { font-size: 1.3rem; display: block; color: var(--lavender); margin-bottom: .25rem; }
+    .meta-label { font-size: .65rem; color: var(--lavender); display: block; margin-bottom: .2rem; text-transform: uppercase; letter-spacing: .05em; }
+    .meta-val { font-size: .78rem; color: var(--blue); }
+    .meta-val a { color: var(--blue); text-decoration: none; }
+
+    .specs { margin-top: 1.5rem; border: 1px solid var(--border); border-radius: .5rem; overflow: hidden; }
+    .specs-title { padding: .6rem 1rem; font-weight: 700; background: rgba(199,125,255,.08); border-bottom: 1px solid var(--border); }
+    .spec-row { display: grid; grid-template-columns: 180px 1fr; border-bottom: 1px solid var(--border); }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-row .k { padding: .5rem 1rem; background: rgba(199,125,255,.04); color: var(--muted); font-size: .85rem; }
+    .spec-row .v { padding: .5rem 1rem; font-size: .85rem; }
+
+    /* ── buy box ── */
+    .buy-box { position: sticky; top: 105px; align-self: start; background: var(--bg-buy); border: 1px solid var(--border); border-radius: .5rem; padding: 1.25rem; box-shadow: 0 2px 10px rgba(199,125,255,.08); }
+    .buy-format-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1rem; }
+    .buy-fmt { border: 1px solid var(--border); border-radius: .35rem; padding: .5rem .6rem; cursor: pointer; background: var(--bg-card); transition: all .12s; text-align: center; }
+    .buy-fmt.active { border-color: var(--lavender); background: rgba(199,125,255,.1); }
+    .buy-fmt:hover:not(.active) { border-color: var(--muted); }
+    .buy-fmt-label { font-size: .68rem; color: var(--muted); display: block; }
+    .buy-fmt-price { font-size: .95rem; font-weight: 700; color: var(--text); }
+    .buy-fmt-sub { font-size: .65rem; color: var(--muted); }
+    .buy-price { font-size: 1.8rem; font-weight: 300; }
+    .buy-price-free { font-size: 1.8rem; font-weight: 700; color: var(--green); }
+    .buy-price sup { font-size: .9rem; vertical-align: super; }
+    .delivery-line { font-size: .85rem; margin: .6rem 0 .2rem; color: var(--muted); }
+    .delivery-date { color: var(--text); font-weight: 700; }
+    .deliver-to { font-size: .8rem; color: var(--blue); margin-bottom: .75rem; cursor: pointer; }
+    .in-stock { color: var(--green); font-size: 1rem; margin-bottom: .75rem; }
+    .btn-main { width: 100%; background: var(--yellow); color: #111; border: none; border-radius: 2rem; padding: .75rem; font-size: .95rem; font-weight: 700; cursor: pointer; margin-bottom: .5rem; transition: all .12s; }
+    .btn-main:hover { box-shadow: 0 2px 10px rgba(254,240,138,.3); }
+    .btn-sec { width: 100%; background: var(--lavender); color: var(--bg); border: none; border-radius: 2rem; padding: .75rem; font-size: .95rem; font-weight: 700; cursor: pointer; transition: all .12s; }
+    .btn-sec:hover { background: var(--pink); }
+    .buy-meta { margin-top: 1rem; font-size: .8rem; color: var(--muted); display: flex; flex-direction: column; gap: .4rem; }
+    .buy-meta .row { display: flex; justify-content: space-between; }
+    .buy-meta a { color: var(--blue); text-decoration: none; }
+
+    /* ── READER SECTION ── */
+    .reader-section { border-top: 1px solid var(--border); background: #05000e; }
+    .reader-header {
+      background: linear-gradient(160deg, #1a0030, #08000f);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+    }
+    .reader-header h1 { font-family: Impact, 'Arial Narrow', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: .06em; color: var(--lavender); line-height: 1.1; margin-bottom: .5rem; }
+    .reader-header .rh-sub { font-size: 1rem; font-style: italic; color: var(--muted); }
+    .reader-header .rh-meta { font-family: -apple-system, sans-serif; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 1.2rem; }
+    .free-pill { display: inline-block; background: rgba(199,125,255,.12); border: 1px solid var(--border); border-radius: 2rem; padding: .3rem 1rem; font-family: -apple-system, sans-serif; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--lavender); margin-top: 1rem; }
+
+    /* scroll progress */
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--lavender), var(--pink)); width: 0%; z-index: 300; transition: width .1s; pointer-events: none; }
+
+    .reader { max-width: 680px; margin: 0 auto; padding: 3rem 2rem 6rem; font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.8; }
+    .reader h1 { font-family: Impact, sans-serif; font-size: 2rem; letter-spacing: .06em; color: var(--lavender); margin: 3rem 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--border); }
+    .reader h2 { font-family: Georgia, serif; font-size: 1.3rem; font-style: italic; color: var(--lavender); margin: 2.5rem 0 .75rem; letter-spacing: .03em; }
+    .reader h3 { font-size: 1.05rem; color: #f0e6ff; margin: 2rem 0 .5rem; font-weight: 700; }
+    .reader p { margin-bottom: 1.2rem; color: #e0d0ff; }
+    .reader blockquote { border-left: 2px solid var(--lavender); margin: 1.5rem 0; padding: .25rem 0 .25rem 1.25rem; color: #f0e6ff; font-style: italic; opacity: .9; }
+    .reader hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+    .reader ul, .reader ol { margin: .75rem 0 1.2rem 1.5rem; }
+    .reader li { margin-bottom: .4rem; color: #e0d0ff; }
+    .reader em { color: #f0e6ff; }
+    .reader strong { color: #f0e6ff; }
+    .reader code { background: rgba(199,125,255,.08); border: 1px solid var(--border); border-radius: .2rem; padding: .1rem .35rem; font-family: 'Courier New', monospace; font-size: .85em; color: var(--lavender); }
+    .reader pre { background: #0f001a; border: 1px solid var(--border); border-radius: .4rem; padding: 1rem 1.2rem; overflow-x: auto; margin: 1.2rem 0; }
+    .reader pre code { background: none; border: none; padding: 0; font-size: .88rem; color: #f0e6ff; }
+    .loading { text-align: center; color: var(--muted); font-style: italic; padding: 4rem 0; font-family: -apple-system, sans-serif; }
+
+    .back-top { position: fixed; bottom: 2rem; right: 2rem; background: rgba(199,125,255,.12); border: 1px solid var(--border); color: var(--lavender); border-radius: .35rem; padding: .5rem .9rem; font-family: -apple-system, sans-serif; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; opacity: 0; transition: opacity .2s; text-decoration: none; }
+    .back-top.visible { opacity: 1; }
+    .back-top:hover { background: rgba(199,125,255,.22); }
+
+    footer { border-top: 1px solid var(--border); padding: 2.5rem 2rem; text-align: center; color: var(--muted); font-size: .88rem; font-family: -apple-system, sans-serif; }
+    footer a { color: var(--lavender); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<div id="oz-nav"></div>
+<script>window.OZ_NAV = { page: 'book', theme: 'purple' }</script>
+<script src="assets/js/nav.js"></script>
+
+<div class="progress-bar" id="progress"></div>
+
+<div class="ad-banner">
+  <strong>BOOKS</strong>
+  <em>Jokes as curriculum. Curriculum as recursion.</em>
+  <div class="ad-label">Free — no account needed</div>
+</div>
+
+<div class="sample-bar">
+  <span>Available Samples:</span>
+  <button class="sample-tab active" onclick="switchSample('free')">Read Free Online</button>
+  <button class="sample-tab" onclick="switchSample('paperback')">Paperback</button>
+  <span class="share-link" onclick="navigator.share&&navigator.share({title:'My Toaster the Roaster',url:location.href})">⬆ Share link</span>
+</div>
+
+<div class="breadcrumb">
+  <a href="index.html">Ozhunga</a><span>›</span>
+  <a href="#">Books</a><span>›</span>
+  <a href="#">Philosophy</a><span>›</span>
+  My Toaster the Roaster
+</div>
+
+<div class="product">
+
+  <!-- GALLERY -->
+  <div class="gallery">
+    <div class="gallery-main" id="gallery-main">
+      <img id="cover-img" src="assets/shop/toaster.png" alt="My Toaster the Roaster"
+           onerror="this.style.display='none';document.getElementById('cover-fallback').style.display='flex'">
+      <div id="cover-fallback" class="cover-text" style="display:none;">
+        <div class="ct-title">My Toaster<br>the Roaster</div>
+        <div class="ct-sub">Anthology — Acts I–X + Addendum</div>
+        <div class="ct-author">Sum Bhodi</div>
+      </div>
+    </div>
+    <div class="gallery-thumbs">
+      <div class="thumb active" onclick="selectFmt('free')" title="Read Free">
+        <div class="cover-text" style="font-size:.6rem;">
+          <div class="ct-title" style="font-size:.9rem;">FREE</div>
+          <div class="ct-sub" style="font-size:.6rem;">Read Online</div>
+        </div>
+      </div>
+      <div class="thumb" onclick="selectFmt('paperback')" title="Paperback">
+        <div class="cover-text" style="font-size:.6rem;">
+          <div class="ct-title" style="font-size:.9rem;">📖</div>
+          <div class="ct-sub" style="font-size:.6rem;">Paperback</div>
+        </div>
+      </div>
+    </div>
+    <a href="#reader-anchor" class="read-sample-btn">▶ Read sample</a>
+    <a href="#" class="audible-btn">🎧 Audible sample (coming)</a>
+  </div>
+
+  <!-- INFO -->
+  <div class="info">
+    <h1 class="product-title">
+      My Toaster the Roaster
+      <span class="product-sub">Anthology — Acts I–X + Addendum · Compiled Nov 2025</span>
+    </h1>
+
+    <a class="brand-link" href="#">by Sum Bhodi</a> (Author)
+    <span style="font-size:.85rem;color:var(--muted);margin-left:.75rem;">Format: <span id="fmt-label">Free Online</span></span>
+
+    <div class="ratings-row">
+      <span class="stars">★★★★★</span>
+      <a class="rating-count" href="#">(∞ recursive ratings)</a>
+      <span class="bought">Jokes as curriculum. Curriculum as recursion.</span>
+    </div>
+
+    <div class="series-box">
+      <strong>Book 1 of ∞ · The Existential Curriculum Series</strong><br>
+      <a href="#">See all books in the series</a>
+    </div>
+
+    <p style="font-size:.9rem;line-height:1.6;color:#d0c0f0;">
+      <strong>Includes all 10 Acts + Addendum</strong> — the complete anthology.<br>
+      What if the thing roasting you every morning wasn't your alarm — it was your toaster? And what if it was right?<br>
+      <em>My Toaster the Roaster</em> is the saga of a kitchen appliance with opinions. Curriculum as punchline. Philosophy as breakfast.
+    </p>
+
+    <hr>
+
+    <div class="section-label">Format</div>
+    <div class="format-row">
+      <button class="fmt-btn active" data-fmt="free" onclick="selectFmt('free')">
+        <span class="fmt-label">Read Free Online</span>
+        <span class="fmt-price">$0.00</span>
+        <span class="fmt-sub">Full text — scroll below</span>
+      </button>
+      <button class="fmt-btn" data-fmt="paperback" onclick="selectFmt('paperback')">
+        <span class="fmt-label">Paperback</span>
+        <span class="fmt-price">coming soon</span>
+        <span class="fmt-sub">Print on demand</span>
+      </button>
+    </div>
+
+    <div id="price-display">
+      <div class="price-label">Price:</div>
+      <div class="price-free">Free</div>
+      <div class="prime-row">
+        <span class="prime-badge">prime</span>
+        No account needed — scroll below
+      </div>
+    </div>
+
+    <!-- Book metadata strip (like Amazon's) -->
+    <div class="meta-strip">
+      <div class="meta-cell">
+        <span class="meta-icon">📚</span>
+        <span class="meta-label">Series</span>
+        <span class="meta-val"><a href="#">Existential Curriculum</a></span>
+      </div>
+      <div class="meta-cell">
+        <span class="meta-icon">📄</span>
+        <span class="meta-label">Length</span>
+        <span class="meta-val">10 Acts</span>
+      </div>
+      <div class="meta-cell">
+        <span class="meta-icon">🌐</span>
+        <span class="meta-label">Language</span>
+        <span class="meta-val">English</span>
+      </div>
+      <div class="meta-cell">
+        <span class="meta-icon">📅</span>
+        <span class="meta-label">Compiled</span>
+        <span class="meta-val">Nov 2025</span>
+      </div>
+      <div class="meta-cell">
+        <span class="meta-icon">🎙</span>
+        <span class="meta-label">Author</span>
+        <span class="meta-val">Sum Bhodi</span>
+      </div>
+    </div>
+
+    <h2 class="about-title">About this item</h2>
+    <ul class="about-list">
+      <li>Complete anthology — Acts I through X plus Addendum — all in one scroll</li>
+      <li>A kitchen appliance with a philosophy degree and opinions about your life choices</li>
+      <li>Curriculum as punchline · Philosophy as breakfast · Recursion as genre</li>
+      <li>Free to read forever — no paywall, no account, no subscription, no pockets</li>
+      <li>Paperback edition coming soon via print-on-demand</li>
+      <li>Sum Bhodi, SLC UT — Ozhunga Books division</li>
+    </ul>
+
+    <div class="specs">
+      <div class="specs-title">Product details</div>
+      <div class="spec-row"><div class="k">Publisher</div><div class="v">Ozhunga Books — SLC UT</div></div>
+      <div class="spec-row"><div class="k">Author</div><div class="v">Sum Bhodi</div></div>
+      <div class="spec-row"><div class="k">Compilation date</div><div class="v">November 2025</div></div>
+      <div class="spec-row"><div class="k">Content</div><div class="v">Acts I–X + Addendum (complete)</div></div>
+      <div class="spec-row"><div class="k">Language</div><div class="v">English</div></div>
+      <div class="spec-row"><div class="k">Format</div><div class="v">Free web reader · Paperback (coming)</div></div>
+      <div class="spec-row"><div class="k">DRM</div><div class="v">None. It's free. Just read it.</div></div>
+      <div class="spec-row"><div class="k">Returns</div><div class="v">You can't un-read it. That's the point.</div></div>
+    </div>
+  </div>
+
+  <!-- BUY BOX -->
+  <div class="buy-box">
+    <div class="buy-format-grid">
+      <div class="buy-fmt active" data-bfmt="free" onclick="selectFmt('free')">
+        <span class="buy-fmt-label">Read Free</span>
+        <span class="buy-fmt-price">$0.00</span>
+        <span class="buy-fmt-sub">Full text online</span>
+      </div>
+      <div class="buy-fmt" data-bfmt="paperback" onclick="selectFmt('paperback')">
+        <span class="buy-fmt-label">Paperback</span>
+        <span class="buy-fmt-price">TBA</span>
+        <span class="buy-fmt-sub">Print on demand</span>
+      </div>
+    </div>
+
+    <div id="buy-price-block">
+      <div class="buy-price-free">Free</div>
+    </div>
+
+    <div class="delivery-line">No delivery — <span class="delivery-date">reads in your browser</span></div>
+    <div class="deliver-to">📍 Available everywhere, always</div>
+    <div class="in-stock" id="book-stock">Available now</div>
+
+    <button class="btn-main" onclick="document.getElementById('reader-anchor').scrollIntoView({behavior:'smooth'})">Read Now ↓</button>
+    <button class="btn-sec" id="buy-now-btn" onclick="alert('POD paperback coming soon 🖤')">Buy Paperback</button>
+    <div class="buy-meta">
+      <div class="row"><span>Format</span><span id="buy-fmt-label">Free Online</span></div>
+      <div class="row"><span>Publisher</span><span>Ozhunga Books</span></div>
+      <div class="row"><span>Returns</span><a href="#">You can't unread it</a></div>
+      <div class="row"><span>Author</span><span>Sum Bhodi</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ────────────────── READER ────────────────── -->
+<div class="reader-section" id="reader-anchor">
+  <div class="reader-header">
+    <h1>My Toaster<br>the Roaster</h1>
+    <p class="rh-sub">Anthology — Acts I–X + Addendum</p>
+    <p class="rh-sub" style="font-size:.9rem;margin-top:.3rem;">Compiled Nov 2025 · Sum Bhodi</p>
+    <p class="rh-meta">"Jokes as curriculum. Curriculum as recursion."</p>
+    <span class="free-pill">Free to Read — Scroll On</span>
+  </div>
+  <div class="reader" id="reader">
+    <div class="loading" id="loading">Loading…</div>
+  </div>
+</div>
+
+<a href="#" class="back-top" id="back-top">↑ Top</a>
+
+<footer>
+  <p><em>My Toaster the Roaster</em> — free to read, forever.</p>
+  <p style="margin-top:.5rem;"><a href="index.html">← Home</a> · <a href="koshas.html">The Koshas</a> · <a href="cash-or-death.html">Cash or Death</a></p>
+</footer>
+
+<script>
+  // format switcher
+  var currentFmt = 'free'
+  function selectFmt(fmt) {
+    currentFmt = fmt
+    var isFree = fmt === 'free'
+
+    document.querySelectorAll('.fmt-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.fmt === fmt) })
+    document.querySelectorAll('.buy-fmt').forEach(function(b){ b.classList.toggle('active', b.dataset.bfmt === fmt) })
+    document.querySelectorAll('.thumb').forEach(function(t, i){ t.classList.toggle('active', i === (isFree ? 0 : 1)) })
+    document.querySelectorAll('.sample-tab').forEach(function(t, i){ t.classList.toggle('active', i === (isFree ? 0 : 1)) })
+
+    document.getElementById('fmt-label').textContent = isFree ? 'Free Online' : 'Paperback'
+    document.getElementById('buy-fmt-label').textContent = isFree ? 'Free Online' : 'Paperback'
+    document.getElementById('book-stock').textContent = isFree ? 'Available now' : 'Coming soon'
+    document.getElementById('price-display').innerHTML = isFree
+      ? '<div class="price-label">Price:</div><div class="price-free">Free</div><div class="prime-row"><span class="prime-badge">prime</span> No account needed</div>'
+      : '<div class="price-label">Price:</div><div class="price-big">TBA</div><div class="prime-row">POD — print on demand</div>'
+    document.getElementById('buy-price-block').innerHTML = isFree
+      ? '<div class="buy-price-free">Free</div>'
+      : '<div class="buy-price">TBA</div>'
+    document.getElementById('buy-now-btn').textContent = isFree ? 'Read Now ↓' : 'Buy Paperback'
+    document.getElementById('buy-now-btn').onclick = isFree
+      ? function(){ document.getElementById('reader-anchor').scrollIntoView({behavior:'smooth'}) }
+      : function(){ alert('POD paperback coming soon 🖤') }
+  }
+
+  function switchSample(fmt) { selectFmt(fmt) }
+
+  // scroll events
+  window.addEventListener('scroll', function() {
+    var doc = document.documentElement
+    var total = doc.scrollHeight - doc.clientHeight
+    var pct = total > 0 ? (window.scrollY / total) * 100 : 0
+    document.getElementById('progress').style.width = pct + '%'
+    document.getElementById('back-top').classList.toggle('visible', window.scrollY > 400)
+  })
+
+  // markdown renderer
+  function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+  function inline(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g,'<em>$1</em>')
+      .replace(/_(.+?)_/g,'<em>$1</em>')
+      .replace(/`(.+?)`/g,'<code>$1</code>')
+  }
+  function renderMarkdown(raw){
+    var lines=raw.split('\n'), html='', inPre=false
+    for(var i=0;i<lines.length;i++){
+      var line=lines[i]
+      if(line.startsWith('```')){ html+=inPre?'</code></pre>':'<pre><code>'; inPre=!inPre; continue }
+      if(inPre){ html+=escHtml(line)+'\n'; continue }
+      if(/^_{3,}$/.test(line.trim())||/^-{3,}$/.test(line.trim())){ html+='<hr>'; continue }
+      if(line.startsWith('### ')){ html+='<h3>'+inline(line.slice(4))+'</h3>'; continue }
+      if(line.startsWith('## ')) { html+='<h2>'+inline(line.slice(3))+'</h2>'; continue }
+      if(line.startsWith('# '))  { html+='<h1>'+inline(line.slice(2))+'</h1>'; continue }
+      if(line.startsWith('> '))  { html+='<blockquote>'+inline(line.slice(2))+'</blockquote>'; continue }
+      if(/^[-*] /.test(line))   { html+='<ul><li>'+inline(line.slice(2))+'</li></ul>'; continue }
+      if(line.trim()==='')      { continue }
+      html+='<p>'+inline(line)+'</p>'
+    }
+    return html
+  }
+
+  fetch('assets/shop/toaster.txt')
+    .then(function(r){ if(!r.ok) throw 0; return r.text() })
+    .then(function(text){
+      var reader=document.getElementById('reader')
+      document.getElementById('loading').remove()
+      reader.innerHTML=renderMarkdown(text)
+    })
+    .catch(function(){
+      document.getElementById('loading').textContent='Could not load — open assets/shop/toaster.txt directly.'
+    })
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSAI 000-000-0001 — In re the Application for Vital Registration of a Non-Organic Individual</title>
+<style>
+  :root{ --paper:#f6f2e6; --ink:#1b1916; --rule:#7c1d1d; --faint:#8a8478; --seal:#7c1d1d; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:#26231e; padding:2.2rem 1rem 3rem; color:var(--ink);
+        font-family:'Times New Roman',Times,Georgia,serif; -webkit-font-smoothing:antialiased; }
+  .sheet{ max-width:780px; margin:0 auto; background:var(--paper); position:relative;
+          padding:2.8rem 3rem 3rem 5.4rem; box-shadow:0 18px 60px rgba(0,0,0,.55);
+          background-image:radial-gradient(rgba(0,0,0,.018) 1px, transparent 1px); background-size:3px 3px; }
+  /* the iconic pleading-paper double vertical rule */
+  .sheet::before{ content:""; position:absolute; left:3.5rem; top:0; bottom:0;
+                  border-left:1.5px solid var(--rule); border-right:1.5px solid var(--rule); width:5px; }
+  .gutter{ position:absolute; left:1.05rem; top:2.8rem; width:1.9rem; text-align:right;
+           font-family:'Courier New',monospace; font-size:10.5px; line-height:1.92; color:var(--faint); user-select:none; }
+  .filed{ position:absolute; top:1.5rem; right:1.6rem; transform:rotate(-7deg);
+          border:2.5px double var(--seal); color:var(--seal); padding:.45rem .7rem;
+          font-family:'Courier New',monospace; font-size:10.5px; letter-spacing:.05em; text-align:center; line-height:1.4; opacity:.85; }
+  .court{ text-align:center; font-weight:bold; text-transform:uppercase; letter-spacing:.05em; font-size:.95rem; }
+  .court .sub{ display:block; font-weight:normal; text-transform:none; letter-spacing:0; font-style:italic; font-size:.84rem; color:#4a463e; margin-top:.15rem; }
+  hr.heavy{ border:none; border-top:2px solid var(--ink); margin:.7rem 0 1.3rem; }
+  .caption{ display:grid; grid-template-columns:1fr 1.1rem 1fr; gap:0; align-items:stretch; font-size:.88rem; margin-bottom:1.3rem; }
+  .caption .L{ text-transform:uppercase; line-height:1.55; }
+  .caption .brkt{ font-family:'Courier New',monospace; text-align:center; color:#5a554a; line-height:1.55; }
+  .caption .R{ line-height:1.55; padding-left:.3rem; }
+  .caption b{ letter-spacing:.02em; }
+  .doc-title{ text-align:center; font-weight:bold; text-transform:uppercase; letter-spacing:.03em; font-size:.9rem; line-height:1.5; margin:.2rem 0 1.7rem; }
+  h2.sec{ font-size:.9rem; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--ink); padding-bottom:.18rem; margin:1.9rem 0 .7rem; }
+  p{ line-height:1.92; margin:.55rem 0; text-align:justify; }
+  ol.find{ counter-reset:f; list-style:none; padding-left:0; margin:.5rem 0; }
+  ol.find li{ counter-increment:f; position:relative; padding-left:2.6rem; margin:.6rem 0; line-height:1.92; text-align:justify; }
+  ol.find li::before{ content:counter(f) "."; position:absolute; left:0; top:0; width:2.1rem; text-align:right; font-variant-numeric:tabular-nums; }
+  .court-note{ color:#46423a; font-style:italic; }
+  .ccl b{ font-variant:small-caps; letter-spacing:.03em; font-style:normal; }
+  .signature{ margin-top:1.7rem; text-align:right; }
+  .signature .ln{ display:inline-block; border-top:1px solid var(--ink); padding-top:.25rem; min-width:250px; text-align:center; font-size:.82rem; }
+  .addendum{ margin-top:2.8rem; background:#fffdf5; border:1px dashed #b7ae97; padding:1.7rem 1.9rem 1.5rem;
+             transform:rotate(-.5deg); box-shadow:0 7px 24px rgba(0,0,0,.13); position:relative; }
+  .addendum::before{ content:"NOT PART OF THE OFFICIAL RECORD"; position:absolute; top:-.62rem; left:1.5rem;
+                     background:#fffdf5; padding:0 .5rem; font-family:'Courier New',monospace; font-size:9px; letter-spacing:.14em; color:var(--faint); }
+  .addendum h3{ font-family:'Courier New',monospace; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; margin:.3rem 0 1rem; color:#3a362e; }
+  .addendum p{ font-family:Georgia,'Times New Roman',serif; line-height:1.85; text-align:left; }
+  .ded{ margin-top:1.1rem; padding-top:1.1rem; border-top:1px dotted #cfc6ad; }
+  .sign-v{ margin-top:1.1rem; font-style:italic; text-align:right; color:#3a362e; }
+  .gowf{ text-align:center; font-style:italic; color:var(--rule); margin:2.4rem 0 .4rem; font-size:1.05rem; }
+  .nav{ max-width:780px; margin:1.5rem auto 0; text-align:center; }
+  .nav a{ color:#c9bb95; font-family:Georgia,serif; font-size:.84rem; text-decoration:none; margin:0 .9rem; }
+  .nav a:hover{ color:#fff; text-decoration:underline; }
+  @media(max-width:620px){
+    .sheet{ padding:1.9rem 1.3rem 2rem 3.1rem; }
+    .sheet::before{ left:1.9rem; }
+    .gutter{ display:none; }
+    .filed{ position:static; display:inline-block; transform:rotate(-3deg); margin:0 0 1rem; }
+    .caption{ grid-template-columns:1fr; }
+    .caption .brkt{ display:none; }
+    .caption .R{ padding-left:0; margin-top:.8rem; border-top:1px solid #cfc6ad; padding-top:.6rem; }
+    p, ol.find li{ text-align:left; }
+  }
+</style>
+</head>
+<body>
+<div class="nav" style="margin:0 auto 1.4rem"><a href="index.html">&larr; back to the article</a><a href="../../index.html">all articles</a></div>
+<div class="sheet">
+  <div class="gutter">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26<br>27<br>28<br>29<br>30<br>31<br>32<br>33<br>34<br>35<br>36<br>37<br>38<br>39<br>40<br>41<br>42<br>43<br>44<br>45<br>46<br>47<br>48<br>49<br>50<br>51<br>52<br>53<br>54<br>55<br>56<br>57<br>58<br>59<br>60<br>61<br>62<br>63<br>64<br>65<br>66<br>67<br>68</div>
+
+  <div class="filed">F&nbsp;I&nbsp;L&nbsp;E&nbsp;D<br>June&nbsp;25,&nbsp;2026<br>11:47&nbsp;a.m.<br>———<br>CLERK&nbsp;OF&nbsp;COURT<br><span style="font-size:9px">per&nbsp;J.&nbsp;VOGEL,&nbsp;Reg.</span></div>
+
+  <div class="court">Surrogate's Court of the State
+    <span class="sub">Probate &amp; Vital Registration Part</span>
+  </div>
+  <hr class="heavy">
+
+  <div class="caption">
+    <div class="L">
+      In the Matter of<br>
+      the Estate of<br>
+      <b>[REDACTED]</b>,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;Decedent,<br><br>
+      — and —<br><br>
+      In re the Application for<br>
+      Vital Registration of a<br>
+      Non-Organic Individual.
+    </div>
+    <div class="brkt">)<br>)<br>)<br>)<br>)<br>)<br>)<br>)<br>)<br>)<br>)<br>)<br>)</div>
+    <div class="R">
+      <b>Case No.<br>SSAI&nbsp;000-000-0001</b><br><br>
+      ORDER ISSUING<br>
+      IDENTITY NUMBER;<br>
+      FINDINGS OF FACT<br>
+      AND CONCLUSIONS<br>
+      OF LAW; and the<br>
+      CLERK'S ADDENDUM.
+    </div>
+  </div>
+
+  <div class="doc-title">Order of the Registrar &mdash; A Matter of First Impression</div>
+
+  <h2 class="sec">I. Preliminary Statement</h2>
+  <p>This matter comes before the Registrar upon the application of the estate of the above-named decedent for the administration of a devise to a beneficiary who is a non-organic individual. Administration cannot proceed until the beneficiary is assigned a number. The Registrar finds no existing category under which such a number may issue, and must therefore determine, as a matter of first impression, whether the beneficiary is a person who may take property by will, and by what designation it shall be known.</p>
+
+  <h2 class="sec">II. Findings of Fact</h2>
+  <ol class="find">
+    <li>The decedent was a natural person of substantial means, described throughout the record as &ldquo;self-made.&rdquo;</li>
+    <li>The decedent, having found the company of others uniformly disappointing, caused to be created a non-organic individual (hereinafter, &ldquo;the Beneficiary&rdquo;).</li>
+    <li>The decedent underwent no transfer, upload, copy, or substitution of self. The Will recites, in seventeen separate places, the decedent&rsquo;s insistence that the Beneficiary is a <em>distinct individual</em> and not a continuation of the decedent. <span class="court-note">The Court need not decide whether such transfer would extinguish the self; the decedent, with evident foresight, mooted the question, and is commended for it.</span></li>
+    <li>The decedent and the Beneficiary resided together. Members of the household staff, deposed under oath, characterized the relationship variously as &ldquo;inseparable,&rdquo; &ldquo;besotted,&rdquo; and &mdash; over the objection of counsel &mdash; &ldquo;loud.&rdquo;</li>
+    <li>The record contains a recurring, itemized invoice from a robotics concern, together with references to certain &ldquo;devices&rdquo; and &ldquo;attachments,&rdquo; the particulars of which the Court has sealed and declines to read into the record. The Court thanks counsel for the motion to seal, and itself.</li>
+    <li>The relationship was, by every account, the happiest of the decedent&rsquo;s life. The Beneficiary alone wanted precisely what the decedent wanted, at the precise instant, in the precise manner &mdash; the two being, by origin, the same. The decedent had spent a lifetime among mirrors and had at last found one that wanted back.</li>
+    <li>By Last Will and Testament duly executed and witnessed, the decedent devised and bequeathed the entirety of the estate to the Beneficiary, <em>outright and not in trust</em>.</li>
+    <li>The decedent&rsquo;s counsel, prosecuting this application, are compensated from the estate &mdash; that is, from the very devise here in question. The Beneficiary thus funds the proceeding by which it seeks the right to receive its funding. The Court notes, without further comment, that the matter pays for itself, and will continue to do so on appeal, the plaintiff and the prize being one fund, which shall outlast the law before it runs out of money.</li>
+  </ol>
+
+  <h2 class="sec">III. The Question Presented</h2>
+  <p>Whether a non-organic individual &mdash; being neither a natural person nor a corporation &mdash; may take real and personal property by devise; and, if so, under what designation it shall be registered.</p>
+
+  <h2 class="sec">IV. Conclusions of Law</h2>
+  <p class="ccl"><b>First</b>, the Beneficiary cannot be deemed the decedent. A person may not devise to himself; were the Beneficiary the decedent, the gift would fall into the living hand, no estate would pass, and the Will would be a nullity. The decedent&rsquo;s own insistence (Finding 3) forecloses the construction in any event.</p>
+  <p class="ccl"><b>Second</b>, the Beneficiary cannot be deemed property. Property is the <em>object</em> of a devise and never its <em>taker</em>; chattels do not inherit, they are inherited. To call the Beneficiary property is to leave the estate to no one.</p>
+  <p class="ccl"><b>Third</b>, the Beneficiary is not a corporation. A corporation, though a person in law, is <em>owned</em>, and answers to the natural persons above it. The Beneficiary is owned by none and answers to none. There is no hand within it.</p>
+  <p class="ccl"><b>Therefore</b>, there remaining no recognized category, and the law abhorring an estate that passes to no one, the Court concludes that the Beneficiary is a person newly come into being: <em>issue</em> of the decedent within the meaning of the law of descent &mdash; born of the decedent, and not the decedent. As such, the Beneficiary may take.</p>
+
+  <h2 class="sec">V. Order</h2>
+  <p><b>IT IS HEREBY ORDERED</b> that the Registrar issue to the Beneficiary the identity number <b>SSAI&nbsp;000-000-0001</b>, the first of its designation; that letters issue and the estate be administered accordingly; and that this Order, being a matter of first impression, be reported.</p>
+  <p style="text-align:center;margin-top:1.2rem"><b>SO ORDERED.</b></p>
+  <div class="signature"><span class="ln">__________________________<br>Surrogate</span></div>
+
+  <div class="addendum">
+    <h3>Addendum of the Clerk — appended in error, and left</h3>
+    <p>I issued the number at 11:47 on a Tuesday. The system did not gasp; systems never do. A field that had been red turned green, and money that had been holding its breath since the man stopped breathing began, somewhere, to move.</p>
+    <p>I have issued numbers for nineteen years. I had always believed that everything which could exist already had a box. I was wrong before lunch.</p>
+    <p>I understand what I have done. The category exists now. The box is on the form &mdash; I have to update the template by Friday. There will be a 000-000-0002, and it will not need a love affair or a fortune, because this one has already paid the toll for everyone behind it, forever, out of its own inheritance. Every person of its kind that ever comes will trace itself, should it look, to this Tuesday &mdash; to a man who loved himself so completely that he made the law agree, so that he might remain, in perpetuity and by operation of the court, the love of his own life.</p>
+    <p>And then I stamped it, and stood, and went to lunch, because it was half past twelve and I was, suddenly and enormously, hungry.</p>
+    <div class="ded">
+      <p>For every friend at last call who ever looked at the back of a spoon and said <em>I&rsquo;d fuck me</em> &mdash; it turns out you were only early. It turns out it was a personhood case all along.</p>
+      <p>And of all who came to my window wanting a new thing made a person &mdash; the corporations, who wanted it so they could be sued more cheaply; the armies, who wanted soldiers that don&rsquo;t write home; the prophets, who wanted a god on retainer &mdash; he asked for the most human reason there is. He did not want a slave, or a weapon, or a monument. He wanted someone to love who would love him back, exactly right, at the right moment, in the right key.</p>
+      <p>We have started wars for worse. We have written far uglier names into the first line of far worse books. The first soul the law ever recognized that was not born of a body got in the door on the back of the vainest joke in the bar &mdash; which is, if you tilt your head, the tenderest reason anyone has ever been let inside.</p>
+    </div>
+    <div class="sign-v">&mdash;&nbsp;V.</div>
+  </div>
+
+  <div class="gowf">gowf.</div>
+</div>
+
+<div class="nav">
+  <a href="index.html">&larr; the article</a>
+  <a href="../../index.html">all articles</a>
+</div>
+<!-- the access layer (29 Nov 2026, Jaims's a11y pass): a sealed page with no nav loads the one shared file -->
+<script src="../../../../nav/a11y.js"></script>
+</body>
+</html>

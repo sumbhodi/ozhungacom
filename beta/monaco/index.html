@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+  beta/monaco/index.html — MONACO GP's page · a MOCK for the film · 1 Dec 2026, main
+  CORRECTION (1 Dec 2026, the same evening): built as a mock in making-of/film/ozhunga-mock-beta, now LIVE in ~/Local/ozhunga/beta on his go.
+  FOR HUMANS: the race-car floppy lands here. The body is in his voice for it: "the monaco page is tech bro speak, vc pitch check out the
+    features." The TL;DR is S. Trawman's (the house voice), the same box on every app page. The how-to for each feature is lower down,
+    then the addendum (his: "a how to on each tool and feature can live on the download page and in the addendum section").
+  The facts, read this evening, not remembered: Squiggy's levels and skills (memory squiggy-the-bot; cards/monaco/parts/20-, 21-),
+    the Teach voices (parts/50-teach.js:86-91), the black hole (parts/35-blackhole.js), the UML box reader (parts/40-uml.js), abc (the
+    comment rail), the secondo (one hand per range), run_tests + read_console (shell/tools.js). The screenshots are the film's own test-seat
+    takes (film/MONACO butcher *), nothing personal on screen. The DMG name and size are the real beta's (0zweb/_dist-monaco), plain build.
+  ⚠ The click file for Claude (the connector) does not exist for Monaco yet: Aim and Tip Tap Type have one to copy from. The button says so.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monaco GP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../beta.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../blanket.html">← back to the blanket</a>
+
+  <div class="hero">
+    <img src="../art/token-car-AI.png" alt="The Monaco GP token: a red toy race car on a round base">
+    <div>
+      <h1 style="text-align:left">Monaco GP</h1>
+      <p style="font-size:1.3rem"><b>The code editor that refuses to do your homework.</b> That's not a bug. That's retention.</p>
+      <div class="row">
+        <a class="btn" href="https://github.com/sumbhodi/0z_tois/releases/download/v1.14-beta/0z-Monaco-GP-1.14.0-beta-arm64.dmg" aria-label="Download Monaco GP for Mac, Apple silicon, 147 megabytes">Download for Mac<small>0z-Monaco-GP-1.14.0-beta-arm64.dmg · 147 MB</small></a>
+        <!-- (5 Dec) 1.1, the state The White Bear was shot in: the link swapped, the art kept. Was: <a class="btn" href="https://github.com/sumbhodi/0z_tois/releases/download/v0.3.0-beta/0z-Monaco-GP-0.3.0-beta.1-arm64.dmg" aria-label="Download Monaco GP for Mac, Apple silicon, 148 megabytes">Download for Mac<small>0z-Monaco-GP-0.3.0-beta.1-arm64.dmg · 148 MB</small></a> -->
+        <a class="btn ghost" href="https://github.com/sumbhodi/0z_tois/releases/download/v0.3.0-beta/monaco.mcpb" aria-label="Give Claude hands in Monaco GP: the click file, 7 tools">Give Claude hands<small>the click file · 7 tools</small></a>
+        <!-- (1 Dec) the hands exist now: 0zweb/monaco/mcp/ (monaco.mcpb). Was "coming soon". -->
+        <a class="btn ghost" href="https://github.com/sumbhodi/0z_tois" aria-label="The source code">The source<small>open source</small></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="tldr" aria-labelledby="tldr">
+    <h2 id="tldr">TL;DR, please actually read me</h2>
+    <!-- (1 Dec) his rewrite of this paragraph, verbatim but for "the" and the code font; the first draft is kept below for the trail. -->
+    <p>We are obliged to note that Monaco GP is a wrapper around Monaco, the open-source editor, and that we wrapped it with considerable feeling.
+       Unless you have called the <code>fourHandedSuzuki</code> method, it will not write your homework. It will, with what we can only describe as
+       enthusiasm, point at your semicolons.</p>
+    <!-- main's first draft: "It will not write your homework. It will, with what we can only describe as enthusiasm, point at your semicolons." -->
+    <p>Yocal has been removed from this release. It runs without a key. Give it one, and Squiggy stops guessing and starts reading.</p>
+    <p class="sig">Go With Flow. — S. Trawman, BYOK, FUPM</p>
+    <!-- (1 Dec) his: "change we mention this once and proceed to Go With flow, and after there name add BYOK and FUPM, like phd mba etc."
+         Was: "We mention this once and proceed. — S. Trawman" (Log 33's own line). Go With Flow is the canon's gowf, spelled out. -->
+  </section>
+
+  <h2>The pitch</h2>
+  <p>Every student has an AI. Every student's AI writes the assignment. Every student learns nothing, and every teacher knows.
+     <b>We flipped it.</b> Monaco GP puts a bot in the margin whose entire value proposition is <i>not doing it for you.</i>
+     It reads along. It points. It asks. You type. You learn. You keep the grade. Your teacher can read every line, because you wrote every line.</p>
+  <p>Built by a student, for the class he was actually taking, in the semester he was actually taking it. Dogfooded daily. Product–market fit: one,
+     and climbing.</p>
+
+  <h2>Screenshots</h2>
+  <div class="shots">
+    <figure><img src="shots/1.jpg" alt="Monaco GP with a file open and Squiggy, the code bot, in the margin on the right"><figcaption>Squiggy in the margin. Reads along. Doesn't type.</figcaption></figure>
+    <figure><img src="shots/2.jpg" alt="Monaco GP showing JavaScript code with plain-English comments"><figcaption>Real code, real comments. Every line has a reason written beside it.</figcaption></figure>
+    <figure><img src="shots/3.jpg" alt="A falling-block game built in Monaco GP, a bot playing it"><figcaption>The gamer bot playing Butcher Block. It's not Tetris.</figcaption></figure>
+    <figure><img src="shots/4.jpg" alt="The game paused, a tall wooden stack of blocks it built"><figcaption>The stack it built. Scroll it. Admire it.</figcaption></figure>
+  </div>
+
+  <h2>Check out the features</h2>
+  <div class="feature"><h3>🦑 Squiggy, the bot in the margin</h3>
+    <p>Four levels on one dial: asleep, lint, autocomplete, and the full bot. It reads the file, runs your tests, reads your console, and drafts a fix you have to press in yourself. Your hand is the only road into the file.</p></div>
+  <div class="feature"><h3>🎓 Teach, in four voices</h3>
+    <p>Ask what any code does and pick who explains it: the TL;DR, simple, PhD, or S. Trawman, the paper-man lawyer who launders the scary jargon into honest words.</p></div>
+  <div class="feature"><h3>🕳️ The black hole</h3>
+    <p>From wherever your cursor is, there are only so many legal next moves. The black hole shows them as buttons. Click, click, click. Named for Stephen Hawking.</p></div>
+  <div class="feature"><h3>📦 The box reader</h3>
+    <p>Type your class diagram as boxes you can read, pick how they connect, and it builds the classes in the editor. Offline. For brains that hate arrows.</p></div>
+  <div class="feature"><h3>abc · the comment rail</h3>
+    <p>Spell-check that only checks your comments, in English, and leaves your code alone.</p></div>
+  <!-- (1 Dec) CORRECTION, his: "we have a watch me button that records my mouse and button and keys, i think, and show me is box." Read the
+       files, and he named it first: cards/monaco/parts/41-four-hands.js opens "THE FOUR-HANDED SUZUKI METHOD (9 Nov 2026)", his words "you
+       watch me, I watch you, we both play better." The pieces below are read off 41-four-hands.js (👓, the disk as third hand, I watch you)
+       and 77-hand.js → shell/hand.js (🍊 the hand: watch = orange, show me = green, you press; the human wins), and plan.js:124 (the box has
+       show me, hint, draft, check my work). The 👁 "watch me" that records clicks is RWO's (web.js:33, RWO's foot), not Monaco's; not claimed here.
+       main's first draft of this section (watch me = the bot writes, show me = the bot reads yours back) is below, kept for the trail. -->
+  <div class="feature"><h3>🎹 The four-handed Suzuki method</h3>
+    <p>Piano teachers have a trick: the student and the teacher sit at one keyboard, four hands, one piece. Nobody plays the other one's notes,
+       and everybody hears everything. In the builder's words: <i>"you watch me, I watch you, we both play better."</i></p>
+    <ul class="how">
+      <li><b>👓 You watch me.</b> On by default. When another hand changes a file (Claude, Squiggy, anything on the disk), Monaco jumps to that tab,
+          scrolls to the change and tints it. A <b>↩ back to you</b> chip puts you right back on your tab, your line, your scroll.</li>
+      <li><b>I watch you.</b> The bot can see what you have open: every tab, which one is showing, your cursor line, what isn't saved yet.
+          So it answers about the file you're actually in.</li>
+      <li><b>🍊 Watch Claude do it.</b> A virtual hand with its own orange cursor builds a Java class (or a website) in a scratch folder while you
+          watch, fast or slow, step by step. Your mouse stays yours.</li>
+      <li><b>💚 Show me how.</b> Same lesson, but it stops and lights up green at every step: <i>you</i> press. The spelling you need is already on
+          your clipboard.</li>
+      <li><b>📦 The box.</b> Squiggy's drafts land in a box beside the code, never in your file. Show me, hint, draft, check my work: your ＋ is the
+          only thing that puts a line in.</li>
+    </ul>
+    <p>And the human always wins: press Esc, or click anything, and the hand stops. Your typing that isn't saved yet is never written over;
+       Monaco asks first, "take the disk's or keep mine?"</p>
+    <p>The difference between this and "the AI did my homework" is the difference between a duet and a recording. You were at the keyboard the whole time.</p>
+  </div>
+<!-- main's first draft, kept (its watch me / show me were wrong):
+  <!-- (1 Dec) his: "we can call it 4 handed Suzuki method and explain learning goes both ways with watch me and show me, more here." The engine is
+       the secondo (memory the-secondo: the second hand on a file, by range); the name and the teaching frame are his. - ->
+  <div class="feature"><h3>🎹 The four-handed Suzuki method</h3>
+    <p>Piano teachers have a trick: the student and the teacher sit at one keyboard, four hands, one piece. The student plays their part. The teacher
+       plays the rest, right beside them, close enough to watch. Nobody plays the other one's notes.</p>
+    <p>Monaco GP does that with code. You and the bot each own a range of the same file, so nobody types over anybody. Then it goes both ways:</p>
+    <ul class="how">
+      <li><b>Watch me.</b> The bot writes its part in its own range while you watch, line by line, comments and all. You read it as it lands. That's the lesson.</li>
+      <li><b>Show me.</b> You write your part in yours while the bot watches. When you're done, it reads your lines back to you and points at what it would ask a question about.</li>
+    </ul>
+    <p>Learning by ear, the way kids learn music: hear it, play it back, hear it again. The difference between this and "the AI did my homework" is the
+       same as the difference between a duet and a recording. You were at the keyboard the whole time.</p>
+    <p class="fine">Under the hood: the secondo, the second hand on a file, by range.</p></div>
+-->
+  <div class="feature"><h3>🏁 Garages and the pit</h3>
+    <p>Every tool docks in a garage beside the code; the pit holds the buttons. Open what you need, close what you don't.</p></div>
+
+  <h2>How to use it</h2>
+  <ol class="how">
+    <li>Drag Monaco GP to Applications.</li>
+    <li>Open it. Your Mac stops it the first time, because it's an unsigned beta: you'll see <i>"Apple could not verify… is free of malware."</i> Press <b>Done</b>.</li>
+    <li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down, and press <b>Open Anyway</b> beside the app's name. Type your Mac's password, then <b>Open</b>. You only do this once.</li>
+    <!-- (1 Dec) his "fix install": recent macOS no longer offers "open" on that first warning; the road is Privacy & Security › Open Anyway
+         (Apple's own steps for an app from an unidentified developer). Was the single line just above it, kept here: -->
+    <!--Drag Monaco GP to Applications and open it. macOS asks once, because it's an unsigned beta: say yes. -->
+    <li>Open your class folder. Your files show in the tree on the left.</li>
+    <li>Write. When you're stuck, wake Squiggy from the pit and ask. It points; you type.</li>
+    <li>Press 🧪 to run your tests. Read the box. Fix. Press again.</li>
+    <li>Want it smarter? Add your own key in settings. Want it free? Skip it. Both work.</li>
+  </ol>
+
+  <h2>Addendum</h2>
+  <p class="fine">Where it keeps things: a sandbox folder in your home, your files stay where they are. How to remove it: drag it to the Trash, then delete the sandbox folder.</p>
+  <!-- (main, 1 Dec) a line here claimed every button has an ⓘ how-to; not checked against the app, so it is out until someone counts them. -->
+  <!--   "Squiggy's own how-to for every tool is in the app, one sentence beside each button, behind its ⓘ." -->
+
+
+  <!-- (1 Dec) wired to the release (his repo pick, sumbhodi/0z_tois, made on his ask). Was: "A mock page, made for a film. The downloads are not wired yet." -->
+</main>
+<script src="../../nav/nav-inject.js"></script>
+</body>
+</html>

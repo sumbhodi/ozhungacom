@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<!--
+  trivia/index.html — the Trivia Game, as a web page · ozhunga.com/trivia/ · 29 Nov 2026
+  ════════════════════════════════════════════════════════════════════════════
+  FOR HUMANS: Cooper Walbeck's and Jaims's CS-1410 team project (SLCC, Fall 2026),
+  ported from their Java Swing game to plain HTML, CSS and JS. Reached from the
+  free-will page (B2): the THIRD press on the sticker shows the door here.
+
+  Jaims, 29 Nov ~19:15: "can we just re write it in html? seems easy enough, we have all
+  the assets and rules." Before that this page ran the real jar in CheerpJ; that version
+  is parked whole in _parked/cheerpj/ (its README says how to bring it back).
+
+  COPIED, NOT IMAGINED. The source is ~/Desktop/cs1410/assignments/Trivia/handoff-7/
+  Trivia_Game_7/src/triviaGame/ (the same code as TriviaGame.jar, which stays here as the
+  download). Every rule below names the Java it came from:
+    QuizManager.java   start · answer (4·2·1·0 by tries) · saveScore · MAX_SCORES 10
+    FileHandler.java   readQuestions · readHighScores · writeQuestion (the line formats)
+    QuestionFile.java  append: refuses blanks, turns | into /
+    TriviaGUI.java     the flow: pick → questions → end · RIGHT_PAUSE_MS 1200 · playAgain
+    GamePanel.java     the pick and question screens, AVATARS, "Player" for a blank name
+    ButtonGrid.java    blue, RIGHT_GREEN, WRONG_GREY, UNUSED; wrong locks, right does not
+    EndPanel.java      High scores, the badge row, Play again / Close / Make questions
+    MakeQuestionPanel  the form, its three warnings and "Saved! It can come up next round."
+    Style.java         the colours and Georgia · Depth*.java the floating look · Assets.java
+  images/ sounds/ data/ are byte copies of that folder's images/, sounds/ and the two txt
+  files (checked by md5 against the jar, 29 Nov).
+
+  WHERE THINGS DIFFER FROM THE JAVA, ON PURPOSE (a browser is not a desktop):
+    - Saves go to localStorage, in the SAME text formats as the two files. The first visit
+      seeds them from data/*.txt. Per browser, per machine; the page says so.
+    - Close: the Java closes the window. Here it closes the game and goes Home.
+    - A | typed in a NAME becomes / (the Java only does this for questions; a | in a name
+      would break its line in the scores file).
+    - Keys a–d and 1–4 answer a question; a wrong pick moves focus to the next live answer
+      (a locked button cannot hold focus). The screen reader hears right/wrong and the score.
+    - KEPT AS THE JAVA DOES IT: a score that does not make the top 10 shows "No game saved"
+      on the badge (QuizManager.saveScore sets lastPlace to -1 past MAX_SCORES).
+
+  ⚠ THIS URL IS PRINTED. It is on the Jamboree video's end card and in a QR code, so it is
+  forever (memory: shipped-urls-are-forever). Keep /trivia/ serving, or a redirect, for good.
+  SEALED ROOM (the grid's rule, README.md): relative paths only. No nav-inject, no ads, no
+  tool links: his call, 29 Nov, "just the game for now" (the tools banner comes after 14 Dec).
+
+  Made with AI assistance (Claude), for Jaims.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trivia Game · ozhunga</title>
+<meta name="description" content="Play the Trivia Game in your browser: by Cooper Walbeck and Jaims, CS-1410 at SLCC, Fall 2026.">
+<link rel="canonical" href="https://ozhunga.com/trivia/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trivia Game">
+<meta property="og:description" content="A trivia game by Cooper Walbeck and Jaims. Plays in your browser.">
+<meta property="og:url" content="https://ozhunga.com/trivia/">
+<link rel="icon" href="home.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ── the page around the game: the free-will page's tokens (B2/free-will/index.html :root) ── */
+:root {
+  --black: #0a0a0a;
+  --bone:  #f0ead8;
+  --gold:  #c8a84b;
+  --dim:   #a9a290;
+
+  /* ── the game's tokens, Style.java and ButtonGrid.java. "brighter" and "darker" are
+        java.awt.Color's (×1/0.7 and ×0.7 per channel), worked out by hand ── */
+  --stage:        #121935;   /* Style.STAGE */
+  --panel:        #F2A59C;   /* Style.PANEL */
+  --panel-edge:   #A9736D;   /* PANEL.darker() */
+  --blue:         #CFE2F5;   /* Style.START_BLUE */
+  --blue-top:     #FFFFFF;   /* START_BLUE.brighter() */
+  --blue-edge:    #919EAB;   /* START_BLUE.darker() */
+  --gold-btn:     #F2C14E;   /* Style.START_GOLD: the button to press next */
+  --gold-top:     #FFFF6F;   /* START_GOLD.brighter() */
+  --gold-edge:    #A98736;   /* START_GOLD.darker() */
+  --green:        #2F9E6A;   /* ButtonGrid.RIGHT_GREEN: green means right only */
+  --green-top:    #43E197;
+  --green-edge:   #206E4A;
+  --grey:         #5B6170;   /* ButtonGrid.WRONG_GREY */
+  --unused:       #3A4158;   /* ButtonGrid.UNUSED */
+  --inset:        #B2B2B2;   /* Style.INSET_EDGE: Color.WHITE.darker(), top and left */
+
+  /* Depth.java: ARC 24 is a diameter, so the radius is 12. Its shadow is 4 see-through
+     layers (alpha 32/255), each pushed further down-right, the last one z px out */
+  --arc: 12px;
+  --shade: rgba(0, 0, 0, .125);
+  --rest:    1px 1px 0 var(--shade), 2px 2px 0 var(--shade), 3px 3px 0 var(--shade), 4px 4px 0 var(--shade);    /* RESTING 4 */
+  --pressed: 1px 1px 0 var(--shade);                                                                              /* PRESSED 1 */
+  --raised:  4px 4px 0 var(--shade), 8px 8px 0 var(--shade), 12px 12px 0 var(--shade), 16px 16px 0 var(--shade); /* RAISED 16 */
+
+  --title: clamp(1.5rem, 3.2vw, 2.125rem);    /* Style.TITLE_FONT, Georgia bold 34 */
+  --button: clamp(1.25rem, 2.6vw, 1.75rem);   /* Style.BUTTON_FONT, Georgia bold 28 */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--black); color: var(--bone); }
+body {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center;
+  font-family: Georgia, serif;
+}
+[hidden] { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ── top bar: home on the left, the title in the middle (kept from the CheerpJ page) ── */
+header {
+  width: 100%;
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 1rem 1.2rem .6rem;
+}
+.home {
+  display: flex; align-items: center; gap: .7rem;
+  min-height: 72px;
+  padding: .35rem 1.1rem .35rem .35rem;
+  border-radius: .7rem;
+  background: #161410;
+  border: 2px solid #3a3426;
+  color: var(--bone);
+  text-decoration: none;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.3rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 0 #000;
+  transition: transform .12s, box-shadow .12s, border-color .12s;
+}
+.home img { width: 64px; height: 64px; display: block; border-radius: .45rem; }
+.home:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 #000; border-color: var(--gold); }
+.home:active { transform: translateY(2px);  box-shadow: none; }
+h1 {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.balance { width: 190px; flex-shrink: 0; }
+.byline { margin: 0 1rem .9rem; text-align: center; font-size: 1.1rem; color: var(--dim); }
+.byline b { color: var(--bone); font-weight: normal; }
+
+/* every focus ring: white with a navy halo, so it shows on gold, blue, pink and navy alike */
+:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 9px var(--stage);
+}
+
+/* ── the stage: GamePanel / EndPanel / MakeQuestionPanel all sit on Style.STAGE with
+      Style.PADDING (30 40) and a BorderLayout gap of 20 ── */
+#game {
+  width: min(98vw, 1280px);
+  background: var(--stage);
+  border-radius: .4rem;
+  padding: 30px 40px;
+  color: #000;
+}
+.screen { display: flex; flex-direction: column; gap: 20px; }
+
+/* DepthPanel: a flat face, a darker edge along the bottom and right, the RAISED shadow */
+.panel {
+  background: var(--panel);
+  border-radius: var(--arc);
+  border-right: 2px solid var(--panel-edge);
+  border-bottom: 2px solid var(--panel-edge);
+  box-shadow: var(--raised);
+  padding: 30px 40px;
+  margin: 0 16px 16px 0;           /* DepthPanel keeps RAISED px free for its shadow */
+}
+.top { display: flex; gap: 20px; align-items: center; min-height: 340px; }
+.words { flex: 1; min-width: 0; }
+.prompt {
+  margin: 0 0 14px;
+  font-size: var(--title);
+  font-weight: bold;
+  line-height: 1.25;
+  max-width: 560px;                 /* GamePanel.showQuestion: width 560px */
+  overflow-wrap: anywhere;
+}
+.prompt:focus { outline: none; }
+.prompt:focus-visible { outline: 4px solid #fff; box-shadow: none; }
+.prompt small { display: block; font-size: .6em; font-weight: normal; }
+.picture { height: 300px; width: auto; max-width: 40%; object-fit: contain; flex-shrink: 0; }
+.picture.guy { height: 340px; }
+
+/* a text box: Style.FIELD_EDGE, the set-in edge (top and left) plus a little room inside */
+input[type=text] {
+  display: block;
+  width: 100%; max-width: 520px;
+  min-height: 60px;
+  padding: 4px 10px;
+  font: 30px Georgia, serif;
+  color: #000; background: #fff;
+  border: 0;
+  border-top: 2px solid var(--inset);
+  border-left: 2px solid var(--inset);
+  border-radius: 0;
+}
+
+/* ── DepthButton: a shaded face (brighter at the top), a darker lip along the bottom and
+      right, the RESTING shadow; it sinks 2 px when pressed; locked = flat, no lip ── */
+.depth {
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 86px;
+  margin: 0 4px 4px 0;              /* room for the RESTING shadow */
+  padding: .5rem 1.2rem;
+  font: bold var(--button) Georgia, serif;
+  color: #000;
+  background: linear-gradient(var(--blue-top), var(--blue));
+  border: 0;
+  border-right: 2px solid var(--blue-edge);
+  border-bottom: 2px solid var(--blue-edge);
+  border-radius: var(--arc);
+  box-shadow: var(--rest);
+  cursor: pointer;
+  transition: transform .08s, box-shadow .08s;
+  text-align: center;
+}
+.depth:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: var(--pressed); border-color: transparent; }
+.depth.gold  { background: linear-gradient(var(--gold-top), var(--gold-btn)); border-color: var(--gold-edge); }
+.depth.right { background: linear-gradient(var(--green-top), var(--green)); border-color: var(--green-edge); color: #fff; }
+.depth:disabled { cursor: default; box-shadow: none; border-color: transparent; background: var(--grey); color: #E4E6EB; }
+.depth.unused:disabled { background: var(--unused); }
+.depth img { height: 56px; width: auto; }
+.depth img.mark { height: 40px; }
+.depth .letter { margin-right: .4em; }
+.start { min-height: 56px; min-width: 150px; margin-top: 12px; font-size: clamp(1.2rem, 2.4vw, 1.625rem); }  /* Georgia bold 26 */
+
+.bottom { display: flex; gap: 20px; align-items: stretch; }
+.player {
+  width: 130px; flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #fff; font: bold 22px Georgia, serif; text-align: center; overflow-wrap: anywhere;
+}
+.player img { height: 80px; width: auto; }
+.grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid button[aria-pressed=true] { outline: 4px solid var(--gold-btn); outline-offset: -8px; }
+.grid button[aria-pressed=true]:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+
+/* ── the end screen: High scores + the scroll, the badge row, three buttons ── */
+.scroll {
+  background: #fff;
+  border-top: 2px solid var(--inset); border-left: 2px solid var(--inset);   /* Style.INSET_EDGE */
+  max-height: 260px; overflow-y: auto;
+}
+.board { list-style: none; margin: 0; padding: 0; font-size: clamp(1.2rem, 2.4vw, 1.875rem); }  /* Georgia 30 */
+.board li { display: flex; align-items: center; gap: .5rem; padding: 2px 8px; min-height: 42px; }
+.board li img { height: 34px; width: auto; }                 /* BadgeRenderer.BADGE_HEIGHT */
+.board li .nobadge { display: inline-block; width: 36px; }
+.board li span { white-space: pre; }
+.board li.lit { background: #B8CFEA; outline: 2px solid #6A89B4; outline-offset: -2px; }   /* a picked JList row */
+.board li.none { color: #808080; font-style: italic; }       /* "No scores yet": Color.GRAY, italic */
+.badge {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .3rem 1.2rem;
+  min-height: 86px; padding: .4rem 1rem; margin: 0 16px 16px 0;
+  background: var(--blue); border-radius: var(--arc);
+  border-right: 2px solid var(--blue-edge); border-bottom: 2px solid var(--blue-edge);
+  box-shadow: var(--raised);
+  font: bold var(--button) Georgia, serif;
+}
+.badge img { height: 40px; width: auto; }
+.badge img.av { height: 56px; }
+
+/* ── Make questions: the form ── */
+.form { display: flex; flex-direction: column; gap: 10px; }
+.form h2 { margin: 0; font-size: var(--title); }
+.form input[type=text] { max-width: none; font-size: 26px; min-height: 52px; }
+.qrow { display: flex; align-items: center; gap: 10px; }
+/* the round buttons: four toggle buttons, one on at a time (ButtonGroup's job, done in the
+   script). Not <input type=radio>: interleaved with the boxes, Chrome makes a radio group one
+   shifting tab stop, and Tab skipped boxes (found keyboard-testing, 29 Nov) */
+.qrow .pick {
+  display: flex; align-items: center; gap: .5rem;
+  min-width: 84px; min-height: 52px; padding: 0 .6rem;
+  font: bold 24px Georgia, serif; color: #000;
+  background: none; border: 0; border-radius: var(--arc); cursor: pointer;
+}
+.qrow .dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--stage);
+  display: inline-block; flex-shrink: 0;
+}
+.qrow .pick[aria-pressed=true] .dot { background: radial-gradient(circle, var(--stage) 0 45%, #fff 50%); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* ── the pop-up: JOptionPane's job (it waits for OK and cannot be missed) ── */
+dialog {
+  border: 0; border-radius: var(--arc); padding: 1.6rem 2rem;
+  background: var(--panel); color: #000;
+  box-shadow: var(--raised);
+  max-width: min(92vw, 34rem);
+  font-family: Georgia, serif;
+}
+dialog::backdrop { background: rgba(10, 10, 10, .7); }
+dialog h2 { margin: 0 0 .6rem; font-size: 1.6rem; }
+dialog p { margin: 0 0 1.2rem; font-size: 1.3rem; line-height: 1.4; }
+dialog .depth { min-height: 64px; min-width: 140px; margin-left: auto; }
+
+footer {
+  max-width: 62rem;
+  padding: 1rem 1.2rem 1.6rem;
+  text-align: center;
+  font-size: 1rem; line-height: 1.7;
+  color: var(--dim);
+}
+footer a { color: var(--bone); }
+footer a:hover { color: var(--gold); }
+
+/* ── narrow: one column, the pictures smaller ── */
+@media (max-width: 760px) {
+  header { flex-wrap: wrap; justify-content: center; }
+  .balance { display: none; }
+  h1 { flex-basis: 100%; order: -1; }
+  #game { padding: 16px 12px; }
+  .panel { padding: 18px 16px; }
+  .top { min-height: 0; flex-direction: column-reverse; align-items: stretch; }
+  .picture, .picture.guy { height: 140px; max-width: 100%; align-self: center; }
+  .bottom { flex-direction: column; }
+  .player { width: auto; flex-direction: row; gap: .8rem; }
+  .player img { height: 56px; }
+  .grid, .pair { grid-template-columns: 1fr; gap: 12px; }
+  .depth { min-height: 64px; }
+  input[type=text] { font-size: 22px; min-height: 52px; }
+  .form input[type=text] { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  .depth:active:not(:disabled), .home:hover, .home:active { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="home" href="../" aria-label="Home: back to ozhunga">
+    <img src="home.png" alt="">
+    <span>Home</span>
+  </a>
+  <h1>Trivia Game</h1>
+  <span class="balance" aria-hidden="true"></span>
+</header>
+
+<p class="byline">by <b>Cooper Walbeck</b> and <b>Jaims</b> · CS-1410 team project, SLCC, Fall 2026</p>
+
+<main id="game" aria-label="The game">
+
+  <!-- GamePanel: one screen for picking and for the questions -->
+  <section class="screen" id="play-screen">
+    <div class="panel top">
+      <div class="words">
+        <h2 class="prompt" id="prompt" tabindex="-1">Trivia Game<br>your name</h2>
+        <form id="name-form" autocomplete="off">
+          <label for="name" class="sr-only">Your name</label>
+          <input type="text" id="name" maxlength="40" spellcheck="false">
+          <button type="submit" class="depth gold start" id="start">Start</button>
+        </form>
+      </div>
+      <img class="picture" id="picture" src="images/owl.png" alt="">
+    </div>
+    <div class="bottom">
+      <div class="player" id="player"><img id="player-img" src="images/owl.png" alt=""><span id="player-name">player</span></div>
+      <div class="grid" id="grid" role="group" aria-label="Pick your player">
+        <button type="button" class="depth"></button>
+        <button type="button" class="depth"></button>
+        <button type="button" class="depth"></button>
+        <button type="button" class="depth"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EndPanel -->
+  <section class="screen" id="end-screen" hidden>
+    <div class="panel top">
+      <div class="words">
+        <h2 class="prompt" id="end-title" tabindex="-1">High scores</h2>
+        <div class="scroll" id="scroll" tabindex="0" aria-labelledby="end-title">
+          <ol class="board" id="board"></ol>
+        </div>
+      </div>
+      <img class="picture" id="end-picture" src="images/owl.png" alt="">
+    </div>
+    <div class="pair">
+      <div class="badge" id="badge"></div>
+      <button type="button" class="depth gold" id="again">Play again</button>
+      <button type="button" class="depth" id="close">Close</button>
+      <button type="button" class="depth" id="make">Make questions</button>
+    </div>
+  </section>
+
+  <!-- MakeQuestionPanel -->
+  <section class="screen" id="make-screen" hidden>
+    <form class="panel form" id="make-form" autocomplete="off" novalidate>
+      <h2 id="make-title" tabindex="-1">Make a question</h2>
+      <label for="q-text" class="sr-only">The question</label>
+      <input type="text" id="q-text" placeholder="The question" maxlength="200">
+      <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+        <legend class="sr-only">The four answers. Press the round button beside the right one.</legend>
+        <div class="qrow"><button type="button" class="pick" data-right="1" aria-pressed="false"><span class="dot" aria-hidden="true"></span>A<span class="sr-only"> is the right answer</span></button><input type="text" id="q-a1" aria-label="Answer A" maxlength="80"></div>
+        <div class="qrow"><button type="button" class="pick" data-right="2" aria-pressed="false"><span class="dot" aria-hidden="true"></span>B<span class="sr-only"> is the right answer</span></button><input type="text" id="q-a2" aria-label="Answer B" maxlength="80"></div>
+        <div class="qrow"><button type="button" class="pick" data-right="3" aria-pressed="false"><span class="dot" aria-hidden="true"></span>C<span class="sr-only"> is the right answer</span></button><input type="text" id="q-a3" aria-label="Answer C" maxlength="80"></div>
+        <div class="qrow"><button type="button" class="pick" data-right="4" aria-pressed="false"><span class="dot" aria-hidden="true"></span>D<span class="sr-only"> is the right answer</span></button><input type="text" id="q-a4" aria-label="Answer D" maxlength="80"></div>
+      </fieldset>
+    </form>
+    <div class="pair">
+      <button type="submit" form="make-form" class="depth gold" id="save">Save</button>
+      <button type="button" class="depth" id="back">Back</button>
+    </div>
+  </section>
+
+  <p class="sr-only" id="say" aria-live="polite" aria-atomic="true"></p>
+</main>
+
+<dialog id="pop" aria-labelledby="pop-title" aria-describedby="pop-text">
+  <h2 id="pop-title"></h2>
+  <p id="pop-text"></p>
+  <form method="dialog"><button class="depth gold" id="pop-ok">OK</button></form>
+</dialog>
+
+<footer>
+  <b>Trivia Game</b> by Cooper Walbeck and Jaims, CS-1410, SLCC, Fall 2026 · web version ported from their Java game, made with AI assistance.<br>
+  Your high scores, and any questions you make, are kept in this browser on this computer. They are still here next time, but they are not
+  shared with other players, and clearing this site's data or using a private window starts fresh.<br>
+  Keys: Tab moves, Enter or Space presses; during a question, A–D or 1–4 picks an answer.
+  <!-- CORRECTION 29 Nov 2026 (main, his: "lets take jar down, that was whole point of switching to html"): the jar download is gone
+       from the page and TriviaGame.jar moved to _parked/ (not deployed). The line it replaced:
+       <br><a href="TriviaGame.jar" download>Download the original Java game (TriviaGame.jar, 0.9 MB, needs Java 11 or newer)</a> -->
+</footer>
+
+<script>
+'use strict'
+
+// ── the data: localStorage, in the SAME line formats as the two files (FileHandler.java).
+//    The first visit seeds each one from data/, byte copies of the jar's txt files ──
+var KEY_Q = 'ozhunga.trivia.questions'    // question|A|B|C|D|right, right counted from 1
+var KEY_S = 'ozhunga.trivia.highscores'   // name|points|avatar
+
+function store(key) { try { return localStorage.getItem(key) } catch (e) { return null } }
+function keep(key, text) { try { localStorage.setItem(key, text); return true } catch (e) { return false } }
+
+async function seed(key, file) {
+  if (store(key) !== null) return
+  try {
+    var res = await fetch(file)
+    if (res.ok) keep(key, await res.text())
+  } catch (e) { /* no seed: the game says "No questions found", as the Java does */ }
+}
+
+// FileHandler.readQuestions: split on |, the first piece is the words, the last the right
+// answer, the ones between are the choices
+function readQuestions() {
+  var out = []
+  ;(store(KEY_Q) || '').split(/\r?\n/).forEach(function (line) {
+    if (!line.trim()) return
+    var parts = line.split('|')
+    var answer = parseInt(parts[parts.length - 1], 10)
+    var choices = parts.slice(1, parts.length - 1)
+    if (choices.length !== 4 || isNaN(answer)) { console.warn('Error: ' + line); return }   // the Java would crash here
+    out.push({ text: parts[0], choices: choices, answer: answer })
+  })
+  return out
+}
+
+// FileHandler.readHighScores (with Jaims's 28 Nov fixes): a blank line is skipped, a line
+// with no | is skipped, two fields get the owl, name|avatar|points is read too
+function readHighScores() {
+  var out = []
+  ;(store(KEY_S) || '').split(/\r?\n/).forEach(function (line) {
+    if (!line.trim()) return
+    var parts = line.split('|')
+    if (parts.length < 2) { console.warn('Error: ' + line); return }
+    var name = parts[0].trim(), score, avatar = 'owl'
+    if (/^-?\d+$/.test(parts[1].trim())) {
+      score = parseInt(parts[1].trim(), 10)
+      if (parts.length > 2 && parts[2].trim()) avatar = parts[2].trim()
+    } else {
+      if (parts.length < 3 || !/^-?\d+$/.test(parts[2].trim())) { console.warn('Error: ' + line); return }
+      score = parseInt(parts[2].trim(), 10)
+      avatar = parts[1].trim()
+    }
+    out.push({ name: name, score: score, avatar: avatar })
+  })
+  return out
+}
+
+// FileHandler.writeHighScore: one line added to the end; nothing already there is replaced
+function writeHighScore(entry) {
+  var text = store(KEY_S) || ''
+  if (text && !text.endsWith('\n')) text += '\n'
+  keep(KEY_S, text + entry.name + '|' + entry.score + '|' + entry.avatar + '\n')
+}
+
+// QuestionFile.append: a blank question, a blank answer or a right answer outside 1 to 4
+// writes nothing; a | typed in a box becomes /
+function appendQuestion(question, answers, right) {
+  if (!question || !question.trim() || right < 1 || right > answers.length) return false
+  for (var i = 0; i < answers.length; i++) if (!answers[i] || !answers[i].trim()) return false
+  var line = [question].concat(answers).map(function (s) { return s.replace(/\|/g, '/').replace(/[\r\n]+/g, ' ') }).join('|') + '|' + right
+  var text = store(KEY_Q) || ''
+  if (text && !text.endsWith('\n')) text += '\n'
+  return keep(KEY_Q, text + line + '\n')
+}
+
+// ── QuizManager.java ──
+var MAX_SCORES = 10
+var quiz = {
+  questions: [], highScores: [], currentIndex: 0, tries: 0, score: 0, lastPlace: -1,
+  playerName: '', playerAvatar: 'owl',
+
+  // the constructor: QuizManager reads both files when it is made
+  load: function () { this.questions = readQuestions(); this.highScores = readHighScores() },
+
+  start: function (name, avatar) {
+    this.playerName = name; this.playerAvatar = avatar
+    this.score = 0; this.currentIndex = 0
+    // Collections.shuffle
+    for (var i = this.questions.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = this.questions[i]
+      this.questions[i] = this.questions[j]; this.questions[j] = t
+    }
+  },
+  hasNext: function () { return this.currentIndex < this.questions.length },
+  hasQuestions: function () { return this.questions.length > 0 },
+  getQuestion: function () { return this.hasNext() ? this.questions[this.currentIndex] : null },
+
+  // First guess +4, second +2, third +1 (a fourth gets nothing). Answers count from 1.
+  answer: function (choice) {
+    if (!this.hasNext()) return false
+    if (this.questions[this.currentIndex].answer === choice) {
+      if (this.tries === 0) this.score += 4
+      else if (this.tries === 1) this.score += 2
+      else if (this.tries === 2) this.score += 1
+      this.tries = 0
+      this.currentIndex++
+      return true
+    }
+    this.tries++
+    return false
+  },
+
+  // saveScore: write the line, add it, sort best first (a stable sort, so a tie goes under
+  // the scores already there), remember the row, keep the top MAX_SCORES
+  saveScore: function () {
+    var entry = { name: this.playerName, score: this.score, avatar: this.playerAvatar }
+    writeHighScore(entry)
+    this.highScores.push(entry)
+    this.highScores.sort(function (a, b) { return b.score - a.score })
+    this.lastPlace = this.highScores.indexOf(entry)
+    if (this.highScores.length > MAX_SCORES) {
+      this.highScores = this.highScores.slice(0, MAX_SCORES)
+      if (this.lastPlace >= MAX_SCORES) this.lastPlace = -1
+    }
+  }
+}
+
+// ── the screens ──
+var AVATARS = ['owl', 'fox', 'robot', 'cat']   // GamePanel.AVATARS, in button order
+var RIGHT_PAUSE_MS = 1200                      // TriviaGUI: how long a right answer stays green
+var PLACES = ['first', 'second', 'third']
+
+var $ = function (id) { return document.getElementById(id) }
+var screens = { play: $('play-screen'), end: $('end-screen'), make: $('make-screen') }
+var buttons = Array.prototype.slice.call($('grid').querySelectorAll('button'))
+var mode = 'PICK'           // Mode.java: PICK · QUESTION · EMPTY
+var avatar = AVATARS[0]
+var waiting = false
+
+function img(src, cls, alt) {
+  var el = document.createElement('img')
+  el.src = src; el.alt = alt || ''
+  if (cls) el.className = cls
+  return el
+}
+function text(s) { var el = document.createElement('span'); el.textContent = s; return el }
+function hidden(s) { var el = text(s); el.className = 'sr-only'; return el }
+function say(s) { var el = $('say'); el.textContent = ''; setTimeout(function () { el.textContent = s }, 30) }
+
+function showScreen(name, focusId) {
+  Object.keys(screens).forEach(function (k) { screens[k].hidden = k !== name })
+  if (focusId) $(focusId).focus()
+}
+
+// Assets.play: no sound is not worth stopping the game for
+var sounds = { right: new Audio('sounds/right.wav'), wrong: new Audio('sounds/wrong.wav') }
+function play(name) {
+  try { var s = sounds[name]; s.currentTime = 0; var p = s.play(); if (p) p.catch(function () {}) } catch (e) {}
+}
+
+// ButtonGrid.reset: every button back to plain blue, no mark, pressable
+function resetGrid() {
+  buttons.forEach(function (b) {
+    b.disabled = false
+    b.className = 'depth'
+    b.removeAttribute('aria-pressed')
+    b.textContent = ''
+  })
+}
+
+function setMode(m) {
+  mode = m
+  $('name-form').hidden = m !== 'PICK'
+}
+
+// GamePanel.showAvatarPick: the name box where the question goes, the avatars on the buttons
+function showAvatarPick(first) {
+  setMode('PICK')
+  showScreen('play')
+  var prompt = $('prompt')
+  prompt.textContent = ''
+  prompt.append('Trivia Game', document.createElement('br'), 'your name')
+  $('picture').src = 'images/' + avatar + '.png'
+  $('picture').className = 'picture'
+  $('player-img').src = 'images/' + avatar + '.png'
+  $('player-name').textContent = 'player'
+  $('grid').setAttribute('aria-label', 'Pick your player')
+  resetGrid()
+  buttons.forEach(function (b, i) {
+    b.append(img('images/' + AVATARS[i] + '.png'), text(AVATARS[i]))
+    b.setAttribute('aria-pressed', AVATARS[i] === avatar ? 'true' : 'false')
+  })
+  if (first !== true) $('name').focus()   // not on page load: the visitor starts at the top, at Home
+}
+
+// GamePanel.showQuestion: its words where the name box was, Trivia Guy in the oval
+function showQuestion(q) {
+  setMode('QUESTION')
+  var prompt = $('prompt')
+  prompt.textContent = q.text
+  $('picture').src = 'images/trivia-guy.png'
+  $('picture').className = 'picture guy'
+  $('grid').setAttribute('aria-label', 'Answers')
+  resetGrid()
+  buttons.forEach(function (b, i) {
+    var letter = text(String.fromCharCode(65 + i)); letter.className = 'letter'
+    b.append(letter, text(q.choices[i]))
+  })
+  prompt.focus()
+}
+
+// GamePanel.showNoQuestions: only button D works, Next to the scores
+function showNoQuestions() {
+  setMode('EMPTY')
+  var prompt = $('prompt')
+  prompt.textContent = 'No questions found'
+  var small = document.createElement('small'); small.textContent = 'check questions.txt'
+  prompt.append(small)
+  $('picture').src = 'images/trivia-guy.png'
+  $('picture').className = 'picture guy'
+  resetGrid()
+  buttons.forEach(function (b, i) {
+    if (i === 3) { b.textContent = 'Next' } else { b.disabled = true; b.classList.add('unused') }   // ButtonGrid.dimBlank
+  })
+  buttons[3].focus()
+}
+
+// GamePanel.pressed: what a press means in the current mode
+function pressed(i) {
+  if (mode === 'PICK') {
+    avatar = AVATARS[i]
+    $('picture').src = 'images/' + avatar + '.png'
+    $('player-img').src = 'images/' + avatar + '.png'
+    buttons.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false') })
+    say('Playing as ' + avatar)
+  } else if (mode === 'QUESTION') {
+    answerPressed(i)
+  } else if (mode === 'EMPTY' && i === 3) {
+    endGame()
+  }
+}
+buttons.forEach(function (b, i) { b.addEventListener('click', function () { pressed(i) }) })
+
+// the Start button: a blank name plays as "Player" (GamePanel.newWords)
+$('name-form').addEventListener('submit', function (e) {
+  e.preventDefault()
+  var name = $('name').value.trim().replace(/\|/g, '/')
+  if (!name) name = 'Player'
+  $('player-name').textContent = name
+  startQuiz(name, avatar)
+})
+
+// TriviaGUI.startQuiz
+function startQuiz(name, av) {
+  quiz.load()     // reads the latest questions and scores, as a new QuizManager would
+  quiz.start(name, av)
+  if (!quiz.hasQuestions()) { showNoQuestions(); return }
+  showNextQuestion()
+}
+
+// TriviaGUI.answerPressed: a wrong pick is marked and locked; a right one turns green,
+// waits a moment, then moves on. Our buttons are 0 to 3, so add 1 before asking.
+function answerPressed(choice) {
+  if (waiting) return
+  var b = buttons[choice]
+  if (b.disabled) return
+  if (quiz.answer(choice + 1)) {
+    b.classList.add('right')
+    b.prepend(img('images/right.png', 'mark'))
+    b.append(hidden(' (right)'))
+    play('right')
+    say('Right! Score ' + quiz.getScore())
+    waiting = true
+    setTimeout(function () { waiting = false; showNextQuestion() }, RIGHT_PAUSE_MS)
+  } else {
+    b.prepend(img('images/wrong.png', 'mark'))
+    b.append(hidden(' (wrong)'))
+    b.disabled = true
+    play('wrong')
+    say('Wrong. Try again.')
+    // a locked button cannot hold focus: hand it to the next answer still live
+    if (document.activeElement === document.body || document.activeElement === b) {
+      for (var k = 1; k <= 4; k++) {
+        var next = buttons[(choice + k) % 4]
+        if (!next.disabled) { next.focus(); break }
+      }
+    }
+  }
+}
+quiz.getScore = function () { return this.score }
+
+// keys a–d and 1–4 answer, only on the question screen and never while typing
+document.addEventListener('keydown', function (e) {
+  if (mode !== 'QUESTION' || screens.play.hidden || e.ctrlKey || e.metaKey || e.altKey) return
+  if (/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) || $('pop').open) return
+  var i = 'abcd'.indexOf(e.key.toLowerCase())
+  if (i < 0) i = '1234'.indexOf(e.key)
+  if (i >= 0) { e.preventDefault(); if (!buttons[i].disabled) { buttons[i].focus(); answerPressed(i) } }
+})
+
+// TriviaGUI.showNextQuestion
+function showNextQuestion() {
+  if (quiz.hasNext()) showQuestion(quiz.getQuestion())
+  else endGame()
+}
+
+// TriviaGUI.endGame + EndPanel
+function endGame() {
+  quiz.saveScore()
+  var list = quiz.highScores
+  var place = quiz.lastPlace
+  var rank = (place >= 0 && place < list.length) ? place : -1
+
+  // the scroll: one row per score, badged for the top three, the player's row lit
+  var board = $('board')
+  board.textContent = ''
+  if (!list.length) {
+    var none = document.createElement('li'); none.className = 'none'; none.textContent = 'No scores yet'
+    board.append(none)
+  }
+  list.forEach(function (s, i) {
+    var li = document.createElement('li')
+    if (i < 3) li.append(img('images/' + ['crown', 'silver', 'laurel'][i] + '.png', '', PLACES[i] + ' place'))
+    else { var gap = text(''); gap.className = 'nobadge'; li.append(gap) }
+    li.append(text((i + 1) + '.  ' + s.name + '   ' + s.score))
+    if (i === rank) { li.className = 'lit'; li.setAttribute('aria-current', 'true'); li.append(hidden(' (you)')) }
+    board.append(li)
+  })
+  $('end-picture').src = 'images/' + quiz.playerAvatar + '.png'
+
+  // the badge: badge, rank, name, avatar, score; past third, just the number
+  var badge = $('badge')
+  badge.textContent = ''
+  if (rank < 0) {
+    badge.append(text('No game saved'))
+  } else {
+    var placeText = text('#' + (rank + 1))
+    if (rank < 3) badge.append(img('images/' + ['crown', 'silver', 'laurel'][rank] + '.png', '', PLACES[rank] + ' place'))
+    badge.append(placeText, text(quiz.playerName), img('images/' + quiz.playerAvatar + '.png', 'av', quiz.playerAvatar), text(String(quiz.score)))
+  }
+  badge.setAttribute('role', 'status')
+
+  showScreen('end', 'end-title')
+  var lit = board.querySelector('.lit')
+  if (lit) lit.scrollIntoView({ block: 'nearest' })
+  say('Game over. ' + quiz.playerName + ', ' + quiz.score + ' points' + (rank >= 0 ? ', place ' + (rank + 1) + '.' : '.'))
+}
+
+// TriviaGUI.playAgain: back to the pick, the name and avatar still filled in
+$('again').addEventListener('click', function () { showAvatarPick() })
+// TriviaGUI.quit closes the window; a page goes Home instead
+$('close').addEventListener('click', function () { location.href = '../' })
+// the four round buttons: pressing one turns the others off (ButtonGroup in MakeQuestionPanel)
+var picks = Array.prototype.slice.call(document.querySelectorAll('.pick'))
+picks.forEach(function (b) {
+  b.addEventListener('click', function () {
+    picks.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false') })
+  })
+})
+$('make').addEventListener('click', function () {
+  $('make-form').reset()
+  picks.forEach(function (o) { o.setAttribute('aria-pressed', 'false') })
+  showScreen('make', 'make-title')
+})
+
+// MakeQuestionPanel.warn and the "Saved" pop-up: JOptionPane's job, a modal that waits for OK
+function pop(title, message, then) {
+  var d = $('pop')
+  $('pop-title').textContent = title
+  $('pop-text').textContent = message
+  d.onclose = then || null
+  d.showModal()
+  $('pop-ok').focus()
+}
+
+// Back: return to the end screen (the next round reads the questions again in startQuiz)
+function back() { showScreen('end', 'end-title') }
+$('back').addEventListener('click', back)
+
+// MakeQuestionPanel.save
+$('make-form').addEventListener('submit', function (e) {
+  e.preventDefault()
+  var question = $('q-text').value.trim()
+  if (!question) { pop('Not saved yet', 'Write the question first.', function () { $('q-text').focus() }); return }
+  var answers = []
+  for (var i = 1; i <= 4; i++) {
+    answers.push($('q-a' + i).value.trim())
+    if (!answers[i - 1]) {
+      var box = 'q-a' + i
+      pop('Not saved yet', 'Answer ' + String.fromCharCode(64 + i) + ' is empty.', function () { $(box).focus() })
+      return
+    }
+  }
+  var picked = document.querySelector('.pick[aria-pressed=true]')
+  var right = picked ? parseInt(picked.dataset.right, 10) : 0
+  if (right === 0) {
+    pop('Not saved yet', 'Mark the right answer: press the round button beside it.', function () { document.querySelector('.pick').focus() })
+    return
+  }
+  if (!appendQuestion(question, answers, right)) { pop('Not saved yet', 'Could not save: this browser would not keep it.'); return }
+  pop('Question saved', 'Saved! It can come up next round.', back)
+})
+
+// ── go: seed the two stores on the first visit, then the pick screen ──
+Promise.all([seed(KEY_Q, 'data/questions.txt'), seed(KEY_S, 'data/highscores.txt')]).then(function () {
+  quiz.load()
+  showAvatarPick(true)
+})
+</script>
+</body>
+</html>

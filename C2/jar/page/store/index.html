@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<!--
+  ozhunga.com — 3×3 spatial grid
+  ═══════════════════════════════════════════════════════════════
+  LAYOUT (col, row) — 0-indexed:
+
+    (0,0) A1 · DRTL store        (1,0) B1 · Cash or Death    (2,0) C1 · Wei Store
+    (0,1) A2 · Snake             (1,1) B2 · Ozhunga home ←   (2,1) C2 · [stub]
+    (0,2) A3 · Brahma AI stub    (1,2) B3 · The Wei           (2,2) C3 · The Center
+
+  Toto: off-grid. Left arrow from A2 opens toto in new tab.
+  Snake: embedded iframe from sumbhodi.github.io/snek/
+  ═══════════════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ozhunga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/grid-nav.css">
+<style>
+
+/* ── shared tokens ── */
+:root {
+  --black:  #0a0a0a;
+  --bone:   #f0ead8;
+  --gold:   #c8a84b;
+  --red:    #8b0000;
+  --green:  #1a3520;
+  --purple: #130020;
+  --icon:   128px;
+  --pad:    1.1rem;
+}
+
+/* ── cell base override — grid-nav.css sets .cell; we extend ── */
+.cell { position: relative; }
+/* hide theme row only, zoom row stays */
+#ctrl-panel .ctrl-row:first-child { display: none !important; }
+
+/* ═══ B2 — HOME ════════════════════════════════════════════ */
+#b2 {
+  background: var(--black);
+}
+#b2-wrap {
+  width: 100%; min-height: 100%;
+  display: flex; flex-direction: column;
+  align-items: stretch;
+  padding: 32px 16px 36px;
+  box-sizing: border-box;
+  gap: 0;
+  transform: scale(var(--b2-zoom, 1));
+  transform-origin: center center;
+  transition: transform .15s;
+}
+.b2-topbar {
+  display: flex; justify-content: center; align-items: center;
+  flex-shrink: 0;
+}
+.b2-bottombar {
+  display: flex; justify-content: center; align-items: center;
+  gap: 1.5rem; padding: 1.5rem 0 1rem;
+  flex-shrink: 0;
+}
+.b2-bar-icon {
+  display: block;
+  height: 56px; width: 56px;
+  border-radius: .4rem; overflow: hidden;
+  opacity: .6; transition: opacity .15s;
+}
+.b2-bar-icon.b2-bar-wide { width: 112px; }
+.b2-bar-icon:hover { opacity: 1; }
+.b2-bar-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.b2-row {
+  display: flex; flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+.b2-col {
+  display: flex; flex-direction: column;
+  align-items: center; align-self: center;
+  gap: 1rem; padding-top: 1rem;
+}
+.b2-left  { align-items: flex-start; flex-shrink: 0; }
+.b2-right { align-items: flex-end;   flex-shrink: 0; }
+.b2-center {
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* Free Will nav card in center column */
+.b2-card {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1rem; text-decoration: none; flex-shrink: 0;
+}
+.b2-cod-top {
+  display: block;
+  width: calc(var(--icon) * 2); height: calc(var(--icon) * 1.25);
+  border-radius: .5rem; overflow: hidden;
+  box-shadow: 0 3px 0 #000;
+  transition: transform .12s, box-shadow .12s;
+  flex-shrink: 0;
+  margin-bottom: 1.5rem;
+}
+.b2-cod-top img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.b2-cod-top:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
+.b2-cod-top:active { transform: translateY(2px); box-shadow: none; }
+.b2-sticker {
+  display: flex; align-items: center; justify-content: center;
+  width: min(60vh, 72vw);
+  height: min(60vh, 72vw);
+  cursor: pointer;
+}
+.b2-sticker img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  border-radius: .75rem;
+  filter: drop-shadow(0 0 48px rgba(200,168,75,.10));
+}
+.b2-above {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 2rem; letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--bone); opacity: 1;
+  text-decoration: none; white-space: nowrap;
+  z-index: 10; flex-shrink: 0;
+}
+/* corner icons — now in-flow, no absolute positioning */
+.b2-corner {
+  width: var(--icon); height: var(--icon);
+  border-radius: .5rem; overflow: hidden;
+  box-shadow: 0 3px 0 #000;
+  display: block; flex-shrink: 0;
+  transition: transform .12s, box-shadow .12s;
+}
+.b2-corner:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
+.b2-corner:active { transform: translateY(2px); box-shadow: none; }
+.b2-corner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ═══ STUB CELLS ════════════════════════════════════════════ */
+.stub {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1rem; color: rgba(255,255,255,.15);
+}
+.stub-label {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.4rem; letter-spacing: .12em;
+  text-transform: uppercase; color: inherit;
+  text-decoration: none;
+}
+.stub-sub {
+  font-size: .72rem; letter-spacing: .2em;
+  text-transform: uppercase; color: inherit;
+  opacity: .5;
+}
+.stub img {
+  width: 180px; height: 180px;
+  object-fit: contain; opacity: .35;
+  border-radius: .5rem;
+}
+
+/* ═══ SNAKE (A2) ════════════════════════════════════════════ */
+#a2 { background: #0a0f0a; }
+#a2 iframe {
+  width: 100%; height: 100%;
+  border: none; display: block;
+}
+
+/* ═══ ARROW HINT ICONS ══════════════════════════════════════ */
+.nav-hint {
+  position: fixed; z-index: 90;
+  display: flex; gap: 5px;
+  align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.nav-hint img {
+  width: 28px; height: 28px;
+  object-fit: contain; border-radius: 3px;
+  background: rgba(255,255,255,.04);
+  opacity: .35;
+}
+/* nav-u tab is 26px tall at top:0 — keep hints below it */
+#hint-u { top: 32px; left: 50%; transform: translateX(-50%); }
+#hint-d { bottom: 32px; left: 50%; transform: translateX(-50%); }
+/* nav-l/r tabs are 22px wide — keep hints clear */
+#hint-l { left: 28px; top: 50%; transform: translateY(-50%); flex-direction: column; }
+#hint-r { right: 28px; top: 50%; transform: translateY(-50%); flex-direction: column; }
+
+#hint-u.off, #hint-d.off, #hint-l.off, #hint-r.off {
+  opacity: 0; pointer-events: none;
+}
+
+
+</style>
+</head>
+<body>
+
+<div id="canvas" style="
+  grid-template-columns: repeat(3, 100vw);
+  grid-template-rows:    repeat(3, 100vh);
+  width: 300vw; height: 300vh;
+  transform: translate(-100vw, -100vh);">
+
+  <!-- ══ ROW 0 ════════════════════════════════════════════ -->
+
+  <!-- A1 · DRTL -->
+  <div class="cell stub" id="a1" style="background:#0a120a;">
+    <img src="assets/shop/on-the-spectrum/on-the-spectrum.svg" alt="DRTL">
+    <a class="stub-label" href="drtl.html" style="color:#7ed48a;">DRTL</a>
+    <div class="stub-sub">Didn't Read The Label</div>
+  </div>
+
+  <!-- B1 · Cash or Death -->
+  <div class="cell stub" id="b1" style="background:#0f0000;">
+    <img src="assets/shop/cash-or-death/cash-or-death-3color-dark.svg" alt="Cash or Death">
+    <a class="stub-label" href="cash-or-death.html" style="color:#cc0000;">Cash or Death</a>
+    <div class="stub-sub">Make money or die</div>
+  </div>
+
+  <!-- C1 · Wei Store -->
+  <div class="cell stub" id="c1" style="background:#0D0D1A;">
+    <img src="assets/shop/the-wei/the-wei-answer.svg" alt="The Wei">
+    <a class="stub-label" href="wei.html" style="color:#c8a84b;">The Wei</a>
+    <div class="stub-sub">This is the Wei</div>
+  </div>
+
+  <!-- ══ ROW 1 ════════════════════════════════════════════ -->
+
+  <!-- A2 · Snake -->
+  <div class="cell" id="a2">
+    <iframe src="https://sumbhodi.github.io/snek/" title="Snake" allowfullscreen></iframe>
+  </div>
+
+  <!-- B2 · Ozhunga home -->
+  <div class="cell" id="b2">
+    <div id="b2-wrap">
+
+      <!-- top bar: spans all three columns -->
+      <div class="b2-topbar">
+        <a class="b2-cod-top" href="cash-or-death.html" title="Cash or Death">
+          <img src="assets/icons/cash or Death.png" alt="Cash or Death">
+        </a>
+      </div>
+
+      <!-- three-column row -->
+      <div class="b2-row">
+
+        <!-- left column: snake on top, house below -->
+        <div class="b2-col b2-left">
+          <a class="b2-corner b2-bl" onclick="NAV.goTo(0,1);return false;" href="#" title="Snake">
+            <img src="assets/icons/Snake.png" alt="Snake">
+          </a>
+          <a class="b2-corner b2-tr" href="https://huggingface.co/spaces/sumbhodi/toto"
+             target="_blank" rel="noopener" title="Toto">
+            <img src="assets/icons/home.png" alt="Toto">
+          </a>
+        </div>
+
+        <!-- center column: Free Will page card -->
+        <div class="b2-col b2-center">
+          <a class="b2-card" href="free-will.html" title="Free Will">
+            <div class="b2-sticker">
+              <img src="assets/shop/free-will/free-will-sticker.svg" alt="FREE WILL IS AN ILLUSION">
+            </div>
+            <span class="b2-above">Free Will</span>
+          </a>
+        </div>
+
+        <!-- right column: Koshas -->
+        <div class="b2-col b2-right">
+          <a class="b2-corner b2-tl" href="#" onclick="NAV.goTo(2,1);return false;" title="The Koshas">
+            <img src="assets/icons/the Koshas.png" alt="The Koshas">
+          </a>
+        </div>
+
+      </div><!-- /b2-row -->
+
+      <!-- bottom bar: Brahman · Duality · Atman -->
+      <div class="b2-bottombar">
+        <a class="b2-bar-icon" href="/A3/koshas/brahman.html" title="Brahman">
+          <img src="assets/shop/koshas/brahman.svg" alt="Brahman">
+        </a>
+        <a class="b2-bar-icon b2-bar-wide" href="/A3/koshas/duality.html" title="Duality">
+          <img src="assets/shop/koshas/duality.svg" alt="Duality">
+        </a>
+        <a class="b2-bar-icon" href="/A3/koshas/kosha_6.html" title="Atman">
+          <img src="assets/shop/koshas/kosha-6-atman.svg" alt="Atman">
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- C2 · The Koshas -->
+  <div class="cell" id="c2">
+    <iframe src="koshas/index.html" title="The Koshas" style="width:100%;height:100%;border:none;display:block;"></iframe>
+  </div>
+
+  <!-- ══ ROW 2 ════════════════════════════════════════════ -->
+
+  <!-- A3 · Brahma AI (stub) -->
+  <div class="cell stub" id="a3" style="background:#0D0D1A;">
+    <div style="font-family:'Cinzel',serif;font-size:3rem;color:rgba(200,168,75,.2);">ॐ</div>
+    <div class="stub-label" style="color:#c8a84b;opacity:.4;">Brahma</div>
+    <div class="stub-sub">The Towel Speaks</div>
+    <div class="stub-sub" style="opacity:.3;margin-top:.5rem;">AI · Coming</div>
+  </div>
+
+  <!-- B3 · The Wei -->
+  <div class="cell stub" id="b3" style="background:#08080f;">
+    <img src="assets/shop/the-wei/the-wei-not.svg" alt="The Wei">
+    <a class="stub-label" href="the-center.html" style="color:#c8a84b;">The Wei</a>
+    <div class="stub-sub">The towel is over here</div>
+  </div>
+
+  <!-- C3 · The Center -->
+  <div class="cell stub" id="c3" style="background:#080f08;">
+    <div style="font-size:3rem;opacity:.15;">🏔</div>
+    <a class="stub-label" href="the-center.html#center" style="color:#7ed48a;opacity:.5;">The Center</a>
+    <div class="stub-sub">Off grid · No roads</div>
+    <div class="stub-sub" style="opacity:.3;margin-top:.5rem;">Under construction</div>
+  </div>
+
+</div><!-- /canvas -->
+
+<!-- ── NAV TABS ── -->
+<button class="nav" id="nav-u">↑</button>
+<button class="nav" id="nav-d">↓</button>
+<button class="nav" id="nav-l">←</button>
+<button class="nav" id="nav-r">→</button>
+<button id="btn-zoom">⊞</button>
+
+<!-- ── ARROW HINT ICONS — what's in each direction ── -->
+<div class="nav-hint" id="hint-u"></div>
+<div class="nav-hint" id="hint-d"></div>
+<div class="nav-hint" id="hint-l"></div>
+<div class="nav-hint" id="hint-r">
+  <!-- C2 stub — no preview yet -->
+</div>
+
+<script src="assets/js/grid-nav.js"></script>
+<script>
+
+  // ── zoom wired to scale B2 content ──
+  function applyB2Zoom(val) {
+    document.getElementById('b2-wrap').style.setProperty('--b2-zoom', val)
+  }
+  // observe zoom val changes from ctrl panel
+  var _lastZoom = 1.0
+  setInterval(function () {
+    var el = document.getElementById('ctrl-zoom-val')
+    if (!el) return
+    var v = parseFloat(el.textContent)
+    if (v !== _lastZoom) { _lastZoom = v; applyB2Zoom(v) }
+  }, 100)
+
+  // ── init grid, start at B2 (col 1, row 1) ──
+  initNav({
+    cols: 3, rows: 3,
+    canvas: document.getElementById('canvas')
+  })
+  NAV.goTo(1, 1)
+
+  // move ctrl-panel into center column so it flows below all content
+  requestAnimationFrame(function () {
+    var panel  = document.getElementById('ctrl-panel')
+    var center = document.querySelector('.b2-center')
+    if (panel && center) center.appendChild(panel)
+  })
+
+  // ── Toto: left from A2 exits to new tab ──
+  window.addEventListener('nav:arrive', function () {
+    const cur = NAV.cur
+    const leftBtn = document.getElementById('nav-l')
+    if (!leftBtn) return
+
+    if (cur.col === 0 && cur.row === 1) {
+      // A2 — override left tab to open Toto
+      leftBtn._toto = true
+      leftBtn.onclick = function (e) {
+        e.stopImmediatePropagation()
+        window.open('https://huggingface.co/spaces/sumbhodi/toto', '_blank', 'noopener')
+      }
+    } else {
+      if (leftBtn._toto) {
+        leftBtn._toto = false
+        leftBtn.onclick = null
+      }
+    }
+  })
+
+  // ── sync hint visibility with nav tab visibility ──
+  window.addEventListener('nav:arrive', function () {
+    const cur = NAV.cur
+    const sync = (hintId, navId) => {
+      const h = document.getElementById(hintId)
+      const n = document.getElementById(navId)
+      if (h && n) h.classList.toggle('off', n.classList.contains('off'))
+    }
+    sync('hint-u', 'nav-u')
+    sync('hint-d', 'nav-d')
+    sync('hint-l', 'nav-l')
+    sync('hint-r', 'nav-r')
+  })
+</script>
+
+</body>
+</html>

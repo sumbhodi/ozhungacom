@@ -1,0 +1,69 @@
+/* webview.css — the 👀 PREVIEW card, run through makeCard. the head wears the red CURTAIN; Clappy
+   (the clapperboard) opens the picker; picked files are BLACK TABS over the curtain, closed by the
+   little curtain icon (out of the sandbox cache). dark stage, red border to match the nurse. */
+
+.p-webview { background: var(--wv-bg); border-color: var(--nurse-red); }   /* the nurse-red border */
+
+/* the head — flat surface; white title over the red */
+.p-webview .card-head {
+  background: var(--surface);
+  border-bottom: 1px solid var(--nurse-red);
+}
+.p-webview .card-head .card-title { color: #ffffff; letter-spacing: 2px; text-shadow: 0 1px 3px rgba(0,0,0,0.85); }
+.p-webview .card-head .card-icon { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.55)); }
+.p-webview .card-head::after { color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.85); }   /* the ▾ chevron */
+
+/* OPEN — the file picker button. tap → file picker. */
+.p-webview .wv-open {
+  width: 40px; height: 32px; flex-shrink: 0; padding: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 4px; cursor: pointer;
+  transition: transform .1s;
+}
+.p-webview .wv-open:hover  { transform: scale(1.07); }
+.p-webview .wv-open:active { transform: scale(0.95); }
+
+/* TABS — black, sitting over the curtain. each: name + the curtain close icon. grow to push the
+   printer to the right edge. */
+.p-webview .wv-tabs { flex: 1; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.p-webview .wv-tabs::-webkit-scrollbar { display: none; }
+.p-webview .wv-tab {
+  display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  max-width: 190px; height: 30px; padding: 0 4px 0 10px;
+  background: rgba(0,0,0,0.82); border: 1px solid rgba(0,0,0,0.55); border-radius: 5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5); cursor: pointer;
+}
+.p-webview .wv-tab.active { background: #000; border-color: #ffffff; }
+.p-webview .wv-tab-name { color: #ffffff; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-webview .wv-tab-x {
+  width: 22px; height: 22px; flex-shrink: 0; padding: 0; cursor: pointer; border-radius: 3px;
+  background: var(--surface-2); border: 1px solid var(--line);
+}
+.p-webview .wv-tab-x:hover { border-color: var(--text); }
+
+/* PRINTER (right) — export the open tab: html · original · print (print covers pdf via the dialog) */
+.p-webview .wv-print-wrap { position: relative; flex-shrink: 0; }
+.p-webview .wv-print {
+  width: 56px; height: 40px; padding: 0; cursor: pointer; font-size: 30px; line-height: 1;
+  background: rgba(0,0,0,0.55); color: #fff; border: 1px solid rgba(0,0,0,0.45); border-radius: 4px;
+}
+.p-webview .wv-print:hover { border-color: #fff; }
+.p-webview .wv-refresh {
+  flex-shrink: 0; width: 48px; height: 40px; padding: 0; cursor: pointer; font-size: 22px; line-height: 1;
+  background: rgba(0,0,0,0.55); color: #fff; border: 1px solid rgba(0,0,0,0.45); border-radius: 4px;
+}
+.p-webview .wv-refresh:hover { border-color: #fff; }
+.p-webview .wv-print-menu {
+  position: absolute; top: 44px; right: 0; z-index: 40; display: none; flex-direction: column; gap: 2px;
+  padding: 4px; min-width: 132px; background: var(--wv-menu); border: 1px solid var(--wv-menu-line);
+  border-radius: 6px; box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+.p-webview .wv-print-menu.open { display: flex; }
+.p-webview .wv-print-menu button {
+  text-align: left; padding: 7px 12px; min-height: 30px; background: none; border: none;
+  color: var(--wv-menu-text); font: inherit; font-size: 13px; cursor: pointer; border-radius: 4px;
+}
+.p-webview .wv-print-menu button:hover { background: var(--cj-off); color: #fff; }
+
+/* the stage — the sandboxed iframe fills the makeCard body (the bottom bar slides its height) */
+.p-webview .wv-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: none; background: #fff; }

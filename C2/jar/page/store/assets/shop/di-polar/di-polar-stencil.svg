@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 510" width="600" height="510">
+
+  <rect width="600" height="510" fill="white" rx="32"/>
+
+  <text x="300" y="118"
+    font-family="Impact, 'Arial Black', sans-serif"
+    font-size="128" text-anchor="middle"
+    fill="#0a0a0a" letter-spacing="-2">Di-Polar</text>
+
+  <!--
+    O: (300, 265)  r=74
+    H left:  (148, 375)  r=52
+    H right: (452, 375)  r=52
+  -->
+
+  <line x1="300" y1="265" x2="148" y2="375"
+    stroke="#0a0a0a" stroke-width="28" stroke-linecap="butt"/>
+  <line x1="300" y1="265" x2="452" y2="375"
+    stroke="#0a0a0a" stroke-width="28" stroke-linecap="butt"/>
+
+  <circle cx="148" cy="375" r="52" fill="white" stroke="#0a0a0a" stroke-width="18"/>
+  <circle cx="452" cy="375" r="52" fill="white" stroke="#0a0a0a" stroke-width="18"/>
+
+  <circle cx="300" cy="265" r="74" fill="#0a0a0a"/>
+  <circle cx="300" cy="265" r="38" fill="white" opacity="0.12"/>
+
+  <g stroke="#0a0a0a" stroke-width="1.5" opacity="0.25">
+    <line x1="28" y1="20" x2="28" y2="44"/>
+    <line x1="16" y1="32" x2="40" y2="32"/>
+    <line x1="572" y1="20" x2="572" y2="44"/>
+    <line x1="560" y1="32" x2="584" y2="32"/>
+    <line x1="28" y1="482" x2="28" y2="494"/>
+    <line x1="16" y1="488" x2="40" y2="488"/>
+    <line x1="572" y1="482" x2="572" y2="494"/>
+    <line x1="560" y1="488" x2="584" y2="488"/>
+  </g>
+
+</svg>

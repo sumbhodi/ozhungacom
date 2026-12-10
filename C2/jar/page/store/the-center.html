@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Center — The Wei</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #08080f;
+      color: #f0ead8;
+      font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    /* ── layout ── */
+    .chapter {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      border-bottom: 1px solid #0f0f18;
+    }
+    .chapter:last-of-type { border-bottom: none; }
+
+    /* ── type scale ── */
+    .eyebrow {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: .68rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: #c8a84b;
+      opacity: .5;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #f0ead8;
+      line-height: 1.15;
+      margin-bottom: 2rem;
+      letter-spacing: .04em;
+    }
+
+    p {
+      color: #888;
+      margin-bottom: 1.25rem;
+      font-size: .95rem;
+    }
+
+    strong { color: #f0ead8; font-weight: 600; }
+    em { color: #c8a84b; font-style: normal; }
+
+    .aside {
+      border-left: 2px solid #1a1a2e;
+      padding: .75rem 0 .75rem 1.5rem;
+      margin: 2rem 0;
+      color: #444;
+      font-size: .82rem;
+      font-style: italic;
+      line-height: 1.7;
+    }
+    .aside strong { color: #666; }
+
+    /* ── pool dialogue ── */
+    .dialogue {
+      background: #0a0a12;
+      border: 1px solid #111;
+      border-radius: .4rem;
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+    }
+    .line {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: .75rem;
+      font-size: .88rem;
+      align-items: baseline;
+    }
+    .line:last-child { margin-bottom: 0; }
+    .speaker {
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #444;
+      white-space: nowrap;
+      padding-top: .1rem;
+      min-width: 60px;
+      flex-shrink: 0;
+    }
+    .speaker.wei { color: #c8a84b; }
+    .words { color: #c0b89a; }
+    .words em { color: #7ed48a; font-style: italic; }
+    .words strong { color: #f0ead8; }
+
+    /* ── temperature ── */
+    .temp-bar {
+      background: linear-gradient(90deg, #1a3a5c, #cc4400, #ff6600);
+      height: 4px;
+      border-radius: 2px;
+      margin: 2rem 0;
+    }
+    .temp-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .65rem;
+      color: #333;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-top: .4rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ── center spec ── */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: #111;
+      border: 1px solid #111;
+      border-radius: .3rem;
+      overflow: hidden;
+      margin: 2rem 0;
+    }
+    @media (max-width: 500px) { .spec-grid { grid-template-columns: 1fr; } }
+    .spec-cell {
+      background: #0a0a12;
+      padding: 1rem 1.25rem;
+    }
+    .spec-label {
+      font-size: .62rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #333;
+      margin-bottom: .3rem;
+    }
+    .spec-val {
+      font-size: .85rem;
+      color: #c0b89a;
+      line-height: 1.5;
+    }
+
+    /* ── mantra box ── */
+    .mantra {
+      background: #0D0D1A;
+      border: 1px solid #1a1a2e;
+      border-radius: .6rem;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin: 2rem 0;
+    }
+    .mantra-text {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #f0ead8;
+      line-height: 2;
+      letter-spacing: .06em;
+      margin-bottom: 1.5rem;
+    }
+    .mantra-note {
+      font-size: .72rem;
+      color: #333;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    /* ── waiver ── */
+    .waiver {
+      background: #0a0800;
+      border: 1px solid #1a1400;
+      border-radius: .4rem;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      font-size: .78rem;
+      color: #444;
+      line-height: 1.8;
+    }
+    .waiver h4 {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #c8a84b;
+      opacity: .5;
+      margin-bottom: 1rem;
+    }
+    .waiver p { color: #444; font-size: .78rem; margin-bottom: .75rem; }
+
+    /* ── CTAs ── */
+    .cta-section {
+      padding: 5rem 2rem 6rem;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .cta-section h2 {
+      margin-bottom: 3rem;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 500px) { .cta-grid { grid-template-columns: 1fr; } }
+
+    .cta-btn {
+      display: block;
+      padding: 1rem;
+      border-radius: .4rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all .1s;
+      line-height: 1.4;
+    }
+    .cta-primary {
+      background: #c8a84b;
+      color: #08080f;
+      grid-column: 1 / -1;
+      font-size: .9rem;
+      padding: 1.25rem;
+    }
+    .cta-primary:hover { background: #dfc05f; }
+    .cta-secondary {
+      background: transparent;
+      border: 1px solid #1a1a2e;
+      color: #c8a84b;
+    }
+    .cta-secondary:hover { background: #0D0D1A; border-color: #c8a84b; }
+    .cta-ghost {
+      background: transparent;
+      border: 1px solid #111;
+      color: #444;
+    }
+    .cta-ghost:hover { color: #f0ead8; border-color: #333; }
+
+    /* join modal */
+    #join-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    #join-modal.open { display: flex; }
+    #join-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.85);
+      backdrop-filter: blur(4px);
+    }
+    #join-box {
+      position: relative;
+      background: #0D0D1A;
+      border: 1px solid #1a1a2e;
+      border-radius: .8rem;
+      padding: 2rem;
+      width: 480px;
+      max-width: 96vw;
+      max-height: 90vh;
+      overflow-y: auto;
+      font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+    }
+    #join-box h3 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #f0ead8;
+      margin-bottom: .5rem;
+    }
+    #join-box .sub {
+      font-size: .75rem;
+      color: #444;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .join-mantra {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: .82rem;
+      font-weight: 700;
+      color: #c8a84b;
+      line-height: 2.2;
+      letter-spacing: .05em;
+      background: #08080f;
+      border-radius: .4rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      user-select: none;
+    }
+    .join-check {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      margin-bottom: .75rem;
+      font-size: .78rem;
+      color: #555;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    .join-check input { margin-top: .2rem; flex-shrink: 0; accent-color: #c8a84b; }
+    .join-check.checked { color: #888; }
+    #btn-join-confirm {
+      width: 100%;
+      margin-top: 1.25rem;
+      padding: .85rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: #333;
+      color: #555;
+      border: none;
+      border-radius: .4rem;
+      cursor: not-allowed;
+      transition: all .2s;
+    }
+    #btn-join-confirm.ready {
+      background: #c8a84b;
+      color: #08080f;
+      cursor: pointer;
+    }
+    #btn-join-confirm.ready:hover { background: #dfc05f; }
+    .final-note {
+      font-size: .65rem;
+      color: #222;
+      text-align: center;
+      margin-top: .75rem;
+      line-height: 1.6;
+    }
+    #join-success {
+      display: none;
+      text-align: center;
+      padding: 2rem 0;
+    }
+    #join-success h3 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.4rem;
+      color: #c8a84b;
+      margin-bottom: 1rem;
+    }
+    #join-success p {
+      font-size: .82rem;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: .75rem;
+    }
+    #join-success .all-sales {
+      font-size: .65rem;
+      color: #222;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── minimal header — not the store ── -->
+<header style="
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #0f0f18;
+  position: sticky; top: 0;
+  background: #08080f;
+  z-index: 100;
+">
+  <span style="
+    font-family:'Cinzel',Georgia,serif;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #c8a84b;
+    opacity: .6;
+  ">The Wei</span>
+  <a href="wei.html" style="
+    font-family:'Cinzel',Georgia,serif;
+    font-size: .65rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #c8a84b;
+    opacity: .4;
+    text-decoration: none;
+    transition: opacity .15s;
+  " onmouseover="this.style.opacity=.8" onmouseout="this.style.opacity=.4">
+    Shop →
+  </a>
+</header>
+
+<!-- ── opening title ── -->
+<div style="
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 6rem 2rem 0;
+  text-align: center;
+">
+  <div style="
+    font-family:'Cinzel',Georgia,serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #f0ead8;
+    letter-spacing: .06em;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  ">THIS IS<br>THE WEI</div>
+  <div style="
+    font-family:'Cinzel',Georgia,serif;
+    font-size: .72rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #c8a84b;
+    opacity: .4;
+    margin-bottom: 6rem;
+  ">A brief introduction</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CHAPTER 1 — THE POOL
+════════════════════════════════════════════════ -->
+<div class="chapter">
+  <div class="eyebrow">The Wei · Chapter One</div>
+  <h2>Mom.<br>Get out of the pool.</h2>
+
+  <p>
+    Every tradition has its version of this. Catholic guilt. The twelve steps.
+    The self-help aisle. The vision board. The podcast. The retreat in Sedona
+    with the red rocks and the guy who definitely owns too many crystals.
+  </p>
+
+  <p>
+    And they are not entirely wrong. <strong>Perception shapes experience.</strong>
+    Neuroscience confirms this. The placebo effect has a neurotransmitter.
+    We found it. We named it. It works.
+    If you believe the pill works, the pill <em>works.</em>
+  </p>
+
+  <p>
+    Faith healing, by this measure, is real medicine — for the people it works on.
+    Which is not nothing.
+  </p>
+
+  <div class="aside">
+    <strong>However.</strong><br>
+    "Poverty mindset" is victim blaming in a linen blazer.<br>
+    "Manifest your abundance" is something people say when they have never actually needed money.<br>
+    "Raise your vibration" has never raised anyone's rent.<br>
+    Snake oil remains snake oil at any frequency.
+  </div>
+
+  <p>
+    The influencers are not lying exactly. The trust fund baby who manifested a startup
+    did, in some sense, manifest a startup. What they did not manifest was the
+    safety net that made the risk possible. That part was already there.
+    The pool was already heated.
+  </p>
+
+  <p>
+    We are not here to tell you the pool isn't real.
+    The pool is real. You are real. You are wet.
+  </p>
+
+  <p><strong>We are here to tell you there is a towel.</strong></p>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CHAPTER 2 — THE DIALOGUE
+════════════════════════════════════════════════ -->
+<div class="chapter">
+  <div class="eyebrow">A Reconstruction</div>
+  <h2>The conversation,<br>approximately.</h2>
+
+  <div class="dialogue">
+    <div class="line">
+      <span class="speaker wei">The Wei</span>
+      <span class="words">Get out of the pool.</span>
+    </div>
+    <div class="line">
+      <span class="speaker">You</span>
+      <span class="words">There's a towel?</span>
+    </div>
+    <div class="line">
+      <span class="speaker wei">The Wei</span>
+      <span class="words">Yes. There is a towel. I am the towel. You are the towel. We are all, in some sense, the towel.</span>
+    </div>
+    <div class="line">
+      <span class="speaker">You</span>
+      <span class="words">I don't want to get out and still be wet. That would be worse. Being wet in the pool at least makes sense. Being wet outside the pool is just... uncomfortable.</span>
+    </div>
+    <div class="line">
+      <span class="speaker wei">The Wei</span>
+      <span class="words">That is a fair point.</span>
+    </div>
+    <div class="line">
+      <span class="speaker">You</span>
+      <span class="words">It's also 104 degrees out there.</span>
+    </div>
+    <div class="line">
+      <span class="speaker wei">The Wei</span>
+      <span class="words">It's a beautiful fall day in Phoenix.</span>
+    </div>
+    <div class="line">
+      <span class="speaker">You</span>
+      <span class="words"><em>...</em></span>
+    </div>
+    <div class="line">
+      <span class="speaker wei">The Wei</span>
+      <span class="words">Thanks, climate change.</span>
+    </div>
+    <div class="line">
+      <span class="speaker">You</span>
+      <span class="words">I'm staying in the pool.</span>
+    </div>
+    <div class="line">
+      <span class="speaker wei">The Wei</span>
+      <span class="words">That is also the Wei. The towel will be here when you're ready.</span>
+    </div>
+  </div>
+
+  <div class="temp-bar"></div>
+  <div class="temp-label"><span>A nice cool fall day</span><span>Phoenix, AZ · Right now</span></div>
+
+  <p>
+    The towel is not the destination. The towel is how you stop being the problem you are complaining about.
+    The pool is not the enemy. The pool is just where you are.
+  </p>
+
+  <p>
+    The Wei does not ask you to leave the pool before you are ready.
+    The Wei asks you to acknowledge the towel exists.
+    That there is a shore. That wet is a condition, not an identity.
+  </p>
+
+  <p>
+    <strong>Atman is Brahman.</strong> The universe is not something you are inside of.
+    The universe <em>is.</em> You are not separate from it and also not special within it.
+    You are the water. You are also the towel. You were never actually wet.
+    This is not comforting at first.
+  </p>
+
+  <p>
+    Get out when you're ready.<br>
+    The towel is over here.
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CHAPTER 3 — THE CENTER
+════════════════════════════════════════════════ -->
+<div class="chapter">
+  <div class="eyebrow">The Wei · Physical Infrastructure</div>
+  <h2>The Center.</h2>
+
+  <p>
+    Off grid. Sustainable. No roads.
+    You hike in. Or you are helicoptered in — the Center is fully accessible,
+    because the Wei does not make enlightenment contingent on your knees.
+  </p>
+
+  <p>
+    Gardens. Orchards. Solar. Rainwater collection. A woodshop. A studio.
+    A library. A stage. A dance floor. A firepit large enough to be honest in front of.
+    A dining hall that seats sixty comfortably and eighty if everyone shifts left slightly.
+  </p>
+
+  <div class="spec-grid">
+    <div class="spec-cell">
+      <div class="spec-label">Accommodation</div>
+      <div class="spec-val">Solo. One shower. One bed. One desk. Enough.</div>
+    </div>
+    <div class="spec-cell">
+      <div class="spec-label">Kitchen</div>
+      <div class="spec-val">One. Communal. You eat together or you eat alone together.</div>
+    </div>
+    <div class="spec-cell">
+      <div class="spec-label">Dining</div>
+      <div class="spec-val">One hall. Long tables. The kind of dinner parties that fix things.</div>
+    </div>
+    <div class="spec-cell">
+      <div class="spec-label">Access</div>
+      <div class="spec-val">Trail or rotor. No roads. The forest stays the forest.</div>
+    </div>
+    <div class="spec-cell">
+      <div class="spec-label">Power</div>
+      <div class="spec-val">Solar, wind, micro-hydro where the land allows. Grid: optional.</div>
+    </div>
+    <div class="spec-cell">
+      <div class="spec-label">Culture</div>
+      <div class="spec-val">Yoga at dawn. Dance when warranted. Art always. Silence respected.</div>
+    </div>
+    <div class="spec-cell">
+      <div class="spec-label">Retirement</div>
+      <div class="spec-val">This is one. Read the specs again. Solo-sized. Sounds like a commune. This is the Wei.</div>
+    </div>
+    <div class="spec-cell">
+      <div class="spec-label">Roads</div>
+      <div class="spec-val">No.</div>
+    </div>
+  </div>
+
+  <p>
+    The Center is not a commune. Each person lives in a private space
+    that happens to be surrounded by other people living in private spaces
+    who share meals and gardens and tools and a general understanding
+    that the universe is, and that is enough.
+  </p>
+
+  <p>
+    It reads like a retirement plan. It is a retirement plan.
+    It is also available now, to anyone willing to build it.
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CHAPTER 4 — THE MANTRA + JOIN
+════════════════════════════════════════════════ -->
+<div class="cta-section">
+  <div class="eyebrow" style="margin-bottom:1.5rem;">The Wei · Membership</div>
+  <h2>The towel<br>is over here.</h2>
+
+  <div class="mantra">
+    <div class="mantra-text">
+      I am the water.<br>
+      I am the towel.<br>
+      The universe is.<br>
+      This is the Wei.
+    </div>
+    <div class="mantra-note">
+      Repeat until you mean it, or until it stops mattering whether you mean it.<br>
+      Both are correct. That is the point.
+    </div>
+  </div>
+
+  <div class="waiver">
+    <h4>Mental Waiver — Read Before Joining</h4>
+    <p>
+      By joining the Wei, I acknowledge that I have read the pool metaphor
+      and found it at least partially compelling. I understand that Atman is Brahman,
+      that the Wei is not a place but also kind of is a place,
+      and that "this is the Wei" refers to a water bottle and also to everything.
+    </p>
+    <p>
+      I agree to keep some attention on the practice — the Center,
+      the towels, and whatever else needs doing.
+      This is a mental waiver. It is not legally binding.
+      It is morally binding, which is worse.
+    </p>
+    <p>
+      I understand that all sales are final. I understand this applies to
+      the water bottle, the towel, the membership, and the nature of existence.
+      No refunds on any of it.
+    </p>
+  </div>
+
+  <div class="cta-grid">
+    <button class="cta-btn cta-primary" onclick="openJoin()">Join the Wei</button>
+    <a class="cta-btn cta-secondary" href="wei.html#towel">Buy the Towel — $34</a>
+    <a class="cta-btn cta-secondary" href="wei.html#bottle">Buy the Water Bottle — $28</a>
+    <a class="cta-btn cta-ghost" href="#">Support the Center</a>
+    <a class="cta-btn cta-ghost" href="#">Visit the Center</a>
+  </div>
+
+  <p style="font-size:.68rem;color:#222;text-align:center;margin-top:1rem;line-height:2;">
+    All sales are final · The Wei is not responsible for enlightenment or its absence<br>
+    The towel is not a metaphor · The water bottle just has water in it<br>
+    The Center is under construction · The universe is not
+  </p>
+</div>
+
+<!-- ── JOIN MODAL ── -->
+<div id="join-modal">
+  <div id="join-backdrop"></div>
+  <div id="join-box">
+
+    <div id="join-form">
+      <h3>Join the Wei</h3>
+      <div class="sub">
+        Say the words. Check the boxes. Click the button.<br>
+        This is how it happens now.
+      </div>
+
+      <div class="join-mantra" id="join-mantra-display">
+        I am the water.<br>
+        I am the towel.<br>
+        The universe is.<br>
+        This is the Wei.
+      </div>
+
+      <label class="join-check" id="chk1-wrap">
+        <input type="checkbox" id="chk1" onchange="checkReady()">
+        <span>I have read the mantra. I have said it aloud or internally. Both count.</span>
+      </label>
+      <label class="join-check" id="chk2-wrap">
+        <input type="checkbox" id="chk2" onchange="checkReady()">
+        <span>I understand that some of my attention is now spiritually committed to the practice. This is a mental commitment. That's the whole thing.</span>
+      </label>
+      <label class="join-check" id="chk3-wrap">
+        <input type="checkbox" id="chk3" onchange="checkReady()">
+        <span>I acknowledge that the pool is real, the towel is real, and the Wei is real in the same way.</span>
+      </label>
+      <label class="join-check" id="chk4-wrap">
+        <input type="checkbox" id="chk4" onchange="checkReady()">
+        <span>All sales are final.</span>
+      </label>
+
+      <button id="btn-join-confirm" onclick="confirmJoin()" disabled>
+        I am ready
+      </button>
+
+      <div class="final-note">
+        By clicking "I am ready" you are not signing anything.<br>
+        You are just clicking a button on a website.<br>
+        The commitment is yours to keep or not keep.<br>
+        The Wei trusts you. That is the Wei.
+      </div>
+    </div>
+
+    <div id="join-success">
+      <h3>THIS IS THE WEI</h3>
+      <p>Welcome, <span id="welcome-name">friend</span>.</p>
+      <p>
+        You are now a member of the Wei.<br>
+        Nothing has changed. Everything is the same.<br>
+        The towel was always here.
+      </p>
+      <p>
+        What you give is between you and the universe.<br>
+        We trust you. This is the Wei.
+      </p>
+      <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:.5rem;">
+        <a class="cta-btn cta-secondary" href="wei.html" style="text-decoration:none;display:block;">Buy the Towel · Buy the Water Bottle</a>
+        <button class="cta-btn cta-ghost" onclick="document.getElementById('join-modal').classList.remove('open')">Close</button>
+      </div>
+      <div class="all-sales">All sales are final · The Wei · SLC UT</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function openJoin() {
+  document.getElementById('join-modal').classList.add('open')
+  document.getElementById('join-form').style.display = 'block'
+  document.getElementById('join-success').style.display = 'none'
+}
+
+document.getElementById('join-backdrop').addEventListener('click', function () {
+  document.getElementById('join-modal').classList.remove('open')
+})
+
+function checkReady() {
+  var all = ['chk1','chk2','chk3','chk4'].every(function(id){
+    return document.getElementById(id).checked
+  })
+  var btn = document.getElementById('btn-join-confirm')
+  btn.disabled = !all
+  btn.classList.toggle('ready', all)
+}
+
+function confirmJoin() {
+  var name = window.OZ_ACCT ? OZ_ACCT.get().name || 'friend' : 'friend'
+  if (window.OZ_ACCT) {
+    OZ_ACCT.set({ wei: true, weiJoined: Date.now() })
+  }
+  document.getElementById('welcome-name').textContent = name
+  document.getElementById('join-form').style.display = 'none'
+  document.getElementById('join-success').style.display = 'block'
+}
+</script>
+
+</body>
+</html>

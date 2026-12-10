@@ -1,0 +1,14 @@
+.git
+.wrangler
+.dev.vars
+node_modules
+.DS_Store
+**/.DS_Store
+README.md
+*.sh
+.assetsignore
+.gitignore
+_parked
+**/_parked
+**/_parked/**
+*.py

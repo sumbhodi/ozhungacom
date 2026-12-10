@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Wei</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #08080f; color: #f0ead8;
+           font-family: 'Cinzel', Georgia, serif; }
+
+    /* ── bottle section — the centerpiece ── */
+    .bottle-section {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      border-bottom: 1px solid #111;
+    }
+
+    .wei-lockup {
+      font-size: 1rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: #c8a84b;
+      opacity: .6;
+      margin-bottom: 1.5rem;
+    }
+
+    .bottle-product {
+      background: #0D0D1A;
+      border-radius: 1.2rem;
+      width: 340px;
+      max-width: 92vw;
+      padding: 2.5rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      border: 1px solid #1a1a2e;
+    }
+
+    .bottle-label {
+      width: 220px; height: 220px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bottle-label img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+    }
+
+    .bottle-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: #f0ead8;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .bottle-sub {
+      font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+      font-size: .82rem;
+      color: #555;
+      font-style: italic;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .bottle-price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #c8a84b;
+    }
+
+    .bottle-spec {
+      font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+      font-size: .72rem;
+      color: #333;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 2;
+    }
+
+    .btn-bottle-cart, .btn-bottle-buy {
+      width: 100%;
+      padding: .8rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: .4rem;
+      cursor: pointer;
+      transition: background .1s;
+    }
+    .btn-bottle-cart {
+      background: transparent;
+      border: 1px solid #c8a84b;
+      color: #c8a84b;
+      margin-bottom: .5rem;
+    }
+    .btn-bottle-cart:hover { background: #c8a84b1a; }
+    .btn-bottle-buy {
+      background: #c8a84b;
+      color: #08080f;
+    }
+    .btn-bottle-buy:hover { background: #dfc05f; }
+
+    .ships-note {
+      font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+      font-size: .68rem;
+      color: #333;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .ships-note a { color: #c8a84b; text-decoration: none; }
+
+    /* ── towel section ── */
+    .towel-section {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      border-bottom: 1px solid #111;
+    }
+
+    .towel-product {
+      background: #0D0D1A;
+      border-radius: 1.2rem;
+      width: 340px;
+      max-width: 92vw;
+      padding: 2.5rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      border: 1px solid #1a1a2e;
+    }
+
+    .towel-label {
+      width: 220px; height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      background: #f0ead8;
+      border-radius: .6rem;
+      overflow: hidden;
+    }
+    .towel-label img {
+      width: 88%; height: 88%;
+      object-fit: contain;
+    }
+
+    /* ── sticker section ── */
+    .sticker-section {
+      padding: 4rem 2rem;
+      border-bottom: 1px solid #0f0f0f;
+    }
+
+    .sticker-section h2 {
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #c8a84b;
+      opacity: .6;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .sticker-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: #111;
+      max-width: 800px;
+      margin: 0 auto;
+      border-radius: .3rem;
+      overflow: hidden;
+    }
+    @media (max-width: 560px) {
+      .sticker-pair { grid-template-columns: 1fr; }
+    }
+
+    .sticker-card {
+      background: #0a0a12;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: background .12s;
+    }
+    .sticker-card:hover { background: #0e0e1a; }
+
+    .sticker-preview {
+      width: 180px; height: 180px;
+      background: #0D0D1A;
+      border-radius: .8rem;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .sticker-preview img {
+      width: 90%; height: 90%;
+      object-fit: contain;
+    }
+
+    .sticker-name {
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: #f0ead8;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .sticker-price {
+      font-size: 1.1rem;
+      color: #c8a84b;
+      font-weight: 700;
+    }
+
+    .sticker-note {
+      font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+      font-size: .72rem;
+      color: #444;
+      font-style: italic;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .btn-sticker {
+      width: 100%;
+      max-width: 220px;
+      padding: .6rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid #c8a84b;
+      color: #c8a84b;
+      border-radius: .3rem;
+      cursor: pointer;
+      transition: background .1s;
+    }
+    .btn-sticker:hover { background: #c8a84b1a; }
+
+    /* ── doctrine ── */
+    .doctrine {
+      padding: 4rem 2rem 5rem;
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .doctrine p {
+      font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+      font-size: .88rem;
+      color: #333;
+      line-height: 2;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .doctrine .kicker {
+      font-size: .68rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #c8a84b;
+      opacity: .4;
+    }
+  </style>
+</head>
+<body>
+
+<div id="oz-nav"></div>
+<script>window.OZ_NAV = { page: 'wei', theme: 'purple',
+  acctTop: 'Hello, Jaims', acctBot: 'Account &amp; Towel ▾',
+  retTop: 'Returns', retBot: '&amp; Rebirth' }
+</script>
+<script src="assets/js/nav.js"></script>
+
+<!-- ── THE BOTTLE ── -->
+<div class="bottle-section">
+  <div class="wei-lockup">The Wei · Philosophy Studio</div>
+
+  <div class="bottle-product">
+    <div class="bottle-label">
+      <img src="assets/shop/the-wei/the-wei-answer.svg" alt="This is the Wei">
+    </div>
+
+    <div class="bottle-title">THIS IS<br>THE WEI</div>
+
+    <div class="bottle-sub">
+      this has water in it
+    </div>
+
+    <div class="bottle-price">$28.00</div>
+
+    <div class="bottle-spec">
+      20 oz · Insulated steel · Matte finish<br>
+      Egoless. No logo. Just water.<br>
+      Fulfilled via Printify
+    </div>
+
+    <button class="btn-bottle-cart" id="bottle-cart-btn" onclick="bottleAddToCart(false)">
+      Add to Cart
+    </button>
+    <button class="btn-bottle-buy" onclick="bottleAddToCart(true)">
+      Buy Now
+    </button>
+
+    <div class="ships-note">
+      Ships 3–5 days from the void ·
+      <a href="returns.html">30-day returns</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── THE TOWEL ── -->
+<div class="towel-section">
+  <div class="wei-lockup">The Wei · Studio Textiles</div>
+
+  <div class="towel-product">
+    <div class="towel-label">
+      <img src="assets/shop/the-wei/the-wei-not.svg" alt="This is NOT the Wei">
+    </div>
+
+    <div class="bottle-title">THIS IS NOT<br>THE WEI</div>
+
+    <div class="bottle-sub">
+      you use this to get there
+    </div>
+
+    <div class="bottle-price">$34.00</div>
+
+    <div class="bottle-spec">
+      30" × 60" · 100% cotton · Embroidered edge<br>
+      We worship the towel.<br>
+      The towel is not the Wei.<br>
+      Fulfilled via Printify
+    </div>
+
+    <button class="btn-bottle-cart" id="towel-cart-btn" onclick="towelAddToCart(false)">
+      Add to Cart
+    </button>
+    <button class="btn-bottle-buy" onclick="towelAddToCart(true)">
+      Buy Now
+    </button>
+
+    <div class="ships-note">
+      Ships 3–5 days from the void ·
+      <a href="returns.html">30-day returns</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── STICKERS ── -->
+<div class="sticker-section">
+  <h2>Stickers · The Question &amp; The Objection</h2>
+
+  <div class="sticker-pair">
+
+    <div class="sticker-card">
+      <div class="sticker-preview">
+        <img src="assets/shop/the-wei/the-wei-question.svg" alt="do YOU know the Wei?">
+      </div>
+      <div class="sticker-name">do YOU know<br>THE WEI</div>
+      <div class="sticker-price">$4.99</div>
+      <div class="sticker-note">
+        Die-cut · 3" · Waterproof vinyl<br>
+        The question that started it all
+      </div>
+      <button class="btn-sticker" id="q-cart-btn" onclick="stickerAdd('wei-question','do YOU know the Wei?','assets/shop/the-wei/the-wei-question.svg','q-cart-btn')">
+        Add to Cart
+      </button>
+    </div>
+
+    <div class="sticker-card">
+      <div class="sticker-preview">
+        <img src="assets/shop/the-wei/the-wei-not.svg" alt="this is NOT the Wei">
+      </div>
+      <div class="sticker-name">this is NOT<br>THE WEI</div>
+      <div class="sticker-price">$4.99</div>
+      <div class="sticker-note">
+        Die-cut · 3" · Waterproof vinyl<br>
+        For everything that is not the Wei
+      </div>
+      <button class="btn-sticker" id="not-cart-btn" onclick="stickerAdd('wei-not','this is NOT the Wei','assets/shop/the-wei/the-wei-not.svg','not-cart-btn')">
+        Add to Cart
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── DOCTRINE ── -->
+<div class="doctrine">
+  <p>
+    We worship the towel.<br>
+    We are all wet and we need the towel.<br>
+    Atman is Brahman. The universe IS.<br>
+    Just be.
+  </p>
+  <p>
+    The water bottle is not a metaphor.<br>
+    It just has water in it.<br>
+    That is enough.
+  </p>
+  <p>
+    The towel is not the Wei either.<br>
+    But you cannot find the Wei without the towel.<br>
+    Dry off. Just be.
+  </p>
+  <div class="kicker">This is the Wei · Est. Now · SLC UT</div>
+</div>
+
+<script>
+function bottleAddToCart(buyNow) {
+  if (window.OZ_CART) {
+    OZ_CART.add({
+      id: 'wei-bottle',
+      name: 'This is the Wei — Water Bottle',
+      price: 28.00,
+      img: 'assets/shop/the-wei/the-wei-answer.svg',
+      page: 'wei.html'
+    })
+    if (buyNow) { window.location = 'cart.html'; return }
+    var btn = document.getElementById('bottle-cart-btn')
+    btn.textContent = 'Added ✓'
+    setTimeout(function(){ btn.textContent = 'Add to Cart' }, 1800)
+  } else {
+    alert('Cart loading… try again in a moment.')
+  }
+}
+
+function towelAddToCart(buyNow) {
+  if (window.OZ_CART) {
+    OZ_CART.add({
+      id: 'wei-towel',
+      name: 'This is NOT the Wei — Towel',
+      price: 34.00,
+      img: 'assets/shop/the-wei/the-wei-not.svg',
+      page: 'wei.html'
+    })
+    if (buyNow) { window.location = 'cart.html'; return }
+    var btn = document.getElementById('towel-cart-btn')
+    btn.textContent = 'Added ✓'
+    setTimeout(function(){ btn.textContent = 'Add to Cart' }, 1800)
+  } else {
+    alert('Cart loading… try again in a moment.')
+  }
+}
+
+function stickerAdd(id, name, img, btnId) {
+  if (window.OZ_CART) {
+    OZ_CART.add({ id: id, name: name + ' — Sticker',
+      price: 4.99, img: img, page: 'wei.html' })
+    var btn = document.getElementById(btnId)
+    btn.textContent = 'Added ✓'
+    setTimeout(function(){ btn.textContent = 'Add to Cart' }, 1800)
+  } else {
+    alert('Cart loading… try again in a moment.')
+  }
+}
+</script>
+
+</body>
+</html>

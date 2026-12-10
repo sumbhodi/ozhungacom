@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <rect width="480" height="480" fill="#0D0D1A" rx="28"/>
+
+  <!-- big block -->
+  <text x="240" y="170" font-family="Impact,'Arial Black',sans-serif"
+        font-size="68" text-anchor="middle" fill="#f0ead8" letter-spacing="4">DO YOU KNOW</text>
+  <text x="240" y="310" font-family="Impact,'Arial Black',sans-serif"
+        font-size="128" text-anchor="middle" fill="#f0ead8" letter-spacing="6">THE WEI?</text>
+
+  <!-- small block — same width as big, squares it up -->
+  <text x="112" y="366" font-family="'Cormorant Garamond',Georgia,serif"
+        font-size="22" fill="#f0ead8" opacity="0.55" letter-spacing="1">this is</text>
+  <text x="112" y="394" font-family="'Cormorant Garamond',Georgia,serif"
+        font-size="22" fill="#f0ead8" opacity="0.55" letter-spacing="1">the wei</text>
+
+</svg>

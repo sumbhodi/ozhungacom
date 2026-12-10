@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 440 455" width="440" height="455">
+  <rect x="40" y="20" width="440" height="455" fill="white" rx="28"/>
+
+  <!-- text — slightly right of center (225 true center, text at 242) -->
+  <g font-family="Impact, 'Arial Black', sans-serif" text-anchor="middle" fill="black">
+    <text x="242" y="140" font-size="100">FREE Will</text>
+    <text x="242" y="260" font-size="100">IS AN</text>
+    <text x="242" y="380" font-size="100">illuSION</text>
+  </g>
+
+  <!-- dominoes — side view, standing columns, 5w × 44h, gap 9 -->
+  <!-- 20 tiles: 20×5 + 19×9 = 100+171 = 271, start x=115, base y=545 -->
+
+  <!-- first tile: falling right, pivot at base -->
+  <!-- first tile: left edge ~x50 aligns with F in FREE WIll -->
+  <g transform="translate(56 455) rotate(10)">
+    <rect x="-6" y="-62" width="12" height="62" fill="black" rx="1"/>
+  </g>
+
+  <!-- tiles 2–20: standing, gap 10px, spacing 22px -->
+  <g fill="black">
+    <rect x="72"  y="393" width="12" height="62" rx="1"/>
+    <rect x="94"  y="393" width="12" height="62" rx="1"/>
+    <rect x="116" y="393" width="12" height="62" rx="1"/>
+    <rect x="138" y="393" width="12" height="62" rx="1"/>
+    <rect x="160" y="393" width="12" height="62" rx="1"/>
+    <rect x="182" y="393" width="12" height="62" rx="1"/>
+    <rect x="204" y="393" width="12" height="62" rx="1"/>
+    <rect x="226" y="393" width="12" height="62" rx="1"/>
+    <rect x="248" y="393" width="12" height="62" rx="1"/>
+    <rect x="270" y="393" width="12" height="62" rx="1"/>
+    <rect x="292" y="393" width="12" height="62" rx="1"/>
+    <rect x="314" y="393" width="12" height="62" rx="1"/>
+    <rect x="336" y="393" width="12" height="62" rx="1"/>
+    <rect x="358" y="393" width="12" height="62" rx="1"/>
+    <rect x="380" y="393" width="12" height="62" rx="1"/>
+    <rect x="402" y="393" width="12" height="62" rx="1"/>
+    <rect x="424" y="393" width="12" height="62" rx="1"/>
+    <rect x="446" y="393" width="12" height="62" rx="1"/>
+    <rect x="468" y="393" width="12" height="62" rx="1"/>
+  </g>
+
+</svg>

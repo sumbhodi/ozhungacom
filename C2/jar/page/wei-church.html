@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Wei — This Is The Wei</title>
+  <!--
+    wei-church.html — THE CHURCH SITE. the full Wei doctrine (copy ported verbatim from index.html,
+    the soul) poured into the MEGACHURCH STRUCTURE: a sticky trinity header (Watch · Plan a Visit ·
+    GIVE), full-bleed photo heroes, a latest-"sermon" block, ways-to-connect doors, the disclosed
+    GIVE ask, the store preview → the separate store site. photos: img/use/* (the curated set).
+    form: megachurch (Scientology.org limit case). content: confession. no sheet — just the towel.
+    spec: wei-site-spec.md · strategy: docs/Brands/the-mega-handbook.md · built 2026-06-23.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #07070e;
+      --deep: #0a0a14;
+      --surface: #0d0d1a;
+      --border: #141420;
+      --gold: #c8a84b;
+      --gold-bright: #dfc05f;
+      --gold-dim: #7a6228;
+      --cream: #f0ead8;
+      --muted: #6b6658;
+      --faint: #2a2a3a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      /* "no blue background, just blue cards on art" — the artsy nature pic IS the page; the dark-blue
+         cards float on it. fixed, so the art holds still while the cards scroll over it. */
+      background: linear-gradient(rgba(7,7,14,.6), rgba(7,7,14,.66)), url('img/use/canyon-autumn.jpg') center/cover fixed no-repeat;
+      color: var(--cream);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+
+    /* ════════ 1 · THE TRINITY HEADER — the megachurch tell: logo · nav · service times ·
+       Watch · Plan a Visit · GIVE pinned right, GIVE the loudest. ════════ */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(7,7,14,.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      padding: .7rem 2rem;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: .85rem;
+      font-weight: 900;
+      letter-spacing: .3em;
+      color: var(--gold);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .menu {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .menu a {
+      font-family: 'Cinzel', serif;
+      font-size: .56rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .menu a:hover { color: var(--gold); }
+    .times {
+      margin-left: auto;
+      font-family: 'Cinzel', serif;
+      font-size: .5rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      text-align: right;
+      line-height: 1.7;
+      white-space: nowrap;
+    }
+    .trinity { display: flex; gap: .5rem; align-items: center; }
+    .tb {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      line-height: 1;
+      font-family: 'Cinzel', serif;
+      font-size: .56rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 0 1rem;
+      border-radius: .25rem;
+      border: 1px solid var(--faint);
+      color: var(--gold);
+      text-decoration: none;
+      white-space: nowrap;
+      background: transparent;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .tb:hover { border-color: var(--gold); color: var(--cream); }
+    .tb.give { background: var(--gold); color: var(--black); border-color: var(--gold); }
+    .tb.give:hover { background: var(--gold-bright); color: var(--black); }
+    @media (max-width: 940px) { .menu, .times { display: none; } }
+
+    /* ════════ shared ════════ */
+    .btn {
+      font-family: 'Cinzel', serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: .9rem 2rem;
+      border-radius: .3rem;
+      cursor: pointer;
+      border: none;
+      transition: all .15s;
+      display: inline-block;
+    }
+    .btn-gold { background: var(--gold); color: var(--black); }
+    .btn-gold:hover { background: var(--gold-bright); }
+    .btn-outline { background: transparent; border: 1px solid var(--faint); color: var(--gold); }
+    .btn-outline:hover { border-color: var(--gold); }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+    .btn-ghost:hover { color: var(--cream); border-color: var(--faint); }
+
+    .divider { display: none; }   /* the blue cards separate themselves on the art now */
+    .gold-rule { width: 60px; height: 1px; background: var(--gold); opacity: .3; margin: 0 auto 3rem; }
+
+    .section {
+      max-width: 760px; margin: 3.5rem auto; padding: 4rem 3rem;
+      background: rgba(9, 9, 18, .82);                       /* THE BLUE CARD — floats on the art */
+      border: 1px solid var(--border); border-radius: .7rem;
+      backdrop-filter: blur(3px);
+      box-shadow: 0 30px 70px -42px rgba(0,0,0,.75);
+    }
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .6rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .5;
+      margin-bottom: 2rem;
+    }
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 2rem;
+      letter-spacing: .04em;
+    }
+    p { color: var(--muted); margin-bottom: 1.5rem; font-size: 1rem; }
+    p strong { color: var(--cream); font-weight: 500; }
+    p em { color: var(--gold); font-style: italic; }
+
+    /* ════════ 2 · FULL-BLEED PHOTO HERO ════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 6rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('img/use/the-centre.jpg') center/cover no-repeat;
+      animation: grove-sway 80s ease-in-out infinite;   /* a slow, colorless waver — a gentle sway, NO svg filter (the filter blanked the image) */
+      z-index: 0;
+    }
+    @keyframes grove-sway {
+      0%   { transform: scale(1.06) translate(0, 0); }
+      50%  { transform: scale(1.10) translate(-1.4%, 0.8%); }
+      100% { transform: scale(1.06) translate(0, 0); }
+    }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,7,14,.26), rgba(7,7,14,.64)); z-index: 1; }
+    .hero > * { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: .35em;
+      text-transform: uppercase; color: var(--gold); opacity: .75; margin-bottom: 2.5rem;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif; font-size: clamp(3rem, 10vw, 7rem); font-weight: 900;
+      letter-spacing: .08em; line-height: 1; color: var(--cream); margin-bottom: 1.5rem;
+      text-shadow: 0 2px 40px rgba(0,0,0,.6);
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub { font-size: 1.15rem; color: var(--cream); opacity: .82; max-width: 500px; margin: 0 auto 3rem; font-style: italic; }
+    .hero-cta-row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .hero-disclaimer { margin-top: 3rem; font-size: .65rem; color: rgba(240,234,216,.32); letter-spacing: .08em; line-height: 2; }
+
+    /* ════════ 3 · LATEST "SERMON" — content as product ════════ */
+    .sermon { background: var(--deep); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sermon-inner {
+      max-width: 1100px; margin: 0 auto; padding: 5rem 2rem;
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 3.5rem; align-items: center;
+    }
+    .sermon-thumb { position: relative; border-radius: .5rem; overflow: hidden; border: 1px solid var(--border); }
+    .sermon-thumb img { width: 100%; height: 360px; object-fit: cover; filter: saturate(.92) brightness(.92); }
+    .sermon-play {
+      position: absolute; inset: 0; display: grid; place-items: center;
+    }
+    .sermon-play span {
+      width: 72px; height: 72px; border-radius: 50%; background: rgba(200,168,75,.92);
+      display: grid; place-items: center; color: var(--black); font-size: 1.4rem; padding-left: 5px;
+    }
+    .sermon-meta .eyebrow { margin-bottom: 1rem; }
+    .sermon-meta h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1.25rem; }
+    .sermon-meta p { font-size: .98rem; }
+    @media (max-width: 820px) { .sermon-inner { grid-template-columns: 1fr; gap: 2rem; } .sermon-thumb img { height: 280px; } }
+
+    /* ════════ 4 · MISSION SENTENCE — whitespace reset ════════ */
+    .mission {
+      text-align: center; padding: 4rem 3rem; max-width: 820px; margin: 3.5rem auto;
+      background: rgba(9, 9, 18, .82); border: 1px solid var(--border); border-radius: .7rem; backdrop-filter: blur(3px);
+      box-shadow: 0 30px 70px -42px rgba(0,0,0,.75);
+    }
+    .mission p {
+      font-family: 'Cinzel', serif; font-size: clamp(1.1rem, 2.6vw, 1.7rem); font-weight: 700;
+      line-height: 1.5; letter-spacing: .03em; color: var(--cream);
+    }
+    .mission .gold { color: var(--gold); }
+
+    /* ════════ 5 · WAYS TO CONNECT — the doors (photo cards) ════════ */
+    .doors-wrap { max-width: 1200px; margin: 0 auto; padding: 6rem 2rem; }
+    .doors-head { text-align: center; margin-bottom: 3.5rem; }
+    .doors-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+    .doors-head p { font-style: italic; }
+    .doors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .door {
+      position: relative; border-radius: .5rem; overflow: hidden; border: 1px solid var(--border);
+      text-decoration: none; min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end;
+      transition: transform .2s, border-color .2s;
+    }
+    .door:hover { transform: translateY(-4px); border-color: var(--gold-dim); }
+    .door-bg { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 0; filter: saturate(.9) brightness(.62); transition: filter .25s; }
+    .door:hover .door-bg { filter: saturate(1.05) brightness(.74); }
+    .door-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,7,14,.1), rgba(7,7,14,.9)); z-index: 1; }
+    .door-body { position: relative; z-index: 2; padding: 1.5rem; }
+    .door-name { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; letter-spacing: .06em; color: var(--cream); margin-bottom: .5rem; }
+    .door-desc { font-size: .8rem; color: rgba(240,234,216,.65); line-height: 1.6; font-style: italic; margin-bottom: .9rem; }
+    .door-arrow { font-family: 'Cinzel', serif; font-size: .58rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); }
+    @media (max-width: 880px) { .doors { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .doors { grid-template-columns: 1fr; } }
+
+    /* ════════ FULL-BLEED SECTION DIVIDERS (photo + pull-quote) ════════ */
+    .plate {
+      position: relative; min-height: 70vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem; overflow: hidden;
+    }
+    .plate-bg { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 0; filter: saturate(.85) brightness(.5); }
+    .plate-scrim { position: absolute; inset: 0; background: rgba(7,7,14,.55); z-index: 1; }
+    .plate-inner { position: relative; z-index: 2; max-width: 720px; }
+    .plate-inner .eyebrow { color: var(--gold); opacity: .7; }
+    .plate-inner h2 { color: var(--cream); text-shadow: 0 2px 30px rgba(0,0,0,.6); }
+    .plate-inner p { color: rgba(240,234,216,.82); }
+
+    /* ── inline accents reused from the doctrine ── */
+    .revelation { text-align: center; padding: 4rem 2rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 3rem 0; }
+    .revelation-big { font-family: 'Cinzel', serif; font-size: clamp(1rem, 3vw, 1.5rem); font-weight: 700; color: var(--cream); line-height: 1.8; letter-spacing: .06em; margin-bottom: 1.5rem; }
+    .revelation-big span { color: var(--gold); }
+    .revelation-note { font-size: .78rem; color: var(--muted); font-style: italic; }
+
+    .broadcast { background: var(--gold); color: var(--black); text-align: center; padding: 1.1rem 2rem; font-family: 'Cinzel', serif; font-size: .65rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+
+    .origin-block { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold-dim); border-radius: 0 .4rem .4rem 0; padding: 2.5rem 2.5rem 2.5rem 2rem; margin: 3rem 0; }
+    .origin-label { font-family: 'Cinzel', serif; font-size: .58rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); opacity: .5; margin-bottom: 1.5rem; }
+    .origin-block p { font-size: .95rem; font-style: italic; line-height: 1.9; }
+    .origin-block p strong { color: var(--cream); font-style: normal; }
+
+    .teachings { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: 3rem 0; }
+    .teaching { background: var(--deep); padding: 2.5rem 2rem; }
+    .teaching-title { font-family: 'Cinzel', serif; font-size: .78rem; font-weight: 700; letter-spacing: .1em; color: var(--cream); margin-bottom: 1rem; text-transform: uppercase; }
+    .teaching p { font-size: .88rem; }
+
+    .figure { margin: 3rem 0; border-radius: .5rem; overflow: hidden; border: 1px solid var(--border); }
+    .figure img { width: 100%; height: 420px; object-fit: cover; }
+    .figure.split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .figure.split img { height: 340px; }
+    .figure-cap { background: var(--deep); padding: .9rem 1.25rem; font-family: 'Cinzel', serif; font-size: .58rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold-dim); text-align: center; }
+    @media (max-width: 560px) { .figure.split { grid-template-columns: 1fr; } }
+
+    .financials { background: var(--deep); border: 1px solid var(--border); border-radius: .4rem; padding: 2rem; margin: 2rem 0; font-size: .82rem; }
+    .fin-row { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--border); color: var(--muted); }
+    .fin-row:last-child { border-bottom: none; }
+    .fin-row span:last-child { color: var(--gold); font-family: 'Cinzel', serif; font-size: .72rem; letter-spacing: .06em; text-align: right; }
+
+    /* ── TIERS — the pool quiz / "plan a visit" mirror ── */
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; margin: 3rem 0; }
+    .tier { background: var(--deep); padding: 2rem 1.5rem; text-align: center; }
+    .tier-rank { font-family: 'Cinzel', serif; font-size: .55rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: .75rem; }
+    .tier-name { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; color: var(--cream); margin-bottom: .75rem; letter-spacing: .08em; }
+    .tier-desc { font-size: .78rem; color: var(--muted); line-height: 1.7; font-style: italic; }
+    .tier.highlight { background: var(--surface); border-top: 2px solid var(--gold); }
+    .tier.highlight .tier-name { color: var(--gold); }
+
+    .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin: 3rem 0; }
+    .testimonial { background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: 2rem; }
+    .testimonial-text { font-style: italic; font-size: .9rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+    .testimonial-attr { font-family: 'Cinzel', serif; font-size: .6rem; letter-spacing: .15em; color: var(--gold-dim); text-transform: uppercase; }
+
+    /* ════════ 7 · THE GIVE BLOCK — the disclosed ask (full-bleed) ════════ */
+    section.give { position: relative; padding: 7rem 2rem; overflow: hidden; }   /* section ONLY — not the .tb.give button */
+    .give-bg { position: absolute; inset: 0; background: url('img/use/summit-toast.jpg') center/cover no-repeat; z-index: 0; filter: saturate(1) brightness(.55); }
+    .give-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,20,.7), rgba(7,7,14,.85)); z-index: 1; }
+    .give-inner { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; text-align: center; }
+    .give-inner .eyebrow { color: var(--gold); opacity: .8; }
+    .give-inner h2 { color: var(--cream); text-shadow: 0 2px 30px rgba(0,0,0,.6); }
+    .give-inner > p { color: rgba(240,234,216,.85); }
+    .give .financials { background: rgba(13,13,26,.7); backdrop-filter: blur(4px); text-align: left; }
+    .give-ewh { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; color: var(--gold); letter-spacing: .06em; margin: 1.5rem 0 .5rem; }
+
+    /* ════════ MERCH ════════ */
+    .merch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin: 3rem 0; }
+    .merch-item { background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; overflow: hidden; }
+    .merch-img { height: 150px; display: flex; align-items: center; justify-content: center; background: var(--deep); border-bottom: 1px solid var(--border); font-family: 'Cinzel', serif; font-size: .65rem; letter-spacing: .2em; color: var(--gold); opacity: .4; }
+    .merch-body { padding: 1.25rem; }
+    .merch-name { font-family: 'Cinzel', serif; font-size: .8rem; font-weight: 700; color: var(--cream); letter-spacing: .08em; margin-bottom: .3rem; }
+    .merch-tagline { font-size: .75rem; color: var(--muted); font-style: italic; margin-bottom: 1rem; line-height: 1.5; }
+    .merch-price { font-family: 'Cinzel', serif; font-size: .7rem; color: var(--gold); letter-spacing: .1em; }
+
+    /* ════════ CLASSES ════════ */
+    .yoga-section { background: var(--surface); border: 1px solid var(--border); border-radius: .6rem; padding: 3rem 2.5rem; margin: 3rem 0; }
+    .yoga-label { font-family: 'Cinzel', serif; font-size: .58rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem; }
+    .yoga-section h3 { font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 700; color: var(--cream); margin-bottom: 1rem; letter-spacing: .06em; }
+    .yoga-section p { font-size: .9rem; }
+    .schedule { margin: 1.5rem 0; border: 1px solid var(--border); border-radius: .3rem; overflow: hidden; }
+    .schedule-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1.25rem; border-bottom: 1px solid var(--border); font-size: .82rem; }
+    .schedule-row:last-child { border-bottom: none; }
+    .schedule-day { color: var(--cream); font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .1em; white-space: nowrap; }
+    .schedule-class { color: var(--muted); font-style: italic; text-align: center; }
+    .schedule-time { color: var(--gold-dim); font-family: 'Cinzel', serif; font-size: .65rem; letter-spacing: .08em; white-space: nowrap; }
+
+    /* ════════ JOIN + WAIVER ════════ */
+    .waiver { background: #09080f; border: 1px solid #12100a; border-radius: .4rem; padding: 2rem; margin: 2rem 0; font-size: .75rem; color: #4a4636; line-height: 1.9; }
+    .waiver-title { font-family: 'Cinzel', serif; font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); opacity: .4; margin-bottom: 1rem; }
+    .waiver p { color: #4a4636; font-size: .75rem; margin-bottom: .75rem; }
+    .join-cta { text-align: center; padding: 6rem 2rem; max-width: 600px; margin: 0 auto; }
+    .cta-stack { display: flex; flex-direction: column; gap: .75rem; max-width: 400px; margin: 0 auto; }
+
+    /* ════════ FOOTER ════════ */
+    footer { border-top: 1px solid var(--border); padding: 3rem 2rem; text-align: center; }
+    .footer-logo { font-family: 'Cinzel', serif; font-size: .7rem; font-weight: 900; letter-spacing: .35em; color: var(--gold); opacity: .4; margin-bottom: 1.5rem; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; list-style: none; }
+    .footer-links a { font-family: 'Cinzel', serif; font-size: .55rem; letter-spacing: .18em; text-transform: uppercase; color: #46443a; text-decoration: none; }
+    .footer-links a:hover { color: var(--muted); }
+    .footer-fine { font-size: .65rem; color: #33322c; line-height: 2.2; }
+
+    /* ════════ JOIN MODAL ════════ */
+    #join-modal { display: none; position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center; padding: 1rem; }
+    #join-modal.open { display: flex; }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.9); backdrop-filter: blur(6px); }
+    .modal-box { position: relative; background: var(--deep); border: 1px solid var(--border); border-radius: .6rem; padding: 3rem; max-width: 480px; width: 100%; z-index: 1; max-height: 90vh; overflow-y: auto; }
+    .modal-box h3 { font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 700; color: var(--cream); margin-bottom: .5rem; letter-spacing: .08em; }
+    .modal-sub { font-size: .82rem; color: var(--muted); font-style: italic; margin-bottom: 2rem; line-height: 1.7; }
+    .modal-mantra { font-family: 'Cinzel', serif; font-size: .85rem; font-weight: 700; color: var(--gold); line-height: 2; letter-spacing: .1em; text-align: center; padding: 1.5rem; border: 1px solid var(--faint); border-radius: .3rem; margin-bottom: 2rem; }
+    .check-item { display: flex; gap: .75rem; align-items: flex-start; margin-bottom: 1rem; }
+    .check-item input { margin-top: .25rem; accent-color: var(--gold); flex-shrink: 0; }
+    .check-item label { font-size: .8rem; color: var(--muted); line-height: 1.6; cursor: pointer; }
+    .btn-confirm { width: 100%; margin-top: 1.5rem; padding: 1rem; font-family: 'Cinzel', serif; font-size: .78rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; background: var(--faint); color: var(--muted); border: none; border-radius: .3rem; cursor: not-allowed; transition: all .15s; }
+    .btn-confirm.ready { background: var(--gold); color: var(--black); cursor: pointer; }
+    .modal-fine { font-size: .65rem; color: #33322c; text-align: center; margin-top: 1.25rem; line-height: 1.8; }
+    #join-success { display: none; text-align: center; }
+    #join-success h3 { font-family: 'Cinzel', serif; font-size: 1.6rem; color: var(--gold); margin-bottom: 1.5rem; letter-spacing: .1em; }
+    #join-success p { font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
+
+    /* ════════ PHARMA-GRADE PASS — less italic, larger + more legible across all text (Sum, 2026-06-23) ════════ */
+    :root { --muted: #a39c8d; }                          /* lift the body grey off the floor — real contrast */
+    body { font-size: 19.5px; }
+    p { font-size: 1.06rem; }
+    /* drop the decorative italics on body copy — keep only the inline gold <em> + the revelation mantras */
+    .hero-sub, .tier-desc, .testimonial-text, .door-desc, .merch-tagline,
+    .schedule-class, .modal-sub, .revelation-note, .doors-head p { font-style: normal; }
+    /* lift the tiny labels to a legible size */
+    .eyebrow, .aisle-label { font-size: .72rem; }
+    .menu a { font-size: .62rem; }
+    .tier-rank, .door-arrow, .teaching-title { font-size: .82rem; }
+    .tier-desc, .door-desc, .teaching p, .testimonial-text, .merch-tagline { font-size: .96rem; }
+    .schedule-class { font-size: .9rem; }
+  </style>
+</head>
+<body>
+
+<!-- ════════ 1 · TRINITY HEADER ════════ -->
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">THE WEI</a>
+    <ul class="menu">
+      <li><a href="#teaching">The Teaching</a></li>
+      <li><a href="#founder">The Founder</a></li>
+      <li><a href="#congregation">Members</a></li>
+      <li><a href="wei-blog.html">Read</a></li>
+      <li><a href="wei-podcast.html">Listen</a></li>
+      <li><a href="#merch">The Store</a></li>
+      <li><a href="#yoga">Classes</a></li>
+    </ul>
+    <div class="times">Saturdays · 9AM · SLC<br>or whenever you're wet</div>
+    <div class="trinity">
+      <a class="tb" href="#sermon">Watch</a>
+      <a class="tb" href="#congregation">Plan a Visit</a>
+      <a class="tb give" href="#give">Tip</a>
+    </div>
+  </div>
+</header>
+
+<!-- ════════ 2 · FULL-BLEED HERO ════════ -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-scrim"></div>
+  <div class="hero-eyebrow">Salt Lake City · Est. Now · The Wei</div>
+  <h1>THIS IS<br><span>THE WEI</span></h1>
+  <p class="hero-sub">Wu Wei. Effortless action. Going with the flow. Non-doing.<br>Also: a water bottle. Also: everything.</p>
+  <div class="hero-cta-row">
+    <button class="btn btn-gold" onclick="openJoin()">Join the Wei</button>
+    <a class="btn btn-outline" href="#teaching">What Is The Wei</a>
+    <a class="btn btn-ghost" href="#yoga">Book a Class</a>
+  </div>
+  <p class="hero-disclaimer">
+    The Wei is not a religion · The Wei is not not a religion · All sales are final<br>
+    The towel is real · The water bottle just has water in it · This is the Wei
+  </p>
+</section>
+
+<!-- ════════ 3 · LATEST "SERMON" = the core teaching ════════ -->
+<section class="sermon" id="sermon">
+  <div class="sermon-inner">
+    <a class="sermon-thumb" href="#teaching" aria-label="Watch the teaching">
+      <img src="img/use/handstand-stage.jpg" alt="The founder, mid-teaching">
+      <div class="sermon-play"><span>▶</span></div>
+    </a>
+    <div class="sermon-meta">
+      <div class="eyebrow">This week's teaching · The whole essay</div>
+      <h2>The Pool.<br>The Towel.</h2>
+      <p>Someone is in a pool, complaining about being wet. You say: get out of the pool. They say: but I'm all wet — do you have a towel? <strong>That is the entire idea.</strong> Press play, or read it below. There is no part two.</p>
+      <p style="margin-top:1.5rem;"><a class="btn btn-outline" href="#teaching">Read the full teaching ↓</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 4 · MISSION SENTENCE — whitespace reset ════════ -->
+<section class="mission">
+  <p>A disclosed, for-profit studio — stories, software, and a practice. We sell <span class="gold">towels and water bottles and breathing lessons</span> — and we say so, out loud, on the label. The business and the teaching are the same sentence.</p>
+</section>
+
+<!-- ════════ 5 · WAYS TO CONNECT — the doors ════════ -->
+<div class="doors-wrap">
+  <div class="doors-head">
+    <div class="eyebrow" style="opacity:.6;">Plan a visit</div>
+    <h2>Four doors. All unlocked.</h2>
+    <p>A funnel herds you in. We left the doors open and told you where they go.</p>
+  </div>
+  <div class="doors">
+    <a class="door" href="#teaching">
+      <div class="door-bg" style="background-image:url('img/use/meditation-rock-coast.jpg')"></div>
+      <div class="door-scrim"></div>
+      <div class="door-body">
+        <div class="door-name">The Teaching</div>
+        <div class="door-desc">The pool, the towel, the eight limbs nobody told you about. The whole doctrine, free.</div>
+        <div class="door-arrow">Read →</div>
+      </div>
+    </a>
+    <a class="door" href="#yoga">
+      <div class="door-bg" style="background-image:url('img/use/yoga-city-overlook.jpg')"></div>
+      <div class="door-scrim"></div>
+      <div class="door-body">
+        <div class="door-name">The Practice</div>
+        <div class="door-desc">Real yoga. Real meditation. Real class. The part underneath the guru infrastructure that actually works.</div>
+        <div class="door-arrow">Book →</div>
+      </div>
+    </a>
+    <a class="door" href="#give">
+      <div class="door-bg" style="background-image:url('img/use/the-centre-desert.jpg')"></div>
+      <div class="door-scrim"></div>
+      <div class="door-body">
+        <div class="door-name">The Centre</div>
+        <div class="door-desc">Off-grid. Gardens, studio, a firepit large enough to be honest in front of. The retirement plan. Available now.</div>
+        <div class="door-arrow">Build it →</div>
+      </div>
+    </a>
+    <a class="door" href="#merch">
+      <div class="door-bg" style="background-image:url('img/use/face-paint-festival.jpg')"></div>
+      <div class="door-scrim"></div>
+      <div class="door-body">
+        <div class="door-name">The Store</div>
+        <div class="door-desc">The towel that says THIS IS NOT THE WEI. The bottle that just has water in it. Sacred objects, for sale.</div>
+        <div class="door-arrow">Shop →</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- broadcast ticker -->
+<div class="broadcast">New: The Wet may now upgrade to The Almost Dry — see member tiers below</div>
+
+<!-- ════════ THE TEACHING ════════ -->
+<section id="teaching">
+  <div class="section">
+    <div class="eyebrow">The Wei · Core Doctrine</div>
+    <h2>The pool.<br>The towel.</h2>
+    <div class="gold-rule"></div>
+
+    <p>Someone is in a pool complaining about being wet.</p>
+    <p>You say: <strong>get out of the pool.</strong></p>
+    <p><em>But I'm all wet. Do you have a towel?</em></p>
+    <p>You could try stopping the thoughts with meditation. Then choose your dharana — your concentration, your held thought. That is the first towel. It helps. You are still in the pool.</p>
+    <p>The towel may not exist. <strong>Getting out of the pool is still the correct move.</strong></p>
+
+    <div class="revelation">
+      <div class="revelation-big">
+        Atman is Brahman.<br>
+        The universe <span>is.</span><br>
+        You are the water.<br>
+        You are the towel.<br>
+        You were never actually wet.
+      </div>
+      <div class="revelation-note">This is not comforting at first. That is also the Wei.</div>
+    </div>
+
+    <p>Trying to fix broken thinking with more thinking is like trying to dry off while you are still in the pool.</p>
+    <p>The Koshas — the five layers of yogic self — are not a ladder out of the pool. <strong>They are a map of the pool.</strong> The map does not get you dry. Knowing you are in a pool is the beginning.</p>
+    <a class="figure" href="/B3/church/ozhungacom/index.html" target="_blank" rel="noopener" style="background:#07070e;display:block;text-decoration:none;">
+      <img src="img/use/koshas-poster.png" alt="The Koshas — the five sheaths around Atman, a map of the pool" style="height:auto;width:100%;object-fit:contain;">
+      <div class="figure-cap">The five sheaths · a map of the pool, not a ladder out · my own — click to walk it ↗</div>
+    </a>
+    <p>The towel is everything. The pool is in the towel. You are in the towel. This part is you. This part is me. <em>What is not the towel?</em></p>
+
+    <div class="teachings">
+      <div class="teaching">
+        <div class="teaching-title">What you actually get</div>
+        <p>Eat a vegetable. Take a walk. Sleep. Satya: truth is easier. Stealing is just unsustainable, not wrong — the distinction matters. The planet is cooked and we are all going to die. Try a strawberry from the garden.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">What you do not get</div>
+        <p>Certainty. Comfort. A towel that dries you while you remain in the pool. Enlightenment on your timeline. A refund. The Wei is not responsible for enlightenment or its absence. All sales are final.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">The lie that is load-bearing</div>
+        <p>Someone was very wet. Someone else — wanting to help, or wanting ten percent, it is hard to say — said: <em>yes. There is a towel. Great lighting. All your friends will be there.</em> The lie was load-bearing. This is how religion was invented. We do not fully condemn it.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">The real towel</div>
+        <p>No subject. No object. No one holding the towel. No one who was wet. <strong>Just be.</strong> The Wei is honest that this is unsatisfying as a sales pitch. The Wei sells it anyway. This is called a spiritual community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ THE DEVIL (full-bleed plate) ════════ -->
+<section class="plate">
+  <div class="plate-bg" style="background-image:url('img/use/devil-street.jpg')"></div>
+  <div class="plate-scrim"></div>
+  <div class="plate-inner">
+    <div class="eyebrow">The Wei · Spiritual Counsel · The Other Guy</div>
+    <h2>The devil, on the other hand.</h2>
+    <div class="gold-rule"></div>
+    <p>The devil tends to give good advice.</p>
+    <div class="origin-block" style="text-align:left;">
+      <div class="origin-label">Verbatim · Desert, Unknown Year</div>
+      <p><em>"Looks like you've been at the Jameson again, mate. Maybe you should switch to water?"</em></p>
+    </div>
+    <p>Why is the devil always trying to keep me hydrated? Even in the desert. I just want to dance in the pale moonlight. This is the best festival ever.</p>
+    <div class="figure" style="max-width:360px;margin:2.5rem auto 0;">
+      <img src="img/use/devil-festival.jpg" alt="The founder beside the devil at the festival, blue light">
+      <div class="figure-cap">the devil, in the flesh · still recommending water</div>
+    </div>
+    <div class="revelation" style="border-color:rgba(200,168,75,.25);">
+      <div class="revelation-big">Do you know the <span>Wei?</span></div>
+      <div class="revelation-note">The devil knew. The devil always knew. This is not a problem.</div>
+    </div>
+    <p>The Wei does not condemn the devil. The Wei has received good counsel from many directions. <strong style="color:var(--cream)">The hydration advice was sound.</strong> All sales are final. Water bottles available below.</p>
+  </div>
+</section>
+
+<!-- ════════ DUAL vs NON-DUAL ════════ -->
+<section>
+  <div class="section">
+    <div class="eyebrow">The Wei · Comparative Theology · The Actual Map</div>
+    <h2>Brahman is<br>Atman.</h2>
+    <div class="gold-rule"></div>
+    <p>The dualists are selling you the towel to get you out of the pool. The Wei respects this. The Wei also sees through it.</p>
+    <div class="teachings">
+      <div class="teaching">
+        <div class="teaching-title">Reincarnation — Dual</div>
+        <p>You live forever. You can be anything you want. There is a you that persists. The you has preferences. The cosmic gift shop is open. Choose a life.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">Reincarnation — Non-Dual</div>
+        <p>You were all things. Now you are one thing. Someday you will be all things again. All things carry all memories of all other things. You are not one thing then the other. From the view of all things, time is irrelevant. All same soul. Different bodies.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">Afterlife — Dual</div>
+        <p>You are in heaven. God is there. You are there with God. You are not God. This is the towel. It is warm and it smells like dryer sheets. The dualists worked very hard on this.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">Afterlife — Non-Dual</div>
+        <p><strong>You are God.</strong> With all your memories and all the memories of all things. Every life that was ever lived. Every moment. No separation. No subject. No object. No one to hand you the towel. You are the towel. You were always the towel.</p>
+      </div>
+    </div>
+    <p>The dualists are not wrong. The dualists are selling you a towel to get you out of a pool you are not in. <em>The Wei sells you the towel anyway.</em> The towel is a lie. Towels for sale. <strong>This is the Wei.</strong></p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════ SELF-HELP CRITIQUE ════════ -->
+<section>
+  <div class="section">
+    <div class="eyebrow">The Wei · Everything That Came Before · The Help That Didn't</div>
+    <h2>Have you tried<br>unplugging it.</h2>
+    <div class="gold-rule"></div>
+    <p>The Wei respects the tradition. The Wei has done the tradition.</p>
+    <div class="financials">
+      <div class="fin-row"><span>12 steps</span><span>Step 13: the pool</span></div>
+      <div class="fin-row"><span>10 commandments</span><span>Still in the pool</span></div>
+      <div class="fin-row"><span>8-limbed Ashtanga</span><span>Getting warmer</span></div>
+      <div class="fin-row"><span>5-4-3-2-1 method</span><span>Grounding. Still wet.</span></div>
+      <div class="fin-row"><span>Manifest</span><span>You manifested a wet person</span></div>
+      <div class="fin-row"><span>Poverty mentality</span><span>Blaming the pool</span></div>
+      <div class="fin-row"><span>Blaming the victim</span><span>The victim is also in the pool</span></div>
+      <div class="fin-row"><span>Have you tried unplugging it and plugging it back in</span><span>Yes. Still wet.</span></div>
+    </div>
+    <p>Instead: <strong>stop thinking. do something. breathe. do yoga. meditate. eat a vegetable. go for a walk.</strong> Then decide what you want to think about next.</p>
+    <p>The Wei is not more. The Wei is: <em>what are you doing right now, and what are you doing next.</em></p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════ THE METHOD ════════ -->
+<section>
+  <div class="section">
+    <div class="eyebrow">The Wei · Applied Practice · Head Empty</div>
+    <h2>I am doing this.<br>I am doing this next.</h2>
+    <div class="gold-rule"></div>
+    <p>At any point in the day. That is the whole method.</p>
+    <div class="teachings">
+      <div class="teaching">
+        <div class="teaching-title">The chain</div>
+        <p>Chain tasks so they require no decision. Food: prep → eat → clean → set out next meal. While washing dishes, plan the next meal. While cooking, set out what comes after. No decision required. Head empty. Or your chosen vibrational frequency. Either.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">Mindless + Useful</div>
+        <p>Mindless repetitive activity is not wasted time. It is thinking time. Think about the hard thing while folding laundry. Fold laundry while solving the problem. Two things at once. Neither suffers. Both finish.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">The reset</div>
+        <p>10 sit-ups. 10 squats. 10 push-ups. Or: look out a window. Drink water. Walk around. Then back to the task. Every 25 minutes or whenever the pool starts to feel comfortable.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">Task reward task reward</div>
+        <p>More carrot. Less stick. Set routines. Use light to set sleep. The reward is real. The carrot does not have to be large. A stretch. A cup of tea. Finishing one thing before starting the next. That is enough.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ THE EIGHT LIMBS (full-bleed plate intro) ════════ -->
+<section class="plate" style="min-height:60vh;">
+  <div class="plate-bg" style="background-image:url('img/use/lotus-scaffolding.jpg')"></div>
+  <div class="plate-scrim"></div>
+  <div class="plate-inner">
+    <div class="eyebrow">The Wei · Ashtanga · The Eight Limbs Nobody Told You About</div>
+    <h2>You are always in a pose.</h2>
+  </div>
+</section>
+<section>
+  <div class="section" style="padding-top:4rem;">
+    <div class="teachings">
+      <div class="teaching">
+        <div class="teaching-title">Asana</div>
+        <p>You are always in a pose. You just forget sometimes. The pose you are in right now — reading this, however you are sitting or standing or lying down — is a pose. You are practicing. You just did not know it was class.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">Pranayama</div>
+        <p>You are always breathing. If you weren't — breathe right now. Take a deep breath.</p>
+        <p style="margin-top:.75rem;color:var(--gold);font-style:italic;">You're welcome. I accept tips.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">Pratyahara</div>
+        <p>The sound of the garbage truck: easy to not identify as self. Music: easy. The voice inside your head reading these words right now: less easy. The inner critic: less. Learn to hear mood, the voice in your head, the voice outside — critic, memory, energy, hunger, heat, pain, pressure. All 99 senses. Including the magic crystals in your ear that work like an accelerometer.</p>
+        <p style="margin-top:.75rem;"><em>Learn to hear it all as if listening to music.</em> Hairs in one ear receive one frequency. The other ear receives a second. When the two ears become one: they say enlightenment has been reached. When the inner eye is just another screen: you are there.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">Dharana</div>
+        <p>If the mind is still chatty: pick a dharana. Fill in the speech. Can be anything. Mental reprogramming or just a circle. The ahimsa meditations live here. Guided visualizations. A 40-page meditation on meditation exists. Links coming. The humorous history of religion is half-written. Also coming.</p>
+      </div>
+    </div>
+    <div class="revelation">
+      <div class="revelation-big">That has always worked for me.<br><span>Like the opposite of nitroglycerin</span><br>for Tyler Durden.</div>
+      <div class="revelation-note">I would never recommend insanity, addiction, and psychosis for anyone else. But they always worked for me. So have asana, pranayama, pratyahara.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════ WU WEI / DROWNING / MOM ════════ -->
+<section>
+  <div class="section">
+    <div class="eyebrow">The Wei · Wu Wei · We Are All Wet</div>
+    <h2>Be like water.<br>But also.</h2>
+    <div class="gold-rule"></div>
+    <p>Wu Wei. Be like water. Effortless action. Going with the flow.</p>
+    <p>But also the opposite — because <strong>we are all wet.</strong></p>
+    <div class="figure">
+      <img src="img/use/meditation-rock-coast.jpg" alt="Stillness on the coast">
+      <div class="figure-cap">Affix your own oxygen mask before helping others</div>
+    </div>
+    <div class="origin-block">
+      <div class="origin-label">Practical Wei — Drowning Victims</div>
+      <p>If you are dealing with a drowning victim, expect to get wet. They will try to kill you. This is not personal. Life preservers were invented for a reason. Even lifeguards swim out with a rescue buoy.</p>
+      <p style="margin-top:1rem;">My mother taught me: <strong>drowning victims are not trying to splash you. Don't take it personally.</strong></p>
+      <p style="margin-top:1rem;">She also taught me: if someone farts, we all have to smell it.</p>
+      <p style="margin-top:1rem;">And: verbal vomit, trauma bonding, narcissism, dementia, anxiety, depression — if someone is <em>puking on you</em>, asking them to stop puking is not going to help. Move out of the way. If you care: offer water. Hold their hair.</p>
+      <p style="margin-top:1rem;"><strong>Affix your own oxygen mask before helping others.</strong> This is not selfishness. This is the Wei.</p>
+    </div>
+    <p style="text-align:center;margin-top:2rem;">
+      <a href="https://www.youtube.com/watch?v=B4nGWKYeHVo" target="_blank" rel="noopener"
+         style="color:var(--gold);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;">
+        Swimming Lessons → Ænema · Tool ↗
+      </a>
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════ THE FOUNDER — the Snorks revelation ════════ -->
+<section id="founder">
+  <div class="section">
+    <div class="eyebrow">The Wei · The Founder · God Talked To Me</div>
+    <h2>How the Wei<br>was revealed.</h2>
+    <div class="gold-rule"></div>
+    <p>Every religion requires a founder. Every founder requires a moment. A burning bush. A cave. A vision. The Wei has one. It is a cartoon.</p>
+
+    <div class="figure split">
+      <img src="img/use/founder-boy-confused.jpg" alt="The founder as a small boy, the year of the cartoon">
+      <img src="img/use/founder-nephew-hike.jpg" alt="The founder grown, leading his half-great-nephew up the trail">
+    </div>
+    <p style="text-align:center;font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dim);margin:-1.5rem 0 1.5rem;">Confused · confused no more — the boy who watched the cartoon, and the man who finally let go, leading the next one up</p>
+
+    <div class="origin-block">
+      <div class="origin-label">The Revelation — circa 1985</div>
+      <p>The night before my first communion, I watched Saturday morning cartoons. There was an episode — small ocean creatures, a current ripping through their town. Some held on to poles for dear life. One swam past and said: <strong>just let go.</strong> They let go. They were fine. The current carried them. They were fine.</p>
+      <p style="margin-top:1.25rem;">The next morning I sat in church and was told to be quiet and listen for God. I was quiet. I listened. My mind went back to the cartoon. The snork on the pole. The current. <em>Just let go.</em></p>
+      <p style="margin-top:1.25rem;">I thought I had done it wrong. I thought God had nothing to say. I thought I was broken. I was seven years old.</p>
+      <p style="margin-top:1.25rem;">Thirty years later I learned the words <em>wu wei.</em> Effortless action. Going with the flow. Non-doing. Be like water. I remembered the cartoon. I realized what had happened.</p>
+      <p style="margin-top:1.25rem;"><strong>That was the closest I have ever gotten to talking to God.</strong> Not the church. The cartoon. The snork on the pole. The current. The moment I stopped grasping and understood: let go.</p>
+      <p style="margin-top:1.25rem;">Recently I tried to find the episode in question.</p>
+      <p style="margin-top:.75rem;"><strong>It does not exist.</strong> The Snorks did not have musical numbers.</p>
+      <p style="margin-top:.75rem;"><em>I hallucinated the whole thing.</em></p>
+      <p style="margin-top:.75rem;">This is the Wei.</p>
+    </div>
+
+    <p>L. Ron Hubbard said: if you want to make money, start a religion. I started a studio instead — which is what it already says on the business license and the taxes, and has since 2016. <strong>The Wei is honest about this.</strong> The business and the teaching are the same sentence. The founder is also in the pool. <em>Still in the pool, knows it</em> — that is the highest title. Read the member tiers.</p>
+    <p>The Center is the retirement plan. The Center is also available to anyone willing to build it now. This is disclosed. This is the whole essay.</p>
+  </div>
+</section>
+
+<!-- ════════ THE FIRST ONE — DUB YOGA, the real proof + the honest books ════════ -->
+<section>
+  <div class="section">
+    <div class="eyebrow">The Wei · The First One · The Proof</div>
+    <h2>DUB YOGA.<br>This already happened.</h2>
+    <div class="gold-rule"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:3rem 0;align-items:start;">
+      <img src="img/use/dub-yoga-flyer-event.jpg" alt="DUB YOGA — Sugar Space · SumBhodi on drums" style="width:100%;border-radius:.5rem;border:1px solid var(--border);">
+      <img src="img/use/dub-yoga-flyer.jpg" alt="DUB YOGA — the birthday flyer" style="width:100%;border-radius:.5rem;border:1px solid var(--border);">
+    </div>
+    <p style="text-align:center;font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:2rem;">facebook.com/groups/dubyogis · the group is still live · the brand was already built</p>
+    <p>Before the Wei was a website it was a birthday party at a yoga studio. The rule was no open containers. Dub on the system, a live DJ, minimal instruction, dancing encouraged, a gong sound bath and singing bowls for savasana, herbal teas and a cacao ceremony. A sober rave that looked like a real one. People came. People came back. <strong>DJs still message me about once a year asking to play.</strong></p>
+    <p>And the room was not the first one I learned to read. I taught yoga — at a community college, of all places — and I <strong>threw parties camouflaged as yoga workshops.</strong> I never spun records. I danced. At the <strong>Festival of Colors</strong>, the big Holi at the Spanish Fork Krishna temple the year <strong>MC Yogi headlined</strong>, I taught on the side stage while the DJs played. (The flyer bills me "SumBhodi on Dums." Generous. Mostly I danced.) The colors on these flyers are the real ones, from that temple. The black-and-white shots elsewhere on this site are the morning after.</p>
+    <div class="figure split">
+      <img src="img/use/holi-face.jpg" alt="The founder, in colors at the Festival of Colors">
+      <img src="img/use/holi-handstand-sepia.jpg" alt="The founder, one-hand handstand at the Festival of Colors, sepia">
+    </div>
+    <p>Here is the part no one else prints — the honest books on one night:</p>
+    <div class="financials">
+      <div class="fin-row"><span>Cleared at the door</span><span>over $1,000</span></div>
+      <div class="fin-row"><span>The venue (someone else's mortgage)</span><span>paid first</span></div>
+      <div class="fin-row"><span>The DJ</span><span>paid</span></div>
+      <div class="fin-row"><span>The sound healer</span><span>paid</span></div>
+      <div class="fin-row"><span>Herbal teas + the cacao ceremony</span><span>paid</span></div>
+      <div class="fin-row"><span>The light bill</span><span>paid</span></div>
+      <div class="fin-row"><span>Six weeks of planning · a six-hour shift</span><span>unpaid</span></div>
+      <div class="fin-row"><span>What I walked away with</span><span>one Benjamin, if I was lucky</span></div>
+    </div>
+    <p>So here is the whole business in one sentence. <strong>The event was never the margin. The event is the membership.</strong> The margin is the yoga pants, the water bottle, and the app. I already know how to fill the room — I have done it, sober, at a loss, six hours at a time, for years. The Wei is just the room that finally sells the towel on the way out.</p>
+  </div>
+</section>
+
+<!-- ════════ CONGREGATION — "where are you in the pool" (the plan-a-visit / free-test mirror) ════════ -->
+<section class="plate" style="min-height:55vh;" id="congregation">
+  <div class="plate-bg" style="background-image:url('img/use/salt-lake-pink.jpg')"></div>
+  <div class="plate-scrim"></div>
+  <div class="plate-inner">
+    <div class="eyebrow">The Wei · Members · Who You Are</div>
+    <h2>Where are you in the pool?</h2>
+    <p>The Wei does not assign levels. The Wei observes levels. You already know where you are. The tiers are descriptive, not prescriptive. This is also the teaching.</p>
+  </div>
+</section>
+<section>
+  <div class="section" style="padding-top:3rem;">
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-rank">Stage One</div>
+        <div class="tier-name">The Wet</div>
+        <div class="tier-desc">In the pool. Aware of being wet. Asking about towels. Welcome. This is where it starts. This is also where most people stay. That is also fine.</div>
+      </div>
+      <div class="tier">
+        <div class="tier-rank">Stage Two</div>
+        <div class="tier-name">The Almost Dry</div>
+        <div class="tier-desc">Has located the pool's edge. Has considered getting out. May have one foot on the tile. Still wet. Progress is real. Progress is not the point. The Wei appreciates the effort.</div>
+      </div>
+      <div class="tier highlight">
+        <div class="tier-rank">Stage Three</div>
+        <div class="tier-name">The Toweled</div>
+        <div class="tier-desc">Out of the pool. Dry or drying. Has stopped asking whether the towel is real. The towel is in their hands. This is the Wei. They know it. Most don't stay here long before they notice someone else in the pool.</div>
+      </div>
+      <div class="tier">
+        <div class="tier-rank">Stage Four</div>
+        <div class="tier-name">Holds the Towel</div>
+        <div class="tier-desc">Stands at the pool's edge. Offers the towel. Does not push. Does not wait. Holds the towel and holds the silence and holds the space. The towel is available. That is all.</div>
+      </div>
+      <div class="tier">
+        <div class="tier-rank">Stage Five</div>
+        <div class="tier-name">Still In the Pool, Knows It</div>
+        <div class="tier-desc">The teacher. Returns to the pool voluntarily. Teaches from inside it. Knows the pool is fine. Knows it is also not. Holds no towel. Is the towel. This is the Wei. This is also the highest title. It does not look like a title from inside the pool.</div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.95rem;">You cannot buy a tier. You can buy a water bottle. <a href="#merch" style="color:var(--gold);">The merch is over here.</a></p>
+  </div>
+</section>
+
+<!-- ════════ RUN YOUR OWN — the disclosed, single-level affiliate ════════ -->
+<section>
+  <div class="section">
+    <div class="eyebrow">The Wei · Run Your Own · Bring Your Own Booth</div>
+    <h2>The upper levels<br>are a business.</h2>
+    <div class="gold-rule"></div>
+    <p>The lower tiers are free. The upper tiers are your own storefront — one level, no downline. You earn on your own referred sales, and we will show you the whole diagram, because the diagram is the product. You're paid for what you sell, never for who you recruit.</p>
+    <div class="teachings">
+      <div class="teaching">
+        <div class="teaching-title">You earn on your own sales</div>
+        <p>Refer a reader and you keep a disclosed cut on their tips — one level, no downline. Not buried in a comp plan forty pages deep — printed on the join page, in dollars. The oil people hide this number. We make it the headline.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">Host your own store</div>
+        <p>At the upper tiers you open your own storefront under the Wei. Your shelf, your customers, our rails. We take a flat, stated cut and never touch your list.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">Your phrase on our products</div>
+        <p>Put your own catchphrase — your logo, your brand, your towel — on Wei merchandise at a 100% markup. You wrote the line; you keep the markup.</p>
+      </div>
+      <div class="teaching">
+        <div class="teaching-title">Pay more, keep more</div>
+        <p>The higher your monthly membership, the more of that markup you keep. The fee is not for access. The fee is you buying back a larger share of what your own brand earns — disclosed, to the percentage point.</p>
+      </div>
+    </div>
+    <p>Every wellness scheme in America runs a machine in the dark, where <strong>99.6% of the people in it lose money and never see the math</strong> — because they're paid for who they recruit, not what they sell. The Wei pays you for what you sell, one level, with the lights on and the math on the wall. You may still lose money. You will simply know the odds before you pay. That is the only difference, and it is the whole Wei.</p>
+  </div>
+</section>
+
+<!-- ════════ TESTIMONIALS ════════ -->
+<section>
+  <div class="section">
+    <div class="eyebrow">The Wei · What People Say</div>
+    <h2>The Wet<br>have spoken.</h2>
+    <div class="gold-rule"></div>
+    <div class="testimonials">
+      <div class="testimonial">
+        <div class="testimonial-text">"I came for the yoga. I left with a water bottle that says THIS IS THE WEI and an existential framework I did not ask for. I use both daily."</div>
+        <div class="testimonial-attr">The Almost Dry · SLC, UT</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-text">"The refund policy about dying to collect the refund proving the afterlife exists is the funniest and most theologically coherent thing I have ever read."</div>
+        <div class="testimonial-attr">The Wet · Currently Treading Water</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-text">"I read the pool metaphor three times. On the third time I realized I had stopped asking about the towel. I went outside. I ate a strawberry. The Wei works."</div>
+        <div class="testimonial-attr">The Toweled · Recent</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-text">"I left a tip on my way out, no legal binding, just because it felt right. I feel both foolish and correct about this. I believe that is the point."</div>
+        <div class="testimonial-attr">Holds the Towel · Probably</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 7 · THE GIVE BLOCK — the disclosed ask ════════ -->
+<section class="give" id="give">
+  <div class="give-bg"></div>
+  <div class="give-scrim"></div>
+  <div class="give-inner">
+    <div class="eyebrow">The Wei · Full Disclosure · The Retirement Plan</div>
+    <h2>Where the money goes.<br>Disclosed.</h2>
+    <div class="gold-rule"></div>
+    <p>Every studio has a financial structure. Most do not show it to you. <strong style="color:var(--cream)">The Wei shows you the financial structure.</strong> This is either the most trustworthy thing we could do or an extremely sophisticated con. The Wei is comfortable with this ambiguity.</p>
+
+    <div class="give-ewh">10% of it goes to feeding people. The rest throws the rave.</div>
+
+    <div class="financials">
+      <div class="fin-row"><span>Yoga and meditation classes</span><span>Pays for itself</span></div>
+      <div class="fin-row"><span>Merch (towels, bottles, shirts, mugs)</span><span>Pays for the Center</span></div>
+      <div class="fin-row"><span>Tips (not donations · voluntary, never billed)</span><span>Also the Center</span></div>
+      <div class="fin-row"><span>The book: While I Am Here</span><span>Coming</span></div>
+      <div class="fin-row"><span>The Center: off-grid property, somewhere reasonable</span><span>The retirement plan</span></div>
+      <div class="fin-row"><span>The founder's salary</span><span>Disclosed: yes, there is one</span></div>
+      <div class="fin-row"><span>Ads, sponsored content, third-party data sale</span><span>No</span></div>
+    </div>
+
+    <p>The Center has an opening. You have a void. These are related. The Wei is building a place: off-grid, sustainable, gardens, studio, a firepit large enough to be honest in front of. <strong style="color:var(--cream)">This is the retirement plan. It is also available now.</strong> To anyone willing to build it.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1rem;">
+      <button class="btn btn-gold" onclick="openJoin()">Leave a Tip</button>
+      <a class="btn btn-outline" href="#" >Buy into the Center</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ MERCH / THE STORE ════════ -->
+<section id="merch">
+  <div class="section">
+    <div class="eyebrow">The Wei · Sacred Objects · The Store</div>
+    <h2>The towel<br>is real.</h2>
+    <div class="gold-rule"></div>
+    <p>The Wei sells objects. The objects are also teachings. The water bottle does not make you enlightened. The water bottle reminds you to drink water. Drinking water is the Wei. <strong>All sales are final.</strong></p>
+    <div class="merch-grid">
+      <div class="merch-item">
+        <div class="merch-img">THE TOWEL</div>
+        <div class="merch-body">
+          <div class="merch-name">The Towel</div>
+          <div class="merch-tagline" style="color:var(--gold);font-style:normal;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;">THIS IS NOT THE WEI · THE TOWEL IS A LIE</div>
+          <div class="merch-tagline">An actual towel. With that printed on it. The irony is load-bearing. The absorbency is real. Use it to dry off. The drying off is not the Wei. Neither is the towel. Towels for sale.</div>
+          <div class="merch-price">$34 · All sales final</div>
+        </div>
+      </div>
+      <div class="merch-item">
+        <div class="merch-img">THE BOTTLE</div>
+        <div class="merch-body">
+          <div class="merch-name">The Water Bottle</div>
+          <div class="merch-tagline" style="color:var(--gold);font-style:normal;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;">THIS IS THE WEI</div>
+          <div class="merch-tagline">Just has water in it. The devil recommended it. You are mostly water. The Wei is mostly water. Staying hydrated is the Wei. Water bottles for sale.</div>
+          <div class="merch-price">$28 · All sales final</div>
+        </div>
+      </div>
+      <div class="merch-item">
+        <div class="merch-img">THE SHIRT</div>
+        <div class="merch-body">
+          <div class="merch-name">Still In the Pool</div>
+          <div class="merch-tagline">STILL IN THE POOL, KNOWS IT — the highest title, on a shirt. Wears like a badge of honest suffering. Looks like just a shirt.</div>
+          <div class="merch-price">$38 · All sales final</div>
+        </div>
+      </div>
+      <div class="merch-item">
+        <div class="merch-img">THE MUG</div>
+        <div class="merch-body">
+          <div class="merch-name">The Mug</div>
+          <div class="merch-tagline">MONEY BACK GUARANTEE IF NO AFTERLIFE. Fine print: returning from the dead to collect proves the afterlife exists and nullifies the refund.</div>
+          <div class="merch-price">$24 · Especially final</div>
+        </div>
+      </div>
+      <div class="merch-item">
+        <div class="merch-img">THE STICKER</div>
+        <div class="merch-body">
+          <div class="merch-name">The Sticker</div>
+          <div class="merch-tagline">THIS IS NOT THE WEI — kiss-cut. For placing on things that are obstacles. Also on things that are the Wei anyway. The Wei contains the not-Wei.</div>
+          <div class="merch-price">$6 · Sheet of 4</div>
+        </div>
+      </div>
+      <div class="merch-item">
+        <div class="merch-img">THE BOOK</div>
+        <div class="merch-body">
+          <div class="merch-name">The Wei — The Book</div>
+          <div class="merch-tagline">While I Am Here. An anti-religion memoir. Pool. Towel. A Saturday morning cartoon. A first communion. The closest I ever got to God.</div>
+          <div class="merch-price">Coming · Stay Wet</div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;">
+      <a class="btn btn-gold" href="store/wei-store.html" target="_blank" rel="noopener">Visit the full store ↗</a>
+    </p>
+    <p style="text-align:center;font-size:.75rem;color:#33322c;font-style:italic;margin-top:1.5rem;">
+      All merchandise ships from Salt Lake City, UT · The Wei is not responsible for customs, tariffs, or the nature of impermanence<br>
+      Yoga clothes available to those who have attended at least one class · This is not gatekeeping · This is product launch sequencing
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════ CLASSES — the part that pays for the rest ════════ -->
+<section id="yoga">
+  <div class="section">
+    <div class="eyebrow">The Wei · Applied Practice · The Part That Actually Helps</div>
+    <h2>Real yoga.<br>Real meditation.<br>Real class.</h2>
+    <div class="gold-rule"></div>
+    <p>The metaphysics are above. The practical application is here. The Wei is run by a certified yoga and meditation teacher with eighteen years of actual practice. <strong>The classes work.</strong> This is disclosed. This is also the whole product underneath the guru infrastructure.</p>
+    <div class="yoga-section">
+      <div class="yoga-label">Weekly Schedule · Salt Lake City, UT</div>
+      <h3>Classes at The Center</h3>
+      <p>All levels. All conditions of wetness welcome. Bring water. The Wei recommends the water bottle but will not require it.</p>
+      <div class="schedule">
+        <div class="schedule-row"><span class="schedule-day">Mon / Wed</span><span class="schedule-class">Morning Flow — get out of the pool before 9am</span><span class="schedule-time">7:00 AM</span></div>
+        <div class="schedule-row"><span class="schedule-day">Tuesday</span><span class="schedule-class">Yin Yoga — the pool is allowed to be still</span><span class="schedule-time">6:30 PM</span></div>
+        <div class="schedule-row"><span class="schedule-day">Thursday</span><span class="schedule-class">Meditation — just sitting in the pool, but on purpose</span><span class="schedule-time">7:00 PM</span></div>
+        <div class="schedule-row"><span class="schedule-day">Saturday</span><span class="schedule-class">Full Practice — the Wei in full, 90 minutes</span><span class="schedule-time">9:00 AM</span></div>
+        <div class="schedule-row"><span class="schedule-day">Online</span><span class="schedule-class">The Pool Is Everywhere — recorded sessions, guided meditations</span><span class="schedule-time">Always</span></div>
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
+        <a class="btn btn-gold" href="mailto:hello@thewei.life">Book a Class</a>
+        <a class="btn btn-outline" href="#">Private Sessions</a>
+      </div>
+    </div>
+    <p style="font-size:.82rem;color:var(--muted);font-style:italic;text-align:center;">
+      This is the part of the website that pays for the other parts of the website.<br>
+      The Wei is honest about this. This is the Wei.
+    </p>
+  </div>
+</section>
+
+<!-- ════════ JOIN ════════ -->
+<section id="join">
+  <div class="join-cta">
+    <div class="eyebrow">The Wei · Membership · The Moment</div>
+    <h2>The towel<br>is over here.</h2>
+    <p>Come as you are. Leave as you were. Leave a tip eventually, when it makes sense. Join the waitlist for enlightenment. Current wait: one lifetime.</p>
+    <div class="waiver">
+      <div class="waiver-title">Mental Waiver — Read Before Joining</div>
+      <p>By joining the Wei, I acknowledge that I have read the pool metaphor and found it at least partially compelling. I understand that Atman is Brahman, that the Wei is not a place but also kind of is a place, and that "this is the Wei" refers to a water bottle and also to everything.</p>
+      <p>I agree to leave a tip when it feels right — tips, not donations — to be allocated toward the Center, the towels, and whatever else needs doing. This is a mental waiver. It is not legally binding. It is morally binding, which is worse.</p>
+      <p>I understand that all sales are final. I understand this applies to the water bottle, the towel, the membership, and the nature of existence. No refunds on any of it. Returning from the dead to claim a refund proves the existence of an afterlife and nullifies the refund.</p>
+    </div>
+    <div class="cta-stack">
+      <button class="btn btn-gold" onclick="openJoin()">Join the Wei</button>
+      <a class="btn btn-outline" href="#merch">Buy the Towel — $34</a>
+      <a class="btn btn-outline" href="#merch">Buy the Water Bottle — $28</a>
+      <a class="btn btn-ghost" href="#yoga">Book a Yoga Class</a>
+      <a class="btn btn-ghost" href="#give">Buy into the Center</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="footer-logo">THE WEI · SLC, UT</div>
+  <ul class="footer-links">
+    <li><a href="#teaching">The Teaching</a></li>
+    <li><a href="#founder">The Founder</a></li>
+    <li><a href="#congregation">Members</a></li>
+    <li><a href="wei-blog.html">Read</a></li>
+    <li><a href="wei-podcast.html">Listen</a></li>
+    <li><a href="#merch">The Store</a></li>
+    <li><a href="#yoga">Classes</a></li>
+    <li><a href="#join">Join</a></li>
+    <li><a href="#give">The Center</a></li>
+  </ul>
+  <p class="footer-fine">
+    The Wei is not a religion · The Wei is not not a religion · All sales are final<br>
+    The towel is real · The water bottle just has water in it · The pool is a metaphor<br>
+    The pool is also real · The Center is under construction · The universe is not<br>
+    © The Wei · While I Am Here · Salt Lake City, Utah · This Is The Wei
+  </p>
+</footer>
+
+<!-- ════════ JOIN MODAL ════════ -->
+<div id="join-modal">
+  <div class="modal-backdrop" onclick="closeJoin()"></div>
+  <div class="modal-box">
+    <div id="join-form">
+      <h3>Join the Wei</h3>
+      <div class="modal-sub">Say the words. Check the boxes. Click the button.<br>This is how it happens now.</div>
+      <div class="modal-mantra">
+        I AM THE WATER.<br>
+        I AM THE TOWEL.<br>
+        THE UNIVERSE IS.<br>
+        THIS IS THE WEI.
+      </div>
+      <div class="check-item"><input type="checkbox" id="c1" onchange="checkAll()"><label for="c1">I have read the mantra. I have said it aloud or internally. Both count.</label></div>
+      <div class="check-item"><input type="checkbox" id="c2" onchange="checkAll()"><label for="c2">I understand that a tip, if I leave one, is voluntary — tips, not donations. This is a mental commitment. The Wei trusts me. That is the whole thing.</label></div>
+      <div class="check-item"><input type="checkbox" id="c3" onchange="checkAll()"><label for="c3">I acknowledge that the pool is real, the towel is real, and the Wei is real in the same way.</label></div>
+      <div class="check-item"><input type="checkbox" id="c4" onchange="checkAll()"><label for="c4">All sales are final. This includes the membership and the nature of existence.</label></div>
+      <button id="btn-confirm" class="btn-confirm" onclick="confirmJoin()" disabled>I am ready</button>
+      <p class="modal-fine">
+        By clicking "I am ready" you are not signing anything.<br>
+        You are just clicking a button on a website.<br>
+        The commitment is yours to keep or not.<br>
+        The Wei trusts you. That is the Wei.
+      </p>
+    </div>
+    <div id="join-success">
+      <h3>THIS IS THE WEI</h3>
+      <p>Welcome, friend.</p>
+      <p>You are now a member of the Wei.<br>Nothing has changed. Everything is the same.<br>The towel was always here.</p>
+      <p>Your tip is between you and the universe. We trust you.</p>
+      <div style="display:flex;flex-direction:column;gap:.75rem;margin-top:2rem;">
+        <a class="btn btn-gold" href="#merch" onclick="closeJoin()">Buy the Towel · Buy the Bottle</a>
+        <button class="btn btn-ghost" onclick="closeJoin()">Close · Go be dry</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openJoin()  { document.getElementById('join-modal').classList.add('open'); }
+  function closeJoin() { document.getElementById('join-modal').classList.remove('open'); }
+  function checkAll() {
+    var all = ['c1','c2','c3','c4'].every(function (id) { return document.getElementById(id).checked; });
+    var btn = document.getElementById('btn-confirm');
+    btn.disabled = !all;
+    btn.classList.toggle('ready', all);
+  }
+  function confirmJoin() {
+    document.getElementById('join-form').style.display = 'none';
+    document.getElementById('join-success').style.display = 'block';
+  }
+</script>
+
+<script>
+  // ── THE ART SHOW — Sum's photography behind each section, CONTENT-MATCHED (his call: "make them
+  //    match content" — the no-swimming warning under the pool metaphor, like the B&W devil under the
+  //    devil). matched by a distinctive snippet of each section's own text; fixed, so the blue cards
+  //    glide over the right artwork like glass down a gallery wall. ──
+  (function () {
+    var MAP = [
+      ['Core Doctrine',            'img/use/beach-warning-sign.jpg'],    // the pool — WARNING, no swimming
+      ['Four doors',               'img/use/the-centre.jpg'],            // ways to connect — the grove
+      ['Comparative Theology',     'img/use/meditation-rock-coast.jpg'], // Brahman is Atman — the vast coast
+      ['The Help That Didn',       'img/hold/long-beach-skyline.jpg'],   // everything that came before — the grind
+      ['Head Empty',               'img/use/yurt-interior.jpg'],         // the chain — prep · eat · clean
+      ['Pratyahara',               'img/use/yoga-city-overlook.jpg'],    // the eight limbs — the balance
+      ['We Are All Wet',           'img/use/beach-pier-sunset.jpg'],     // wu wei — be like water
+      ['God Talked To Me',         'img/use/the-centre-desert.jpg'],     // the founder — the origin gathering
+      ['The First One',            'img/use/festival-of-colors-temple.jpg'], // DUB YOGA — Holi at the Spanish Fork temple
+      ['cannot buy a tier',        'img/use/yoga-mat-beach.jpg'],        // the tiers — the pool's edge
+      ['Bring Your Own Booth',     'img/hold/grand-canyon-art.jpg'],     // run your own — the strata / storefront
+      ['What People Say',          'img/use/founder-festival-night.jpg'],// testimonials — the congregation
+      ['Sacred Objects',           'img/use/handmade-yoga-pants.jpg'],   // the store — the towel is real
+      ['Part That Actually Helps', 'img/use/giant sequoia.jpg']          // the classes — the practice / growth
+    ]
+    var veil = 'linear-gradient(rgba(7,7,14,.55), rgba(7,7,14,.62)), '
+    document.querySelectorAll('body > section, body > .doors-wrap').forEach(function (s) {
+      if (s.classList.contains('mission') || s.classList.contains('sermon')) return   // these keep their own surface
+      if (s.querySelector('.hero-bg, .plate-bg, .give-bg')) return                    // these carry their own full-bleed art
+      var txt = s.textContent || ''
+      var hit = null
+      for (var k = 0; k < MAP.length; k++) { if (txt.indexOf(MAP[k][0]) !== -1) { hit = MAP[k][1]; break } }
+      if (!hit) return
+      s.style.backgroundImage = veil + "url('" + hit + "')"
+      s.style.backgroundSize = 'cover'
+      s.style.backgroundPosition = 'center'
+      s.style.backgroundAttachment = 'fixed'
+    })
+  })()
+</script>
+
+<!-- SVG turbulence filter — a VERY slow, colorless waver behind the hero (a mild hallucinogen, not a glitch).
+     the turbulence drifts over 3-4 minutes; no hue-rotate, no saturate — just a gentle wobble. -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none">
+  <filter id="wei-wave" x="-15%" y="-15%" width="130%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="2" seed="2" result="noise">
+      <animate attributeName="baseFrequency" values="0.008;0.011;0.008" dur="180s" repeatCount="indefinite"/>
+      <animate attributeName="seed" values="2;5;2" dur="240s" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+</body>
+</html>

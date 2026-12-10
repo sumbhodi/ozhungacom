@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  template.html — blank 3-column page template
+  ═══════════════════════════════════════════════════════
+  STRUCTURE
+    top-bar   · full width · shared header
+    3-col row · left | center | right · equal thirds
+    bottom-bar· full width · shared footer
+    zoom ctrl · below bottom-bar · 32px gap · above ↓ tab
+
+  ZOOM
+    scales the entire wrap as one piece
+    from transform-origin: center center
+
+  IC
+    markup  → template.html   (this file)
+    styles  → template.css
+    logic   → template.js
+  ═══════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C1</title>
+  <link rel="stylesheet" href="../../nav/nav.css">
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+
+<div id="canvas">
+  <div class="cell" id="cell-main">
+    <div id="wrap">
+
+      <!-- top bar -->
+      <header id="top-bar">
+        <slot-top></slot-top>
+      </header>
+
+      <!-- three columns -->
+      <div id="cols">
+        <div class="col col-left">
+          <slot-left></slot-left>
+        </div>
+        <div class="col col-center">
+          <slot-center></slot-center>
+        </div>
+        <div class="col col-right">
+          <slot-right></slot-right>
+        </div>
+      </div>
+
+      <!-- bottom bar -->
+      <footer id="bottom-bar">
+        <slot-bottom></slot-bottom>
+      </footer>
+
+    </div><!-- /wrap -->
+  </div><!-- /cell-main -->
+</div><!-- /canvas -->
+
+<!-- nav tabs — autohide -->
+<button class="nav" id="nav-u">↑</button>
+<button class="nav" id="nav-d">↓</button>
+<button class="nav" id="nav-l">←</button>
+<button class="nav" id="nav-r">→</button>
+<button id="btn-zoom">⊞</button>
+
+<script src="../../nav/nav.js"></script>
+<script src="template.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ozhunga — a place for everything</title>
+<!-- COMING SOON page for ozhunga. Self-contained: inline CSS, system fonts, no external calls.
+     PORTABLE: rename to index.html and drop it in your Cloudflare Pages root; it just works.
+     No email capture on purpose (see the copy) — when you wire "join oz" to Firebase later, this is where it goes. -->
+<style>
+  :root{
+    --ink:#f3ede1;            /* warm cream */
+    --ink-soft:#c8c0d6;       /* muted lavender-grey */
+    --peri:#9b8cff;           /* periwinkle (the first tier) */
+    --peri-soft:#b9a7e8;      /* lavender */
+    --bg0:#15122a;            /* deep indigo */
+    --bg1:#231a3d;            /* warmer plum */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Georgia,'Times New Roman',serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 90% at 50% -10%, rgba(155,140,255,0.22), transparent 60%),
+      linear-gradient(160deg, var(--bg1), var(--bg0));
+    min-height:100%;
+    display:flex; align-items:center; justify-content:center;
+    padding:2rem 1.25rem;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:560px; text-align:center; }
+
+  .mark{
+    font-size:clamp(3.2rem, 13vw, 6rem);
+    font-weight:400; letter-spacing:.02em; line-height:1;
+    color:var(--ink);
+  }
+  .mark .dot{ color:var(--peri); }
+  .tag{
+    font-style:italic; font-size:clamp(1.05rem,4.2vw,1.4rem);
+    color:var(--ink-soft); margin-top:.7rem;
+  }
+
+  .rule{
+    width:64px; height:2px; margin:1.8rem auto;
+    background:linear-gradient(90deg, transparent, var(--peri), transparent);
+  }
+
+  .doors{
+    font-size:.82rem; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--peri-soft);
+  }
+  .doors b{ color:var(--peri); font-weight:600; letter-spacing:.12em; }
+
+  .blurb{
+    margin:1.6rem auto 0; max-width:440px;
+    font-size:1.02rem; color:var(--ink); opacity:.95;
+  }
+  .blurb p + p{ margin-top:.9rem; }
+  .blurb .quiet{ color:var(--ink-soft); font-size:.95rem; }
+
+  .foot{
+    margin-top:2.6rem;
+    font-size:.8rem; letter-spacing:.04em; color:var(--ink-soft);
+  }
+  .foot .sep{ color:var(--peri); padding:0 .35rem; }
+  .gowf{ display:block; margin-top:.5rem; font-style:italic; color:var(--peri-soft); }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="mark">ozhunga<span class="dot">.</span></div>
+    <div class="tag">a place for everything</div>
+
+    <div class="rule"></div>
+
+    <div class="doors">the doors open · <b>July 4</b></div>
+
+    <div class="blurb">
+      <p>A for-profit studio that sells water bottles and towels. An app that runs on
+      your own machine. A shelf of books, dropping monthly, most of them written years ago.</p>
+      <p>And a plan — disclosed, at a markup, with the confession on the label — to charge
+      for nearly nothing and end world hunger anyway.</p>
+      <p class="quiet">There's no waitlist. That's on purpose. Pay to be early, or wait and
+      pay nothing — the earliest pay the most, because they're buying the front of a line,
+      not the thing. Come back on the fourth and find your place in it.</p>
+    </div>
+
+    <div class="foot">
+      the towel is a lie <span class="sep">·</span> the rice is real
+      <span class="gowf">gowf.</span>
+    </div>
+  </main>
+</body>
+</html>

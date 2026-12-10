@@ -1,0 +1,17 @@
+/* context-bar.css — the context-window meter under an agent's input. tokens only. */
+/* its OWN surface (var(--surface)) so the label reads on any skin's convo frame (the neo/coder frame is tan
+   → var(--text) at 0.6 washed out). consistent meter chrome on every agent. */
+.ctx-bar { flex-shrink: 0; padding: 6px var(--space-md) 8px; border-top: 1px solid var(--line); background: var(--surface); }
+.ctx-track { position: relative; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.ctx-fill { height: 100%; border-radius: 999px; width: 0; transition: width .2s ease, background .2s ease; background: var(--ok, #2e9e5b); }
+.ctx-fill[data-level="warn"] { background: var(--warn, #d8973c); }
+.ctx-fill[data-level="hot"]  { background: var(--danger, #c2410c); }
+.ctx-mark { position: absolute; top: -2px; width: 2px; height: 10px; background: var(--text); opacity: 0.55; border-radius: 1px; }
+.ctx-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: 5px; }
+.ctx-label { font-size: 0.74em; opacity: 0.85; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ctx-act { flex-shrink: 0; padding: 3px 9px; font: inherit; font-size: 0.78em; font-weight: 700; cursor: pointer;
+  background: var(--surface-2, var(--surface)); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.ctx-act:hover { background: var(--line); }
+.ctx-act:disabled { opacity: 0.6; cursor: default; }
+
+/* phone skin (PA) is flat now (bezel png gone) — the meter flows in-line below the input, like every skin. */

@@ -1,0 +1,133 @@
+/* topbar.css — the nav chrome. form only. (topbar.js owns behavior.)
+   contrast: the topbar reads as chrome, not as content.
+   each icon is a card-toggle. active = lit with the collar red. */
+
+#topbar {
+  flex-shrink: 0;
+  height: var(--topbar-h);
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0 var(--space-md);
+  box-shadow: inset 1px 1px 0 var(--bevel-light), 0 2px 6px var(--bevel-dark);
+}
+
+/* the brand corner — a small collar dot + wordmark */
+.tb-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-right: var(--space-lg);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--topbar-text);
+  user-select: none;
+}
+
+.tb-brand .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+
+/* the card-toggle buttons */
+.tb-btn {
+  width: var(--hit);
+  height: var(--hit);
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--r-md);
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+/* topbar glyph buttons (zoom ＋ －, etc.) ride the ALWAYS-dark bar → light ink, never the theme's dim.
+   emoji buttons ignore color so this only rescues the text glyphs. subbar keeps its own dim (lighter surface). */
+#topbar .tb-btn, #topbar .tb-emoji { color: var(--topbar-text); }
+
+.tb-btn:hover  { color: var(--text); background: var(--surface); }
+.tb-btn:active { transform: translateY(1px); }
+
+.tb-btn.active {
+  background: var(--surface-2);
+  box-shadow: inset 1px 1px 0 var(--bevel-light), inset 0 -2px 0 var(--accent);
+}
+
+/* full-color icons — never tint them (tinting is what washes color out). */
+/* pointer-events:none → clicks always land on the BUTTON, never the icon. without this a
+   PNG icon (shell/deck.png) is a draggable <img>: in fullscreen with the browser toolbar set
+   to auto-hide, reaching up to click reveals the toolbar, that cursor-nudge starts an image
+   drag, and the drag cancels the click (button animates, drawer never opens). emoji/span
+   icons aren't draggable, which is why only the deck (cards) trigger broke. */
+.tb-emoji { font-size: 26px; line-height: 1; pointer-events: none; }
+.tb-png   { width: 30px; height: 30px; object-fit: contain; pointer-events: none; }
+.tb-css   { width: 30px; height: 30px; display: grid; place-items: center; pointer-events: none; }   /* a drawn {css} icon (e.g. the nurse cap) */
+.tb-css svg { width: 100%; height: 100%; display: block; }
+
+/* gear floats to the far right — settings, set apart by space (placement) */
+.tb-spacer { flex: 1; }
+
+/* the skins dropdown — a topbar control, just left of the zoom buttons. reads as chrome. */
+.tb-skin {
+  height: 36px;
+  margin: 0 var(--space-xs);
+  padding: 0 var(--space-sm);
+  background: var(--surface);
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  font: inherit;
+  font-size: var(--fs-chrome);
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.tb-skin:hover { color: var(--text); border-color: var(--accent); }
+
+/* ── the sub-bar — drawers EXPAND into a bar below the top bar (not dropdowns). ── */
+.tb-trigger.open { background: var(--surface-2); box-shadow: inset 0 -2px 0 var(--accent); }
+
+#subbar {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;     /* STACK the drawer rows — cards + agents both show, they don't replace */
+  background: var(--surface);
+}
+/* each open drawer is one horizontal strip; they stack below the top bar */
+.subbar-row {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0 var(--space-md);
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+/* drawer pills — icon + label, horizontal */
+#subbar .tb-btn {
+  width: auto; height: 40px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 14px; border-radius: var(--r-md); flex-shrink: 0;
+}
+#subbar .tb-btn::after { content: attr(aria-label); font-size: 16px; color: var(--text-dim); }
+#subbar .tb-btn.active { background: var(--surface-2); box-shadow: inset 0 -2px 0 var(--accent); }
+#subbar .tb-btn.active::after { color: var(--text); }
+#subbar .tb-emoji { font-size: 22px; }
+#subbar .tb-png   { width: 26px; height: 26px; }
+#subbar .tb-css   { width: 26px; height: 26px; }
+
+/* nav buttons: nothing when OFF, collar-red underline when ON (suites · cards · agents alike). */
+.tb-btn.active         { box-shadow: inset 1px 1px 0 var(--bevel-light), inset 0 -3px 0 #e23b3b; }
+#subbar .tb-btn.active { box-shadow: inset 0 -3px 0 #e23b3b; }
+
+/* ── lane color lives on the CARD + AGENT top bars now (not the nav) — a card matches its agent. ── */
+[data-card="tiptap"] .card-head,   [data-card="learn"] .card-head,
+[data-agent="writer"] .ab-head,    [data-agent="tutor"] .ab-head      { border-top: 3px solid #5b6cff; }   /* study · write */
+[data-card="email"] .card-head,    [data-card="calendar"] .card-head, [data-card="clipboard"] .card-head,
+[data-agent="pa"] .ab-head                                            { border-top: 3px solid #19a974; }   /* PA */
+[data-card="monaco"] .card-head,   [data-card="webview"] .card-head,
+[data-agent="coder"] .ab-head                                         { border-top: 3px solid #e8810c; }   /* code */
+[data-card="spa"] .card-head,      [data-card="clock"] .card-head,
+[data-agent="wellness"] .ab-head                                      { border-top: 3px solid #9b6dde; }   /* wellness */

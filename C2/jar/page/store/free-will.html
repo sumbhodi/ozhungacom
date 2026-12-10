@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<!--
+  free-will.html — Free Will is an Illusion
+  ═══════════════════════════════════════════════════════
+  STRUCTURE  top-bar · 3-col (left|center|right) · bottom-bar · zoom
+  ZOOM       scales #wrap as one piece via --page-zoom
+  IC         markup → free-will.html
+             styles → inline (template pattern)
+             logic  → inline (zoom + sticker cycle + nav)
+  ═══════════════════════════════════════════════════════
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Will is an Illusion — Ozhunga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/grid-nav.css">
+<style>
+
+/* ── tokens ──────────────────────────────────────── */
+
+:root {
+  --black:   #0a0a0a;
+  --bone:    #f0ead8;
+  --gold:    #c8a84b;
+  --icon:    128px;
+  --col-pad: 1rem;
+}
+
+/* ── cell ────────────────────────────────────────── */
+
+#cell-main {
+  background: var(--black);
+  overflow-y: auto;
+}
+
+/* hide theme row, keep zoom row */
+#ctrl-panel .ctrl-row:first-child { display: none !important; }
+
+/* ── wrap — one piece of paper ──────────────────── */
+
+#wrap {
+  width: 100%; min-height: 100%;
+  display: flex; flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  transform: scale(var(--page-zoom, 1));
+  transform-origin: center center;
+  transition: transform .15s;
+}
+
+/* ── top bar ─────────────────────────────────────── */
+
+#top-bar {
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px var(--col-pad) 0;
+  flex-shrink: 0;
+}
+
+/* ── three columns ───────────────────────────────── */
+
+#cols {
+  flex: 1;
+  display: flex; flex-direction: row;
+  align-items: center; justify-content: center;
+  padding: 0 var(--col-pad);
+  gap: var(--col-pad);
+}
+
+.col {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; align-self: center;
+  gap: 1rem;
+}
+
+.col-left  { align-items: flex-start; flex-shrink: 0; }
+.col-right { align-items: flex-end;   flex-shrink: 0; }
+.col-center { gap: 1.5rem; flex-shrink: 0; }
+
+/* ── bottom bar ──────────────────────────────────── */
+
+#bottom-bar {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.5rem; padding: 1.5rem var(--col-pad) 1rem;
+  flex-shrink: 0;
+}
+
+/* ── corner icons (left / right cols) ───────────── */
+
+.icon-btn {
+  width: var(--icon); height: var(--icon);
+  border-radius: .5rem; overflow: hidden;
+  box-shadow: 0 3px 0 #000;
+  display: block; flex-shrink: 0;
+  transition: transform .12s, box-shadow .12s;
+}
+
+.icon-btn:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
+.icon-btn:active { transform: translateY(2px);  box-shadow: none; }
+.icon-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ── bar icons (top / bottom bars) ──────────────── */
+
+.bar-icon {
+  display: block;
+  height: 56px; width: 56px;
+  border-radius: .4rem; overflow: hidden;
+  opacity: .6; transition: opacity .15s;
+}
+
+.bar-icon.wide { width: 112px; }
+.bar-icon:hover { opacity: 1; }
+.bar-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* ── CoD top banner ──────────────────────────────── */
+
+.cod-banner {
+  display: block;
+  width: calc(var(--icon) * 2); height: calc(var(--icon) * 1.25);
+  border-radius: .5rem; overflow: hidden;
+  box-shadow: 0 3px 0 #000;
+  transition: transform .12s, box-shadow .12s;
+  flex-shrink: 0;
+}
+
+.cod-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cod-banner:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
+.cod-banner:active { transform: translateY(2px);  box-shadow: none; }
+
+/* ── center content ──────────────────────────────── */
+
+.swim-link {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 2rem; letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--bone);
+  text-decoration: none; white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sticker {
+  display: flex; align-items: center; justify-content: center;
+  width: min(60vh, 72vw);
+  height: min(60vh, 72vw);
+  cursor: pointer; flex-shrink: 0;
+}
+
+.sticker img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  border-radius: .75rem;
+  filter: drop-shadow(0 0 48px rgba(200,168,75,.10));
+}
+
+.wei-link {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 2rem; letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none; white-space: nowrap;
+  flex-shrink: 0;
+}
+
+</style>
+</head>
+<body>
+
+<div id="canvas">
+  <div class="cell" id="cell-main">
+    <div id="wrap">
+
+      <!-- top bar -->
+      <header id="top-bar">
+        <a class="cod-banner" href="cash-or-death.html" title="Cash or Death">
+          <img src="assets/icons/cash or Death.png" alt="Cash or Death">
+        </a>
+      </header>
+
+      <!-- three columns -->
+      <div id="cols">
+
+        <!-- left: Snake + Toto -->
+        <div class="col col-left">
+          <a class="icon-btn" href="index.html" onclick="history.back();return false;" title="Snake">
+            <img src="assets/icons/Snake.png" alt="Snake">
+          </a>
+          <a class="icon-btn" href="https://huggingface.co/spaces/sumbhodi/toto"
+             target="_blank" rel="noopener" title="Toto">
+            <img src="assets/icons/home.png" alt="Toto">
+          </a>
+        </div>
+
+        <!-- center: Swimming Lessons + sticker + Wei -->
+        <div class="col col-center">
+          <a class="swim-link" href="#" onclick="
+            var w=window.open('https://www.youtube.com/watch?v=CehYA3omb5o&list=RDCehYA3omb5o&start_radio=1','_blank','noopener');
+            if(w){w.blur();window.focus();}
+            return false;">Swimming Lessons</a>
+          <div class="sticker" onclick="cycleSticker()">
+            <img id="sticker-img" src="assets/shop/free-will/free-will-sticker.svg" alt="FREE WILL IS AN ILLUSION">
+          </div>
+          <a class="wei-link" href="the-center.html">Do You Know The Wei?</a>
+        </div>
+
+        <!-- right: Koshas -->
+        <div class="col col-right">
+          <a class="icon-btn" href="/A3/koshas/index.html" title="The Koshas">
+            <img src="assets/icons/the Koshas.png" alt="The Koshas">
+          </a>
+        </div>
+
+      </div>
+
+      <!-- bottom bar: Brahman · Duality · Atman -->
+      <footer id="bottom-bar">
+        <a class="bar-icon" href="/A3/koshas/brahman.html" title="Brahman">
+          <img src="assets/shop/koshas/brahman.svg" alt="Brahman">
+        </a>
+        <a class="bar-icon wide" href="/A3/koshas/duality.html" title="Duality">
+          <img src="assets/shop/koshas/duality.svg" alt="Duality">
+        </a>
+        <a class="bar-icon" href="/A3/koshas/kosha_6.html" title="Atman">
+          <img src="assets/shop/koshas/kosha-6-atman.svg" alt="Atman">
+        </a>
+      </footer>
+
+    </div><!-- /wrap -->
+  </div><!-- /cell-main -->
+</div><!-- /canvas -->
+
+<button class="nav" id="nav-u">↑</button>
+<button class="nav" id="nav-d">↓</button>
+<button class="nav" id="nav-l">←</button>
+<button class="nav" id="nav-r">→</button>
+<button id="btn-zoom">⊞</button>
+
+<script src="assets/js/grid-nav.js"></script>
+<script>
+
+  // ── nav: 1×1 canvas ──────────────────────────────
+
+  initNav({
+    cols: 1, rows: 1,
+    canvas: document.getElementById('canvas')
+  })
+  NAV.goTo(0, 0)
+
+  // ── sticker cycle ────────────────────────────────
+
+  var stickerFrames = [
+    'assets/shop/free-will/free-will-sticker.svg',
+    'assets/shop/free-will/free-will-dominoes.svg',
+    'assets/shop/free-will/free-will-hashed.svg',
+  ]
+  var stickerIdx = 0
+
+  function cycleSticker() {
+    stickerIdx = (stickerIdx + 1) % stickerFrames.length
+    document.getElementById('sticker-img').src = stickerFrames[stickerIdx]
+  }
+
+  // ── zoom: scales #wrap as one piece ──────────────
+
+  function applyZoom(val) {
+    document.getElementById('wrap').style.setProperty('--page-zoom', val)
+  }
+
+  var _lastZoom = 1.0
+  setInterval(function () {
+    var el = document.getElementById('ctrl-zoom-val')
+    if (!el) return
+    var v = parseFloat(el.textContent)
+    if (v !== _lastZoom) { _lastZoom = v; applyZoom(v) }
+  }, 100)
+
+  // ── move ctrl-panel below bottom-bar ─────────────
+
+  requestAnimationFrame(function () {
+    var panel  = document.getElementById('ctrl-panel')
+    var center = document.querySelector('.col-center')
+    if (panel && center) center.appendChild(panel)
+  })
+
+</script>
+</body>
+</html>

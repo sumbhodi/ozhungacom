@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!-- A2/index.html — snek in portrait handheld · zoom scales phone · zoom-bar stays put -->
+<!-- ════════════════════════════════════════════════════════════════════════════
+     ⚠ HACK · TECH DEBT (logged 2026-06-29)
+     The <script> in <head> below re-writes nav_config on EVERY load, hardcoding A2's
+     neighbors (left → pong). Why: the e-store left snake's config at left:null, it
+     lodged in sessionStorage, and no cleaner approach would dislodge it — so the left
+     nav tab kept dying. This couples a "portable" content page to its cell (A2). If A2's
+     neighbors ever change, they must be changed here too. It is not elegant. It works.
+
+     Admitting defeat and leaving it for the next sentient being in line to serve. gowf.
+     ════════════════════════════════════════════════════════════════════════════ -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2 · Snek</title>
+<script>
+  /* THE FIX: the e-store "killed" snake's left nav by config, not CSS — snake was the
+     leftmost cell so its nav_config had left:null, and that stale value stuck in
+     sessionStorage and kept winning (reloads don't re-run the cell index). Cut the
+     dependency: snek-frame writes its OWN live neighbors on EVERY load, so the ← (→ pong)
+     is always correct however this page is reached (deep-link · reload · stale storage). */
+  sessionStorage.setItem('nav_config', JSON.stringify({
+    thumbKey: 'thumb_A2',
+    neighbors: {
+      up:    '../../A1/index.html',
+      down:  '../../A3/index.html',
+      left:  '../../z2/index.html',
+      right: '../../B2/index.html'
+    },
+    home: '../../3x3.html'
+  }));
+</script>
+<style>
+
+/* this page: no theme, no gear */
+#ctrl-panel .ctrl-row:first-child,
+#ctrl-gear { display: none; }
+
+
+/* ── cell overrides ─────────────────────────────── */
+
+#cell-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+/* ── wrap — 3 columns: left space · phone · right col ── */
+
+#wrap {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  zoom: var(--zoom, 1);
+}
+
+#col-left  { flex: 1; }
+#col-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+#col-right button,
+#col-right a.side-btn {
+  background: rgba(0,0,0,0.7);
+  color: #FFD700;
+  border: 1px solid #FFD700;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+}
+#col-right button:active,
+#col-right a.side-btn:active { background: rgba(255,215,0,0.2); }
+
+/* ── portrait phone frame ───────────────────────── */
+
+.handheld {
+  /* 9:19.5 ≈ iPhone portrait ratio */
+  width:  min(42vh, 90vw);
+  height: min(91vw, calc(42vh * 19.5 / 9));
+  aspect-ratio: 9 / 19.5;
+  border-radius: 2.4rem;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 8px #1a1a1a,
+    0 0 0 10px #111,
+    0 24px 64px rgba(0,0,0,.8);
+  flex-shrink: 0;
+}
+
+.handheld iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ── zoom bar — lives outside wrap, never scales ── */
+
+#zoom-bar {
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── phone: the handheld IS the phone — full-screen the game, drop the side chrome ── */
+@media (max-width: 768px) {
+  #wrap { flex-direction: column; zoom: 1; }
+  #col-left, #col-right { display: none; }
+  .handheld {
+    width: 100vw; height: 100dvh;
+    max-width: none; max-height: none; aspect-ratio: auto;
+    border-radius: 0; box-shadow: none;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div id="canvas">
+  <div class="cell" id="cell-main">
+
+    <div id="wrap">
+      <div id="col-left"></div>
+      <div class="handheld" data-no-swipe>
+        <iframe id="snek-iframe" title="Snake, the game" src="../snek/index.html" loading="lazy"></iframe>
+      </div>
+      <div id="col-right">
+        <button id="save-btn">save your snake</button>
+        <a class="side-btn" href="../../B3/index.html">save your sole</a>
+        <a class="side-btn" href="../../B1/index.html">save your A$$</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // save button → call into iframe
+  document.getElementById('save-btn').addEventListener('click', function () {
+    var iframe = document.getElementById('snek-iframe')
+    if (iframe && iframe.contentWindow && iframe.contentWindow.saveSnake) {
+      iframe.contentWindow.saveSnake()
+    }
+  })
+
+  // pass arrow keys + space to the game, not the browser
+  window.addEventListener('keydown', function (e) {
+    var keys = ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ']
+    if (keys.includes(e.key)) e.preventDefault()
+  }, { passive: false })
+</script>
+<script src="snek-state.js"></script>
+<script src="../../nav/nav-inject.js"></script>
+<style>
+body { overflow: hidden !important; }
+#zoom-bar { position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 101; }
+</style>
+</body>
+</html>

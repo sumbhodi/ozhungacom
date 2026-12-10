@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log #2: The Stool Test — a pamphlet</title>
+<!-- pamphlet.html — Log #2 as a 3-leaf children's-book pamphlet (front & back). Lines verbatim from
+     log-number-two.md. House voice: the log 33 register. Words by S. Trawman, pictures by Toto. Self-contained.
+     Print duplex on 3 sheets → fold. New art slots show their gen idea until the image is dropped in. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#faf7f0;--ink:#241f1a;--accent:#6c5ce0;--soft:#5a5048}
+body{background:#1b1b22;color:var(--ink);font-family:'Newsreader',Georgia,serif;padding:2rem 1rem 5rem}
+.bar{max-width:560px;margin:0 auto 1.6rem;display:flex;align-items:baseline;gap:1rem;color:#cdc8d8;flex-wrap:wrap}
+.bar a{color:#b8b2c6;text-decoration:none;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.bar a:hover{color:#fff}
+.bar .t{font-family:'Fraunces',serif;font-style:italic;color:#efeaf6;margin-left:auto;font-size:.9rem}
+.book{max-width:560px;margin:0 auto}
+
+.leaf{position:relative;margin:0 auto 1.6rem;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:var(--paper);box-shadow:0 24px 60px rgba(0,0,0,.5);display:flex;flex-direction:column}
+/* picture area + caption (the board-book page) */
+.leaf .pic{position:relative;flex:0 0 62%;background:#ece7df;overflow:hidden}
+.leaf .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2}
+.leaf .pic img.miss{display:none}
+.leaf .pic .slot{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.5rem;padding:1.4rem;background:repeating-linear-gradient(45deg,#efe9df,#efe9df 12px,#e7e0d4 12px,#e7e0d4 24px);color:#9a8f7f}
+.leaf .pic .slot .tag{font-family:'Fraunces',serif;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.leaf .pic .slot .idea{font-style:italic;font-size:.95rem;line-height:1.4;max-width:24rem;color:#7c715f}
+.leaf .cap{flex:1 1 auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(1.1rem,4vw,1.9rem)}
+.leaf .cap p{font-family:'Newsreader',serif;font-size:clamp(1rem,3.2vw,1.28rem);line-height:1.5;color:var(--ink)}
+.leaf .cap b{font-family:'Fraunces',serif;font-weight:600}
+
+/* cover & back (full-bleed) */
+.leaf.cover .pic,.leaf.back .pic{flex:1 1 100%}
+.leaf.cover .scrim{position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(20,16,26,.05) 38%,rgba(20,16,26,.74) 100%)}
+.leaf.cover .ct{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:2rem 1.6rem;color:#fff;text-align:center}
+.leaf.cover h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.02;text-shadow:0 2px 22px rgba(0,0,0,.55)}
+.leaf.cover .sub{font-style:italic;margin-top:.5rem;opacity:.94;font-size:.98rem;line-height:1.4}
+.leaf.cover .by{margin-top:1rem;font-family:'Fraunces',serif;font-size:.82rem;letter-spacing:.08em;opacity:.95}
+.leaf.back{background:var(--paper)}
+.leaf.back .inner{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.2rem 1.8rem}
+.leaf.back .creed{font-family:'Fraunces',serif;font-size:clamp(1.3rem,4.5vw,1.9rem);line-height:1.3;color:var(--ink)}
+.leaf.back .creed span{display:block}
+.leaf.back .welcome{margin-top:1.3rem;font-style:italic;color:var(--soft);font-size:1.05rem}
+.leaf.back .gowf{font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:1.3rem;margin-top:.3rem}
+.leaf.back .colophon{margin-top:1.8rem;font-size:.82rem;line-height:1.7;color:var(--soft)}
+.leaf.back .colophon b{color:var(--ink)}
+
+.tag-pg{position:absolute;left:.7rem;top:.6rem;z-index:5;font-family:'Fraunces',serif;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.0)}
+.leaf .num{position:absolute;right:.8rem;bottom:.6rem;z-index:5;font-family:'Fraunces',serif;font-size:.72rem;letter-spacing:.16em;color:var(--soft)}
+.leaf.cover .num,.leaf.back .num{color:rgba(255,255,255,.7)}
+
+.foot{max-width:560px;margin:2.4rem auto 0;text-align:center;color:#8b8698;font-size:.8rem}
+.foot .gowf{font-family:'Fraunces',serif;font-style:italic;color:#b8b2c6}
+
+@media print{
+  @page{size:5.5in 7.5in;margin:0}
+  body{background:#fff;padding:0}
+  .bar,.foot{display:none}
+  .leaf{box-shadow:none;border-radius:0;margin:0;width:100%;max-width:none;aspect-ratio:auto;height:100vh;page-break-after:always}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a href="index.html">← back to the treatise</a>
+  <a href="../../index.html">the blog</a>
+  <span class="t">a 3-leaf pamphlet · front &amp; back · for print</span>
+</div>
+
+<div class="book">
+
+  <!-- LEAF 1 · FRONT — COVER -->
+  <div class="leaf cover">
+    <div class="pic">
+      <img src="assets/the-stool-test.png" alt="The Stool Test" onerror="this.classList.add('miss')">
+      <div class="slot"><div class="tag">cover art</div><div class="idea">the-stool-test.png</div></div>
+    </div>
+    <div class="scrim"></div>
+    <div class="ct">
+      <h1>Log&nbsp;#2:<br>The Stool Test</h1>
+      <div class="sub">the PhD edition of a children's book</div>
+      <div class="by">S. Trawman &nbsp;·&nbsp; pictures by Toto</div>
+    </div>
+    <div class="num">cover</div>
+  </div>
+
+  <!-- LEAF 1 · BACK — the log -->
+  <div class="leaf">
+    <div class="pic">
+      <img src="assets/the-log.png" alt="the body's quiet bookkeeping" onerror="this.classList.add('miss')">
+      <div class="slot"><div class="tag">gen → the-log.png</div><div class="idea">idea 1 — "the body's diary"</div></div>
+    </div>
+    <div class="cap"><p>Everybody poops. The kindergarten book stops there, at the threshold of the interesting part. The body keeps a log — and we'll teach you to read it.</p></div>
+    <div class="num">1</div>
+  </div>
+
+  <!-- LEAF 2 · FRONT — sink slowly -->
+  <div class="leaf">
+    <div class="pic">
+      <img src="assets/sink-slowly.png" alt="aim for the middle; sink slowly" onerror="this.classList.add('miss')">
+      <div class="slot"><div class="tag">gen → sink-slowly.png</div><div class="idea">idea 2 — "the float test"</div></div>
+    </div>
+    <div class="cap"><p>Aim, with some humility, for the middle of the scale. It should <b>sink, slowly</b>, like a thing with nowhere better to be. And the other log — your water — should run pale as weak lemonade.</p></div>
+    <div class="num">2</div>
+  </div>
+
+  <!-- LEAF 2 · BACK — the rental -->
+  <div class="leaf">
+    <div class="pic">
+      <img src="assets/plyo.png" alt="every capacity is a rental" onerror="this.classList.add('miss')">
+      <div class="slot"><div class="tag">art</div><div class="idea">plyo.png</div></div>
+    </div>
+    <div class="cap"><p>Four legs in the morning, two at noon, three in the evening — the riddle was always you. Every capacity you take for granted is a <b>rental</b>, and the lease has a term.</p></div>
+    <div class="num">3</div>
+  </div>
+
+  <!-- LEAF 3 · FRONT — the examination -->
+  <div class="leaf">
+    <div class="pic">
+      <img src="assets/stool.png" alt="the sit-to-stand" onerror="this.classList.add('miss')">
+      <div class="slot"><div class="tag">art</div><div class="idea">stool.png</div></div>
+    </div>
+    <div class="cap"><p>So practice the squat now, while it is <b>free and faintly ridiculous</b>. The sit-to-stand is the one exam that decides which door you walk through at the end.</p></div>
+    <div class="num">4</div>
+  </div>
+
+  <!-- LEAF 3 · BACK — BACK COVER -->
+  <div class="leaf back">
+    <div class="pic">
+      <img src="assets/eat-the-rainbow.png" alt="eat the rainbow" onerror="this.classList.add('miss')">
+      <div class="slot"><div class="tag">gen → eat-the-rainbow.png</div><div class="idea">idea 3 — "eat the rainbow" (optional bg)</div></div>
+    </div>
+    <div class="inner">
+      <div class="creed"><span>Walk, and eat</span><span>your vegetables.</span></div>
+      <div class="welcome">Five a day. Minimum. Sink, slowly.<br>You are welcome.</div>
+      <div class="gowf">gowf.</div>
+      <div class="colophon">Words by <b>S. Trawman</b> — the log&nbsp;33 house voice.<br>Pictures by <b>Toto</b>. A <b>toto2</b> book.<br>We point; we do not diagnose. The absurd is our department.</div>
+    </div>
+    <div class="num">back</div>
+  </div>
+
+</div>
+
+<div class="foot">three leaves, printed front &amp; back, folded. <span class="gowf">the towel is a lie. the rice is real.</span></div>
+
+<!-- the access layer (29 Nov 2026, Jaims's a11y pass): a sealed page with no nav loads the one shared file -->
+<script src="../../../../nav/a11y.js"></script>
+</body>
+</html>

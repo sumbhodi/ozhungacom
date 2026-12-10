@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Wei — The Store</title>
+  <!--
+    wei-store-mockup.html — THE STORE. the new-tab sibling of wei-church.html: same temple family,
+    a real shop layout (catalog · prices · cosmetic cart). three aisles: Sacred Objects (the merch,
+    real prices) · The Practice (classes, honest pricing) · The Digital (the app + the decaying
+    first-access ladder + the oz/unicorn packs — Sum's real revenue model). cross-links to the church.
+    "looks like a different website till you check the url." photos: img/use/*. built 2026-06-23.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #07070e;
+      --deep: #0a0a14;
+      --surface: #0d0d1a;
+      --border: #141420;
+      --gold: #c8a84b;
+      --gold-bright: #dfc05f;
+      --gold-dim: #7a6228;
+      --cream: #f0ead8;
+      --muted: #6b6658;
+      --faint: #2a2a3a;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: linear-gradient(rgba(7,7,14,.72), rgba(7,7,14,.78)), url('img/use/the-centre-desert.jpg') center/cover fixed no-repeat; color: var(--cream); font-family: 'EB Garamond', Georgia, serif; font-size: 18px; line-height: 1.7; overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV + CART ── */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(7,7,14,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; gap: 1.5rem; padding: .75rem 2rem; max-width: 1280px; margin: 0 auto; }
+    .nav-logo { font-family: 'Cinzel', serif; font-size: .85rem; font-weight: 900; letter-spacing: .3em; color: var(--gold); }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+    .nav-links a { font-family: 'Cinzel', serif; font-size: .56rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); transition: color .15s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cart { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+    .church-link { font-family: 'Cinzel', serif; font-size: .54rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-dim); }
+    .church-link:hover { color: var(--gold); }
+    .cart-btn { font-family: 'Cinzel', serif; font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--black); background: var(--gold); padding: .55rem 1.1rem; border-radius: .25rem; border: none; cursor: pointer; }
+    .cart-btn:hover { background: var(--gold-bright); }
+    @media (max-width: 820px) { .nav-links, .church-link { display: none; } }
+
+    /* ── HERO ── */
+    .hero { min-height: 78vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 9rem 2rem 5rem; position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: url('img/use/canyon-autumn.jpg') center/cover no-repeat; animation: grove-sway 80s ease-in-out infinite; z-index: 0; }
+    @keyframes grove-sway { 0% { transform: scale(1.06) translate(0,0); } 50% { transform: scale(1.10) translate(-1.4%,0.8%); } 100% { transform: scale(1.06) translate(0,0); } }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,7,14,.45), rgba(7,7,14,.8)); z-index: 1; }
+    .hero > * { position: relative; z-index: 2; }
+    .hero-eyebrow { font-family: 'Cinzel', serif; font-size: .6rem; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); opacity: .75; margin-bottom: 2rem; }
+    .hero h1 { font-family: 'Cinzel', serif; font-size: clamp(2.6rem, 9vw, 6rem); font-weight: 900; letter-spacing: .08em; line-height: 1; color: var(--cream); margin-bottom: 1.25rem; text-shadow: 0 2px 40px rgba(0,0,0,.6); }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub { font-size: 1.1rem; color: var(--cream); opacity: .82; max-width: 540px; margin: 0 auto 2.5rem; font-style: italic; }
+    .hero-fine { margin-top: 2.5rem; font-size: .62rem; color: rgba(240,234,216,.32); letter-spacing: .08em; line-height: 2; }
+
+    /* ── SHARED ── */
+    .btn { font-family: 'Cinzel', serif; font-size: .68rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; padding: .85rem 1.9rem; border-radius: .3rem; cursor: pointer; border: none; transition: all .15s; display: inline-block; }
+    .btn-gold { background: var(--gold); color: var(--black); } .btn-gold:hover { background: var(--gold-bright); }
+    .btn-outline { background: transparent; border: 1px solid var(--faint); color: var(--gold); } .btn-outline:hover { border-color: var(--gold); }
+    .aisle { max-width: 1200px; margin: 0 auto; padding: 6rem 2rem; }
+    .aisle-head { text-align: center; margin-bottom: 3.5rem; }
+    .aisle-label { font-family: 'Cinzel', serif; font-size: .58rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); opacity: .5; margin-bottom: 1rem; }
+    .aisle-title { font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3.4vw, 2.4rem); font-weight: 700; letter-spacing: .05em; color: var(--cream); margin-bottom: 1rem; }
+    .aisle-sub { font-size: .95rem; color: var(--muted); font-style: italic; max-width: 60ch; margin: 0 auto; }
+    .divider { width: 100%; height: 1px; background: var(--border); }
+
+    /* ── PRODUCT GRID ── */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+    .product { background: var(--surface); border: 1px solid var(--border); border-radius: .5rem; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+    .product:hover { border-color: var(--gold-dim); transform: translateY(-3px); }
+    .product-shot { height: 200px; position: relative; background: var(--deep); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); overflow: hidden; }
+    .product-shot img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.9) brightness(.85); }
+    .product-stamp { position: absolute; font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); opacity: .55; text-align: center; padding: 0 1rem; }
+    .product-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+    .product-name { font-family: 'Cinzel', serif; font-size: .92rem; font-weight: 700; color: var(--cream); letter-spacing: .06em; margin-bottom: .35rem; }
+    .product-line { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); opacity: .75; margin-bottom: .7rem; }
+    .product-desc { font-size: .8rem; color: var(--muted); font-style: italic; line-height: 1.6; margin-bottom: 1.1rem; flex: 1; }
+    .product-foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: auto; }
+    .product-price { font-family: 'Cinzel', serif; font-size: .95rem; font-weight: 700; color: var(--gold); letter-spacing: .05em; }
+    .product-price small { font-size: .6rem; color: var(--muted); letter-spacing: .08em; }
+    .add { font-family: 'Cinzel', serif; font-size: .56rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--black); background: var(--gold); border: none; padding: .55rem .9rem; border-radius: .25rem; cursor: pointer; transition: background .15s; white-space: nowrap; }
+    .add:hover { background: var(--gold-bright); }
+    .add.soon { background: transparent; color: var(--gold-dim); border: 1px solid var(--border); cursor: default; }
+
+    /* ── LADDER (the decaying first-access) ── */
+    .ladder { max-width: 640px; margin: 2.5rem auto 0; border: 1px solid var(--border); border-radius: .5rem; overflow: hidden; }
+    .ladder-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); }
+    .ladder-row:last-child { border-bottom: none; }
+    .ladder-when { font-family: 'Cinzel', serif; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .ladder-price { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); letter-spacing: .04em; }
+    .ladder-row.lead { background: var(--surface); }
+    .ladder-row.lead .ladder-price { color: var(--gold-bright); }
+    .ladder-row.free .ladder-price { color: var(--cream); }
+    .ladder-note { font-size: .8rem; color: var(--muted); font-style: italic; }
+
+    /* ── HONEST STRIP ── */
+    .honest { background: var(--deep); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .honest-inner { max-width: 760px; margin: 0 auto; padding: 5rem 2rem; text-align: center; }
+    .honest-inner p { color: var(--muted); margin-bottom: 1.25rem; font-size: 1rem; }
+    .honest-inner em { color: var(--gold); font-style: italic; }
+    .honest-inner strong { color: var(--cream); font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer { border-top: 1px solid var(--border); padding: 3rem 2rem; text-align: center; }
+    .footer-logo { font-family: 'Cinzel', serif; font-size: .68rem; font-weight: 900; letter-spacing: .35em; color: var(--gold); opacity: .4; margin-bottom: 1.25rem; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1.5rem; list-style: none; }
+    .footer-links a { font-family: 'Cinzel', serif; font-size: .55rem; letter-spacing: .18em; text-transform: uppercase; color: #46443a; }
+    .footer-links a:hover { color: var(--muted); }
+    .footer-fine { font-size: .64rem; color: #33322c; line-height: 2.2; }
+
+    /* ── CART DRAWER ── */
+    #cart { position: fixed; top: 0; right: 0; bottom: 0; width: 340px; max-width: 90vw; background: var(--deep); border-left: 1px solid var(--border); z-index: 9999; transform: translateX(100%); transition: transform .25s; display: flex; flex-direction: column; }
+    #cart.open { transform: translateX(0); }
+    .cart-head { padding: 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .cart-head h3 { font-family: 'Cinzel', serif; font-size: .8rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--cream); }
+    .cart-close { background: none; border: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 1.5rem; }
+    .cart-line { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+    .cart-line span:last-child { color: var(--gold); font-family: 'Cinzel', serif; }
+    .cart-empty { color: var(--muted); font-style: italic; font-size: .85rem; text-align: center; padding: 2rem 0; }
+    .cart-foot { padding: 1.5rem; border-top: 1px solid var(--border); }
+    .cart-total { display: flex; justify-content: space-between; font-family: 'Cinzel', serif; color: var(--cream); margin-bottom: 1rem; letter-spacing: .06em; }
+    .cart-fine { font-size: .62rem; color: var(--gold-dim); font-style: italic; text-align: center; margin-top: .75rem; line-height: 1.7; }
+
+    /* ── pharma-grade pass — less italic, larger, more legible (matches the church) ── */
+    :root { --muted: #a39c8d; }
+    body { font-size: 19px; }
+    .aisle-sub, .product-desc, .ladder-note, .hero-sub, .honest-inner p, .cart-fine, .product-fine-print { font-style: normal; }
+    .product-desc { font-size: .9rem; }
+    .aisle-label, .nav-links a, .footer-links a { font-size: .64rem; }
+    .product { background: rgba(13,13,26,.86); backdrop-filter: blur(3px); }   /* blue cards float on the art */
+    .aisle, .honest-inner { position: relative; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#top">THE WEI</a>
+    <ul class="nav-links">
+      <li><a href="#objects">Sacred Objects</a></li>
+      <li><a href="#practice">The Practice</a></li>
+      <li><a href="#digital">The Digital</a></li>
+      <li><a href="#centre">The Centre</a></li>
+    </ul>
+    <div class="nav-cart">
+      <a class="church-link" href="wei-church.html">Do you know the Wei? ↗</a>
+      <button class="cart-btn" onclick="openCart()">Cart · <span id="cart-count">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-scrim"></div>
+  <div class="hero-eyebrow">Ozhunga · The Wei · The Store</div>
+  <h1>The <span>Store.</span></h1>
+  <p class="hero-sub">Sacred objects. Real classes. The app that funds it all. No distinction between the practice and the shop — that distinction was always the lie.</p>
+  <div>
+    <a class="btn btn-gold" href="#objects">Shop the Objects</a>
+    <a class="btn btn-outline" href="wei-church.html">Read the Doctrine ↗</a>
+  </div>
+  <p class="hero-fine">All sales are final · The towel is a lie · The water bottle just has water in it · 10% of it ends world hunger</p>
+</section>
+
+<!-- ── AISLE 1 · SACRED OBJECTS (the merch) ── -->
+<section class="aisle" id="objects">
+  <div class="aisle-head">
+    <div class="aisle-label">Aisle One · Sacred Objects</div>
+    <h2 class="aisle-title">The towel is real.</h2>
+    <p class="aisle-sub">The objects are also teachings. The water bottle does not make you enlightened. It reminds you to drink water. Drinking water is the Wei.</p>
+  </div>
+  <div class="grid">
+    <div class="product">
+      <div class="product-shot"><img src="img/use/handmade-yoga-pants.jpg" alt=""><div class="product-stamp" style="display:none"></div></div>
+      <div class="product-body">
+        <div class="product-name">The Towel</div>
+        <div class="product-line">This is not the Wei</div>
+        <div class="product-desc">An actual towel, printed with THE TOWEL IS A LIE. The irony is load-bearing. The absorbency is real.</div>
+        <div class="product-foot"><span class="product-price">$34</span><button class="add" onclick="addItem('The Towel',34)">Add</button></div>
+      </div>
+    </div>
+    <div class="product">
+      <div class="product-shot"><img src="img/use/salt-flats-founder.jpg" alt=""></div>
+      <div class="product-body">
+        <div class="product-name">The Water Bottle</div>
+        <div class="product-line">This is the Wei</div>
+        <div class="product-desc">Just has water in it. The devil recommended it. You are mostly water. The Wei is mostly water. Staying hydrated is the Wei.</div>
+        <div class="product-foot"><span class="product-price">$28</span><button class="add" onclick="addItem('The Water Bottle',28)">Add</button></div>
+      </div>
+    </div>
+    <div class="product">
+      <div class="product-shot"><img src="img/use/yoga-mat-beach.jpg" alt=""></div>
+      <div class="product-body">
+        <div class="product-name">The Mat</div>
+        <div class="product-line">You are always in a pose</div>
+        <div class="product-desc">Somewhere for the eight limbs to land. Roll it out, or don't — the pose is the same either way. Printed and shipping by the founder's birthday.</div>
+        <div class="product-foot"><span class="product-price"><small>by my birthday</small></span><button class="add soon" disabled>Soon</button></div>
+      </div>
+    </div>
+    <div class="product">
+      <div class="product-shot"><div class="product-stamp">Still in the pool,<br>knows it</div></div>
+      <div class="product-body">
+        <div class="product-name">The Shirt</div>
+        <div class="product-line">The highest title</div>
+        <div class="product-desc">STILL IN THE POOL, KNOWS IT — on a shirt. Wears like a badge of honest suffering. Looks like just a shirt.</div>
+        <div class="product-foot"><span class="product-price">$38</span><button class="add" onclick="addItem('The Shirt',38)">Add</button></div>
+      </div>
+    </div>
+    <div class="product">
+      <div class="product-shot"><div class="product-stamp">Money back<br>if no afterlife</div></div>
+      <div class="product-body">
+        <div class="product-name">The Mug</div>
+        <div class="product-line">Especially final</div>
+        <div class="product-desc">MONEY BACK GUARANTEE IF NO AFTERLIFE. Returning from the dead to collect proves the afterlife exists and nullifies the refund.</div>
+        <div class="product-foot"><span class="product-price">$24</span><button class="add" onclick="addItem('The Mug',24)">Add</button></div>
+      </div>
+    </div>
+    <div class="product">
+      <div class="product-shot"><div class="product-stamp">This is not<br>the Wei</div></div>
+      <div class="product-body">
+        <div class="product-name">The Sticker</div>
+        <div class="product-line">Sheet of four</div>
+        <div class="product-desc">THIS IS NOT THE WEI — kiss-cut. For placing on obstacles. Also on things that are the Wei anyway. The Wei contains the not-Wei.</div>
+        <div class="product-foot"><span class="product-price">$6</span><button class="add" onclick="addItem('The Sticker',6)">Add</button></div>
+      </div>
+    </div>
+    <div class="product">
+      <div class="product-shot"><img src="img/use/worn-shoes.jpg" alt=""></div>
+      <div class="product-body">
+        <div class="product-name">The Book — While I Am Here</div>
+        <div class="product-line">Coming · stay wet</div>
+        <div class="product-desc">An anti-religion memoir. Pool. Towel. A Saturday morning cartoon. A first communion. The closest I ever got to God.</div>
+        <div class="product-foot"><span class="product-price"><small>Coming</small></span><button class="add soon" disabled>Soon</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BEFORE & AFTER — the (cough) towel testimonial, relocated from the founder myth ── -->
+<section class="aisle" style="padding-top:0;padding-bottom:3.5rem;">
+  <div style="max-width:720px;margin:0 auto;border:1px solid var(--border);border-radius:.5rem;overflow:hidden;background:rgba(13,13,26,.86)">
+    <img src="img/use/founder-before-after.jpg" alt="before and after" style="width:100%;display:block">
+    <div style="padding:1.4rem 1.6rem;text-align:center">
+      <div style="font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:.6rem">Before &amp; After · the towel</div>
+      <p style="font-size:.92rem;color:var(--muted);margin:0">Before and after the towel. (Also the water bottle, the mat, the classes, eighteen years of yoga, and a complete reorganization of the self — but mostly the towel.) Results not typical. The towel is still a lie. <em style="color:var(--gold)">Individual results may vary by everything.</em></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── AISLE 2 · THE PRACTICE (classes) ── -->
+<section class="aisle" id="practice">
+  <div class="aisle-head">
+    <div class="aisle-label">Aisle Two · The Practice</div>
+    <h2 class="aisle-title">The part that actually helps.</h2>
+    <p class="aisle-sub">Run by a certified yoga and meditation teacher with eighteen years of actual practice. The classes work. This is the whole product underneath the guru infrastructure.</p>
+  </div>
+  <div class="grid">
+    <div class="product">
+      <div class="product-shot"><img src="img/use/yoga-mat-beach.jpg" alt=""></div>
+      <div class="product-body">
+        <div class="product-name">Drop-In Class</div>
+        <div class="product-line">All levels of wetness welcome</div>
+        <div class="product-desc">Pay what you can at the door. Bring water. The Wei recommends the bottle but will not require it.</div>
+        <div class="product-foot"><span class="product-price"><small>Pay what you can</small></span><a class="add" href="wei-church.html#yoga">Schedule</a></div>
+      </div>
+    </div>
+    <div class="product">
+      <div class="product-shot"><img src="img/use/meditation-rock-coast.jpg" alt=""></div>
+      <div class="product-body">
+        <div class="product-name">Private Session</div>
+        <div class="product-line">In person or online</div>
+        <div class="product-desc">One-on-one. Asana, pranayama, the eight limbs nobody told you about. The pool is everywhere; we just make it obvious.</div>
+        <div class="product-foot"><span class="product-price"><small>Inquire</small></span><a class="add" href="mailto:hello@thewei.life">Book</a></div>
+      </div>
+    </div>
+    <div class="product">
+      <div class="product-shot"><img src="img/use/the-centre-desert.jpg" alt=""></div>
+      <div class="product-body">
+        <div class="product-name">Online · The Pool Is Everywhere</div>
+        <div class="product-line">Recorded · always open</div>
+        <div class="product-desc">Recorded sessions, guided meditations, the ahimsa dharanas. A 40-page meditation on meditation exists. Links coming.</div>
+        <div class="product-foot"><span class="product-price"><small>With membership</small></span><a class="add" href="#digital">See app</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── AISLE 3 · THE DIGITAL (the app + the ladder + the packs) ── -->
+<section class="aisle" id="digital">
+  <div class="aisle-head">
+    <div class="aisle-label">Aisle Three · The Digital</div>
+    <h2 class="aisle-title">The app that funds the practice.</h2>
+    <p class="aisle-sub">Bring your own key. Install nothing. Your machine, your data. The price goes <em>down</em> over time, not up — the earliest you join, the more you pay, because you're buying your place in line. That's the point. We say so.</p>
+  </div>
+
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:820px;margin:0 auto;">
+    <div class="product">
+      <div class="product-shot"><img src="img/use/founder-young-blue.jpg" alt=""></div>
+      <div class="product-body">
+        <div class="product-name">The App</div>
+        <div class="product-line">BYOK · the whole thing</div>
+        <div class="product-desc">Toto — the browser-native cognitive prosthetic. No server, no account, no data leaves the page. Yours for the price of a coffee.</div>
+        <div class="product-foot"><span class="product-price">$3.99</span><button class="add" onclick="addItem('The App',3.99)">Add</button></div>
+      </div>
+    </div>
+    <div class="product">
+      <div class="product-shot"><img src="img/use/mirror-selfie-unicorn.jpg" alt=""></div>
+      <div class="product-body">
+        <div class="product-name">oz + unicorn</div>
+        <div class="product-line">The fantasy expansion</div>
+        <div class="product-desc">The two fantasy skins. Get both as the expansion pack, or pick one. Unicorns are real — they're just grey, with armour, and we call them rhinoceros.</div>
+        <div class="product-foot"><span class="product-price">$19.99 <small>both · $9.99 each</small></span><button class="add" onclick="addItem('oz + unicorn pack',19.99)">Add</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ladder">
+    <div class="ladder-row lead">
+      <span class="ladder-when">First Access · today</span>
+      <span class="ladder-price">$19.99 <small style="font-size:.6rem;color:var(--muted)">/ mo</small></span>
+    </div>
+    <div class="ladder-row">
+      <span class="ladder-when">At 30 days</span>
+      <span class="ladder-price">$9.99 <small style="font-size:.6rem;color:var(--muted)">/ mo</small></span>
+    </div>
+    <div class="ladder-row">
+      <span class="ladder-when">At 60 days</span>
+      <span class="ladder-price">$1.99 <small style="font-size:.6rem;color:var(--muted)">/ mo</small></span>
+    </div>
+    <div class="ladder-row free">
+      <span class="ladder-when">After that · the locals</span>
+      <span class="ladder-price">Free drops*</span>
+    </div>
+  </div>
+  <p class="ladder-note" style="text-align:center;margin-top:1.25rem;">Fans beta-test free, and we capture the love. The faithful pay nothing. The eager pay a premium for being eager. Every other app does this backwards.</p>
+  <p class="ladder-note" style="text-align:center;margin-top:.4rem;font-size:.7rem;">* selected items rated for all audiences only</p>
+</section>
+
+<!-- ── HONEST STRIP ── -->
+<section class="honest" id="centre">
+  <div class="honest-inner">
+    <div class="aisle-label">Full Disclosure · Where the money goes</div>
+    <p><strong>Classes pay for themselves. Merch pays for the Centre. The app funds the practice.</strong></p>
+    <p>The whole revenue should let one neurodivergent yoga teacher start a for-profit studio to end world hunger — one that throws raves and musical festivals, builds an off-grid Centre with gardens and a firepit large enough to be honest in front of, and runs a burrito garden from there. <em>10% of it ends world hunger. The rest throws the rave.</em></p>
+    <p>No ads. No sponsored content. No third-party data sale. The founder's salary is disclosed: yes, there is one. This is either the most trustworthy thing we could do or an extremely sophisticated con. The Wei is comfortable with this ambiguity.</p>
+    <div style="margin-top:2rem;">
+      <a class="btn btn-outline" href="wei-church.html#give">See the full ledger ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">THE WEI · THE STORE · SLC, UT</div>
+  <ul class="footer-links">
+    <li><a href="#objects">Sacred Objects</a></li>
+    <li><a href="#practice">The Practice</a></li>
+    <li><a href="#digital">The Digital</a></li>
+    <li><a href="wei-church.html">The Doctrine</a></li>
+    <li><a href="wei-church.html#congregation">Members</a></li>
+    <li><a href="wei-church.html#give">The Centre</a></li>
+  </ul>
+  <p class="footer-fine">
+    All sales are final · The towel is real · The water bottle just has water in it<br>
+    Ships from Salt Lake City, UT · The Wei is not responsible for customs, tariffs, or the nature of impermanence<br>
+    © The Wei · While I Am Here · This Is The Wei
+  </p>
+</footer>
+
+<!-- ── CART DRAWER (cosmetic) ── -->
+<div id="cart">
+  <div class="cart-head">
+    <h3>The Cart</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">The cart is empty. So, in a sense, is everything.</div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><span id="cart-total">$0.00</span></div>
+    <button class="btn btn-gold" style="width:100%" onclick="checkout()">Checkout</button>
+    <p class="cart-fine">All sales are final. This includes the membership and the nature of existence. No refunds — returning from the dead to claim one proves the afterlife and nullifies it.</p>
+  </div>
+</div>
+
+<script>
+  // ── a cosmetic cart — this is a mockup; nothing is charged. ──
+  var cart = [];
+  function openCart()  { document.getElementById('cart').classList.add('open'); }
+  function closeCart() { document.getElementById('cart').classList.remove('open'); }
+  function addItem(name, price) {
+    cart.push({ name: name, price: price });
+    renderCart();
+    openCart();
+  }
+  function renderCart() {
+    var box = document.getElementById('cart-items');
+    document.getElementById('cart-count').textContent = cart.length;
+    if (!cart.length) {
+      box.innerHTML = '<div class="cart-empty">The cart is empty. So, in a sense, is everything.</div>';
+      document.getElementById('cart-total').textContent = '$0.00';
+      return;
+    }
+    var total = 0, html = '';
+    cart.forEach(function (i) {
+      total += i.price;
+      html += '<div class="cart-line"><span>' + i.name + '</span><span>$' + i.price.toFixed(2) + '</span></div>';
+    });
+    box.innerHTML = html;
+    document.getElementById('cart-total').textContent = '$' + total.toFixed(2);
+  }
+  function checkout() {
+    var box = document.getElementById('cart-items');
+    box.innerHTML = '<div class="cart-empty">This is a mockup. Nothing was charged.<br><br>The towel is still a lie. You are still mostly water.<br><br>Stay hydrated.</div>';
+    cart = [];
+    document.getElementById('cart-count').textContent = '0';
+    document.getElementById('cart-total').textContent = '$0.00';
+  }
+</script>
+
+<!-- SVG turbulence filter — the same very slow, colorless waver as the church (no color glitch) -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none">
+  <filter id="wei-wave" x="-15%" y="-15%" width="130%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="2" seed="2" result="noise">
+      <animate attributeName="baseFrequency" values="0.008;0.011;0.008" dur="180s" repeatCount="indefinite"/>
+      <animate attributeName="seed" values="2;5;2" dur="240s" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* corporate.css — DARK MODE. the modern SaaS look: solid dark surfaces, solid light text, real
+   contrast, Inter. (was the glassmorphism/ghost-text anti-pattern joke — retired so the skin can
+   actually SHIP. every Series-B product is dark mode now; this is more "corporate," not less.)
+   color only. apply via [data-skin="corporate"]. */
+
+[data-skin="corporate"] {
+  --bg:          #0f0a1a;   /* dark indigo base */
+  --surface:     #1a1426;   /* SOLID raised card (no glass) */
+  --surface-2:   #251d36;   /* solid, one stop more raised */
+  --line:        transparent;   /* corporate: lose the borders — surfaces float on the dark */
+
+  --text:        #ece9f5;   /* solid near-white — actually readable */
+  --text-dim:    #b3a9c8;   /* solid muted lavender-grey (still high contrast, never faded) */
+
+  --accent:      #a78bfa;   /* brighter violet — reads on dark */
+  --accent-deep: #7c3aed;
+
+  --topbar-bg:   #120d20;
+  --btn:         #7c3aed;
+  --btn-sh:      #4a2f8f;   /* it LANDS now — a real shadow */
+
+  --bevel-light: rgba(167, 139, 250, 0.12);
+  --bevel-dark:  rgba(0, 0, 0, 0.5);
+
+  /* Inter — the font of every SaaS that ever raised a Series B. the peak-saas tell. */
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* ── per-agent topbar tints — "color-coordinated topbars instead of shared skins."
+     coordinated to the violet brand hue, glassed over the void; ghost-white ink (the
+     anti-pattern, kept). nurse stays the one clean light bar; pa lavender; coder plastic. ── */
+  --head-toto:    rgba(124,  58, 237, 0.14);   /* violet glass — the brand hue, ghosted */
+  --head-coder:   rgba(150, 160, 200, 0.14);   /* "that plastic" — cool grey glass */
+  --head-writer:  rgba(180, 150, 210, 0.13);   /* mauve glass */
+  --head-tutor:   rgba(140, 120, 200, 0.13);
+  --head-pa:      rgba(167, 139, 250, 0.20);   /* lavender glass — pa, png stripped */
+  --nurse-paper:  #ece9f2;                       /* nurse stays clean + light, even here */
+
+  /* flatten the png-bearing decorative tokens → corporate glass (strip the textured noise) */
+  --well-bg:  #0a0814;  --well-screen: rgba(255,255,255,0.04);  --well-text: rgba(255,255,255,0.80);
+  --wood-bg:  #0a0814;  --wood-dark:   rgba(255,255,255,0.04);  --wood-plank: rgba(255,255,255,0.07);
+  --phone-bg: #0a0814;
+}
+
+/* strip png HEAD art (wellness · lumberjack · pa) → glass heads. [data-skin] out-specifies the
+   agent css, so no !important. ink falls to the ghost --text (the anti-pattern, on purpose). */
+[data-skin="corporate"] .agent-bar.agent-wellness   .ab-head,
+[data-skin="corporate"] .agent-bar.agent-lumberjack .ab-head { background: rgba(255,255,255,0.06); box-shadow: inset 0 -2px 0 rgba(124,58,237,0.30); }
+[data-skin="corporate"] .agent-bar[data-skin="phone"] .ab-head { background: var(--head-pa); box-shadow: inset 0 -2px 0 rgba(124,58,237,0.30); }
+[data-skin="corporate"] .agent-bar.agent-wellness   .ab-name,
+[data-skin="corporate"] .agent-bar.agent-lumberjack .ab-name,
+[data-skin="corporate"] .agent-bar[data-skin="phone"] .ab-name,
+[data-skin="corporate"] .agent-bar.agent-wellness   .ab-grip,
+[data-skin="corporate"] .agent-bar.agent-lumberjack .ab-grip,
+[data-skin="corporate"] .agent-bar[data-skin="phone"] .ab-grip { color: var(--text); text-shadow: none; }
+[data-skin="corporate"] .convo[data-skin="phone"] .ab-head,
+[data-skin="corporate"] .agent-bar[data-orient="vertical"][data-skin="phone"] .ab-head { background-image: none; }
+
+/* tiptap — glass head, ghost title; the doc page (--rt-paper) stays its light sheet (peak-saas:
+   a white doc floating on a dark shell — the Notion-dark look). */
+[data-skin="corporate"] .p-richtext .card-head { background: var(--surface-2); }
+[data-skin="corporate"] .p-richtext .card-head .card-title,
+[data-skin="corporate"] .p-richtext .card-head::after { color: var(--text); text-shadow: none; }
+[data-skin="corporate"] .p-richtext .card-head .card-icon { filter: none; }

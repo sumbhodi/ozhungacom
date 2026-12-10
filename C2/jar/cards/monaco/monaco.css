@@ -1,0 +1,92 @@
+/* monaco.css — the 🏁 MONACO card. a code editor on a Monaco-GP card table.
+   ported from oz4.2/monaco.css, IC-cleaned: GP-track bar · GP car · local assets/.
+   the card system owns collapse (.card.collapsed); the casino table lives here. */
+
+.p-monaco {
+  --mc-icon-h: 64px;   /* ← FINE-TUNE KNOB: the race-car + wrecker height. bar stays 46px (no grow);
+                          bigger just clips their transparent top/bottom + the landscape icons push RIGHT. */
+  background: var(--mc-bg);
+  /* no 5px casino-table border — inherit the standard 1px .card line so it matches the rest */
+}
+
+/* ── the bar — the Monaco GP race track (darker → better text contrast than the harbor) ── */
+.p-monaco .card-head {
+  background: var(--surface-2);
+  gap: 6px; padding: 0 8px; position: relative;
+  border-bottom: 1px solid var(--mc-border);
+  height: 46px; overflow: hidden;   /* fixed at 46 (matches the other cards — no auto-grow). bigger
+     icons clip their transparent top/bottom and push RIGHT (they're landscape). the tab-bar yields. */
+}
+/* no scrim/tint — the GP-track image carries its own contrast; the gold text keeps its own
+   drop-shadow. (the bar was reading darker than the source PNG — that gradient was why.) */
+.p-monaco .card-head > * { position: relative; z-index: 1; }
+.p-monaco .card-head::after { color: var(--mc-amber); z-index: 1; }   /* the ▾ collapse chevron, above the scrim */
+
+.p-monaco .card-icon-img { height: var(--mc-icon-h); width: auto; flex-shrink: 0; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.85)); }
+.p-monaco .card-title { font-family: 'Courier New', monospace; color: var(--mc-amber); letter-spacing: 3px; text-shadow: 0 1px 4px rgba(0,0,0,0.9); flex-shrink: 0; }
+
+/* flags — green = open file, yellow = copy to sandbox */
+.mc-flag { background: none; border: none; padding: 0 2px; height: 36px; width: 36px; min-width: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+.mc-flag img { height: 30px; width: auto; display: block; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.85)); }
+.mc-flag:hover img { transform: scale(1.08); }
+.mc-flag:active img { transform: scale(0.96); }
+/* the START LIGHTS — replaces the green flag: red + yellow dark (off), GREEN lit + glowing.
+   the metaphor: lights out → go → load a file into the cache + start the race. all CSS. */
+.mc-lights {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: var(--mc-screen); border: 1px solid #000; border-radius: 4px;
+  padding: 3px 4px; cursor: pointer; flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.mc-light { width: 8px; height: 8px; border-radius: 50%; }
+.mc-light.red    { background: var(--mc-light-red); }   /* off */
+.mc-light.yellow { background: var(--mc-amber-dim); }   /* off */
+.mc-light.green  { background: var(--mc-green-lit); box-shadow: 0 0 6px 1px rgba(43,255,102,0.9); }   /* lit + glow = go */
+.mc-lights:hover .mc-light.green { box-shadow: 0 0 11px 2px rgba(43,255,102,1); }  /* rgba glow: structural */
+.mc-lights:active { transform: translateY(1px); }
+
+/* the WRECKER — tows a file out of the sandbox. live when files exist; ghost when not. */
+/* launch (the red curtain) — a small button on the active tab, after 🏁: render this file in the preview card */
+.mc-tab-launch { background: none; border: none; padding: 0 2px; margin: 0; cursor: pointer; display: inline-flex; align-items: center; min-width: 0; }
+.mc-tab-launch img { height: 12px; width: auto; display: block; border-radius: 2px; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.7)); }
+.mc-tab-launch:hover img { transform: scale(1.18); }
+.mc-tab-launch:active { transform: translateY(1px); }
+
+.mc-wrecker { background: none; border: none; padding: 0 2px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; }
+.mc-wrecker img { height: var(--mc-icon-h); width: auto; display: block;
+  /* push the orange truck → dark red (CRAP: ties it to the collar-red theme). dials: the
+     hue-rotate degrees swing orange→red · saturate deepens · brightness darkens. */
+  filter: hue-rotate(-28deg) saturate(1.45) brightness(0.9) drop-shadow(0 1px 2px rgba(0,0,0,0.8)); }
+.mc-wrecker:hover img { transform: scale(1.08); }
+/* ghost = nothing to tow. grayscale + dim, NOT opacity (STYLE: no opacity on UI). */
+.mc-wrecker.ghost { cursor: default; }
+.mc-wrecker.ghost img { filter: grayscale(1) brightness(0.45); }
+/* drag-to-tow: a red wrecker ghost follows the cursor; the targeted tab lights up red */
+.mc-wrecker-ghost {
+  position: fixed; z-index: 9999; pointer-events: none; height: 54px; width: auto;
+  transform: translate(-50%, -50%);
+  filter: hue-rotate(-28deg) saturate(1.45) brightness(0.9) drop-shadow(0 3px 6px rgba(0,0,0,0.7));
+}
+.mc-tab.tow-target { outline: 2px solid var(--bad); outline-offset: -2px; filter: brightness(1.25); }
+
+/* tabs — the racing grid */
+.mc-tab-bar { display: flex; flex-wrap: nowrap; gap: 3px; align-items: center; overflow-x: auto; scrollbar-width: none; min-height: 34px; flex: 1; }
+.mc-tab-bar::-webkit-scrollbar { display: none; }
+.mc-tab { display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 4px; background: var(--surface-2); border: 1px solid rgba(255,255,255,0.25); cursor: pointer; font-family: monospace; font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.9); white-space: nowrap; min-height: 28px; box-shadow: 0 2px 6px rgba(0,0,0,0.6); flex-shrink: 0; }
+.mc-tab:hover { filter: brightness(1.15); }
+.mc-tab.active { border-color: var(--mc-amber); filter: brightness(1.1); }
+.mc-tab.mode-original { border-left: 3px solid var(--cj-green); }
+.mc-tab.mode-sandbox  { border-left: 3px solid var(--mc-gold); }
+.mc-tab-dot { color: var(--mc-amber); margin-left: 2px; font-size: 10px; }
+.mc-tab-ver { font-size: 12px; color: var(--mc-amber); min-width: 34px; display: flex; align-items: center; gap: 2px; }
+.mc-ver-car { height: 15px; width: auto; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8)); }
+.mc-tab-nav { background: rgba(0,0,0,0.4); border: 1px solid rgba(255,200,80,0.2); border-radius: 3px; color: var(--mc-amber); font-size: 12px; padding: 1px 5px; min-width: 24px; min-height: 24px; cursor: pointer; }
+.mc-tab-nav:disabled { color: var(--mc-amber-dim); border-color: transparent; cursor: default; }
+/* tab flags — 🟡 save a version · 🏁 move to disk (checkered = emoji) */
+.mc-tab-flag { background: none; border: none; padding: 0 1px; cursor: pointer; min-width: 22px; min-height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; line-height: 1; }
+.mc-tab-flag img { height: 15px; width: auto; display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8)); }
+.mc-tab-flag:hover { transform: scale(1.14); }
+
+/* the editor — fills the makeCard body (the card's bottom bar resizes it; automaticLayout relayouts) */
+.monaco-host { position: absolute; inset: 0; }
+.p-monaco .card-bottom { height: 30px; background-position: center 60%; }   /* the monaco-slider texture · ≥30px palsy minimum */

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="clinical">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫙</text></svg>">
+
+  <!-- tokens=structure → skin=color → chrome. never cross the streams. -->
+  <link rel="stylesheet" href="skin/base.css">
+  <link rel="stylesheet" href="skin/heads.css">
+  <!-- oz/unicorn FIRST: they set :root base tokens; clinical/corporate load AFTER so they win the cascade. -->
+  <link rel="stylesheet" href="skin/oz.css">
+  <link rel="stylesheet" href="skin/unicorn.css">
+  <link rel="stylesheet" href="skin/clean-cards.css">
+  <link rel="stylesheet" href="skin/clean-components.css">
+  <link rel="stylesheet" href="skin/clinical.css">
+  <link rel="stylesheet" href="skin/corporate.css">
+  <link rel="stylesheet" href="skin/gate.css">
+  <link rel="stylesheet" href="shell/topbar.css">
+  <link rel="stylesheet" href="shell/desk.css">
+  <link rel="stylesheet" href="shell/attach.css">
+  <!-- convo base + the global pickable skins (one file each, png beside it) -->
+  <link rel="stylesheet" href="skin/convo.css">
+  <link rel="stylesheet" href="skin/historian.css">
+  <link rel="stylesheet" href="skin/phone.css">
+  <link rel="stylesheet" href="skin/neo.css">
+  <link rel="stylesheet" href="skin/analog.css">
+  <link rel="stylesheet" href="skin/beach.css">
+  <link rel="stylesheet" href="skin/desert.css">
+  <link rel="stylesheet" href="skin/monaco.css">
+  <!-- each agent's own hard-coded skin lives in its agent folder -->
+  <link rel="stylesheet" href="agents/wellness/agent-wellness.css">
+  <link rel="stylesheet" href="agents/tutor/tutor.css">
+  <link rel="stylesheet" href="cards/learn/learn.css">
+  <link rel="stylesheet" href="cards/settings/settings.css">
+  <link rel="stylesheet" href="cards/monaco/monaco.css">
+  <link rel="stylesheet" href="cards/tiptap/tiptap.css">
+  <link rel="stylesheet" href="cards/webview/webview.css">
+  <link rel="stylesheet" href="cards/dashboards/dashboards.css">
+  <link rel="stylesheet" href="cards/email/email.css">
+  <link rel="stylesheet" href="cards/calendar/calendar.css">
+  <link rel="stylesheet" href="cards/clipboard/clipboard.css">
+  <link rel="stylesheet" href="shell/app-card.css">
+  <link rel="stylesheet" href="shell/data-dance.css">
+  <link rel="stylesheet" href="shell/context-bar.css">
+</head>
+<body>
+
+  <!-- the nav. topbar.js fills it. -->
+  <div id="topbar"></div>
+
+  <!-- the sub-bar — drawers (cards / agents) expand here, below the top bar. -->
+  <div id="subbar"></div>
+
+  <!-- the desk: agent bars (toto · tutor) dock to the edge zones around the main column.
+       workspace.js builds the bars; each docks / collapses / resizes / toggles. -->
+  <div id="desk">
+    <div class="zone" data-edge="top"></div>
+    <div class="zone" data-edge="left"></div>
+
+    <main id="main-col">
+      <!-- cards stack here as bars (toggle on/off from the drawers). -->
+      <div id="card-stack"></div>
+
+      <!-- the brand shows when no card is open. -->
+      <div class="brand-wrap" id="desk-empty">
+        <!-- 🫙 the jar — the mark + the mascot. lid band + body; edge = accent outline,
+             face = surface-2 fill (both theme per skin, same as the old tag). labeled "jar". -->
+        <svg class="tag" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+          <g class="tag-edge">
+            <rect x="138" y="34" width="84"  height="26"  rx="8"/>
+            <rect x="126" y="54" width="108" height="140" rx="24"/>
+          </g>
+          <g class="tag-face">
+            <rect x="142" y="38" width="76"  height="18"  rx="6"/>
+            <rect x="130" y="58" width="100" height="132" rx="21"/>
+          </g>
+          <text class="tag-text" x="180" y="142" text-anchor="middle">jar</text>
+        </svg>
+        <div class="brand-sub"><a class="hire-me" href="../../B1/index.html" target="_blank" rel="noopener">The Wei to Oz</a> · <a class="hire-me" style="cursor:pointer" onclick="window.toggleCard&&window.toggleCard('gear',true)">BYOK</a> · <a class="hire-me" href="https://www.linkedin.com/in/james-davis-013764416" target="_blank" rel="noopener noreferrer">hire me</a></div>
+      </div>
+    </main>
+
+    <div class="zone" data-edge="right"></div>
+    <div class="zone" data-edge="bottom"></div>
+  </div>
+
+  <script src="shell/registry.js"></script>
+  <script src="shell/zoom.js"></script>
+  <script src="shell/topbar.js"></script>
+  <script src="shell/attach.js"></script>
+  <script src="shell/agents.gen.js"></script>
+  <script src="shell/almanac.js"></script>
+  <script src="shell/climate.js"></script>   <!-- 🌡️ OZ_CLIMATE: per-prompt time·weather·location log (the tail that lives AFTER the convo; scrubbed → federated weather twin) -->
+  <script src="shell/burned.js"></script>   <!-- 🔥 WS_BURNED: the woodshop's burn kill-switch — toolLines · climate · web-search check it before firing -->
+  <script src="shell/engine.js"></script>
+  <script src="shell/search.js"></script>   <!-- 🔍 the web-search crayon box: searchWeb(engine, query) — tavily · jina · duckduckgo · wikipedia (Layer 2) -->
+  <script src="shell/toolkits.js"></script>
+  <script src="cards/monaco/monaco-templates.js"></script>
+  <script src="cards/monaco/templates.gen.js"></script>
+  <script src="shell/tools.js"></script>
+  <script src="shell/conductor.js"></script>
+  <script src="shell/cards.js"></script>
+  <script src="shell/card-reorder.js"></script>
+  <script src="shell/settings.js"></script>
+  <script src="shell/pulse.js"></script>
+  <script src="shell/bot-library.js"></script>
+  <script src="shell/data-dance.js"></script>
+  <script src="shell/context-bar.js"></script>
+  <script src="shell/workspace.js"></script>
+  <script src="cards/learn/learn.js"></script>
+  <script src="cards/learn/learn-tools.js"></script>   <!-- 📝 learn-profile atomic tool-beans (jenga) -->
+  <script src="agents/writer/writer-voices.js"></script>
+  <script src="agents/pa/pa-panel.js"></script>
+  <script src="agents/coder/coder-panel.js"></script>
+  <script src="cards/settings/settings.js"></script>
+  <script src="cards/monaco/demo-welcome.js"></script>
+  <script src="cards/monaco/monaco.js"></script>
+  <script src="cards/tiptap/tiptap-templates.js"></script>
+  <script src="cards/tiptap/tiptap-templates-book.js"></script>
+  <script src="cards/tiptap/tiptap.js"></script>
+  <script src="cards/tiptap/tiptap-tools.js"></script>   <!-- 🪶 writer prose atomic tool-beans (jenga) -->
+  <script src="cards/webview/webview.js"></script>
+  <script src="cards/dashboards/dashboards-data.js"></script>
+  <script src="cards/dashboards/dashboards.js"></script>
+  <script src="cards/dashboards/food-tools.js"></script>   <!-- the 🥗 food card's atomic tool-beans (jenga) -->
+  <script src="cards/dashboards/wellness-tools.js"></script>   <!-- 🛏️ sleep + 💪 exercise atomic tool-beans -->
+  <script src="cards/email/email-data.js"></script>
+  <script src="cards/email/email.js"></script>
+  <script src="cards/email/email-tools.js"></script>   <!-- ✉️ email compose + triage atomic tool-beans (jenga) -->
+  <script src="cards/calendar/calendar-data.js"></script>
+  <script src="cards/calendar/calendar-logic.js"></script>
+  <script src="cards/calendar/calendar.js"></script>
+  <script src="cards/calendar/calendar-tools.js"></script>   <!-- 📅 calendar atomic tool-beans (jenga) -->
+  <script src="cards/clipboard/demo-prep.js"></script>
+  <script src="cards/clipboard/clipboard.js"></script>
+  <script src="cards/sponsors/sponsors.js"></script>   <!-- 💲 sponsors: the studio + store doors (new-tab) -->
+  <script src="shell/app-card.js"></script>
+<script src="../../nav/nav-inject.js"></script>
+<style id="jar-grid-trim">
+  /* GRID EMBED TRIM — the jar rides the grid's ↑↓←→⊞ tab overlay for nav.
+     nav-inject flipped body to scroll + #111 bg + a bottom zoom-bar. Restore the jar's
+     native full-screen and drop ONLY that bottom zoom-bar; the whole top bar stays.
+     ⚠ CRITICAL: do NOT set body{height} here. zoom.js (eat-me/drink-me) OWNS body height —
+     it sets `innerHeight / zoom` px so the CSS-zoomed body always fills the viewport while
+     text + handles grow/shrink. Forcing height:100% froze that, so zoom stopped filling. */
+  html { height: 100% !important; overflow: hidden !important; }
+  body { overflow: hidden !important; background: var(--bg) !important; }   /* height = zoom.js's job */
+  #zoom-bar { display: none !important; }   /* the bottom FLIP/zoom strip — the only removal */
+</style>
+</body>
+</html>

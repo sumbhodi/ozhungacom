@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Koshas — Limited Edition Series — Ozhunga</title>
+  <style>
+    :root {
+      --bg:        #08000f;
+      --bg-nav:    #130020;
+      --bg-nav2:   #1a0030;
+      --bg-card:   #1a0030;
+      --bg-buy:    #200038;
+      --lavender:  #c77dff;
+      --pink:      #ff79c6;
+      --blue:      #67e8f9;
+      --yellow:    #fef08a;
+      --green:     #86efac;
+      --text:      #f0e6ff;
+      --muted:     #a78bfa;
+      --border:    rgba(199,125,255,0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 14px; }
+
+    .ad-banner { background: linear-gradient(90deg, #1a0030, #0d001f, #1a0030); border-bottom: 1px solid var(--border); padding: 0.6rem 2rem; display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; }
+    .ad-banner strong { color: var(--pink); }
+    .ad-banner em { color: var(--muted); font-style: normal; font-size: 0.8rem; }
+    .ad-label { margin-left: auto; color: var(--muted); font-size: 0.7rem; }
+
+    .limited-ribbon { background: linear-gradient(90deg, #1a0030, #2a0050); border-bottom: 1px solid var(--border); padding: 0.5rem 2rem; display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; }
+    .ribbon-pill { background: rgba(199,125,255,0.15); border: 1px solid var(--lavender); border-radius: 2rem; padding: 0.2rem 0.8rem; color: var(--lavender); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; }
+    .ribbon-text { color: var(--muted); }
+    .ribbon-text strong { color: var(--pink); }
+
+    .breadcrumb { padding: 0.6rem 2rem; font-size: 0.8rem; color: var(--muted); }
+    .breadcrumb a { color: var(--blue); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { margin: 0 0.3rem; }
+
+    .product { display: grid; grid-template-columns: 420px 1fr 280px; gap: 1.5rem; padding: 1rem 2rem 4rem; max-width: 1400px; }
+
+    .gallery { position: sticky; top: 90px; align-self: start; }
+    .gallery-main { width: 100%; aspect-ratio: 1; background: #0D0D1A; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 0 32px rgba(199,125,255,0.1); cursor: zoom-in; transition: background 0.3s; }
+    .gallery-main img { width: 82%; height: 82%; object-fit: contain; transition: opacity 0.2s; }
+    .gallery-thumbs { display: flex; gap: 0.4rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .thumb { width: 56px; height: 56px; border-radius: 0.35rem; border: 2px solid transparent; overflow: hidden; cursor: pointer; flex-shrink: 0; transition: border-color 0.15s; display: flex; align-items: center; justify-content: center; background: #0D0D1A; }
+    .thumb.active { border-color: var(--lavender); box-shadow: 0 0 4px rgba(199,125,255,0.4); }
+    .thumb:hover { border-color: var(--pink); }
+    .thumb img { width: 90%; height: 90%; object-fit: contain; }
+
+    .product-title { font-size: 1.4rem; font-weight: 400; line-height: 1.4; margin-bottom: 0.4rem; }
+    .product-sub { font-size: 0.8rem; color: var(--muted); display: block; margin-top: 0.3rem; }
+    .brand-link { color: var(--blue); font-size: 0.9rem; text-decoration: none; }
+    .brand-link:hover { text-decoration: underline; }
+    .ratings-row { display: flex; align-items: center; gap: 0.75rem; margin: 0.5rem 0; flex-wrap: wrap; }
+    .stars { color: var(--pink); }
+    .rating-count { color: var(--blue); font-size: 0.85rem; text-decoration: none; }
+    .bought { color: var(--muted); font-size: 0.8rem; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 0.75rem 0; }
+    .price-label { font-size: 0.85rem; color: var(--muted); }
+    .price-big { font-size: 2rem; font-weight: 300; line-height: 1; }
+    .price-big sup { font-size: 1rem; vertical-align: super; }
+    .price-big .cents { font-size: 1rem; vertical-align: super; }
+    .prime-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--blue); margin-top: 0.35rem; }
+    .prime-badge { background: var(--blue); color: var(--bg); font-family: Impact, sans-serif; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 0.2rem; letter-spacing: 0.05em; }
+    .section-label { font-size: 0.9rem; font-weight: 700; color: var(--text); margin: 1rem 0 0.5rem; }
+
+    .variant-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .var-btn { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); border-radius: 0.35rem; padding: 0.45rem 0.8rem; cursor: pointer; font-size: 0.8rem; display: flex; flex-direction: column; align-items: center; min-width: 88px; transition: all 0.12s; text-align: center; }
+    .var-btn:hover { border-color: var(--lavender); }
+    .var-btn.active { border-color: var(--lavender); background: rgba(199,125,255,0.12); }
+    .var-btn .kosha-num { font-size: 0.62rem; color: var(--muted); margin-bottom: 0.1rem; }
+    .var-btn .kosha-name { font-size: 0.78rem; font-weight: 600; }
+    .var-btn .kosha-sub { font-size: 0.62rem; color: var(--muted); }
+    .var-price { font-size: 0.7rem; color: var(--yellow); margin-top: 0.2rem; }
+
+    .pack-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .pack-btn { background: rgba(199,125,255,0.06); border: 1px solid rgba(199,125,255,0.25); color: var(--text); border-radius: 0.35rem; padding: 0.55rem 1rem; cursor: pointer; font-size: 0.82rem; display: flex; flex-direction: column; gap: 0.15rem; transition: all 0.12s; min-width: 140px; }
+    .pack-btn:hover { border-color: var(--lavender); background: rgba(199,125,255,0.12); }
+    .pack-btn.active { border-color: var(--lavender); background: rgba(199,125,255,0.15); }
+    .pack-btn .pack-name { font-weight: 700; color: var(--lavender); }
+    .pack-btn .pack-desc { font-size: 0.7rem; color: var(--muted); }
+    .pack-btn .pack-price { font-size: 0.72rem; color: var(--yellow); }
+
+    .size-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .size-btn { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); border-radius: 0.35rem; padding: 0.4rem 0.9rem; cursor: pointer; font-size: 0.85rem; transition: all 0.12s; }
+    .size-btn:hover { border-color: var(--lavender); }
+    .size-btn.active { border-color: var(--lavender); background: rgba(199,125,255,0.12); }
+
+    .about-title { font-size: 1rem; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+    .about-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .about-list li { display: flex; gap: 0.5rem; font-size: 0.9rem; line-height: 1.5; }
+    .about-list li::before { content: "▸"; color: var(--lavender); flex-shrink: 0; }
+
+    .specs { margin-top: 1.5rem; border: 1px solid var(--border); border-radius: 0.5rem; overflow: hidden; }
+    .specs-title { padding: 0.6rem 1rem; font-weight: 700; background: rgba(199,125,255,0.08); border-bottom: 1px solid var(--border); }
+    .spec-row { display: grid; grid-template-columns: 180px 1fr; border-bottom: 1px solid var(--border); }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-row .k { padding: 0.5rem 1rem; background: rgba(199,125,255,0.04); color: var(--muted); font-size: 0.85rem; }
+    .spec-row .v { padding: 0.5rem 1rem; font-size: 0.85rem; }
+
+    .buy-box { position: sticky; top: 90px; align-self: start; background: var(--bg-buy); border: 1px solid var(--border); border-radius: 0.5rem; padding: 1.25rem; box-shadow: 0 2px 10px rgba(199,125,255,0.08); }
+    .buy-price { font-size: 1.8rem; font-weight: 300; }
+    .buy-price sup { font-size: 0.9rem; vertical-align: super; }
+    .delivery-line { font-size: 0.85rem; margin: 0.6rem 0 0.2rem; color: var(--muted); }
+    .delivery-date { color: var(--text); font-weight: 700; }
+    .deliver-to { font-size: 0.8rem; color: var(--blue); margin-bottom: 0.75rem; cursor: pointer; }
+    .in-stock { font-size: 1rem; margin-bottom: 0.5rem; }
+    .limited-warn { color: var(--pink); font-size: 0.8rem; margin-bottom: 0.75rem; }
+    .buy-select-wrap { margin-bottom: 0.75rem; }
+    .buy-select-wrap label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 0.3rem; }
+    .buy-select-wrap select { width: 100%; background: var(--bg-card); color: var(--text); border: 1px solid var(--border); border-radius: 0.35rem; padding: 0.5rem 0.75rem; font-size: 0.9rem; cursor: pointer; outline: none; }
+    .btn-cart { width: 100%; background: var(--yellow); color: #111; border: none; border-radius: 2rem; padding: 0.75rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-bottom: 0.5rem; transition: all 0.12s; }
+    .btn-cart:hover { box-shadow: 0 2px 10px rgba(254,240,138,0.3); }
+    .btn-buy { width: 100%; background: var(--lavender); color: var(--bg); border: none; border-radius: 2rem; padding: 0.75rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.12s; }
+    .btn-buy:hover { background: var(--pink); }
+    .buy-meta { margin-top: 1rem; font-size: 0.8rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.4rem; }
+    .buy-meta .row { display: flex; justify-content: space-between; }
+    .buy-meta a { color: var(--blue); text-decoration: none; }
+
+    .inv-counter { background: rgba(199,125,255,0.08); border: 1px solid rgba(199,125,255,0.2); border-radius: 0.35rem; padding: 0.5rem 0.75rem; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; }
+    .inv-label { font-size: 0.75rem; color: var(--muted); }
+    .inv-of { font-size: 0.65rem; color: var(--muted); }
+    .inv-num { font-size: 1.4rem; font-weight: 700; color: var(--lavender); }
+  </style>
+</head>
+<body>
+
+<div id="oz-nav"></div>
+<script>window.OZ_NAV = { page: 'koshas', theme: 'purple' }</script>
+<script src="assets/js/nav.js"></script>
+
+<div class="ad-banner">
+  <strong>THE KOSHAS</strong>
+  <em>Five bodies. One witness. No pockets.</em>
+  <div class="ad-label">Series complete — no new versions</div>
+</div>
+
+<div class="limited-ribbon">
+  <span class="ribbon-pill">LIMITED EDITION</span>
+  <span class="ribbon-text">Series complete. <strong>No reprints. No new versions.</strong> When they're gone, they're gone.</span>
+</div>
+
+<div class="breadcrumb">
+  <a href="index.html">Ozhunga</a><span>›</span>
+  <a href="store.html">Shop</a><span>›</span>
+  <a href="koshas.html">The Koshas</a>
+</div>
+
+<div class="product">
+
+  <!-- GALLERY -->
+  <div class="gallery">
+    <div class="gallery-main" id="gallery-main">
+      <img id="main-img" src="assets/shop/koshas/kosha-1-annamaya.svg" alt="The Koshas">
+    </div>
+    <div class="gallery-thumbs" id="gallery-thumbs"></div>
+  </div>
+
+  <!-- INFO -->
+  <div class="info">
+    <h1 class="product-title">
+      The Koshas — <span id="variant-name">I · Annamaya Kosha</span>
+      <span class="product-sub" id="variant-desc">The food body — outermost sheath — what you think you are</span>
+    </h1>
+
+    <a class="brand-link" href="store.html">Brand: Ozhunga · Philosophy Dept.</a>
+
+    <div class="ratings-row">
+      <span class="stars">★★★★★</span>
+      <a class="rating-count" href="#">(12 editions)</a>
+      <span class="bought">Five bodies. One witness. No pockets.</span>
+    </div>
+
+    <hr>
+
+    <div class="price-label">Price:</div>
+    <div class="price-big"><sup>$</sup><span id="c-dollars">28</span><span class="cents">.<span id="c-cents">00</span></span></div>
+
+    <div class="prime-row">
+      <span class="prime-badge">prime</span>
+      FREE delivery on orders over $25
+    </div>
+
+    <hr>
+
+    <div class="section-label">Individual Prints — The 12 Editions</div>
+    <div class="variant-grid" id="variant-grid"></div>
+
+    <div class="section-label">Packs &amp; Collections</div>
+    <div class="pack-grid">
+      <button class="pack-btn" data-pack="full" data-price="240.00" onclick="selectPack(this)">
+        <span class="pack-name">Full Series</span>
+        <span class="pack-desc">All 12 prints</span>
+        <span class="pack-price">$240 (save $96)</span>
+      </button>
+      <button class="pack-btn" data-pack="pancha" data-price="120.00" onclick="selectPack(this)">
+        <span class="pack-name">Pancha Kosha Pack</span>
+        <span class="pack-desc">Koshas I–V (five sheaths)</span>
+        <span class="pack-price">$120 (save $20)</span>
+      </button>
+      <button class="pack-btn" data-pack="witness" data-price="70.00" onclick="selectPack(this)">
+        <span class="pack-name">The Witness Pack</span>
+        <span class="pack-desc">Atman · Maya · Reference</span>
+        <span class="pack-price">$70 (save $14)</span>
+      </button>
+      <button class="pack-btn" data-pack="text" data-price="96.00" onclick="selectPack(this)">
+        <span class="pack-name">Text Pairs</span>
+        <span class="pack-desc">Brahman + Duality (symbol &amp; text)</span>
+        <span class="pack-price">$96 (save $16)</span>
+      </button>
+    </div>
+
+    <div class="section-label">Print Size</div>
+    <div class="size-grid">
+      <button class="size-btn active" onclick="selectSize(this)">8×10"</button>
+      <button class="size-btn" onclick="selectSize(this)">11×14"</button>
+      <button class="size-btn" onclick="selectSize(this)">16×20"</button>
+      <button class="size-btn" onclick="selectSize(this)">18×24"</button>
+    </div>
+
+    <h2 class="about-title">About this series</h2>
+    <ul class="about-list">
+      <li>12-print limited edition — five koshas, Atman, Maya, Reference map, Brahman (symbol + text), Duality (symbol + text)</li>
+      <li>Pancha Koshas: Annamaya (food body), Pranamaya (breath body), Manomaya (mind body), Vijnanamaya (wisdom body), Anandamaya (bliss body)</li>
+      <li>The Witness layer: Atman (pure awareness), Maya (the illusion), Reference (the full map)</li>
+      <li>Brahman and Duality — each available as symbol print and text print — four editions total</li>
+      <li>Series complete — no new versions, no reprints, no pockets</li>
+      <li>Ships direct — printed on order, fulfilled within 5–7 business days</li>
+    </ul>
+
+    <div class="specs">
+      <div class="specs-title">Product details</div>
+      <div class="spec-row"><div class="k">Brand</div><div class="v">Ozhunga · Philosophy Dept.</div></div>
+      <div class="spec-row"><div class="k">Series</div><div class="v">The Koshas — 12-edition limited run</div></div>
+      <div class="spec-row"><div class="k">Philosophy</div><div class="v">Vedantic — Taittiriya Upanishad</div></div>
+      <div class="spec-row"><div class="k">Editions</div><div class="v">5 Pancha Koshas + Atman + Maya + Reference + Brahman (×2) + Duality (×2)</div></div>
+      <div class="spec-row"><div class="k">Status</div><div class="v">Series complete — no reprints</div></div>
+      <div class="spec-row"><div class="k">Background</div><div class="v">Deep space — #0D0D1A</div></div>
+      <div class="spec-row"><div class="k">Finish</div><div class="v">Matte archival — frame-ready</div></div>
+      <div class="spec-row"><div class="k">Returns</div><div class="v">30-day. The self is non-returnable.</div></div>
+    </div>
+  </div>
+
+  <!-- BUY BOX -->
+  <div class="buy-box">
+    <div class="buy-price"><sup>$</sup><span id="buy-price">28.00</span></div>
+    <div class="prime-row" style="margin-top:0.4rem;">
+      <span class="prime-badge">prime</span> FREE delivery
+    </div>
+
+    <div class="inv-counter">
+      <div>
+        <div class="inv-label">Remaining in series</div>
+        <div class="inv-of">of 12 total editions</div>
+      </div>
+      <div class="inv-num" id="inv-display">12</div>
+    </div>
+
+    <div class="delivery-line">Get it by <span class="delivery-date">Thursday, June 19</span></div>
+    <div class="deliver-to">📍 Deliver to SLC UT 84111</div>
+    <div class="in-stock" id="stock-status" style="color:var(--green);">In Stock</div>
+    <div class="limited-warn">⚠ Limited — series complete, no reprints</div>
+
+    <div class="buy-select-wrap">
+      <label>Size:</label>
+      <select id="buy-size">
+        <option>8×10" — included</option>
+        <option>11×14" — +$4</option>
+        <option>16×20" — +$10</option>
+        <option>18×24" — +$16</option>
+      </select>
+    </div>
+    <button class="btn-cart" onclick="handleBuy()">Add to Cart</button>
+    <button class="btn-buy"  onclick="handleBuy()">Buy Now</button>
+    <div class="buy-meta">
+      <div class="row"><span>Ships from</span><span>POD Direct</span></div>
+      <div class="row"><span>Sold by</span><span>Ozhunga</span></div>
+      <div class="row"><span>Returns</span><a href="#">FREE 30-day</a></div>
+      <div class="row"><span>Payment</span><span>Secure checkout</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'koshas_remaining'
+  const TOTAL = 12
+
+  const variants = [
+    { key: 'annamaya',    src: 'assets/shop/koshas/kosha-1-annamaya.svg',    num: 'I',    name: 'Annamaya',    sub: 'food body'    },
+    { key: 'pranamaya',   src: 'assets/shop/koshas/kosha-2-pranamaya.svg',   num: 'II',   name: 'Pranamaya',   sub: 'breath body'  },
+    { key: 'manomaya',    src: 'assets/shop/koshas/kosha-3-manomaya.svg',    num: 'III',  name: 'Manomaya',    sub: 'mind body'    },
+    { key: 'vijnanamaya', src: 'assets/shop/koshas/kosha-4-vijnanamaya.svg', num: 'IV',   name: 'Vijnanamaya', sub: 'wisdom body'  },
+    { key: 'anandamaya',  src: 'assets/shop/koshas/kosha-5-anandamaya.svg',  num: 'V',    name: 'Anandamaya',  sub: 'bliss body'   },
+    { key: 'atman',       src: 'assets/shop/koshas/kosha-6-atman.svg',       num: 'VI',   name: 'Atman',       sub: 'the witness'  },
+    { key: 'maya',        src: 'assets/shop/koshas/kosha-7-maya.svg',        num: 'VII',  name: 'Maya',        sub: 'the illusion' },
+    { key: 'reference',   src: 'assets/shop/koshas/kosha-8-reference.svg',   num: 'VIII', name: 'Reference',   sub: 'full map'     },
+    { key: 'brahman',     src: 'assets/shop/koshas/brahman.svg',             num: 'IX',   name: 'Brahman',     sub: 'symbol'       },
+    { key: 'brahman-t',   src: 'assets/shop/koshas/brahman-text.svg',        num: 'X',    name: 'Brahman',     sub: 'text print'   },
+    { key: 'duality',     src: 'assets/shop/koshas/duality.svg',             num: 'XI',   name: 'Duality',     sub: 'symbol'       },
+    { key: 'duality-t',   src: 'assets/shop/koshas/duality-text.svg',        num: 'XII',  name: 'Duality',     sub: 'text print'   },
+  ]
+
+  const packs = {
+    full:    { name: 'Full Series — All 12',      price: '240.00' },
+    pancha:  { name: 'Pancha Kosha Pack — I–V',   price: '120.00' },
+    witness: { name: 'Witness Pack — VI–VIII',    price: '70.00'  },
+    text:    { name: 'Text Pairs Pack — IX–XII',  price: '96.00'  },
+  }
+
+  let currentKey = 'annamaya'
+  let currentPack = null
+
+  function getCount() {
+    const v = localStorage.getItem(STORAGE_KEY)
+    return v === null ? TOTAL : Math.max(0, parseInt(v, 10))
+  }
+
+  function renderInv() {
+    const n = getCount()
+    document.getElementById('inv-display').textContent = n
+    const st = document.getElementById('stock-status')
+    st.textContent = n > 0 ? 'In Stock' : 'Sold Out'
+    st.style.color = n > 0 ? 'var(--green)' : 'var(--pink)'
+  }
+
+  function buildUI() {
+    const thumbsEl = document.getElementById('gallery-thumbs')
+    const varEl    = document.getElementById('variant-grid')
+
+    variants.forEach((v, i) => {
+      const t = document.createElement('div')
+      t.className = 'thumb' + (i === 0 ? ' active' : '')
+      t.onclick = () => selectVariant(v.key)
+      const img = document.createElement('img')
+      img.src = v.src; img.alt = v.name
+      t.appendChild(img)
+      thumbsEl.appendChild(t)
+
+      const btn = document.createElement('button')
+      btn.className = 'var-btn' + (i === 0 ? ' active' : '')
+      btn.dataset.key = v.key
+      btn.onclick = () => selectVariant(v.key)
+      btn.innerHTML = `<span class="kosha-num">${v.num}</span><span class="kosha-name">${v.name}</span><span class="kosha-sub">${v.sub}</span><span class="var-price">$28.00</span>`
+      varEl.appendChild(btn)
+    })
+  }
+
+  function selectVariant(key) {
+    currentKey = key
+    currentPack = null
+    document.querySelectorAll('.pack-btn').forEach(b => b.classList.remove('active'))
+
+    const v = variants.find(x => x.key === key)
+    document.getElementById('main-img').src = v.src
+    document.getElementById('variant-name').textContent = v.num + ' · ' + v.name + ' Kosha'
+    document.getElementById('variant-desc').textContent = v.sub
+    document.getElementById('buy-price').textContent = '28.00'
+    document.getElementById('c-dollars').textContent = '28'
+    document.getElementById('c-cents').textContent = '00'
+
+    document.querySelectorAll('.thumb').forEach((t, i) => t.classList.toggle('active', variants[i].key === key))
+    document.querySelectorAll('.var-btn').forEach(b => b.classList.toggle('active', b.dataset.key === key))
+  }
+
+  function selectPack(btn) {
+    currentPack = btn.dataset.pack
+    document.querySelectorAll('.pack-btn').forEach(b => b.classList.remove('active'))
+    btn.classList.add('active')
+    document.querySelectorAll('.var-btn').forEach(b => b.classList.remove('active'))
+    document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'))
+
+    const p = packs[currentPack]
+    document.getElementById('variant-name').textContent = p.name
+    document.getElementById('variant-desc').textContent = 'Bundle — see series details below'
+    document.getElementById('buy-price').textContent = p.price
+    const [d, c] = p.price.split('.')
+    document.getElementById('c-dollars').textContent = d
+    document.getElementById('c-cents').textContent = c
+  }
+
+  function selectSize(btn) {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'))
+    btn.classList.add('active')
+  }
+
+  function handleBuy() {
+    const n = getCount()
+    if (n <= 0) { alert('Sold out. Series complete — no reprints.'); return }
+    const name = currentPack ? packs[currentPack].name : variants.find(x => x.key === currentKey).name
+    const price = document.getElementById('buy-price').textContent
+    const ok = confirm('"' + name + '" — $' + price + '\n\n' + n + ' of 12 remaining in series.\n\nProceed to checkout?')
+    if (ok) {
+      localStorage.setItem(STORAGE_KEY, n - 1)
+      renderInv()
+      alert('POD fulfillment link coming soon 🖤')
+    }
+  }
+
+  buildUI()
+  renderInv()
+</script>
+</body>
+</html>

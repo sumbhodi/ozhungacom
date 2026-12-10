@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!--
+  beta/cubby/index.html — CUBBY's page · a MOCK for the film · 1 Dec 2026, main
+  CORRECTION (1 Dec 2026, the same evening): built as a mock in making-of/film/ozhunga-mock-beta, now LIVE in ~/Local/ozhunga/beta on his go.
+  FOR HUMANS: the bear floppy lands here. The body is in the house voice of the learn card, read off his file, not remembered:
+    agents/learner/injection.json — "5TH GRADE — as a smart, precocious 5th grader who isn't sure the adult is smart enough to understand,
+    so they dumb it way down. Lots of examples. Generous, never superior — the kid doesn't think the adult is stupid, they think the adult
+    is busy." His ask for this page: "precocious grade schooler not sure the adult is smart enough to understand, so it explains it as
+    simply as possible." The TL;DR stays S. Trawman's, the same box on every app page.
+  The facts: the pirate-school film takes (film/CUBBY pirate school *, the made-up PIR 101), Sakha's help ladder (memory sakha-help-ladder),
+    the bear's book (the syllabus raw, tl;dr, gotchas, what makes your grade, the map, lessons, the whole file, the glossary). DMG: the real
+    beta's name and size (0zweb/_dist-cubby), plain build.
+  ⚠ No click file for Claude exists for Cubby yet; the button says so.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cubby</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../beta.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../blanket.html">← back to the blanket</a>
+
+  <div class="hero">
+    <img src="../art/token-bear-AI.png" alt="The Cubby token: a white polar bear cub sitting on a round base">
+    <div>
+      <h1 style="text-align:left">Cubby</h1>
+      <p style="font-size:1.3rem"><b>Okay so. You know how school is a lot? Cubby makes it less a lot.</b></p>
+      <div class="row">
+        <a class="btn" href="https://github.com/sumbhodi/0z_tois/releases/download/v1.14-beta/0z-Cubby-1.14.0-beta-arm64.dmg" aria-label="Download Cubby for Mac, Apple silicon, 148 megabytes">Download for Mac<small>0z-Cubby-1.14.0-beta-arm64.dmg · 148 MB</small></a>
+        <!-- (5 Dec) 1.1, the state The White Bear was shot in: the link swapped, the art kept. Was: <a class="btn" href="https://github.com/sumbhodi/0z_tois/releases/download/v0.3.0-beta/0z-Cubby-0.3.0-beta-arm64.dmg" aria-label="Download Cubby for Mac, Apple silicon, 149 megabytes">Download for Mac<small>0z-Cubby-0.3.0-beta-arm64.dmg · 149 MB</small></a> -->
+        <a class="btn ghost" href="https://github.com/sumbhodi/0z_tois/releases/download/v0.3.0-beta/cubby.mcpb" aria-label="Give Claude hands in Cubby: the click file, 5 tools">Give Claude hands<small>the click file · 5 tools</small></a>
+        <!-- (1 Dec) the hands exist now: 0zweb/cubby/mcp/ (cubby.mcpb). Was "coming soon". -->
+        <a class="btn ghost" href="https://github.com/sumbhodi/0z_tois" aria-label="The source code">The source<small>open source</small></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="tldr" aria-labelledby="tldr">
+    <h2 id="tldr">TL;DR, please actually read me</h2>
+    <p>We are obliged to report that Cubby is a tutor which declines, on principle, to do the work. We anticipate this will first be
+       described as annoying and, some weeks later, as the reason.</p>
+    <!-- (main, 1 Dec) the first draft put that in quotes as if users had said it; nobody has, so it is Trawman's forecast now, not a review. -->
+    <p>Yocal has been removed from this release. It runs without a key. Give it one, and Sakha's hints get noticeably wiser.</p>
+    <p class="sig">Go With Flow. — S. Trawman, BYOK, FUPM</p>
+    <!-- (1 Dec) his: "change we mention this once and proceed to Go With flow, and after there name add BYOK and FUPM, like phd mba etc."
+         Was: "We mention this once and proceed. — S. Trawman" (Log 33's own line). Go With Flow is the canon's gowf, spelled out. -->
+  </section>
+
+  <h2>What it is (I'll go slow)</h2>
+  <p>Cubby is two friends who live in one window. That's it. That's the whole app. Okay, there's more, but that's the main part.</p>
+  <p><b>The bear</b> takes your whole class and turns it into cards. Like flash cards, except they're the actual lessons. So instead of a
+     forty-page thing you'll never read, you get one card per idea. One idea! You can do one idea. Everybody can do one idea.</p>
+  <p><b>Sakha</b> reads along with you. And here's the important part, so listen: Sakha will <i>not</i> do your homework.
+     I know. I KNOW. But think about it. If Sakha did it, you wouldn't know how, and then there's a test, and then what? Exactly.</p>
+  <p>So Sakha gives you <b>one hint</b>, in different words than the book used. Then you try. If you're still stuck, you get another hint.
+     And if you're really, really stuck, Sakha explains the whole thing and shows you the answer, <i>and</i> why. You just have to try first.
+     It's like training wheels that come off on purpose.</p>
+
+  <h2>Screenshots</h2>
+  <div class="shots">
+    <figure><img src="shots/1.jpg" alt="Cubby showing a course syllabus in the teacher's own words"><figcaption>The syllabus, in your teacher's own words. Nothing changed. We just put it where you can find it.</figcaption></figure>
+    <figure><img src="shots/2.jpg" alt="Cubby's map of every graded thing in the class, by module"><figcaption>The map: every graded thing, in order. So you can see the whole mountain before you climb it.</figcaption></figure>
+    <figure><img src="shots/3.jpg" alt="A lesson card in Cubby, walking through a Java program line by line"><figcaption>A lesson card. It walks through the code one line at a time, like reading a recipe.</figcaption></figure>
+    <figure><img src="shots/4.jpg" alt="Sakha's chat beside a lesson, giving one hint about an array index"><figcaption>Sakha, giving one hint. Not the answer. A hint. (See? Told you.)</figcaption></figure>
+    <figure><img src="shots/5.jpg" alt="The whole Java file, ready to copy, with a dollar sign in a print line"><figcaption>The whole file, and it compiles. We checked. The dollar sign is a letter in Java, by the way.</figcaption></figure>
+  </div>
+
+  <h2>Everything it does, one at a time</h2>
+  <div class="feature"><h3>📜 The syllabus, raw</h3><p>Your teacher's exact words. Cubby doesn't rewrite them, because they're your teacher's, and you might need to quote them.</p></div>
+  <div class="feature"><h3>🧾 The tl;dr</h3><p>The whole class on one card. For when you need the gist and you need it now.</p></div>
+  <div class="feature"><h3>⚠️ The gotchas</h3><p>The stuff that trips everybody up. Late work rules, things that have to be spelled exactly. Read this one. Seriously.</p></div>
+  <div class="feature"><h3>🎯 What makes your grade</h3><p>What counts and how much. So you know where your effort goes furthest.</p></div>
+  <div class="feature"><h3>🗺️ The map</h3><p>Every graded thing, by week, with its due date.</p></div>
+  <div class="feature"><h3>🃏 Lesson cards</h3><p>One idea per card, walked through the code line by line, with a ‹ prev and next › so you can't get lost.</p></div>
+  <div class="feature"><h3>📄 The whole file</h3><p>Every lesson's complete program, in one box, and it compiles. Copy it, run it, poke it.</p></div>
+  <div class="feature"><h3>📖 The glossary</h3><p>Every new word, the moment the class first uses it.</p></div>
+  <div class="feature"><h3>🐻‍❄️ Sakha</h3><p>One hint, in new words. Try. Another hint. Try. Then the whole answer, with why. In that order. Every time.</p></div>
+
+  <h2>How to use it</h2>
+  <ol class="how">
+    <li>Drag Cubby to Applications.</li>
+    <li>Open it. Your Mac stops it the first time, because it's an unsigned beta: you'll see <i>"Apple could not verify… is free of malware."</i> Press <b>Done</b>.</li>
+    <li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down, and press <b>Open Anyway</b> beside the app's name. Type your Mac's password, then <b>Open</b>. You only do this once.</li>
+    <!-- (1 Dec) his "fix install": recent macOS no longer offers "open" on that first warning; the road is Privacy & Security › Open Anyway
+         (Apple's own steps for an app from an unidentified developer). Was the single line just above it, kept here: -->
+    <!--Drag Cubby to Applications and open it. Your Mac will ask "are you sure?" once, because it's a beta. Say yes. It's fine. I promise. -->
+    <li>Add your class. Cubby starts with an empty semester, which is like an empty backpack: it's waiting for your stuff.</li>
+    <li>Open a lesson card. Read the one idea. Just the one.</li>
+    <li>Stuck? Type your question to Sakha. Say "just a hint." Sakha likes that.</li>
+    <li>Try it yourself. Then ask again. That's the loop. That's learning. You're doing it right now.</li>
+  </ol>
+
+  <!-- (main, 1 Dec, his ask) "explain how to log into canvas, it won't have your passwords saved, so you have to enter it again … this is all
+       chrome heavy so just the step by step to get it from chrome, or copy and paste from your browser right to sakha and the white bear can
+       build a bear … I haven't asked its pronouns yet." The Chrome menu names are Chrome's own (Settings › Autofill and passwords ›
+       Google Password Manager); if Chrome renames them, fix the words here, the steps stay the same. -->
+  <h2>Logging into Canvas</h2>
+  <p>Cubby can open your school's Canvas right inside it. One thing first, and it's kind of a big deal, so pay attention:
+     <b>Cubby doesn't know your password.</b> Your browser remembers it for you, but Cubby is a different app, and apps don't share
+     secrets. (That's a <i>good</i> thing. You don't want apps gossiping about your passwords.) So the first time, you type it in again.</p>
+  <p><b>First, tell Cubby where your school's Canvas lives.</b> Cubby doesn't know your school yet (it's new here, like you).
+     Press <b>＋ Add your school's Canvas</b> on the Canvas card, give it a name (like "Canvas"), and paste your school's address,
+     the one in your browser when you're on Canvas. It usually looks like <code>https://yourschool.instructure.com</code>.
+     You can add any other page the same way: a class site, a calendar, whatever you check a lot.</p>
+  <!-- (1 Dec) his: "cubby needs a way to find the new students actual canvas… or other page… an add page button." The ＋ is Jack's
+       (cards/jackbox/jackbox.js on main.js's insidePages door, 30 Nov), being copied into Cubby's Canvas card by the Cubby lane; the
+       beta's SLCC host is scrubbed, so this is the first step now. -->
+  <p>Don't remember it? That's okay. Nobody remembers passwords. That's what the browser is for. Here's how to find it in Chrome:</p>
+  <ol class="how">
+    <li>In Chrome, press the three dots ⋮ in the top right corner.</li>
+    <li>Press <b>Settings</b>.</li>
+    <li>Press <b>Autofill and passwords</b>, then <b>Google Password Manager</b>.</li>
+    <li>Type your school's name in the search box. Your Canvas login shows up.</li>
+    <li>Press it, then press the little eye 👁️ to see the password. Your Mac asks for <i>your Mac's</i> password first, to make sure you're you.</li>
+    <li>Copy it, go back to Cubby, paste it into Canvas's login. Done! You only do this once.</li>
+  </ol>
+  <h3>Or skip Canvas entirely</h3>
+  <p>Honestly? You don't even have to log in. Open the assignment in your normal browser, select the words, copy, and paste them right
+     into Sakha's line. Sakha reads it, and the white bear builds the cards from it. The bear builds… the bear builds a bear? No. The bear
+     builds <i>cards</i>. (We haven't asked the bear its pronouns yet. It's on the list.)</p>
+  <p class="fine">⚠️ Paste the assignment. Never paste a password into Sakha's line. Passwords go in the login box and nowhere else. Ever. Okay? Okay.</p>
+
+  <h2>Addendum (for grown-ups)</h2>
+  <p class="fine">Cubby keeps your notes and your marks on your Mac, in its own folder. Your teacher's files stay yours. To remove Cubby, drag it to the Trash.
+     The empty semester means you bring your own class: nothing of anyone else's comes in the box.</p>
+
+  <!-- (1 Dec) wired to the release (his repo pick, sumbhodi/0z_tois, made on his ask). Was: "A mock page, made for a film. The downloads are not wired yet." -->
+</main>
+<script src="../../nav/nav-inject.js"></script>
+</body>
+</html>

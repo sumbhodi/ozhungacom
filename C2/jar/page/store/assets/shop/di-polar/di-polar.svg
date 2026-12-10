@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 510" width="600" height="510">
+  <defs>
+    <radialGradient id="oGrad" cx="38%" cy="30%" r="62%">
+      <stop offset="0%"   stop-color="#9ab4c4"/>
+      <stop offset="35%"  stop-color="#4a6878"/>
+      <stop offset="75%"  stop-color="#1e3040"/>
+      <stop offset="100%" stop-color="#0e1820"/>
+    </radialGradient>
+    <radialGradient id="oShine" cx="32%" cy="22%" r="38%">
+      <stop offset="0%"   stop-color="white" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hGrad" cx="36%" cy="28%" r="65%">
+      <stop offset="0%"   stop-color="#e0eef6" stop-opacity="0.95"/>
+      <stop offset="45%"  stop-color="#8db8d0" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#3a7090" stop-opacity="0.55"/>
+    </radialGradient>
+    <radialGradient id="hShine" cx="30%" cy="22%" r="40%">
+      <stop offset="0%"   stop-color="white" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="510" fill="white" rx="32"/>
+
+  <text x="300" y="118"
+    font-family="Impact, 'Arial Black', sans-serif"
+    font-size="128" text-anchor="middle"
+    fill="#0a0a0a" letter-spacing="-2">Di-Polar</text>
+
+  <!--
+    O: (300, 265)  r=74   top at y=191 — ~73px below text baseline
+    H left:  (148, 375)  r=52
+    H right: (452, 375)  r=52
+    bond vector: (±152, 110)
+  -->
+
+  <line x1="300" y1="265" x2="148" y2="375"
+    stroke="#7898b0" stroke-width="24" stroke-linecap="round"/>
+  <line x1="300" y1="265" x2="148" y2="375"
+    stroke="#c8dce8" stroke-width="9" stroke-linecap="round" opacity="0.7"/>
+  <line x1="300" y1="265" x2="148" y2="375"
+    stroke="white" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
+
+  <line x1="300" y1="265" x2="452" y2="375"
+    stroke="#7898b0" stroke-width="24" stroke-linecap="round"/>
+  <line x1="300" y1="265" x2="452" y2="375"
+    stroke="#c8dce8" stroke-width="9" stroke-linecap="round" opacity="0.7"/>
+  <line x1="300" y1="265" x2="452" y2="375"
+    stroke="white" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
+
+  <circle cx="148" cy="375" r="52" fill="url(#hGrad)"/>
+  <circle cx="148" cy="375" r="52" fill="none" stroke="#90b8cc" stroke-width="1" opacity="0.6"/>
+  <circle cx="148" cy="375" r="52" fill="url(#hShine)"/>
+
+  <circle cx="452" cy="375" r="52" fill="url(#hGrad)"/>
+  <circle cx="452" cy="375" r="52" fill="none" stroke="#90b8cc" stroke-width="1" opacity="0.6"/>
+  <circle cx="452" cy="375" r="52" fill="url(#hShine)"/>
+
+  <circle cx="300" cy="265" r="74" fill="url(#oGrad)"/>
+  <circle cx="300" cy="265" r="74" fill="none" stroke="#3a5870" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="300" cy="265" r="74" fill="url(#oShine)"/>
+
+</svg>

@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Wei — Yoga & Meditation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #07070e;
+      --deep:     #0a0a14;
+      --surface:  #0d0d1a;
+      --border:   #141420;
+      --gold:     #c8a84b;
+      --gold-dim: #7a6228;
+      --cream:    #f0ead8;
+      --muted:    #6b6658;
+      --faint:    #2a2a3a;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(7,7,14,.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .75rem 2rem;
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: .85rem;
+      font-weight: 900;
+      letter-spacing: .3em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Cinzel', serif;
+      font-size: .58rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    @media (max-width: 600px) { .nav-links { display: none; } }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('the-centre.jpg');
+      background-size: cover;
+      background-position: center;
+      animation: wei-drift 42s linear infinite;
+      z-index: 0;
+    }
+    @keyframes wei-drift {
+      0%      { filter: url(#wei-wave) hue-rotate(0deg)  saturate(1.1); }
+      47%     { filter: url(#wei-wave) hue-rotate(0deg)  saturate(1.1); }
+      47.71%  { filter: url(#wei-wave) hue-rotate(50deg) saturate(1.75); }
+      48.42%  { filter: url(#wei-wave) hue-rotate(0deg)  saturate(1.1); }
+      100%    { filter: url(#wei-wave) hue-rotate(0deg)  saturate(1.1); }
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(7,7,14,.58);
+      z-index: 1;
+    }
+    .hero-eyebrow,
+    .hero h1,
+    .hero-sub,
+    .hero-cta-row,
+    .hero-disclaimer { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .6;
+      margin-bottom: 2.5rem;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 900;
+      letter-spacing: .08em;
+      line-height: 1;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 3rem;
+      font-style: italic;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      font-family: 'Cinzel', serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: .9rem 2rem;
+      border-radius: .3rem;
+      cursor: pointer;
+      border: none;
+      transition: all .15s;
+      display: inline-block;
+    }
+    .btn-gold  { background: var(--gold); color: var(--black); }
+    .btn-gold:hover { background: #dfc05f; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--faint);
+      color: var(--gold);
+    }
+    .btn-outline:hover { border-color: var(--gold); }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn-ghost:hover { color: var(--cream); border-color: var(--faint); }
+    .hero-disclaimer {
+      margin-top: 3rem;
+      font-size: .65rem;
+      color: #333;
+      letter-spacing: .08em;
+      line-height: 2;
+    }
+
+    /* ── SHARED ── */
+    .section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .gold-rule {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      opacity: .3;
+      margin: 0 auto 3rem;
+    }
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: .58rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .5;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-align: center;
+      color: var(--cream);
+      margin-bottom: 4rem;
+    }
+
+    /* ── PRODUCT CARD (Amazon-style) ── */
+    .product-section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .product-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    /* gallery */
+    .gallery-main {
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: .5rem;
+      overflow: hidden;
+    }
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-thumbs {
+      display: flex;
+      gap: .5rem;
+      margin-top: .75rem;
+    }
+    .gallery-thumbs img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: .25rem;
+      cursor: pointer;
+      opacity: .6;
+      transition: opacity .15s, border-color .15s;
+    }
+    .gallery-thumbs img:hover,
+    .gallery-thumbs img.active { opacity: 1; border-color: var(--gold); }
+
+    /* product info */
+    .product-info { padding-top: .5rem; }
+    .product-category {
+      font-family: 'Cinzel', serif;
+      font-size: .55rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .5;
+      margin-bottom: .75rem;
+    }
+    .product-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: .05em;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: .75rem;
+    }
+    .product-stars {
+      color: var(--gold);
+      font-size: .9rem;
+      margin-bottom: .5rem;
+      letter-spacing: .1em;
+    }
+    .product-stars span {
+      color: var(--muted);
+      font-size: .75rem;
+      margin-left: .5rem;
+      font-family: 'Cinzel', serif;
+    }
+    .product-price-block {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+      margin: 1.5rem 0;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: .75rem;
+    }
+    .price-label {
+      font-family: 'Cinzel', serif;
+      font-size: .58rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      min-width: 90px;
+    }
+    .price-value {
+      font-size: 1.1rem;
+      color: var(--cream);
+    }
+    .price-note {
+      font-size: .75rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-left: .25rem;
+    }
+
+    /* format picker */
+    .format-label {
+      font-family: 'Cinzel', serif;
+      font-size: .58rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .75rem;
+    }
+    .format-pills {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .pill {
+      font-family: 'Cinzel', serif;
+      font-size: .55rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: .5rem 1rem;
+      border: 1px solid var(--faint);
+      border-radius: 2rem;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all .15s;
+      background: transparent;
+    }
+    .pill:hover, .pill.active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .pill.active { background: rgba(200,168,75,.08); }
+
+    /* buy block */
+    .buy-block {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+    .btn-buy {
+      font-family: 'Cinzel', serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: .3rem;
+      cursor: pointer;
+      transition: background .15s;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+    }
+    .btn-buy:hover { background: #dfc05f; }
+    .btn-inquiry {
+      font-family: 'Cinzel', serif;
+      font-size: .65rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--faint);
+      padding: .8rem 2rem;
+      border-radius: .3rem;
+      cursor: pointer;
+      transition: all .15s;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+    }
+    .btn-inquiry:hover { color: var(--cream); border-color: var(--gold-dim); }
+    .product-fine-print {
+      font-size: .72rem;
+      color: var(--muted);
+      font-style: italic;
+      text-align: center;
+      margin-top: .25rem;
+    }
+
+    /* ── STORY SECTIONS (3-col) ── */
+    /* "3-column" = the standard: left · center · right */
+    .story-section {
+      padding: 6rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .story-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .story-inner { grid-template-columns: 1fr; }
+    }
+
+    /* photo column */
+    .story-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      border-radius: .4rem;
+      border: 1px solid var(--border);
+    }
+    .story-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .story-photo-sq {
+      aspect-ratio: 1;
+    }
+    .story-photo-wide {
+      aspect-ratio: 4/3;
+    }
+
+    /* text column */
+    .story-text { padding: 1rem 0; }
+    .story-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .55rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .5;
+      margin-bottom: 1rem;
+    }
+    .story-headline {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--cream);
+      line-height: 1.25;
+      margin-bottom: 1.5rem;
+    }
+    .story-body {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .story-body p + p { margin-top: 1rem; }
+    .story-body strong { color: var(--cream); font-style: italic; }
+    .story-quote {
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--cream);
+      opacity: .7;
+      margin: 1.5rem 0;
+      padding-left: 1.25rem;
+      border-left: 2px solid var(--gold-dim);
+    }
+    .story-link {
+      font-family: 'Cinzel', serif;
+      font-size: .58rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      opacity: .6;
+      display: inline-block;
+      margin-top: 1.25rem;
+      transition: opacity .15s;
+    }
+    .story-link:hover { opacity: 1; }
+
+    /* center-wide variant: text spans middle, photos flank */
+    .story-center-wide .story-text { text-align: center; padding: 0 1.5rem; }
+
+    /* ── PRODUCT FEATURE ROW (merch tie-in) ── */
+    .merch-strip {
+      border-top: 1px solid var(--border);
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .merch-strip-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .merch-strip-inner { grid-template-columns: 1fr; }
+    }
+    .merch-photo {
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: .4rem;
+      border: 1px solid var(--border);
+    }
+    .merch-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .merch-text { }
+    .merch-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .55rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .5;
+      margin-bottom: .75rem;
+    }
+    .merch-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .merch-body {
+      font-size: .95rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .merch-tag {
+      font-family: 'Cinzel', serif;
+      font-size: .6rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      padding: .4rem 1rem;
+      border-radius: 2rem;
+      display: inline-block;
+      margin-bottom: 1rem;
+      opacity: .7;
+    }
+
+    /* ── BOTTOM BAR ── */
+    .bottom-bar {
+      min-height: 60vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem;
+    }
+    .bottom-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('img/use/tent-in-snow.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: url(#wei-wave) hue-rotate(0deg) saturate(.8) brightness(.5);
+      animation: bottom-drift 60s linear infinite;
+      z-index: 0;
+    }
+    @keyframes bottom-drift {
+      0%   { filter: url(#wei-wave) hue-rotate(0deg)  saturate(.8) brightness(.5); }
+      50%  { filter: url(#wei-wave) hue-rotate(15deg) saturate(1.0) brightness(.5); }
+      100% { filter: url(#wei-wave) hue-rotate(0deg)  saturate(.8) brightness(.5); }
+    }
+    .bottom-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(7,7,14,.55);
+      z-index: 1;
+    }
+    .bottom-content {
+      position: relative;
+      z-index: 2;
+    }
+    .bottom-content .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .58rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .5;
+      margin-bottom: 1.5rem;
+    }
+    .bottom-content h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: .08em;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .bottom-content p {
+      font-size: 1rem;
+      color: var(--muted);
+      font-style: italic;
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: .55rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="index.html" class="nav-logo">The Wei</a>
+  <ul class="nav-links">
+    <li><a href="#practice">Practice</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#merch">Merch</a></li>
+    <li><a href="#the-centre">The Centre</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-scrim"></div>
+  <p class="hero-eyebrow">Ozhunga · The Wei Division</p>
+  <h1>The <span>Wei</span></h1>
+  <p class="hero-sub">Yoga. Meditation. Merch. No distinction between the practice and the store.</p>
+  <div class="hero-cta-row">
+    <a href="#practice" class="btn btn-gold">Book a Class</a>
+    <a href="#story" class="btn btn-outline">Do You Know the Wei?</a>
+  </div>
+  <p class="hero-disclaimer">
+    All sales are final. · Results may vary. · The practice is the Wei. · The Wei is the practice.
+  </p>
+</section>
+
+<!-- ── PRODUCT CARD ── -->
+<section class="product-section" id="practice">
+  <div class="product-grid">
+
+    <!-- gallery -->
+    <div>
+      <div class="gallery-main">
+        <img id="gallery-hero" src="img/use/fire-yoga-night.jpg" alt="The Wei — yoga and meditation">
+      </div>
+      <div class="gallery-thumbs">
+        <img src="img/use/fire-yoga-night.jpg"       alt="" class="active" onclick="swapGallery(this)">
+        <img src="img/use/handstand-stage.jpg"        alt=""               onclick="swapGallery(this)">
+        <img src="img/use/meditation-rock-coast.jpg"  alt=""               onclick="swapGallery(this)">
+        <img src="img/use/lotus-scaffolding.jpg"      alt=""               onclick="swapGallery(this)">
+        <img src="img/use/yoga-city-overlook.jpg"     alt=""               onclick="swapGallery(this)">
+      </div>
+    </div>
+
+    <!-- product info -->
+    <div class="product-info">
+      <p class="product-category">The Wei · Yoga &amp; Meditation</p>
+      <h1 class="product-title">The Wei</h1>
+      <p class="product-stars">★★★★★ <span>(inevitable reviews)</span></p>
+
+      <div class="product-price-block">
+        <div class="price-row">
+          <span class="price-label">Drop-in</span>
+          <span class="price-value">$[x] <span class="price-note">/ class</span></span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">Private</span>
+          <span class="price-value">$[x] <span class="price-note">/ session · in-person or online</span></span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">The Book</span>
+          <span class="price-value">coming <span class="price-note">/ soon · probably</span></span>
+        </div>
+      </div>
+
+      <p class="format-label">Format</p>
+      <div class="format-pills">
+        <button class="pill active">Drop-in</button>
+        <button class="pill">Private Session</button>
+        <button class="pill">Online</button>
+        <button class="pill">The Book</button>
+      </div>
+
+      <div class="buy-block">
+        <a href="#" class="btn-buy">Book Now</a>
+        <a href="index.html" class="btn-inquiry">Full Details ↓</a>
+        <p class="product-fine-print">All sales are final. The Wei is non-refundable by definition.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── STORY SECTION 1: Origin ── -->
+<!-- layout: [photo] [text] [photo] -->
+<section class="story-section" id="story">
+  <div class="story-inner">
+
+    <div class="story-photo">
+      <img src="img/use/founder-young-blue.jpg" alt="Before">
+    </div>
+
+    <div class="story-text">
+      <p class="story-eyebrow">Origin</p>
+      <h2 class="story-headline">The Bureau of Labor Statistics Lied to Me</h2>
+      <div class="story-body">
+        <p>They said I could make six figures teaching yoga.</p>
+        <p>They multiplied the per-class rate by forty classes a week.</p>
+        <p>No one teaches forty. Peak is twenty. Veterans do ten to twelve.</p>
+        <p>I was doing five to ten. Making twenty thousand a year. Thinking I was failing. Thinking I must be doing something wrong.</p>
+        <blockquote class="story-quote">Turns out I was in the 96th percentile of yoga teacher income.</blockquote>
+        <p>Yoga teachers make twenty to thirty thousand. The studios are passion projects. The only ones making money are selling the pants. The mat. The towel. The water bottle.</p>
+        <p><strong>So here we are.</strong></p>
+      </div>
+      <a href="index.html#founder" class="story-link">Full Founder Story →</a>
+    </div>
+
+    <div class="story-photo">
+      <img src="img/use/yoga-teach-for-food.jpg" alt="Will Teach Yoga For Food">
+    </div>
+
+  </div>
+</section>
+
+<!-- ── STORY SECTION 2: Practice ── -->
+<!-- layout: [text] [photo] [text] -->
+<section class="story-section">
+  <div class="story-inner story-center-wide">
+
+    <div class="story-text">
+      <p class="story-eyebrow">Practice</p>
+      <h2 class="story-headline">You Are Always in a Pose.</h2>
+      <div class="story-body">
+        <p>Asana is not the thing you do on the mat.</p>
+        <p>Asana is the thing you are always doing. The mat just makes it obvious.</p>
+        <blockquote class="story-quote">If you weren't breathing, take a deep breath right now. You're welcome. I accept tips.</blockquote>
+        <p>The practice has eight limbs. Most studios teach one. The one that photographs well.</p>
+      </div>
+      <a href="index.html#yoga-limbs" class="story-link">The Eight Limbs →</a>
+    </div>
+
+    <div class="story-photo story-photo-sq">
+      <img src="img/use/meditation-rock-coast.jpg" alt="Meditation on the coast">
+    </div>
+
+    <div class="story-text">
+      <p class="story-eyebrow">Dharana</p>
+      <h2 class="story-headline">Not Emptying the Mind. Choosing What Fills It.</h2>
+      <div class="story-body">
+        <p>The sixth limb. Held attention. Concentration.</p>
+        <p>Not the absence of thought — the direction of it.</p>
+        <blockquote class="story-quote">What you repeat becomes what you believe. Choose the repetition or inherit someone else's.</blockquote>
+        <p>Start with a circle. Close your eyes. Draw a circle. Hold it. When it holds without effort: that's dharana. Most people's circle collapses in three seconds. That's fine. That's the practice.</p>
+      </div>
+      <a href="index.html#dharana" class="story-link">The Practice →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── STORY SECTION 3: Community ── -->
+<!-- layout: [photo] [text] [photo] -->
+<section class="story-section">
+  <div class="story-inner">
+
+    <div class="story-photo story-photo-sq">
+      <img src="img/use/the-centre-desert.jpg" alt="The Centre">
+    </div>
+
+    <div class="story-text">
+      <p class="story-eyebrow">The Centre</p>
+      <h2 class="story-headline">Under Construction. So Is Everything Else.</h2>
+      <div class="story-body">
+        <p>Off-grid property. Studio. Gardens. Firepit.</p>
+        <p>For anyone willing to build it. Right now.</p>
+        <p>The desert gathering already happened. The community already exists. The Centre is the physical address they haven't arrived at yet.</p>
+        <blockquote class="story-quote">The tent in the snow is not a problem. The tent in the snow IS the Wei.</blockquote>
+      </div>
+      <a href="#the-centre" class="story-link">Support The Centre →</a>
+    </div>
+
+    <div class="story-photo story-photo-sq">
+      <img src="img/use/salt-lake-pink.jpg" alt="Community">
+    </div>
+
+  </div>
+</section>
+
+<!-- ── MERCH TIE-IN: The Towel ── -->
+<section class="merch-strip" id="merch">
+  <div class="merch-strip-inner">
+
+    <div class="merch-photo">
+      <img src="img/use/yoga-mat-beach.jpg" alt="Yoga mat on the beach at dawn">
+    </div>
+
+    <div class="merch-text">
+      <p class="merch-eyebrow">Ritual Objects</p>
+      <span class="merch-tag">This Is Not The Wei</span>
+      <h3 class="merch-title">The Towel · The Mat · The Bottle</h3>
+      <p class="merch-body">
+        The dualists are selling you the towel to get out of the pool.<br>
+        The towel will not get you out of the pool.<br>
+        You are the pool.<br><br>
+        <em>The towel is Brahman. This is also a towel for sale.</em>
+      </p>
+      <a href="#" class="btn btn-outline">Shop Ritual Objects</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── BOTTOM BAR: The Centre ── -->
+<section class="bottom-bar" id="the-centre">
+  <div class="bottom-bg"></div>
+  <div class="bottom-scrim"></div>
+  <div class="bottom-content">
+    <p class="eyebrow">The Centre</p>
+    <h2>Support the Centre</h2>
+    <p>The Centre is under construction. So is everything else. Your contribution builds the firepit and the yoga floor and the thing we haven't named yet. Tips, not donations.</p>
+    <a href="#" class="btn btn-gold">Chip In</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>
+    The Wei · Ozhunga · SLC UT ·
+    <a href="index.html">Full Doctrine</a> ·
+    <a href="#">Cash or Death</a> ·
+    All sales are final.
+  </p>
+</footer>
+
+<!-- ── SVG FILTER ── -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none">
+  <filter id="wei-wave" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012"
+      numOctaves="3" seed="2" result="noise">
+      <animate attributeName="baseFrequency"
+        values="0.012;0.016;0.010;0.014;0.012"
+        dur="90s" repeatCount="indefinite"/>
+      <animate attributeName="seed"
+        values="2;7;3;9;2"
+        dur="140s" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="noise"
+      scale="6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<!-- ── GALLERY SWITCHER ── -->
+<script>
+  function swapGallery(thumb) {
+    document.getElementById('gallery-hero').src = thumb.src;
+    document.querySelectorAll('.gallery-thumbs img').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+  }
+  // pill switcher — cosmetic only
+  document.querySelectorAll('.pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

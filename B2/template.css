@@ -1,0 +1,123 @@
+/* template.css — layout shell for 3-column page
+   ═══════════════════════════════════════════════
+   tokens → :root
+   wrap   → #wrap
+   rows   → #top-bar · #cols · #bottom-bar
+   cols   → .col-left · .col-center · .col-right
+   zoom   → #zoom-ctrl
+   ─────────────────────────────────────────────── */
+
+/* ── tokens ─────────────────────────────────── */
+
+:root {
+  --black:  #0a0a0a;
+  --bone:   #f0ead8;
+  --gold:   #c8a84b;
+  --col-pad: 1rem;
+}
+
+/* ── cell ────────────────────────────────────── */
+
+#cell-main {
+  background: var(--black);
+  overflow-y: auto;
+}
+
+/* ── wrap — one piece of paper ──────────────── */
+/*    zoom scales this entire block from center  */
+
+#wrap {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  transform: scale(var(--page-zoom, 1));
+  transform-origin: center center;
+  transition: transform .15s;
+}
+
+/* ── top bar ─────────────────────────────────── */
+
+#top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem var(--col-pad);
+  flex-shrink: 0;
+}
+
+/* ── three columns ───────────────────────────── */
+
+#cols {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--col-pad);
+  gap: var(--col-pad);
+}
+
+.col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  gap: 1rem;
+}
+
+.col-left  { align-items: flex-start; }
+.col-right { align-items: flex-end; }
+
+/* ── bottom bar ──────────────────────────────── */
+
+#bottom-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem var(--col-pad);
+  flex-shrink: 0;
+}
+
+/* ── zoom control ────────────────────────────── */
+/*    flows below bottom-bar · 32px gap · above ↓ tab */
+
+#zoom-ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: 0 0 32px;
+  flex-shrink: 0;
+}
+
+#zoom-ctrl button {
+  background: none;
+  border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.6);
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  font-size: 1rem; cursor: pointer;
+  transition: color .1s, border-color .1s;
+}
+
+#zoom-ctrl button:hover {
+  color: #fff;
+  border-color: rgba(255,255,255,.6);
+}
+
+#zoom-val {
+  font-family: monospace;
+  font-size: .85rem;
+  color: rgba(255,255,255,.4);
+  min-width: 2.5rem;
+  text-align: center;
+}
+
+/* hide theme toggle from ctrl-panel — zoom only */
+#ctrl-panel .ctrl-row:first-child { display: none !important; }

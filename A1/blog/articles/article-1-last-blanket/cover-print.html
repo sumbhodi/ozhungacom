@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>The Last Blanket, print cover</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- a print/ebook cover, 1600x2560 (KDP ebook ratio). screenshot this to make the cover PNG. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1600px;height:2560px;overflow:hidden}
+.cov{position:relative;width:1600px;height:2560px;background:#dce4ea url('assets/too-many-blankets.png') center 38%/cover no-repeat;font-family:'Fraunces',serif}
+.cov::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,28,.18) 0%,rgba(20,16,28,0) 30%,rgba(20,16,28,.15) 62%,rgba(20,16,28,.8) 100%)}
+.top{position:absolute;top:140px;left:0;right:0;text-align:center;color:#fff}
+.top h1{font-weight:600;font-size:170px;line-height:.95;text-shadow:0 6px 50px rgba(0,0,0,.5)}
+.top .sub{font-style:italic;font-size:58px;margin-top:34px;opacity:.95;text-shadow:0 3px 24px rgba(0,0,0,.6)}
+.bot{position:absolute;bottom:150px;left:0;right:0;text-align:center;color:#fff}
+.bot .by{font-size:64px;letter-spacing:.02em;text-shadow:0 3px 24px rgba(0,0,0,.6)}
+.bot .toto{font-style:italic;font-size:46px;margin-top:18px;opacity:.92;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+</style></head>
+<body><div class="cov">
+  <div class="top"><h1>The Last<br>Blanket</h1><div class="sub">a picture book about homelessness</div></div>
+  <div class="bot"><div class="by">Sum Bhodi</div><div class="toto">pictures by Toto</div></div>
+</div><!-- the access layer (29 Nov 2026, Jaims's a11y pass): a sealed page with no nav loads the one shared file -->
+<script src="../../../../nav/a11y.js"></script>
+</body></html>

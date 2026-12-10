@@ -1,0 +1,49 @@
+/* clean-cards.css — the clean tier (clinical · corporate) strips ALL decorative chrome off the
+   cards → functional + boring. same data, same drag-and-drop, no theme. fantasy skins (oz · unicorn)
+   are untouched. LOADED LAST in index.html so these [data-tier="clean"] rules win the specificity ties.
+
+   "top bars are just color-coded, no png effects · injection functional + boring, no oscilloscope ·
+    woodshop a functional editor, no jenga · still drag-and-drop 3-column, but pss." — Sum */
+
+/* ── every card head/bottom: flat color, no png. (agent bar heads are handled in the skin files.) ──
+   the !important is the ONE legit use: mkBottom (cards.js) writes png bottoms as an INLINE style
+   (bar.style.backgroundImage) for monaco · webview · wellness — and inline styles can only be beaten
+   by !important. not a specificity hack; the actual tool for overriding a JS-set inline style. */
+[data-tier="clean"] .card-head,
+[data-tier="clean"] .card-bottom        { background-image: none !important; background-color: var(--surface-2); }
+[data-tier="clean"] .card-head .card-title { color: var(--text); text-shadow: none; }
+[data-tier="clean"] .card-head .card-icon  { filter: none; }
+[data-tier="clean"] .card-grip          { color: var(--text-dim); text-shadow: none; }
+
+/* ── 💉 injection config — its COLORS now come from the clean token swap (skin/clean-components.css):
+      same 3 columns + logic, flat high-contrast tokens (dark-on-light clinical, light-on-dark corp).
+      here we only strip any hardcoded png (the CRT preview monitor) so no image survives in clean. ── */
+[data-tier="clean"] .p-injection [class*="pc-col-"] * { background-image: none; }
+
+/* ── 🪓 woodshop / forge — a functional editor. no jenga plank, no amber wood. KEEPS the 3-column
+      drag-and-drop (that's structure, not theme) — just wears the clean/pss surface now. ── */
+[data-tier="clean"] .p-forge              { background: var(--surface); border-color: var(--line); }
+[data-tier="clean"] .p-forge .card-head,
+[data-tier="clean"] .p-forge .card-bottom { background: var(--surface-2); }
+
+/* ── 📊 dashboards food-bar fights with its own !important — counter it so clean stays flat ── */
+[data-tier="clean"] .wellness-station > .card-head,
+[data-tier="clean"] .wellness-station > .card-bottom { background-image: none !important; background-color: var(--surface-2); }
+
+/* ── the AGENT INPUT BOX is universal (all agents, every skin) — a plain `.ab-input` textarea styled
+      in skin/convo.css; no per-tier input override needed. ── */
+
+/* ── 📋 CLIPBOARD — de-skeuomorphize (item 6). the charcoal body + the clipboard PHOTO + the cream paper +
+      the cream tabs/pills/callout → a flat white DOCUMENT card with neutral chips. the form keeps its
+      absolute-pin layout (same mechanism — zero reflow), just widened to nearly fill the flat card so there's
+      no empty clamp-band. white board + dark form ink reads in BOTH clean skins (same as the input boxes). ── */
+[data-tier="clean"] .p-clipboard .card-body { background: var(--surface); }
+[data-tier="clean"] .clip-board { background: #ffffff; border: 1px solid var(--line); border-radius: 4px; }
+[data-tier="clean"] .clip-sheet { top: 4%; left: 5%; width: 90%; height: 92%; }
+[data-tier="clean"] .clip-stick { background: #ffffff; }
+[data-tier="clean"] .clip-say { background: #f2f3f5; border-left-color: #b8bcc4; }
+[data-tier="clean"] .clip-say .clip-sec-h { color: #1a1a1a; }
+[data-tier="clean"] .clip-side { background: #eef0f2; color: #5a6570; border-color: #d4d8dc; }
+[data-tier="clean"] .clip-side.on { background: #ffffff; color: #1a1a1a; box-shadow: inset 0 -2px 0 #2255aa; }
+[data-tier="clean"] .clip-tool { background: #eef0f2; color: #4a5560; border-color: #d4d8dc; }
+[data-tier="clean"] .clip-tool:hover { background: #e2e5e8; color: #1a1a1a; }

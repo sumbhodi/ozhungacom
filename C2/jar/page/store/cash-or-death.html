@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cash or Death</title>
+  <style>
+    :root {
+      --bg:     #0a0a0a;
+      --nav:    #111;
+      --nav2:   #1a0000;
+      --bone:   #f0ead8;
+      --gold:   #c8a84b;
+      --red:    #cc0000;
+      --red2:   #ff1a1a;
+      --pink:   #ff2d78;
+      --blue:   #00d4ff;
+      --acid:   #aaff00;
+      --muted:  #777;
+      --border: rgba(204,0,0,0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--bone);
+      font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── HERO ── */
+    .hero-wrap {
+      position: relative;
+      background: linear-gradient(135deg, #0a0000 0%, #1a0000 40%, #0d0000 100%);
+      overflow: hidden;
+      height: 380px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      font-family: Impact, sans-serif;
+      font-size: 28vw;
+      color: rgba(204,0,0,0.04);
+      white-space: nowrap;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-content {
+      padding: 2.5rem 3rem;
+      z-index: 1;
+      max-width: 620px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-h1 {
+      font-family: Impact, 'Arial Narrow', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 4rem);
+      line-height: 1.0;
+      letter-spacing: 0.04em;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-h1 .accent { color: var(--red2); }
+    .hero-h1 .gold { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: Impact, sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      background: rgba(200,168,75,0.08);
+      border: 1px solid rgba(200,168,75,0.3);
+      border-radius: 0.3rem;
+      padding: 0.4rem 0.9rem;
+    }
+
+    .hero-img {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 55%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-img img {
+      width: 70%;
+      max-height: 90%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 40px rgba(204,0,0,0.3));
+    }
+
+    /* gradient fade to left over hero image */
+    .hero-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #0a0000 0%, transparent 40%);
+      z-index: 1;
+    }
+    .hero-img img { position: relative; z-index: 0; }
+
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--bone);
+      width: 36px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      z-index: 10;
+      transition: background 0.1s;
+    }
+    .hero-arrow:hover { background: rgba(204,0,0,0.4); }
+    .hero-arrow.left { left: 0; }
+    .hero-arrow.right { right: 0; }
+
+
+    /* ── PRODUCT LINE SECTIONS ── */
+    .pline {
+      padding: 1.5rem 1rem 0.25rem;
+      border-top: 1px solid #1a1a1a;
+    }
+    .pline-head {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .pline-head h2 {
+      font-family: Impact, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--bone);
+    }
+    .pline-head .pline-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+      flex: 1;
+    }
+    .pline-head a {
+      font-size: 0.85rem;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+    .pline-head a:hover { text-decoration: underline; }
+
+    .pline-row {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+    }
+    .pline-row::-webkit-scrollbar { height: 4px; }
+    .pline-row::-webkit-scrollbar-track { background: #111; }
+    .pline-row::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+    /* ── CAROUSEL SECTION ── */
+    .carousel-section {
+      padding: 1.5rem 1rem 0.5rem;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    .carousel-head {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--bone);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .carousel-head a {
+      font-size: 0.88rem;
+      color: var(--blue);
+      font-weight: 400;
+    }
+    .carousel-head a:hover { text-decoration: underline; }
+
+    .carousel-row {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+    }
+    .carousel-row::-webkit-scrollbar { height: 4px; }
+    .carousel-row::-webkit-scrollbar-track { background: #111; }
+    .carousel-row::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+    .prod-card {
+      flex-shrink: 0;
+      width: 180px;
+      background: #111;
+      border: 1px solid #1a1a1a;
+      border-radius: 0.4rem;
+      overflow: hidden;
+      transition: border-color 0.12s;
+      cursor: pointer;
+    }
+    .prod-card:hover { border-color: var(--gold); }
+
+    .prod-card-img {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .prod-card-img img {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+    }
+    .prod-card-img.light { background: #f4f0e8; }
+    .prod-card-img.dark  { background: #0a0a12; }
+    .prod-card-img.black { background: #050505; }
+    .prod-card-img.koshas { background: #0D0D1A; }
+    .prod-card-img.wine { background: #1a0820; }
+
+    .prod-card-info {
+      padding: 0.5rem 0.6rem 0.75rem;
+    }
+    .prod-card-name {
+      font-size: 0.8rem;
+      color: var(--bone);
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .prod-card-price { font-size: 0.95rem; font-weight: 700; color: var(--bone); }
+    .prod-card-off   { font-size: 0.72rem; color: var(--red2); font-weight: 700; }
+    .prod-card-old   { font-size: 0.72rem; color: var(--muted); text-decoration: line-through; }
+    .prod-card-deal  {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.15rem;
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── BANNER ROW ── */
+    .banner-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: #1a1a1a;
+      margin-top: 1px;
+    }
+
+    .banner-card {
+      background: var(--bg);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-card h3 {
+      font-family: Impact, sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+      color: var(--bone);
+      margin-bottom: 0.3rem;
+    }
+
+    .banner-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      font-style: italic;
+    }
+
+    .banner-card .shop-link {
+      color: var(--blue);
+      font-size: 0.85rem;
+    }
+    .banner-card .shop-link:hover { text-decoration: underline; }
+
+    .banner-bg {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 45%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      opacity: 0.25;
+    }
+    .banner-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* ── AD ROW ── */
+    .ad-strip {
+      background: linear-gradient(90deg, #1a0000, #0d0000, #1a0000);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.82rem;
+    }
+    .ad-strip strong { color: var(--red2); font-size: 0.88rem; }
+    .ad-strip em { color: var(--muted); font-style: normal; }
+    .ad-strip .ad-right { margin-left: auto; color: var(--muted); font-size: 0.7rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111;
+      border-top: 2px solid var(--red);
+      padding: 2rem 1.5rem;
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .ft-col h4 {
+      font-weight: 700;
+      color: var(--bone);
+      margin-bottom: 0.75rem;
+      font-size: 0.88rem;
+    }
+    .ft-col a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 0.3rem;
+      transition: color 0.1s;
+    }
+    .ft-col a:hover { color: var(--gold); }
+    .ft-bottom {
+      background: #111;
+      border-top: 1px solid #1a1a1a;
+      padding: 1rem 1.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .ft-logo {
+      font-family: Impact, sans-serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+
+<div id="oz-nav"></div>
+<script>window.OZ_NAV = {
+  page: 'cash-or-death',
+  theme: 'red',
+  acctTop: 'Hello, Jaims',
+  acctBot: 'Account &amp; Debts ▾',
+  retTop: 'Returns',
+  retBot: '&amp; Regrets',
+  nav2: [
+    { k: 'store',         h: 'all.html',               l: '☰ All',               c: 'ozn-all' },
+    { k: '',              h: 'cod-prints.html?sale=1',  l: '🔥 Early Dread',      c: 'ozn-pill' },
+    { k: 'cash-or-death', h: 'cod-prints.html?sale=1',  l: 'Cash Haul',           c: '' },
+    { k: 'koshas',        h: 'koshas.html',             l: 'The Koshas ✦',        c: '' },
+    { k: 'wei',           h: 'wei.html',                l: 'The Wei',             c: '' },
+    { k: 'drtl',          h: 'drtl.html',               l: 'DRTL',                c: '' },
+    { k: '',              h: '#',                       l: 'GymD (someday)',      c: '' },
+    { k: 'book',          h: 'book.html',               l: 'Books',               c: '' },
+  ],
+  nav3: [
+    { k: 'wei',           h: 'wei.html',                l: 'Philosophy'           },
+    { k: '',              h: 'cod-prints.html?sale=1',  l: 'Gift Cards (void)'    },
+    { k: '',              h: 'cod-prints.html?sale=1',  l: 'Sell Your Soul'       },
+    { k: '',              h: 'cod-prints.html?sale=1',  l: 'Registry'             },
+    { k: '',              h: 'cod-prints.html?sale=1',  l: "Today's Regrets"      },
+    { k: '',              h: 'cod-prints.html?sale=1',  l: 'Clearance (Dignity)'  },
+    { k: '',              h: 'cod-prints.html?sale=1',  l: 'Subscribe &amp; Suffer' },
+    { k: '',              h: 'cod-prints.html?sale=1',  l: 'Prime (Death)'        },
+    { k: '',              h: 'cod-prints.html?sale=1',  l: 'Best Sellers'         },
+    { k: '',              h: 'cod-prints.html?sale=1',  l: 'Medical Debt'         },
+    { k: 'existential-dread', h: 'existential-dread.html', l: '☠ Existential Dread' },
+    { k: '',              h: '#',                       l: 'Hustle (Punished)'    },
+    { k: '',              h: '#',                       l: 'Memento Mori'         },
+    { k: '',              h: '#',                       l: 'Cash Basics'          },
+    { k: '',              h: '#',                       l: 'New Releases'         },
+    { k: '',              h: '#',                       l: 'Merch'                },
+  ]
+}</script>
+<script src="assets/js/nav.js"></script>
+
+<!-- AD STRIP -->
+<div class="ad-strip">
+  <strong>LIMITED TIME OFFER</strong>
+  <em>Mortality is free. Everything else costs you.</em>
+  <span class="ad-right">Sponsored by the Void</span>
+</div>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero-bg-text">$☠</div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Shop existential deals</div>
+    <div class="hero-h1">
+      <span class="accent">Cash</span> or <span class="gold">Death</span><br>
+      up to 100% off<br>your assumptions
+    </div>
+    <div class="hero-sub">Limited-time offer. Time is always limited.</div>
+    <div class="hero-badge">
+      <span style="color:var(--red2);">$</span> cash or death
+      <span style="color:var(--muted);font-size:0.78rem;font-family:sans-serif;">death deal</span>
+    </div>
+  </div>
+
+  <div class="hero-img">
+    <img src="assets/shop/cash-or-death/cash-or-death-3color-dark.svg" alt="Cash or Death">
+  </div>
+
+  <div class="hero-arrow left" onclick="heroSlide(-1)">❮</div>
+  <div class="hero-arrow right" onclick="heroSlide(1)">❯</div>
+</div>
+
+<!-- PRODUCT LINE: Cash or Death -->
+<div class="pline">
+  <div class="pline-head">
+    <h2>☠ Cash or Death</h2>
+    <span class="pline-sub">Prints · Stickers · Shirts · Mugs</span>
+    <a href="cod-prints.html">See all →</a>
+  </div>
+  <div class="pline-row">
+    <div class="prod-card" onclick="window.location='cod-prints.html'">
+      <div class="prod-card-img black"><img src="assets/shop/cash-or-death/cash-or-death-3color-dark.svg" alt="3-Color Dark"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">BEST SELLER</div>
+        <div class="prod-card-name">Cash or Death — 3-Color Dark Art Print</div>
+        <div class="prod-card-price">$24.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='cod-prints.html'">
+      <div class="prod-card-img light"><img src="assets/shop/cash-or-death/cash-or-death-3color-white.svg" alt="3-Color White"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-name">Cash or Death — 3-Color White Art Print</div>
+        <div class="prod-card-price">$24.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='cod-prints.html'">
+      <div class="prod-card-img black"><img src="assets/shop/cash-or-death/cash-or-death-mono-dark.svg" alt="Mono Dark"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-name">Cash or Death — Mono Dark Art Print</div>
+        <div class="prod-card-price">$22.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='cod-prints.html'">
+      <div class="prod-card-img light"><img src="assets/shop/cash-or-death/cash-or-death-mono-white.svg" alt="Mono White"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-name">Cash or Death — Mono White Art Print</div>
+        <div class="prod-card-price">$22.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='cod-prints.html'">
+      <div class="prod-card-img black"><img src="assets/shop/cash-or-death/cash-or-death-3color-dark.svg" alt="Die-Cut Sticker"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">LIMITED TIME DEAL</div>
+        <div class="prod-card-name">Cash or Death — Die-Cut Sticker</div>
+        <div><span class="prod-card-off">28% off</span> <span class="prod-card-old">$6.99</span></div>
+        <div class="prod-card-price">$4.99</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT LINE: Free Will -->
+<div class="pline">
+  <div class="pline-head">
+    <h2>Free Will Dept.</h2>
+    <span class="pline-sub">The illusion. Now in six colorways.</span>
+    <a href="free-will.html">See all →</a>
+  </div>
+  <div class="pline-row">
+    <div class="prod-card" onclick="window.location='free-will.html'">
+      <div class="prod-card-img light"><img src="assets/shop/free-will/free-will-sticker.svg" alt="Free Will Sticker"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">LIMITED TIME DEAL</div>
+        <div class="prod-card-name">FREE WIll IS AN IlluSION — Die-Cut Sticker</div>
+        <div><span class="prod-card-off">25% off</span> <span class="prod-card-old">$6.99</span></div>
+        <div class="prod-card-price">$4.99</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='free-will.html'">
+      <div class="prod-card-img dark"><img src="assets/shop/free-will/free-will-lavender-on-black.svg" alt="Lavender"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-name">Free Will — Lavender on Black</div>
+        <div class="prod-card-price">$22.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='free-will.html'">
+      <div class="prod-card-img dark"><img src="assets/shop/free-will/free-will-pink-on-black.svg" alt="Pink"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-name">Free Will — Pink on Black</div>
+        <div class="prod-card-price">$22.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='free-will.html'">
+      <div class="prod-card-img dark"><img src="assets/shop/free-will/free-will-dominoes.svg" style="background:#f8f4ee;" alt="Dominoes"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">2 LEFT</div>
+        <div class="prod-card-name">Free Will — Dominoes (Limited Print)</div>
+        <div class="prod-card-price">$48.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='free-will.html'">
+      <div class="prod-card-img light"><img src="assets/shop/free-will/free-will-hashed.svg" alt="Railroad Tracks"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">2 LEFT</div>
+        <div class="prod-card-name">Free Will — Railroad Tracks (Limited Print)</div>
+        <div class="prod-card-price">$48.00</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT LINE: IQ+ / Di-Polar -->
+<div class="pline">
+  <div class="pline-head">
+    <h2>IQ+ · Di-Polar · Be Well on the Spectrum</h2>
+    <span class="pline-sub">H₂O. Gradient. Void. Stencil.</span>
+    <a href="di-polar.html">See all →</a>
+  </div>
+  <div class="pline-row">
+    <div class="prod-card" onclick="window.location='di-polar.html'">
+      <div class="prod-card-img light"><img src="assets/shop/di-polar/di-polar.svg" alt="Di-Polar 3D"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">BEST SELLER</div>
+        <div class="prod-card-name">Di-Polar H₂O — 3D Gradient Print</div>
+        <div class="prod-card-price">$24.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='di-polar.html'">
+      <div class="prod-card-img dark"><img src="assets/shop/di-polar/di-polar-purple-dark.svg" alt="Purple Dark"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-name">Di-Polar — Void Purple Dark</div>
+        <div class="prod-card-price">$24.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='di-polar.html'">
+      <div class="prod-card-img dark"><img src="assets/shop/di-polar/di-polar-navy-dark.svg" alt="Navy Dark"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-name">Di-Polar — Deep Navy Dark</div>
+        <div class="prod-card-price">$24.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='di-polar.html'">
+      <div class="prod-card-img wine"><img src="assets/shop/di-polar/di-polar-stencil-wine.svg" alt="Stencil Wine"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-name">Di-Polar — Stencil Wine Print</div>
+        <div class="prod-card-price">$22.00</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT LINE: The Koshas -->
+<div class="pline">
+  <div class="pline-head">
+    <h2>The Koshas ✦</h2>
+    <span class="pline-sub">Limited edition. Series complete. No reprints.</span>
+    <a href="koshas.html">See all 12 editions →</a>
+  </div>
+  <div class="pline-row">
+    <div class="prod-card" onclick="window.location='koshas.html'">
+      <div class="prod-card-img koshas"><img src="assets/shop/koshas/brahman.svg" alt="Brahman"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">LIMITED EDITION</div>
+        <div class="prod-card-name">The Koshas — Brahman Poster</div>
+        <div class="prod-card-price">$28.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='koshas.html'">
+      <div class="prod-card-img koshas"><img src="assets/shop/koshas/duality.svg" alt="Duality"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">LIMITED EDITION</div>
+        <div class="prod-card-name">The Koshas — Duality Poster</div>
+        <div class="prod-card-price">$28.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='koshas.html'">
+      <div class="prod-card-img koshas"><img src="assets/shop/koshas/kosha-6-atman.svg" alt="Atman"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">LIMITED EDITION</div>
+        <div class="prod-card-name">The Koshas — Atman Poster</div>
+        <div class="prod-card-price">$28.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='koshas.html'">
+      <div class="prod-card-img koshas"><img src="assets/shop/koshas/kosha-7-maya.svg" alt="Maya"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">LIMITED EDITION</div>
+        <div class="prod-card-name">The Koshas — Maya Poster</div>
+        <div class="prod-card-price">$28.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='koshas.html'">
+      <div class="prod-card-img koshas"><img src="assets/shop/koshas/kosha-8-reference.svg" alt="Reference"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">LIMITED EDITION</div>
+        <div class="prod-card-name">The Koshas — Reference Poster</div>
+        <div class="prod-card-price">$28.00</div>
+      </div>
+    </div>
+    <div class="prod-card" onclick="window.location='koshas.html'">
+      <div class="prod-card-img koshas"><img src="assets/shop/koshas/kosha-full-series.svg" alt="Full Series"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">BEST VALUE</div>
+        <div class="prod-card-name">The Koshas — Full Series Pack (12 posters)</div>
+        <div class="prod-card-price">$240.00</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAROUSEL: Best Sellers -->
+<div class="carousel-section">
+  <div class="carousel-head">
+    Best sellers in Existential Merch
+    <a href="cod-prints.html">See all</a>
+  </div>
+  <div class="carousel-row">
+
+    <div class="prod-card" onclick="window.location='free-will.html'">
+      <div class="prod-card-img light"><img src="assets/shop/free-will/free-will-sticker.svg" alt="Free Will Sticker"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">LIMITED TIME DEAL</div>
+        <div class="prod-card-name">FREE WIll IS AN IlluSION — Die-Cut Sticker</div>
+        <div><span class="prod-card-off">25% off</span> <span class="prod-card-old">$6.99</span></div>
+        <div class="prod-card-price">$4.99</div>
+      </div>
+    </div>
+
+    <div class="prod-card" onclick="window.location='cash-or-death.html'">
+      <div class="prod-card-img black"><img src="assets/shop/cash-or-death/cash-or-death-3color-dark.svg" alt="Cash or Death Dark"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-name">Cash or Death — 3-Color Dark Print</div>
+        <div class="prod-card-price">$24.00</div>
+      </div>
+    </div>
+
+    <div class="prod-card" onclick="window.location='di-polar.html'">
+      <div class="prod-card-img light"><img src="assets/shop/di-polar/di-polar.svg" alt="Di-Polar 3D"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-name">Di-Polar H₂O — 3D Gradient Print</div>
+        <div class="prod-card-price">$24.00</div>
+      </div>
+    </div>
+
+    <div class="prod-card" onclick="window.location='koshas.html'">
+      <div class="prod-card-img koshas"><img src="assets/shop/koshas/brahman.svg" alt="Brahman"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">LIMITED EDITION</div>
+        <div class="prod-card-name">The Koshas — Brahman Poster</div>
+        <div class="prod-card-price">$28.00</div>
+      </div>
+    </div>
+
+    <div class="prod-card" onclick="window.location='koshas.html'">
+      <div class="prod-card-img koshas"><img src="assets/shop/koshas/duality.svg" alt="Duality"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">LIMITED EDITION</div>
+        <div class="prod-card-name">The Koshas — Duality Poster</div>
+        <div class="prod-card-price">$28.00</div>
+      </div>
+    </div>
+
+    <div class="prod-card" onclick="window.location='free-will.html'">
+      <div class="prod-card-img dark"><img src="assets/shop/free-will/free-will-dominoes.svg" style="background:#f8f4ee;" alt="Dominoes"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">2 LEFT</div>
+        <div class="prod-card-name">Free Will — Dominoes (Limited Print)</div>
+        <div class="prod-card-price">$48.00</div>
+      </div>
+    </div>
+
+    <div class="prod-card" onclick="window.location='free-will.html'">
+      <div class="prod-card-img light"><img src="assets/shop/free-will/free-will-hashed.svg" alt="Railroad Tracks"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-deal">2 LEFT</div>
+        <div class="prod-card-name">Free Will — Railroad Tracks (Limited Print)</div>
+        <div class="prod-card-price">$48.00</div>
+      </div>
+    </div>
+
+    <div class="prod-card" onclick="window.location='di-polar.html'">
+      <div class="prod-card-img wine"><img src="assets/shop/di-polar/di-polar-stencil-wine.svg" alt="Stencil Wine"></div>
+      <div class="prod-card-info">
+        <div class="prod-card-name">Di-Polar — Stencil Wine Print</div>
+        <div class="prod-card-price">$22.00</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BANNER ROW -->
+<div class="banner-row">
+  <div class="banner-card">
+    <div class="banner-bg"><img src="assets/shop/koshas/kosha-8-reference.svg" alt=""></div>
+    <h3>The Koshas</h3>
+    <p>Limited edition. Series complete.<br>12 posters. No reprints. No pockets.</p>
+    <a class="shop-link" href="koshas.html">Shop the series →</a>
+  </div>
+  <div class="banner-card">
+    <div class="banner-bg"><img src="assets/shop/free-will/free-will-white-on-chaos.svg" alt=""></div>
+    <h3>My Toaster<br>the Roaster</h3>
+    <p>Full anthology. Free to read.<br>Acts I–X + Addendum. No account.</p>
+    <a class="shop-link" href="book.html">Read free →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-col">
+    <h4>Get to Know Us</h4>
+    <a href="cod-prints.html">About Cash or Death</a>
+    <a href="book.html">The Book</a>
+    <a href="existential-dread.html">Existential Dread</a>
+    <a href="#">Careers (Good luck)</a>
+    <a href="#">Press (We have thoughts)</a>
+  </div>
+  <div class="ft-col">
+    <h4>Make Money With Us</h4>
+    <a href="#">Sell your soul</a>
+    <a href="#">Affiliate program</a>
+    <a href="#">Advertise in the void</a>
+    <a href="#">Self-publish with us</a>
+  </div>
+  <div class="ft-col">
+    <h4>Products &amp; Lines</h4>
+    <a href="free-will.html">Free Will Is An Illusion</a>
+    <a href="cash-or-death.html">Cash or Death</a>
+    <a href="koshas.html">The Koshas (Limited)</a>
+    <a href="di-polar.html">Di-Polar H₂O</a>
+    <a href="book.html">My Toaster the Roaster</a>
+  </div>
+  <div class="ft-col">
+    <h4>Let Us Help You</h4>
+    <a href="#">Track your order</a>
+    <a href="#">Returns &amp; Regrets</a>
+    <a href="#">Shipping rates (existential)</a>
+    <a href="cod-prints.html">Full catalog</a>
+    <a href="index.html">← Back to home</a>
+  </div>
+</footer>
+<div class="ft-bottom">
+  <div class="ft-logo">Cash or Death / Ozhunga</div>
+  SLC UT · Ship direct · ozhunga.com · No pockets.
+</div>
+
+<script>
+  const heroSlides = [
+    { img: 'assets/shop/cash-or-death/cash-or-death-3color-dark.svg',  head: 'Cash <span style="color:var(--bone)">or</span> <span class="gold">Death</span><br>up to 100% off<br>your assumptions', sub: 'Limited-time offer. Time is always limited.' },
+    { img: 'assets/shop/free-will/free-will-lavender-on-black.svg',      head: 'FREE WIll<br>IS AN<br><span class="accent">IlluSION</span>',                                                            sub: 'You were going to click this anyway.' },
+    { img: 'assets/shop/koshas/brahman.svg',                              head: 'The <span class="gold">Koshas</span><br>Limited Edition<br>12 remaining',                                               sub: 'Series complete. No reprints. No pockets.' },
+    { img: 'assets/shop/di-polar/di-polar-navy-dark.svg',                head: 'Di-<span class="accent">Polar</span><br>H₂O<br>104.5°',                                                                 sub: 'Two hydrogens walk into a bar.' },
+  ]
+  let heroIdx = 0
+
+  function heroSlide(dir) {
+    heroIdx = (heroIdx + dir + heroSlides.length) % heroSlides.length
+    const s = heroSlides[heroIdx]
+    document.querySelector('.hero-img img').src = s.img
+    document.querySelector('.hero-h1').innerHTML = s.head
+    document.querySelector('.hero-sub').textContent = s.sub
+  }
+</script>
+</body>
+</html>

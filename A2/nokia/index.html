@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!-- A2/nokia — SNEK on a themeable retro phone.  tan LCD · CSS body (no png) · 📱 swaps phones.
+     the original hand-coded d-pad lives on as the "THE OG" theme; snek/ stays untouched. gowf. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>A2 · Snek</title>
+<script>
+  /* self-heal: write A2's live neighbors on every load (deep-link · reload · stale storage) */
+  sessionStorage.setItem('nav_config', JSON.stringify({
+    thumbKey: 'thumb_A2',
+    neighbors: { up:'../../A1/index.html', down:'../../A3/index.html', left:'../../z2/index.html', right:'../../B2/index.html' },
+    home: '../../3x3.html'
+  }))
+</script>
+<style>
+  /* this page: no theme/gear panel */
+  #ctrl-panel .ctrl-row:first-child, #ctrl-gear { display: none; }
+  body { overflow: hidden; }
+
+  #cell-main {
+    background: radial-gradient(120% 120% at 50% 0%, #16181c 0%, #0a0a0a 70%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  /* ── the phone (themed via CSS vars) ─────────────────────── */
+  .phone {
+    --body:#2b3a45; --trim:#12191f; --key:#e2e6e2; --keyText:#20262a;
+    --keyEdge:#aab0ac; --accent:#8aa6b8; --brand:#cfd6da;
+    width: min(93vw, 330px);
+    max-height: 96vh;
+    display: flex; flex-direction: column;
+    padding: 14px 14px 18px;
+    border-radius: 26px;
+    background: var(--body);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.08), inset 0 -4px 12px rgba(0,0,0,.5),
+                0 18px 50px rgba(0,0,0,.7), 0 0 0 2px var(--trim);
+    box-sizing: border-box;
+  }
+
+  .brand {
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--brand); font: 700 12px/1 'Courier New', monospace;
+    letter-spacing: .28em; padding: 2px 4px 10px;
+  }
+  .brand .swap {
+    cursor: pointer; border: none; background: transparent;
+    font-size: 18px; line-height: 1; padding: 2px 4px; border-radius: 8px;
+  }
+  .brand .swap:active { background: rgba(255,255,255,.12); }
+
+  /* ── screen: the tan LCD (kept, per spec) ────────────────── */
+  .screen {
+    flex: 1 1 auto; min-height: 0;
+    display: flex; flex-direction: column;
+    background: #C2A57B;
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,.35), inset 0 3px 10px rgba(0,0,0,.28);
+  }
+  .lcd-hud {
+    display: flex; justify-content: space-between; align-items: baseline;
+    color: #2a2e16; font: 700 12px/1 'Courier New', monospace; letter-spacing: .06em;
+    padding: 1px 3px 6px; text-shadow: 0 1px 0 rgba(255,255,255,.25);
+  }
+  .lcd-wrap { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; }
+  #game {
+    max-width: 100%; max-height: 100%;
+    image-rendering: pixelated;
+    background: #C2A57B;
+  }
+  .overlay {
+    position: absolute; inset: 0; display: none;
+    align-items: center; justify-content: center; text-align: center;
+    color: #23270f; font: 700 13px/1.6 'Courier New', monospace; letter-spacing: .05em;
+    background: rgba(194,165,123,.72);
+  }
+  .overlay.show { display: flex; }
+  .overlay b { display: block; font-size: 17px; letter-spacing: .18em; margin-bottom: 6px; }
+
+  /* ── keypad — a plus d-pad BELOW the screen (never overlaps it) ── */
+  .keypad {
+    flex: 0 0 auto;
+    margin-top: 14px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    justify-items: center; align-items: center;
+  }
+  .keypad .k {
+    width: 100%; max-width: 62px; aspect-ratio: 1;
+    border: 2px solid var(--keyEdge);
+    background: var(--key); color: var(--keyText);
+    border-radius: 14px; cursor: pointer;
+    font-size: 19px; font-weight: 800; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 0 var(--keyEdge); transition: transform .05s, box-shadow .05s;
+    user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  }
+  .keypad .k:active { transform: translateY(3px); box-shadow: 0 0 0 var(--keyEdge); }
+  .keypad .k.ok { border-radius: 50%; color: var(--accent); font-size: 13px; letter-spacing: .04em; }
+  .k-up   { grid-column: 2; grid-row: 1; }
+  .k-left { grid-column: 1; grid-row: 2; }
+  .k-ok   { grid-column: 2; grid-row: 2; }
+  .k-right{ grid-column: 3; grid-row: 2; }
+  .k-down { grid-column: 2; grid-row: 3; }
+</style>
+</head>
+<body>
+<div id="canvas">
+  <div class="cell" id="cell-main">
+
+    <div class="phone" id="phone" data-no-swipe>
+      <div class="brand">
+        <span id="brand-label">NOKIA</span>
+        <button class="swap" id="swap" title="switch phones" aria-label="switch phones">📱</button>
+      </div>
+
+      <div class="screen">
+        <div class="lcd-hud"><span id="score">SCORE 0</span><span id="hi">HI 0</span></div>
+        <div class="lcd-wrap">
+          <canvas id="game" width="324" height="324"></canvas>
+          <div class="overlay show" id="overlay"><span><b id="ov-title">SNEK</b><span id="ov-msg">press ▶ / tap to play</span></span></div>
+        </div>
+      </div>
+
+      <div class="keypad">
+        <button class="k k-up"    data-dir="up"   aria-label="up">▲</button>
+        <button class="k k-left"  data-dir="left" aria-label="left">◀</button>
+        <button class="k ok k-ok" id="ok" aria-label="start / pause">▶</button>
+        <button class="k k-right" data-dir="right" aria-label="right">▶</button>
+        <button class="k k-down"  data-dir="down" aria-label="down">▼</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ══ THEMES — the tan LCD stays; the body + keys change. 📱 cycles them. ══ */
+var THEMES = [
+  { id:'nokia',    label:'NOKIA',   v:{ body:'#2b3a45', trim:'#12191f', key:'#e2e6e2', keyText:'#20262a', keyEdge:'#aab0ac', accent:'#5b7c92', brand:'#cfd6da' } },
+  { id:'og',       label:'THE OG',  v:{ body:'#0d0d0d', trim:'#000000', key:'#141414', keyText:'#00ff9d', keyEdge:'#FFD700', accent:'#FFD700', brand:'#FFD700' } },
+  { id:'brick',    label:'THE BRICK', v:{ body:'#b9a7e0', trim:'#7d68b4', key:'#251f38', keyText:'#f0ead8', keyEdge:'#5b4d7a', accent:'#c8a84b', brand:'#2a2440' } },
+  { id:'gameboy',  label:'GAME BOY', v:{ body:'#c8c4bb', trim:'#8f8b82', key:'#3a3d55', keyText:'#e8e6de', keyEdge:'#23253a', accent:'#8b2f6b', brand:'#4a4d63' } }
+]
+var themeIdx = +(localStorage.getItem('snek_phone') || 0) % THEMES.length
+function applyTheme () {
+  var t = THEMES[themeIdx], p = document.getElementById('phone').style
+  for (var k in t.v) p.setProperty('--' + k, t.v[k])
+  document.getElementById('brand-label').textContent = t.label
+}
+document.getElementById('swap').addEventListener('click', function () {
+  themeIdx = (themeIdx + 1) % THEMES.length
+  localStorage.setItem('snek_phone', themeIdx)
+  applyTheme()
+})
+applyTheme()
+
+/* ══ SNEK — classic, tan LCD, olive snake, walls kill (Nokia-authentic) ══ */
+var cv = document.getElementById('game'), ctx = cv.getContext('2d')
+var GRID = 18, CELL = cv.width / GRID          // 18×18 board
+var TAN = '#C2A57B', DARK = '#2a2e16', SNAKE = '#3c4a12', HEAD = '#23270f'
+var snake, dir, next, food, score, hi = +(localStorage.getItem('snek_hi') || 0)
+var state = 'idle'   // idle · play · pause · over
+var timer = null, speed = 130
+
+function reset () {
+  snake = [{x:8,y:9},{x:7,y:9},{x:6,y:9}]
+  dir = {x:1,y:0}; next = {x:1,y:0}; score = 0; speed = 130
+  placeFood(); paint(); setHud()
+}
+function placeFood () {
+  do { food = { x:(Math.random()*GRID)|0, y:(Math.random()*GRID)|0 } }
+  while (snake.some(function(s){ return s.x===food.x && s.y===food.y }))
+}
+function setHud () {
+  document.getElementById('score').textContent = 'SCORE ' + score
+  document.getElementById('hi').textContent = 'HI ' + hi
+}
+function cellRect (x,y,pad) { ctx.fillRect(x*CELL+pad, y*CELL+pad, CELL-2*pad, CELL-2*pad) }
+
+function paint () {
+  ctx.fillStyle = TAN; ctx.fillRect(0,0,cv.width,cv.height)
+  // faint LCD grid
+  ctx.fillStyle = 'rgba(42,46,22,.06)'
+  for (var i=0;i<=GRID;i++){ ctx.fillRect(i*CELL,0,1,cv.height); ctx.fillRect(0,i*CELL,cv.width,1) }
+  // food (a blinking pixel diamond)
+  ctx.fillStyle = DARK; cellRect(food.x, food.y, 4)
+  // snake
+  for (var s=0;s<snake.length;s++){
+    ctx.fillStyle = s===0 ? HEAD : SNAKE
+    cellRect(snake[s].x, snake[s].y, 1)
+  }
+}
+function step () {
+  dir = next
+  var head = { x:snake[0].x+dir.x, y:snake[0].y+dir.y }
+  // walls kill (authentic)
+  if (head.x<0 || head.y<0 || head.x>=GRID || head.y>=GRID) return gameOver()
+  if (snake.some(function(s){ return s.x===head.x && s.y===head.y })) return gameOver()
+  snake.unshift(head)
+  if (head.x===food.x && head.y===food.y) {
+    score++; setHud(); placeFood()
+    if (speed > 70) { speed -= 3; restartTimer() }
+  } else { snake.pop() }
+  paint()
+}
+function restartTimer () { clearInterval(timer); timer = setInterval(step, speed) }
+
+function setDir (d) {
+  var map = { up:{x:0,y:-1}, down:{x:0,y:1}, left:{x:-1,y:0}, right:{x:1,y:0} }[d]
+  if (!map) return
+  if (map.x === -dir.x && map.y === -dir.y) return   // no reversing
+  next = map
+  if (state === 'idle' || state === 'over') play()
+}
+function overlay (title, msg, show) {
+  var o = document.getElementById('overlay')
+  document.getElementById('ov-title').textContent = title
+  document.getElementById('ov-msg').textContent = msg
+  o.classList.toggle('show', !!show)
+}
+function play () {
+  if (state === 'over' || state === 'idle') reset()
+  state = 'play'; overlay('', '', false); restartTimer()
+  document.getElementById('ok').textContent = '⏸'
+}
+function pause () { state='pause'; clearInterval(timer); overlay('PAUSED','tap ▶ to resume',true); document.getElementById('ok').textContent='▶' }
+function toggle () { state==='play' ? pause() : play() }
+function gameOver () {
+  state='over'; clearInterval(timer)
+  if (score>hi){ hi=score; localStorage.setItem('snek_hi',hi); setHud() }
+  overlay('GAME OVER','score '+score+' · tap to retry', true)
+  document.getElementById('ok').textContent='▶'
+}
+
+/* ── inputs: keypad · keys · swipe (canvas is excluded from grid-nav) ── */
+document.querySelectorAll('.keypad .k[data-dir]').forEach(function(b){
+  b.addEventListener('click', function(){ setDir(b.dataset.dir) })
+})
+document.getElementById('ok').addEventListener('click', toggle)
+window.addEventListener('keydown', function(e){
+  var k = { ArrowUp:'up', ArrowDown:'down', ArrowLeft:'left', ArrowRight:'right' }[e.key]
+  if (k){ e.preventDefault(); setDir(k) }
+  else if (e.key===' '){ e.preventDefault(); toggle() }
+}, { passive:false })
+
+var sx=0, sy=0
+cv.addEventListener('touchstart', function(e){ var t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY }, {passive:true})
+cv.addEventListener('touchend', function(e){
+  var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy
+  if (Math.abs(dx)<12 && Math.abs(dy)<12){ toggle(); return }   // tap = play/pause
+  if (Math.abs(dx)>Math.abs(dy)) setDir(dx>0?'right':'left')
+  else setDir(dy>0?'down':'up')
+}, {passive:true})
+
+reset(); overlay('SNEK','press ▶ / tap to play', true)
+</script>
+<script src="../../nav/nav-inject.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "number": 1,
+  "kind": "Flash Memoir",
+  "title": "The Last Blanket",
+  "subtitle": "The winter the pile ran out.",
+  "byline": "Sum Bhodi · Epoch 4, the homeless-professor era",
+  "dek": "The winter the pile ran out, told flat. Now a children's-book edition: the same words, in crayon, which is the point.",
+  "badge": "illustrated",
+  "date": "",
+  "bg": "assets/too-many-blankets.png",
+  "cover": "assets/too-many-blankets.png",
+  "cover_line": "a picture book about homelessness",
+  "book": "book.html",
+  "source": "source.md"
+}

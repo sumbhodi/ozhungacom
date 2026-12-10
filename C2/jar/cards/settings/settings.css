@@ -1,0 +1,86 @@
+/* settings.css — the gear: the key-gate (enter an API key to enter oz) + the ⓘ tip.
+   physical fields, tokens, no opacity on text. build phase: folio at ship. */
+
+.card-settings .sg-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-lg); padding: var(--space-lg); }
+
+/* the gate banner — 🔑 enter a key to enter oz */
+.sg-gate { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md); background: var(--surface-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r-md); }
+.sg-gate-key { font-size: 34px; line-height: 1; flex-shrink: 0; }
+.sg-gate-copy { font-size: var(--fs-label); color: var(--text); line-height: 1.4; }
+.sg-dim { color: var(--text-dim); font-size: var(--fs-chrome); }
+
+/* provider rows — pick a card, any card */
+.sg-providers { display: flex; flex-direction: column; gap: var(--space-md); }
+.sg-row { display: flex; flex-direction: column; gap: 6px; }
+.sg-row-top { display: flex; align-items: center; gap: var(--space-sm); }
+.sg-name { font-size: var(--fs-label); font-weight: 700; color: var(--text); }
+.sg-tag { font-size: var(--fs-chrome); font-weight: 700; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
+.sg-tag-recommended { background: var(--accent); color: var(--bg); }
+.sg-tag-free { background: var(--ok-bg); color: var(--ok-soft); border: 1px solid var(--ok-border); }
+.sg-get { margin-left: auto; font-size: var(--fs-chrome); color: var(--accent); text-decoration: none; flex-shrink: 0; }
+.sg-get:hover { text-decoration: underline; }
+.sg-key { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; font: inherit; font-size: var(--fs-label); outline: none; }
+.sg-key:focus { border-color: var(--accent); }
+.sg-key::placeholder { color: var(--text-dim); }
+
+/* the ⓘ + tip — click ⓘ to hide / show (light-bar / clock pattern), remembered */
+.sg-info { align-self: flex-start; width: 32px; height: 32px; border-radius: 50%; background: var(--btn); color: var(--text); border: 1px solid var(--line); font-size: 18px; line-height: 1; cursor: pointer; }
+.sg-info:hover { border-color: var(--accent); color: var(--accent); }
+.sg-tip { display: none; margin-top: -10px; padding: var(--space-md); background: var(--surface-2); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r-sm); font-size: var(--fs-chrome); line-height: 1.6; color: var(--text); }
+.sg-tip.open { display: block; }
+.sg-tip a { color: var(--accent); text-decoration: none; }
+.sg-tip a:hover { text-decoration: underline; }
+
+/* you + the bot — collapsible sections; each field is one custom-injection box */
+.sg-sec { border-top: 1px solid var(--line); padding-top: var(--space-md); }
+.sg-sec-head { font-size: var(--fs-label); font-weight: 700; color: var(--text); cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+.sg-sec-head::-webkit-details-marker { display: none; }
+.sg-sec-head::after { content: '▸'; margin-left: auto; color: var(--text-dim); transition: transform .15s; }
+.sg-sec[open] .sg-sec-head::after { transform: rotate(90deg); }
+.sg-sec-hint { font-size: var(--fs-chrome); color: var(--text-dim); line-height: 1.5; margin: 6px 0 4px; }
+.sg-field { display: flex; flex-direction: column; gap: 6px; margin-top: var(--space-md); }
+.sg-field label { font-size: var(--fs-chrome); font-weight: 700; color: var(--text-dim); }
+.sg-field input, .sg-field textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; font: inherit; font-size: var(--fs-label); outline: none; resize: vertical; line-height: 1.5; }
+.sg-field input:focus, .sg-field textarea:focus { border-color: var(--accent); }
+.sg-field input::placeholder, .sg-field textarea::placeholder { color: var(--text-dim); }
+
+/* the bot sub-bar — pick which agent you're configuring */
+.sg-subbar { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--space-sm) 0 var(--space-md); }
+.sg-pill { padding: 8px 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; color: var(--text-dim); font: inherit; font-size: var(--fs-chrome); font-weight: 700; cursor: pointer; }
+.sg-pill:hover { border-color: var(--accent); }
+.sg-pill.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.sg-make { color: var(--accent); }
+
+/* settings leads to → injection config + woodshop */
+.sg-nav { display: flex; gap: var(--space-sm); margin-top: var(--space-md); }
+.sg-go { flex: 1; padding: 10px; background: var(--surface-2); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-sm); font: inherit; font-weight: 700; cursor: pointer; }
+.sg-go:hover { border-color: var(--accent); }
+.sg-select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; font: inherit; font-size: var(--fs-label); outline: none; cursor: pointer; }
+.sg-select:focus { border-color: var(--accent); }
+
+/* save — pinned footer; commits all keys, flashes, then closes settings */
+.card-settings .sg-foot { flex-shrink: 0; padding: var(--space-md) var(--space-lg); border-top: 1px solid var(--line); background: var(--surface-2); }
+.sg-save { width: 100%; padding: 12px; background: var(--accent); color: #fff; border: none; border-radius: var(--r-sm); font: inherit; font-weight: 700; font-size: var(--fs-label); cursor: pointer; box-shadow: 0 3px 0 var(--accent-deep); }
+.sg-save:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-deep); }
+.sg-save.sg-saved { background: var(--save-bg); box-shadow: 0 3px 0 var(--save-deep); }
+
+/* tabs — API · HIL · BOT (replaces the stacked sections) */
+.sg-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); }
+.sg-tab { flex: 1; padding: 10px; background: transparent; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; font: inherit; font-weight: 700; font-size: var(--fs-label); letter-spacing: 1px; color: var(--text-dim); cursor: pointer; }
+.sg-tab:hover { color: var(--text); }
+.sg-tab.on { color: var(--accent); border-bottom-color: var(--accent); }
+.sg-panel { display: flex; flex-direction: column; gap: var(--space-md); }
+.sg-panel[hidden] { display: none; }
+
+/* HIL location — auto-detect (📍) or city search */
+.sg-loc-row { display: flex; gap: var(--space-sm); }
+.sg-loc-search { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; font: inherit; font-size: var(--fs-label); outline: none; }
+.sg-loc-search:focus { border-color: var(--accent); }
+.sg-loc-search::placeholder { color: var(--text-dim); }
+.sg-loc-here { flex: 0 0 auto; min-width: 44px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); font-size: 18px; cursor: pointer; }
+.sg-loc-here:hover { border-color: var(--accent); }
+.sg-loc-results { display: flex; flex-direction: column; gap: 4px; }
+.sg-loc-results:empty { display: none; }
+.sg-loc-hit { text-align: left; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 12px; font: inherit; font-size: var(--fs-label); cursor: pointer; }
+.sg-loc-hit:hover { border-color: var(--accent); }
+.sg-loc-current { font-size: var(--fs-chrome); color: var(--text-dim); }

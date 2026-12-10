@@ -1,0 +1,158 @@
+/* blog.css — the standalone author blog. light, editorial, clean. lives OUTSIDE the Wei.
+   no navy/gold megastudio chrome; this is a writer's blog. shared by the home + every article page. */
+
+:root{
+  --paper:#faf8f3;
+  --ink:#211f1c;
+  --ink-soft:#55504a;
+  --faint:#8f887c;
+  --rule:#e7e2d7;
+  --accent:#6c5ce0;        /* a restrained periwinkle/lavender nod to his world */
+  --accent-soft:#efeaff;
+  --read:46rem;
+  --wide:64rem;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Newsreader',Georgia,serif;
+  font-size:1.18rem;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ── masthead ── */
+.top{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:10}
+.top-in{max-width:var(--wide);margin:0 auto;padding:1.15rem 1.5rem;display:flex;align-items:baseline;gap:1.5rem}
+.wordmark{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.2rem;letter-spacing:.005em;text-decoration:none;color:var(--ink)}
+.wordmark span{color:var(--accent)}
+.top nav{margin-left:auto;display:flex;gap:1.4rem}
+.top nav a{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-decoration:none;transition:color .15s}
+.top nav a:hover{color:var(--accent)}
+
+/* ── containers ── */
+.wide{max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.wrap{max-width:var(--read);margin:0 auto;padding:0 1.5rem}
+
+/* ── home: lede ── */
+.lede{padding:4.5rem 0 3rem;border-bottom:1px solid var(--rule)}
+.lede h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.3rem,5.5vw,3.4rem);line-height:1.06;letter-spacing:-.015em}
+.lede p{margin-top:1.2rem;color:var(--ink-soft);font-size:1.16rem;max-width:36rem}
+
+/* ── hero with art (studio-style: the writing sits over a photo) ── */
+.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;background:#15131c center/cover no-repeat;background-attachment:fixed;border-bottom:1px solid var(--rule)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,13,26,.34) 0%,rgba(17,13,26,.6) 62%,rgba(17,13,26,.82) 100%)}
+.hero-in{position:relative;max-width:var(--wide);margin:0 auto;padding:3rem 1.5rem 3.2rem;width:100%}
+.hero h1{font-family:'Fraunces',serif;font-weight:600;color:#fbf7ff;font-size:clamp(2.3rem,6.2vw,4rem);line-height:1.03;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.hero h1 .br{color:#b8a6ff;font-weight:400}
+.hero h1 .bang{color:var(--accent)}
+.hero p{margin-top:1.2rem;color:#e4def0;font-size:1.08rem;font-style:italic;max-width:42rem;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+
+/* ── the article band — the ship scrolls behind the articles (studio-style fixed bg) ── */
+.feed-band{position:relative;background:#39434d center/cover no-repeat;background-attachment:fixed}
+.feed-band::before{content:"";position:absolute;inset:0;background:rgba(250,248,243,.42)}
+.feed-band .feed{position:relative;padding:2.6rem 1.5rem 3rem}
+.feed-band .entry{background:rgba(250,248,243,.93);border:1px solid var(--rule);border-radius:.6rem;padding:1.7rem 1.9rem;margin:1.3rem 0;box-shadow:0 12px 34px rgba(26,30,40,.18)}
+.feed-band .entry:first-child{margin-top:0}
+
+/* a cover card — the entry reads like a children's-book cover */
+.feed-band .entry.cover{position:relative;padding:0;min-height:480px;background-color:#dfe6ec;background-size:cover;background-position:center;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--rule)}
+.entry.cover .cover-top{padding:1.5rem 1.7rem 2.2rem;background:linear-gradient(180deg,rgba(248,246,241,.95) 0%,rgba(248,246,241,.72) 52%,transparent 100%)}
+.entry.cover .cover-top .meta{margin-bottom:.7rem;color:#5a5560}
+.entry.cover h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2rem,4.2vw,3rem);line-height:.98;color:#1c1620;margin:0;transition:color .15s}
+.entry.cover:hover h2{color:var(--accent)}
+.entry.cover .cover-subtitle{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(.92rem,1.5vw,1.12rem);color:#39343f;margin-top:.55rem;line-height:1.3;max-width:40rem}
+.entry.cover .cover-author{margin-top:.6rem;font-family:'Fraunces',serif;font-style:italic;color:#473f4e;font-size:1.02rem}
+.entry.cover .cover-foot{margin-top:auto;padding:1.5rem 1.7rem;background:linear-gradient(0deg,rgba(28,22,38,.6),transparent)}
+.entry.cover .cover-foot .more{color:#fff;margin:0;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+
+/* ── the snow footer (home only; article pages keep the plain footer) ── */
+.footer-art{position:relative;background:#1d2735 center/cover no-repeat;background-attachment:fixed;border-top:none;margin-top:0;padding:3.4rem 0}
+.footer-art::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,38,.5),rgba(20,26,38,.78))}
+.footer-art .foot-in{position:relative;color:#e3ddef}
+.footer-art .foot-in span{color:#e3ddef}
+.footer-art .gowf{color:#cfc4ff}
+.footer-art .ozhunga{color:#c2bcd2}
+.footer-art .ozhunga:hover{color:#fff}
+
+/* ── the anchored finale: the snow pins full-screen; text scrolls over it and off, then the close ── */
+.finale{position:relative;background:#dfe7ec center/cover no-repeat;background-attachment:fixed;border-top:1px solid var(--rule)}
+.finale-top{position:relative;padding-top:2.8rem;background:linear-gradient(180deg,rgba(246,248,250,.9) 0%,rgba(246,248,250,.46) 44%,transparent 100%)}
+.finale-top .about{border-top:none;color:#241f1a;padding:2.8rem 0 0}
+.finale-top .about h3{color:#17120d}
+.finale-top .about p{color:#2c2924}
+.finale-top .snow-foot{max-width:var(--wide);margin:1.5rem auto 0;padding:0 1.5rem 3rem;font-size:.82rem;color:#3c372f}
+.finale-top .snow-foot .gowf{font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:1rem}
+/* each closing line appears alone; the big top margin = clean picture before it scrolls in */
+.finale-line{position:relative;text-align:center;max-width:42rem;margin:85vh auto 0;padding:0 1.5rem;font-family:'Fraunces',serif;font-size:clamp(1.5rem,3.2vw,2.1rem);color:#15110c;text-shadow:0 1px 16px rgba(248,250,252,.96),0 0 36px rgba(248,250,252,.86)}
+.finale-line.last{margin-top:95vh;margin-bottom:44vh}
+.finale-line .arrow{color:var(--accent);font-size:1.3em;font-weight:600;vertical-align:.04em}
+
+/* ── home: the feed ── */
+.feed{padding:1rem 0 3rem}
+.entry{padding:2.3rem 0;border-bottom:1px solid var(--rule);display:block;text-decoration:none;color:inherit}
+.entry:hover h2{color:var(--accent)}
+.entry .meta{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:.55rem}
+.entry h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.9rem;line-height:1.1;transition:color .15s}
+.entry .dek{margin-top:.6rem;color:var(--ink-soft);font-size:1.06rem;max-width:42rem}
+.entry .more{display:inline-block;margin-top:.85rem;font-size:.78rem;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+.badge{display:inline-block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:.22rem .6rem;border-radius:1rem;margin-left:.5rem;transform:translateY(-1px)}
+
+/* ── about ── */
+.about{padding:3rem 0;border-top:1px solid var(--rule);color:var(--ink-soft)}
+.about h3{font-family:'Fraunces',serif;font-weight:600;color:var(--ink);font-size:1.1rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.about p{margin-bottom:1rem;max-width:42rem}
+
+/* ── article page ── */
+article{padding:3.5rem 0 1rem}
+.kicker{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem}
+article h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.1rem,5.5vw,3rem);line-height:1.08;letter-spacing:-.015em}
+.subtitle{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--ink-soft);font-size:1.28rem;margin-top:.8rem;line-height:1.32}
+.byline{margin-top:1.4rem;padding-bottom:1.7rem;border-bottom:1px solid var(--rule);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.body{padding-top:2.1rem}
+.body p{margin:0 0 1.35rem}
+.body h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.55rem;margin:2.8rem 0 1rem;letter-spacing:.005em}
+.body h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:2rem 0 .8rem}
+.body strong{font-weight:600}
+.body em{font-style:italic}
+.body hr{border:none;border-top:1px solid var(--rule);margin:2.8rem 0}
+.body blockquote{border-left:2px solid var(--accent);padding-left:1.3rem;margin:1.7rem 0;color:var(--ink-soft);font-style:italic}
+.body table{width:100%;border-collapse:collapse;margin:1.9rem 0;font-size:.94rem;line-height:1.5}
+.body th,.body td{text-align:left;padding:.7rem .85rem;border-bottom:1px solid var(--rule);vertical-align:top}
+.body th{font-family:'Fraunces',serif;font-weight:600;font-size:.8rem;letter-spacing:.05em;color:var(--accent)}
+.body tr:hover td{background:#fff}
+.endnote{margin:2rem 0;padding:1.15rem 1.4rem;background:var(--accent-soft);border-radius:.45rem;color:var(--ink-soft);font-size:.98rem;line-height:1.6}
+.figure-slot{margin:2.2rem 0;padding:2.5rem 1.5rem;border:1px dashed var(--rule);border-radius:.5rem;text-align:center;color:var(--faint);font-size:.85rem;letter-spacing:.04em;background:#fff}
+.body figure.img{margin:2.4rem 0}
+.body figure.img img{width:100%;border-radius:.55rem;box-shadow:0 14px 38px rgba(26,30,40,.2)}
+.body figure.img figcaption{margin-top:.7rem;text-align:center;font-style:italic;color:var(--faint);font-size:.92rem}
+.body .img-duo{display:flex;gap:.7rem;margin:2.4rem 0}
+.body .img-duo img{width:50%;border-radius:.55rem;box-shadow:0 14px 38px rgba(26,30,40,.2)}
+@media(max-width:560px){.body .img-duo{flex-direction:column}.body .img-duo img{width:100%}}
+
+/* ── an article over its own art: the reading page floats on the scene it describes ── */
+body.has-bg{background:#c9d3da center top/cover no-repeat;background-attachment:fixed}
+body.has-bg .top{background:rgba(250,248,243,.86);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+body.has-bg article.wrap{background:var(--paper);margin:2.6rem auto;padding:2.6rem clamp(1.2rem,4vw,3rem) 1.4rem;border-radius:.7rem;box-shadow:0 20px 56px rgba(22,26,36,.32)}
+body.has-bg footer{margin-top:0}
+
+/* ── nav helpers ── */
+.back{display:inline-block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-decoration:none}
+.back:hover{color:var(--accent)}
+
+/* ── footer ── */
+footer{border-top:1px solid var(--rule);margin-top:3rem;padding:2.6rem 0}
+.foot-in{max-width:var(--wide);margin:0 auto;padding:0 1.5rem;display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;color:var(--faint);font-size:.8rem}
+.gowf{font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:1rem}
+.foot-in .ozhunga{margin-left:auto;color:var(--faint);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+.foot-in .ozhunga:hover{color:var(--accent)}
+
+@media (max-width:600px){
+  body{font-size:1.1rem}
+  .top nav{gap:1rem}
+}

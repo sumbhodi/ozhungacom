@@ -1,0 +1,4 @@
+# ozhunga.com (9 Dec 2026). Before this file the address answered with the front door's HTML.
+User-agent: *
+Allow: /
+Sitemap: https://www.ozhunga.com/sitemap.xml

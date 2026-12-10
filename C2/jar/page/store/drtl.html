@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRTL — Didn't Read The Label</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #080808; color: #f0ead8;
+           font-family: -apple-system,'Segoe UI',Arial,sans-serif; }
+
+    /* ── hero ── */
+    .hero {
+      padding: 3rem 2rem 2rem;
+      border-bottom: 1px solid #111;
+      max-width: 900px;
+    }
+    .hero-tag {
+      font-size: .72rem; letter-spacing: .2em;
+      text-transform: uppercase; color: #7ed48a;
+      font-weight: 700; margin-bottom: .5rem;
+    }
+    .hero h1 {
+      font-family: Impact, sans-serif;
+      font-size: 3.5rem; letter-spacing: .05em;
+      color: #f0ead8; line-height: 1;
+    }
+    .hero-sub {
+      font-size: 1rem; color: #666;
+      font-style: italic; margin-top: .75rem;
+      line-height: 1.6; max-width: 560px;
+    }
+    .hero-sub strong { color: #7ed48a; font-style: normal; }
+
+    /* ── section ── */
+    .section {
+      padding: 2.5rem 2rem;
+      border-bottom: 1px solid #0f0f0f;
+    }
+    .section h2 {
+      font-size: .75rem; letter-spacing: .18em;
+      text-transform: uppercase; color: #7ed48a;
+      font-weight: 700; margin-bottom: 1.5rem;
+    }
+    .section-note {
+      font-size: .78rem; color: #444;
+      font-style: italic; margin-bottom: 1rem;
+      margin-top: -.5rem;
+    }
+
+    /* ── product grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 1px;
+      background: #111;
+      border: 1px solid #111;
+      border-radius: .3rem;
+      overflow: hidden;
+    }
+
+    .prod-card {
+      background: #0a0a0a;
+      display: flex; flex-direction: column;
+      cursor: pointer;
+      transition: background .12s;
+      position: relative;
+    }
+    .prod-card:hover { background: #0f0f0f; }
+    .prod-card.active { background: #0d1a0d; }
+
+    .prod-img {
+      aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      background: #050510;
+      overflow: hidden;
+    }
+    .prod-img.light { background: #f4f0e8; }
+    .prod-img img { width: 88%; height: 88%; object-fit: contain; }
+
+    .prod-info { padding: .6rem .75rem .8rem; }
+    .prod-name { font-size: .78rem; color: #c0c0c0; line-height: 1.3; margin-bottom: .2rem; }
+    .prod-price { font-size: .9rem; font-weight: 700; color: #7ed48a; }
+
+    .prod-card.active::after {
+      content: '✓ Selected';
+      position: absolute; top: .4rem; right: .4rem;
+      background: #7ed48a; color: #080808;
+      font-size: .62rem; font-weight: 700;
+      padding: .15rem .4rem; border-radius: .2rem;
+      letter-spacing: .06em;
+    }
+
+    /* ── detail pane ── */
+    .detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 680px) {
+      .detail { grid-template-columns: 1fr; }
+    }
+
+    .detail-preview {
+      background: #050510;
+      border-radius: .4rem; overflow: hidden;
+      aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .detail-preview.light { background: #f4f0e8; }
+    .detail-preview img { width: 80%; height: 80%; object-fit: contain; }
+
+    .detail-buy { display: flex; flex-direction: column; gap: 1rem; }
+    .detail-name { font-size: 1.3rem; font-weight: 700; color: #f0ead8; line-height: 1.2; }
+    .detail-price { font-size: 1.5rem; font-weight: 700; color: #7ed48a; }
+    .detail-desc { font-size: .82rem; color: #666; line-height: 1.6; }
+
+    .fmt-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .fmt-btn {
+      background: #111; border: 1px solid #222; color: #888;
+      padding: .3rem .8rem; border-radius: 2rem;
+      font-size: .78rem; cursor: pointer; transition: all .1s;
+    }
+    .fmt-btn:hover { border-color: #7ed48a; color: #7ed48a; }
+    .fmt-btn.active { border-color: #7ed48a; color: #7ed48a; background: #0d1a0d; }
+
+    .btn-row { display: flex; gap: .75rem; margin-top: .5rem; }
+    .btn-cart, .btn-buy {
+      flex: 1; padding: .7rem 1rem;
+      font-size: .9rem; font-weight: 700;
+      border: none; border-radius: .3rem;
+      cursor: pointer; letter-spacing: .03em;
+      transition: background .1s;
+    }
+    .btn-cart { background: #111; border: 1px solid #7ed48a; color: #7ed48a; }
+    .btn-cart:hover { background: #0d1a0d; }
+    .btn-buy { background: #7ed48a; color: #080808; }
+    .btn-buy:hover { background: #9ff0ab; }
+
+    .ships-note { font-size: .72rem; color: #444; line-height: 1.5; }
+    .ships-note a { color: #7ed48a; }
+
+    /* ── bee well single card ── */
+    .bee-section {
+      padding: 2.5rem 2rem;
+      border-bottom: 1px solid #0f0f0f;
+    }
+    .bee-section h2 {
+      font-size: .75rem; letter-spacing: .18em;
+      text-transform: uppercase; color: #7ed48a;
+      font-weight: 700; margin-bottom: 1.5rem;
+    }
+    .bee-card {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 2rem; align-items: center;
+      max-width: 700px;
+    }
+    @media (max-width: 680px) {
+      .bee-card { grid-template-columns: 1fr; }
+    }
+    .bee-img {
+      background: #f4f4e8; border-radius: .4rem;
+      aspect-ratio: 1; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bee-img img { width: 85%; height: 85%; object-fit: contain; }
+    .bee-text h3 { font-size: 1.6rem; font-weight: 700;
+                   color: #f0ead8; margin-bottom: .5rem; }
+    .bee-text .tagline { font-style: italic; color: #666;
+                          font-size: .85rem; margin-bottom: 1rem; line-height: 1.6; }
+    .bee-text .bee-price { font-size: 1.3rem; font-weight: 700;
+                            color: #7ed48a; margin-bottom: 1rem; }
+    .bee-btns { display: flex; gap: .75rem; }
+    .bee-btns .btn-cart, .bee-btns .btn-buy {
+      flex: none; padding: .6rem 1.2rem;
+    }
+
+    /* ── gag footer ── */
+    .gag-footer {
+      padding: 2rem;
+      font-size: .72rem; color: #333;
+      font-style: italic; line-height: 2;
+    }
+    .gag-footer em { color: #444; }
+  </style>
+</head>
+<body>
+
+<div id="oz-nav"></div>
+<script>window.OZ_NAV = { page: 'di-polar', theme: 'purple',
+  acctTop: 'Hello, Jaims', acctBot: 'Account &amp; Issues ▾',
+  retTop: 'Returns', retBot: '&amp; Disorders' }
+</script>
+<script src="assets/js/nav.js"></script>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-tag">DRTL · Didn't Read The Label</div>
+  <h1>DRTL</h1>
+  <p class="hero-sub">
+    Bodega tier. Socially unacceptable. Venice Beach meets that one strip in New York
+    where everything costs $6 and nothing is explained.<br><br>
+    <strong>On the Spectrum. Bee Well. Di-Polar.</strong>
+    All the things your doctor has opinions about.
+  </p>
+</div>
+
+<!-- ── ON THE SPECTRUM ── -->
+<div class="section">
+  <h2>On the Spectrum — Sticker Series</h2>
+  <p class="section-note">11 colorways. No medical advice. Probably fine.</p>
+
+  <div class="grid" id="ots-grid">
+    <!-- populated by JS -->
+  </div>
+
+  <!-- selected product detail -->
+  <div class="detail" id="ots-detail" style="display:none;">
+    <div class="detail-preview" id="ots-preview"><img id="ots-prev-img" src="" alt=""></div>
+    <div class="detail-buy">
+      <div class="detail-name" id="ots-name">On the Spectrum</div>
+      <div class="detail-price" id="ots-price">$4.99</div>
+      <div class="detail-desc">
+        Die-cut sticker. ~3" wide. Waterproof vinyl.<br>
+        Dishwasher safe. Diagnosis not included.
+      </div>
+      <div>
+        <div style="font-size:.72rem;color:#555;margin-bottom:.4rem;letter-spacing:.1em;">FORMAT</div>
+        <div class="fmt-row">
+          <button class="fmt-btn active" data-fmt="sticker">Die-Cut Sticker — $4.99</button>
+          <button class="fmt-btn" data-fmt="sheet">Sticker Sheet — $9.99</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-cart" id="ots-cart-btn" onclick="otsAddToCart(false)">Add to Cart</button>
+        <button class="btn-buy" onclick="otsAddToCart(true)">Buy Now</button>
+      </div>
+      <div class="ships-note">
+        Ships via Printify · 3–5 days from the void ·
+        <a href="returns.html">30-day returns</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BEE WELL ── -->
+<div class="bee-section">
+  <h2>Bee Well</h2>
+  <div class="bee-card">
+    <div class="bee-img">
+      <img src="assets/shop/bee-well.png" alt="Bee Well">
+    </div>
+    <div class="bee-text">
+      <h3>🐝 Bee Well</h3>
+      <p class="tagline">
+        A dewy flower. A bee. Two words.<br>
+        The closest thing to medical advice we offer.<br>
+        This is the Wei of wellness.
+      </p>
+      <div class="bee-price">$4.99</div>
+      <div class="bee-btns">
+        <button class="btn-cart" id="bee-cart-btn" onclick="beeAddToCart(false)">Add to Cart</button>
+        <button class="btn-buy" onclick="beeAddToCart(true)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── DI-POLAR ── -->
+<div class="section">
+  <h2>Di-Polar — H₂O Series</h2>
+  <p class="section-note">Scientifically bipolar. On the spectrum literally. Bee Well.</p>
+
+  <div class="grid" id="dp-grid">
+    <!-- populated by JS -->
+  </div>
+
+  <div class="detail" id="dp-detail" style="display:none;">
+    <div class="detail-preview" id="dp-preview"><img id="dp-prev-img" src="" alt=""></div>
+    <div class="detail-buy">
+      <div class="detail-name" id="dp-name">Di-Polar</div>
+      <div class="detail-price" id="dp-price">$24.00</div>
+      <div class="detail-desc">
+        Fine art print on archival paper. Multiple sizes available at checkout.<br>
+        Fulfilled via Gelato · worldwide.
+      </div>
+      <div>
+        <div style="font-size:.72rem;color:#555;margin-bottom:.4rem;letter-spacing:.1em;">FORMAT</div>
+        <div class="fmt-row" id="dp-fmt-row">
+          <button class="fmt-btn active" data-fmt="print">Fine Art Print — $24.00</button>
+          <button class="fmt-btn" data-fmt="sticker">Die-Cut Sticker — $4.99</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-cart" id="dp-cart-btn" onclick="dpAddToCart(false)">Add to Cart</button>
+        <button class="btn-buy" onclick="dpAddToCart(true)">Buy Now</button>
+      </div>
+      <div class="ships-note">
+        Prints via Gelato · Stickers via Printify ·
+        <a href="returns.html">30-day returns</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── GAG FOOTER ── -->
+<div class="gag-footer">
+  * DRTL accepts no responsibility for reading comprehension failures.<br>
+  * "On the Spectrum" refers to the electromagnetic spectrum. We think.<br>
+  * "Bee Well" is not a substitute for professional medical advice, diagnosis, or treatment.
+    It is a sticker of a bee.<br>
+  * Di-Polar H₂O — hydrogen has one electron, oxygen has six. Literally on the spectrum.
+    Ask your chemistry teacher. They know. <em>They're on it too.</em>
+</div>
+
+<script>
+// ── ON THE SPECTRUM DATA ──
+var otsProducts = [
+  { id: 'ots-default',  name: 'Original',      price: 4.99, img: 'assets/shop/on-the-spectrum/on-the-spectrum.svg',             bg: 'dark' },
+  { id: 'ots-0k',       name: '0K (Absolute Zero)', price: 4.99, img: 'assets/shop/on-the-spectrum/on-the-spectrum-0k.svg',      bg: 'dark' },
+  { id: 'ots-25k',      name: '25K',           price: 4.99, img: 'assets/shop/on-the-spectrum/on-the-spectrum-25k.svg',          bg: 'dark' },
+  { id: 'ots-50k',      name: '50K',           price: 4.99, img: 'assets/shop/on-the-spectrum/on-the-spectrum-50k.svg',          bg: 'dark' },
+  { id: 'ots-75k',      name: '75K',           price: 4.99, img: 'assets/shop/on-the-spectrum/on-the-spectrum-75k.svg',          bg: 'dark' },
+  { id: 'ots-100k',     name: '100K (Infrared)',price: 4.99, img: 'assets/shop/on-the-spectrum/on-the-spectrum-100k.svg',        bg: 'dark' },
+  { id: 'ots-crimson',  name: 'Crimson',       price: 4.99, img: 'assets/shop/on-the-spectrum/on-the-spectrum-crimson.svg',      bg: 'dark' },
+  { id: 'ots-indigo',   name: 'Indigo',        price: 4.99, img: 'assets/shop/on-the-spectrum/on-the-spectrum-indigo.svg',       bg: 'dark' },
+  { id: 'ots-lavender', name: 'Lavender Dark', price: 4.99, img: 'assets/shop/on-the-spectrum/on-the-spectrum-lavender-dark.svg',bg: 'dark' },
+  { id: 'ots-pink',     name: 'Pink Dark',     price: 4.99, img: 'assets/shop/on-the-spectrum/on-the-spectrum-pink-dark.svg',    bg: 'dark' },
+  { id: 'ots-teal',     name: 'Teal',          price: 4.99, img: 'assets/shop/on-the-spectrum/on-the-spectrum-teal.svg',         bg: 'dark' },
+]
+var otsActive = null
+var otsFmt = 'sticker'
+
+// ── DI-POLAR DATA ──
+var dpProducts = [
+  { id: 'dp-3d',           name: 'H₂O 3D Gradient',  price: 24.00, img: 'assets/shop/di-polar/di-polar.svg',              bg: 'dark' },
+  { id: 'dp-purple-dark',  name: 'Void Purple Dark',  price: 24.00, img: 'assets/shop/di-polar/di-polar-purple-dark.svg',  bg: 'dark' },
+  { id: 'dp-navy-dark',    name: 'Deep Navy Dark',    price: 24.00, img: 'assets/shop/di-polar/di-polar-navy-dark.svg',    bg: 'dark' },
+  { id: 'dp-stencil',      name: 'Stencil',           price: 22.00, img: 'assets/shop/di-polar/di-polar-stencil.svg',      bg: 'light' },
+  { id: 'dp-stencil-black',name: 'Stencil Black',     price: 22.00, img: 'assets/shop/di-polar/di-polar-stencil-black.svg',bg: 'dark' },
+  { id: 'dp-stencil-wine', name: 'Stencil Wine',      price: 22.00, img: 'assets/shop/di-polar/di-polar-stencil-wine.svg', bg: 'dark' },
+]
+var dpActive = null
+var dpFmt = 'print'
+
+function buildGrid(containerId, products, activeVar, onSelect) {
+  var grid = document.getElementById(containerId)
+  grid.innerHTML = products.map(function(p, i) {
+    return '<div class="prod-card" id="card-' + p.id + '" onclick="' + onSelect + '(' + i + ')">'
+      + '<div class="prod-img' + (p.bg === 'light' ? ' light' : '') + '">'
+      + '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy"></div>'
+      + '<div class="prod-info">'
+      + '<div class="prod-name">' + p.name + '</div>'
+      + '<div class="prod-price">$' + p.price.toFixed(2) + '</div>'
+      + '</div></div>'
+  }).join('')
+}
+
+function otsSelect(i) {
+  otsActive = otsProducts[i]
+  // update card highlights
+  otsProducts.forEach(function(p) {
+    var c = document.getElementById('card-' + p.id)
+    if (c) c.classList.remove('active')
+  })
+  var card = document.getElementById('card-' + otsActive.id)
+  if (card) card.classList.add('active')
+
+  // update detail pane
+  document.getElementById('ots-detail').style.display = 'grid'
+  document.getElementById('ots-prev-img').src = otsActive.img
+  document.getElementById('ots-preview').className = 'detail-preview' + (otsActive.bg === 'light' ? ' light' : '')
+  document.getElementById('ots-name').textContent = 'On the Spectrum — ' + otsActive.name
+  document.getElementById('ots-cart-btn').textContent = 'Add to Cart'
+}
+
+function dpSelect(i) {
+  dpActive = dpProducts[i]
+  dpProducts.forEach(function(p) {
+    var c = document.getElementById('card-' + p.id)
+    if (c) c.classList.remove('active')
+  })
+  var card = document.getElementById('card-' + dpActive.id)
+  if (card) card.classList.add('active')
+
+  document.getElementById('dp-detail').style.display = 'grid'
+  document.getElementById('dp-prev-img').src = dpActive.img
+  document.getElementById('dp-preview').className = 'detail-preview' + (dpActive.bg === 'light' ? ' light' : '')
+  document.getElementById('dp-name').textContent = 'Di-Polar — ' + dpActive.name
+  document.getElementById('dp-price').textContent = dpFmt === 'sticker' ? '$4.99' : '$' + dpActive.price.toFixed(2)
+  document.getElementById('dp-cart-btn').textContent = 'Add to Cart'
+}
+
+// Format toggles
+document.addEventListener('click', function(e) {
+  if (!e.target.classList.contains('fmt-btn')) return
+  var row = e.target.closest('.fmt-row')
+  if (!row) return
+  row.querySelectorAll('.fmt-btn').forEach(function(b){ b.classList.remove('active') })
+  e.target.classList.add('active')
+  var fmt = e.target.dataset.fmt
+  if (row.id === 'dp-fmt-row') {
+    dpFmt = fmt
+    if (dpActive) document.getElementById('dp-price').textContent = fmt === 'sticker' ? '$4.99' : '$' + dpActive.price.toFixed(2)
+  } else {
+    otsFmt = fmt
+  }
+})
+
+function otsAddToCart(buyNow) {
+  if (!otsActive) { alert('Pick a colorway first.'); return }
+  var fmt = document.querySelector('#ots-detail .fmt-btn.active')
+  var fmtKey = fmt ? fmt.dataset.fmt : 'sticker'
+  var price = fmtKey === 'sheet' ? 9.99 : 4.99
+  if (window.OZ_CART) {
+    OZ_CART.add({ id: otsActive.id + '-' + fmtKey,
+      name: 'On the Spectrum — ' + otsActive.name + (fmtKey === 'sheet' ? ' · Sheet' : ''),
+      price: price, img: otsActive.img, page: 'drtl.html' })
+    if (buyNow) { window.location = 'cart.html'; return }
+    var btn = document.getElementById('ots-cart-btn')
+    btn.textContent = 'Added ✓'
+    setTimeout(function(){ btn.textContent = 'Add to Cart' }, 1800)
+  } else { alert('Cart loading… try again.') }
+}
+
+function dpAddToCart(buyNow) {
+  if (!dpActive) { alert('Pick a colorway first.'); return }
+  var price = dpFmt === 'sticker' ? 4.99 : dpActive.price
+  if (window.OZ_CART) {
+    OZ_CART.add({ id: dpActive.id + '-' + dpFmt,
+      name: 'Di-Polar — ' + dpActive.name + (dpFmt === 'sticker' ? ' · Sticker' : ''),
+      price: price, img: dpActive.img, page: 'drtl.html' })
+    if (buyNow) { window.location = 'cart.html'; return }
+    var btn = document.getElementById('dp-cart-btn')
+    btn.textContent = 'Added ✓'
+    setTimeout(function(){ btn.textContent = 'Add to Cart' }, 1800)
+  } else { alert('Cart loading… try again.') }
+}
+
+function beeAddToCart(buyNow) {
+  if (window.OZ_CART) {
+    OZ_CART.add({ id: 'bee-well', name: 'Bee Well — Sticker',
+      price: 4.99, img: 'assets/shop/bee-well.png', page: 'drtl.html' })
+    if (buyNow) { window.location = 'cart.html'; return }
+    var btn = document.getElementById('bee-cart-btn')
+    btn.textContent = 'Added ✓'
+    setTimeout(function(){ btn.textContent = 'Add to Cart' }, 1800)
+  } else { alert('Cart loading… try again.') }
+}
+
+// ── INIT ──
+buildGrid('ots-grid', otsProducts, otsActive, 'otsSelect')
+buildGrid('dp-grid',  dpProducts,  dpActive,  'dpSelect')
+</script>
+
+</body>
+</html>

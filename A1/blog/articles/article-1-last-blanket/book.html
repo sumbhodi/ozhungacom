@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Blanket — a picture book</title>
+<!-- book.html — The Last Blanket as a two-page-spread picture book. Words verbatim from the canon
+     (toto2-case/ghost writing/the_last_blanket.md). Pictures by Toto (a Claude bot). Self-contained. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#faf7f0;--ink:#241f1a;--accent:#6c5ce0;--soft:#5a5048}
+body{background:#1b1b22;color:var(--ink);font-family:'Newsreader',Georgia,serif;padding:2rem 1rem 5rem}
+.bar{max-width:1100px;margin:0 auto 1.6rem;display:flex;align-items:baseline;gap:1rem;color:#cdc8d8}
+.bar a{color:#b8b2c6;text-decoration:none;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.bar a:hover{color:#fff}
+.bar .t{font-family:'Fraunces',serif;font-style:italic;color:#efeaf6;margin-left:auto;font-size:.9rem}
+.book{max-width:1100px;margin:0 auto}
+
+.cover,.spread{margin:0 auto 1.7rem;border-radius:5px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.cover{position:relative;aspect-ratio:1/1;max-width:560px;background:#dfe6ec center/cover}
+.cover .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,26,.05) 40%,rgba(20,16,26,.62) 100%)}
+.cover .ct{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 2rem;color:#fff;text-align:center}
+.cover h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2rem,7vw,3rem);line-height:1;text-shadow:0 2px 22px rgba(0,0,0,.5)}
+.cover .sub{font-style:italic;margin-top:.5rem;opacity:.92;font-size:1rem}
+.cover .by{margin-top:1rem;font-family:'Fraunces',serif;font-size:.85rem;letter-spacing:.08em;opacity:.92}
+
+.spread{display:flex;background:var(--paper)}
+.page{flex:1 1 50%;aspect-ratio:1/1;position:relative;overflow:hidden;background:var(--paper)}
+.page.left{box-shadow:inset -26px 0 34px -26px rgba(0,0,0,.32)}
+.page.right{box-shadow:inset 26px 0 34px -26px rgba(0,0,0,.32)}
+.page.img{background:#e7ecef}
+.page.img img{width:100%;height:100%;object-fit:cover;display:block}
+.page.txt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(1.1rem,3.5vw,2.4rem)}
+.page.txt p{font-family:'Newsreader',serif;font-size:clamp(.98rem,1.9vw,1.32rem);line-height:1.55;color:var(--ink)}
+.page.title,.page.ded,.page.cred,.page.end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
+.page.title h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.04}
+.page.title .w{margin-top:1.4rem;font-style:italic;color:var(--soft);line-height:1.8}
+.page.title .w b{font-style:normal;color:var(--ink)}
+.page.ded p{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.1rem,2.4vw,1.5rem);line-height:1.5;color:var(--ink)}
+.page.cred p{font-size:.92rem;line-height:1.85;color:var(--soft);max-width:24rem}
+.page.cred .gowf{font-family:'Fraunces',serif;font-style:italic;color:var(--accent);margin-top:1rem;font-size:1.1rem}
+.page.end .big{font-family:'Fraunces',serif;font-size:clamp(2rem,6vw,3.2rem);color:var(--ink)}
+.page.end .gowf{font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:1.4rem;margin-top:.5rem}
+
+/* DUO: two pictures side by side + a caption below (the storm blowing in) */
+.spread.duo,.spread.wide{display:block;background:var(--paper)}
+.spread.duo .row{display:flex}
+.spread.duo .row .pane{flex:1 1 50%;aspect-ratio:1/1;overflow:hidden;position:relative}
+.spread.duo .row .pane:first-child{box-shadow:inset -26px 0 34px -26px rgba(0,0,0,.3)}
+.spread.duo .row .pane:last-child{box-shadow:inset 26px 0 34px -26px rgba(0,0,0,.3)}
+.spread.duo .row img{width:100%;height:100%;object-fit:cover;display:block}
+/* WIDE: a full-spread picture (a "two-pager") + caption */
+.spread.wide>img{width:100%;display:block}
+.spread.duo .cap,.spread.wide .cap{padding:1.4rem clamp(1.5rem,5vw,3.5rem) 2rem;text-align:center;font-family:'Newsreader',serif;font-size:clamp(1rem,1.6vw,1.24rem);line-height:1.55;color:var(--ink)}
+
+/* coloring */
+.page.color{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.4rem}
+.page.color svg{width:82%;height:auto;max-height:78%}
+.page.color .cap{margin-top:.6rem;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#9a9488}
+.page.intro{background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
+.page.intro h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.6rem;color:var(--ink)}
+.page.intro p{color:var(--soft);font-style:italic;margin-top:.6rem}
+
+.foot{max-width:1100px;margin:2.5rem auto 0;text-align:center;color:#8b8698;font-size:.8rem}
+.foot .gowf{font-family:'Fraunces',serif;font-style:italic;color:#b8b2c6}
+
+@media(max-width:680px){
+  .spread,.spread.duo .row{flex-direction:column}
+  .page,.spread.duo .row .pane{aspect-ratio:4/3}
+  .page.left,.page.right{box-shadow:none;border-bottom:1px solid rgba(0,0,0,.1)}
+}
+@media print{@page{size:13in 6.5in;margin:0}body{background:#fff;padding:0}.bar,.foot{display:none}.cover,.spread{box-shadow:none;page-break-after:always;margin:0 auto;max-width:none;width:100%}.cover{aspect-ratio:auto;height:6.5in}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a href="index.html">← back to the story</a>
+  <a href="../../index.html">the blog</a>
+  <span class="t">a two-page picture book · for print</span>
+</div>
+
+<div class="book">
+
+  <!-- FRONT COVER -->
+  <div class="cover" style="background-image:url('assets/too-many-blankets.png')">
+    <div class="scrim"></div>
+    <div class="ct">
+      <h1>The Last Blanket</h1>
+      <div class="sub">a picture book about homelessness</div>
+      <div class="by">Sum Bhodi &nbsp;·&nbsp; pictures by Toto</div>
+    </div>
+  </div>
+
+  <!-- TITLE | CREDITS -->
+  <div class="spread">
+    <div class="page left title"><h2>The Last Blanket</h2>
+      <div class="w">written by <b>Sum Bhodi</b><br>pictures by <b>Toto</b></div></div>
+    <div class="page right cred"><p>Words © Sum Bhodi. Every one of them true, and not one changed.<br><br>Pictures by <b>Toto</b> — a Claude bot, from the <b>toto2</b> project. Named for the one in Oz who pulls back the curtain.<br><br>The towel is a lie. The rice is real. All sales final.</p><div class="gowf">gowf.</div></div>
+  </div>
+
+  <!-- BLANK | DEDICATION -->
+  <div class="spread">
+    <div class="page left blank"></div>
+    <div class="page right ded"><p>For Kalooki.<br><br>And for my mom —<br>who taught me to feed them first.</p></div>
+  </div>
+
+  <!-- STORY (verbatim) -->
+  <div class="spread"><div class="page left txt"><p>If you hit the same nerve with a hammer enough times it goes numb.</p></div>
+    <div class="page right img"><img src="assets/hammer.png" alt="a hammer"></div></div>
+
+  <div class="spread"><div class="page left img"><img src="assets/feel-something.png" alt="expecting to feel something"></div>
+    <div class="page right txt"><p>I expected to feel something. Remorse or guilt seemed likely. Perhaps anger or frustration? What I felt instead was nothing. Maybe a bit of judgement, maybe not. I remember it to this day, but I don't remember losing any sleep over it.</p></div></div>
+
+  <div class="spread"><div class="page left img"><img src="assets/camping.png" alt="a child camping in the snow"></div>
+    <div class="page right txt"><p>The first time I was homeless I think I was in 1st Grade. I had already been to 3 schools and changed grades twice that year.</p></div></div>
+
+  <div class="spread"><div class="page left txt"><p>I can't say I knew we were homeless. I was just confused I had to go to school when we were camping.</p></div>
+    <div class="page right img"><img src="assets/school.png" alt="a child at school"></div></div>
+
+  <div class="spread"><div class="page left img"><img src="assets/mcdonalds.png" alt="the inverted McDonald's"></div>
+    <div class="page right txt"><p>Hygiene seemed to be a stressful issue and we were eating more McDonald's than usual, but I didn't really understand what was going on.</p></div></div>
+
+  <div class="spread"><div class="page left txt"><p>When I was 24 I asked my mom if she had a blanket when she dropped me off at the park.<br><br>I knew what was going on that time.</p></div>
+    <div class="page right img"><img src="assets/24.png" alt="a young man at 24"></div></div>
+
+  <div class="spread"><div class="page left img"><img src="assets/blanket-pile.png" alt="a tall pile of blankets"></div>
+    <div class="page right txt"><p>I have accumulated a lot of blankets since then, like a great depression baby saves soap. In my creative experiments in shelter over the years they have come in handy. At one point my pile of blanket-shaped rags was ridiculous. Unfolded, just thrown in a pile, they were as tall as some of my shorter friends. The years of incense dust barely contained the musky scent. I knew the odor all too well as "a room I've spent too much time in."</p></div></div>
+
+  <!-- the blizzard: a wide two-pager -->
+  <div class="spread wide">
+    <img src="assets/blizzard.png" alt="a brutal snowstorm blowing in">
+    <div class="cap">I remember one particularly brutal snowstorm that year. The temperature had dropped from 65 to 25 like it just saw a crossing guard. The squat I was occupying had better insulation than most, so I didn't need the blankets as much at the moment.</div>
+  </div>
+
+  <!-- the parade: a wide two-pager -->
+  <div class="spread wide">
+    <img src="assets/parade.png" alt="the nightly parade to the cold camp">
+    <div class="cap">Our squat was on the route from downtown to one of the local cold camps. As the night fell and the temperature dropped, the usual parade began. The early settlers with their bikes and trailers were soon followed by the slower shopping cart trains. Bringing up the rear was always someone in short sleeves and the wrong length jeans.</div>
+  </div>
+
+  <div class="spread"><div class="page left img"><img src="assets/faux-paw.png" alt="someone in the wrong clothes for the cold"></div>
+    <div class="page right txt"><p>Fashion faux pause aside, I knew he'd be fine as soon as he got to camp, but I still had some empathy left at the time.</p></div></div>
+
+  <div class="spread"><div class="page left txt"><p>I couldn't bring myself to throw away a good blanket — the pile was only growing larger — so I started passing out blankets to stragglers. By the end of that storm I had made a significant dent in the pile of warmth that had once been my den. Later that month I was grabbing all the free blankets I could find. By the end of the winter, I was out.</p></div>
+    <div class="page right img"><img src="assets/out-of-blankets.png" alt="out of blankets, the empty pile"></div></div>
+
+  <div class="spread"><div class="page left txt"><p>I don't remember the last one I gave away. I do remember the next kid walking by in jean shorts and a T-shirt. I started to judge… then excused. It had been 55 at noon, after all. I finished my beer, put out my cigarette, walked inside, and went to sleep.</p></div>
+    <div class="page right img"><img src="assets/sleep.png" alt="walking inside to sleep"></div></div>
+
+  <!-- the close -->
+  <div class="spread"><div class="page left img"><img src="assets/fine.png" alt="a small shelter in the snow at dusk"></div>
+    <div class="page right end"><div class="big">I'm sure<br>he's fine.</div><div class="gowf">gowf.</div></div></div>
+
+  <!-- COLORING PAGES -->
+  <div class="spread">
+    <div class="page left intro"><h3>Now you.</h3><p>Color the rest. The towel is a lie; color it anyway.</p></div>
+    <div class="page right color">
+      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1c1c1c" stroke-width="3" stroke-linejoin="round">
+        <rect x="82" y="18" width="36" height="26" rx="5"/>
+        <path d="M88 44 h24 v18 h-24 z"/>
+        <path d="M72 62 Q62 74 62 104 V250 Q62 276 92 276 H108 Q138 276 138 250 V104 Q138 74 128 62 Z"/>
+        <rect x="70" y="128" width="60" height="86" rx="6" stroke-width="2"/>
+        <text x="100" y="166" text-anchor="middle" font-family="Fraunces, serif" font-size="11" stroke="none" fill="#1c1c1c">THIS IS</text>
+        <text x="100" y="185" text-anchor="middle" font-family="Fraunces, serif" font-size="13" stroke="none" fill="#1c1c1c">THE WEI</text>
+      </svg>
+      <div class="cap">color me · the water bottle</div>
+    </div>
+  </div>
+
+  <div class="spread">
+    <div class="page left color">
+      <svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1c1c1c" stroke-width="3" stroke-linejoin="round">
+        <rect x="36" y="34" width="228" height="150" rx="5"/>
+        <line x1="36" y1="64" x2="264" y2="64" stroke-width="1.6"/>
+        <line x1="36" y1="154" x2="264" y2="154" stroke-width="1.6"/>
+        <text x="150" y="106" text-anchor="middle" font-family="Fraunces, serif" font-size="22" stroke="none" fill="#1c1c1c">THE TOWEL</text>
+        <text x="150" y="134" text-anchor="middle" font-family="Fraunces, serif" font-size="22" stroke="none" fill="#1c1c1c">IS A LIE</text>
+      </svg>
+      <div class="cap">color me · the towel</div>
+    </div>
+    <div class="page right color">
+      <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1c1c1c" stroke-width="3" stroke-linejoin="round">
+        <path d="M60 170 h160 v14 a6 6 0 0 1 -6 6 h-148 a6 6 0 0 1 -6 -6 z"/>
+        <path d="M66 146 h148 v24 h-148 z"/>
+        <path d="M72 122 h136 v24 h-136 z"/>
+        <path d="M80 98 h120 v24 h-120 z"/>
+        <path d="M88 74 h104 v24 h-104 z"/>
+        <line x1="92" y1="74" x2="92" y2="190" stroke-width="1.4"/>
+        <line x1="188" y1="74" x2="188" y2="190" stroke-width="1.4"/>
+        <text x="140" y="214" text-anchor="middle" font-family="Fraunces, serif" font-size="12" stroke="none" fill="#1c1c1c">as tall as some of my shorter friends</text>
+      </svg>
+      <div class="cap">color me · the pile</div>
+    </div>
+  </div>
+
+  <!-- BACK -->
+  <div class="cover" style="background:#241f2e">
+    <div class="ct" style="position:static;color:#efeaf6;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <div style="font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;line-height:1.5">The same hard words,<br>in crayon.</div>
+      <div style="margin-top:1.6rem;font-size:.78rem;letter-spacing:.12em;opacity:.8">A TOTO2 BOOK · THE WEI · ALL SALES FINAL</div>
+      <div style="margin-top:.5rem;font-family:'Fraunces',serif;font-style:italic;color:#b8a6ff">gowf.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="foot"><span class="gowf">gowf.</span> &nbsp; every word from the canon · pictures by Toto · blizzard + squat side by side · the parade is a two-pager</div>
+
+<!-- the access layer (29 Nov 2026, Jaims's a11y pass): a sealed page with no nav loads the one shared file -->
+<script src="../../../../nav/a11y.js"></script>
+</body>
+</html>

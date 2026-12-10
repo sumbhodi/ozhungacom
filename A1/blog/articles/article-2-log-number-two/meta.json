@@ -1,0 +1,14 @@
+{
+  "number": 2,
+  "kind": "The Log 33 Treatise",
+  "title": "Log #2: The Stool Test",
+  "subtitle": "A Treatise on Regularity, the Body's Quiet Bookkeeping, and the Several Indignities Awaiting Us All at Both Ends of the Catalogue.",
+  "byline": "S. Trawman · the log 33 house voice",
+  "dek": "A PhD edition of *Everybody Poops*. Consistency, the float test, the Sphinx on a unicycle, and the one exam that decides which door you walk through at the end.",
+  "badge": "",
+  "date": "June 24, 2026",
+  "cover": "assets/the-stool-test.png",
+  "cover_line": "a picture book about poop",
+  "source": "log-number-two.md",
+  "book": "pamphlet.html"
+}

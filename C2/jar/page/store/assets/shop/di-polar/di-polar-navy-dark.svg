@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 510" width="600" height="510">
+  <defs>
+    <radialGradient id="oGrad" cx="38%" cy="30%" r="62%">
+      <stop offset="0%"   stop-color="#b8cede"/>
+      <stop offset="35%"  stop-color="#6888a0"/>
+      <stop offset="75%"  stop-color="#2e4858"/>
+      <stop offset="100%" stop-color="#182030"/>
+    </radialGradient>
+    <radialGradient id="oShine" cx="32%" cy="22%" r="38%">
+      <stop offset="0%"   stop-color="white" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hGrad" cx="36%" cy="28%" r="65%">
+      <stop offset="0%"   stop-color="#eef6fc" stop-opacity="0.98"/>
+      <stop offset="45%"  stop-color="#a8cce0" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#5898b8" stop-opacity="0.6"/>
+    </radialGradient>
+    <radialGradient id="hShine" cx="30%" cy="22%" r="40%">
+      <stop offset="0%"   stop-color="white" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- dark navy background -->
+  <rect width="600" height="510" fill="#060e18" rx="32"/>
+
+  <!-- title — icy blue on navy -->
+  <text x="300" y="118"
+    font-family="Impact, 'Arial Black', sans-serif"
+    font-size="128" text-anchor="middle"
+    fill="#67e8f9" letter-spacing="-2">Di-Polar</text>
+
+  <!-- tubes -->
+  <line x1="300" y1="265" x2="148" y2="375"
+    stroke="#7898b0" stroke-width="24" stroke-linecap="round"/>
+  <line x1="300" y1="265" x2="148" y2="375"
+    stroke="#c8dce8" stroke-width="9" stroke-linecap="round" opacity="0.6"/>
+  <line x1="300" y1="265" x2="148" y2="375"
+    stroke="white" stroke-width="3.5" stroke-linecap="round" opacity="0.35"/>
+
+  <line x1="300" y1="265" x2="452" y2="375"
+    stroke="#7898b0" stroke-width="24" stroke-linecap="round"/>
+  <line x1="300" y1="265" x2="452" y2="375"
+    stroke="#c8dce8" stroke-width="9" stroke-linecap="round" opacity="0.6"/>
+  <line x1="300" y1="265" x2="452" y2="375"
+    stroke="white" stroke-width="3.5" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- H spheres -->
+  <circle cx="148" cy="375" r="52" fill="url(#hGrad)"/>
+  <circle cx="148" cy="375" r="52" fill="none" stroke="#a0c8e0" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="148" cy="375" r="52" fill="url(#hShine)"/>
+
+  <circle cx="452" cy="375" r="52" fill="url(#hGrad)"/>
+  <circle cx="452" cy="375" r="52" fill="none" stroke="#a0c8e0" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="452" cy="375" r="52" fill="url(#hShine)"/>
+
+  <!-- O sphere -->
+  <circle cx="300" cy="265" r="74" fill="url(#oGrad)"/>
+  <circle cx="300" cy="265" r="74" fill="none" stroke="#6888a8" stroke-width="2.5" opacity="0.7"/>
+  <circle cx="300" cy="265" r="74" fill="url(#oShine)"/>
+
+</svg>

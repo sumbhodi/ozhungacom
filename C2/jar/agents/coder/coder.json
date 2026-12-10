@@ -1,0 +1,9 @@
+{
+  "id": "coder",
+  "name": "coder",
+  "icon": { "emoji": "🤖" },
+  "nav": ["monaco", "webview"],
+  "also": ["tiptap"],
+  "tools": [
+    "read_file", "new_file", "write_file", "add", "find_replace", "apply_edits", "preview"]
+}

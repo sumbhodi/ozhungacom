@@ -1,0 +1,24 @@
+{
+  "id": "tutor",
+  "name": "tutor",
+  "icon": {
+    "emoji": "👓"
+  },
+  "nav": [
+    "learn"
+  ],
+  "also": [
+    "monaco",
+    "webview",
+    "tiptap"
+  ],
+  "tools": [
+    "learn_set_how",
+    "learn_set_style",
+    "learn_set_level",
+    "learn_set_hard",
+    "learn_add_disorder",
+    "learn_remove_disorder",
+    "learn_read_profile"
+  ]
+}

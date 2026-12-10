@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!--
+  wx-settings.html — bar settings for weather.html
+  ─────────────────────────────────────────────────────────────
+  NOTE: "weather" is the ship name. product direction calls this page "bars".
+  At renaming pass: weather.html → bars.html, wx-settings.html → bars-settings.html.
+  The letter in weather.html explains the left-tab situation.
+  When the nav system grows to know three page types (clock · settings · bars),
+  delete the hardcoded #wx-tab-left in weather.html and let nav own it.
+
+  Shell: CSS link + mount points + boot.
+  Logic lives in focused modules:
+
+    clock-settings.css  — all shared styles (reused)
+    cs-preview.js       — zoom + skin switcher + refreshPreview
+    ws-rows.js          — drag+toggle row list (weather bars)
+    cs-widgets.js       — pill-level visibility (same clock-widgets key)
+    lb-location.js      — LBLocation module (shared)
+    cs-location.js      — location section DOM wiring
+
+  boot block:
+    - window.csFresh()  — cache-bust helper (shared across modules)
+    - preview src       — busted on every load (weather.html)
+  ─────────────────────────────────────────────────────────────
+  refactor note: at folder pass move to settings/ or app/
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>bars · settings</title>
+<link rel="icon" href="favicon.svg">
+<script src="clock-defaults.js"></script>
+<link rel="stylesheet" href="clock-settings.css">
+<style>
+  /* top nav tab (cnav-clock → clock-settings) is 36px tall — give it room */
+  body { padding-top: 52px; }
+
+  /* row-list: single column, items stay visible, dimmed when off */
+  .ws-row-list { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+  .ws-row-list .drag-item {
+    display: flex; align-items: center; gap: 10px;
+    transition: opacity 0.2s;
+  }
+  .ws-row-list .drag-item.ws-dimmed { opacity: 0.38; }
+  .ws-row-list .drag-item.ws-dimmed .drag-label { text-decoration: line-through; }
+  .ws-row-check { width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; accent-color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- preview -->
+<div class="preview-wrap">
+  <div class="preview-label">
+    <a href="wx-settings.html" target="_blank"
+       style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+              color:var(--muted);text-decoration:none;transition:color 0.15s;"
+       onmouseover="this.style.color='var(--text)'"
+       onmouseout="this.style.color='var(--muted)'">↗ open in tab</a>
+    <span>preview</span>
+    <div class="preview-skin-btns">
+      <button class="preview-skin-btn" data-active data-src="weather.html" onclick="switchPreview(this)">flip</button>
+      <button class="preview-skin-btn"             data-src="weather.html?theme=mod" onclick="switchPreview(this)">mod</button>
+    </div>
+    <div class="topbar-zoom">
+      <button class="zoom-btn" id="zoom-dn">−</button>
+      <div    class="zoom-val" id="zoom-val">1.0×</div>
+      <button class="zoom-btn" id="zoom-up">+</button>
+    </div>
+  </div>
+  <div class="preview-frame-wrap">
+    <iframe id="preview-frame"></iframe>
+  </div>
+</div>
+
+
+<!-- arrange — drag to reorder, click to show/hide -->
+<div class="section">
+  <h2>row order — drag to reorder · click to show / hide</h2>
+
+  <div class="ws-row-list drag-list" id="order-rows">
+
+    <div class="drag-item" draggable="true" data-widget="bar-weather">
+      <span class="drag-handle">⠿</span>
+      <input type="checkbox" class="ws-row-check" data-widget="bar-weather" checked>
+      <span class="drag-label">weather bar</span>
+    </div>
+
+    <div class="drag-item" draggable="true" data-widget="bar-sky">
+      <span class="drag-handle">⠿</span>
+      <input type="checkbox" class="ws-row-check" data-widget="bar-sky" checked>
+      <span class="drag-label">sky bar</span>
+    </div>
+
+    <div class="drag-item" draggable="true" data-widget="bar-air">
+      <span class="drag-handle">⠿</span>
+      <input type="checkbox" class="ws-row-check" data-widget="bar-air" checked>
+      <span class="drag-label">air bar</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- location -->
+<div class="section">
+  <h2>location</h2>
+
+  <div class="loc-row">
+    <span class="loc-pin">📍</span>
+    <input id="loc-label" class="loc-input" placeholder="city, state" spellcheck="false">
+    <span  id="loc-coords" class="loc-coords">—</span>
+    <button id="loc-detect" class="loc-btn">detect</button>
+  </div>
+  <div id="loc-status" class="loc-status"></div>
+
+  <div class="widget-section">
+    <div class="widget-section-label">adaptive — uses detected location instead of home</div>
+    <div class="wg-grid-4">
+      <div class="wg-cell">
+        <div class="wg-name">Detect GPS</div>
+        <input type="checkbox" class="wg-check" id="loc-pref-detect">
+      </div>
+      <div class="wg-cell loc-dep-cell">
+        <div class="wg-name">Weather</div>
+        <input type="checkbox" class="wg-check" id="loc-pref-weather">
+      </div>
+      <div class="wg-cell loc-dep-cell">
+        <div class="wg-name">Sun &amp; Moon</div>
+        <input type="checkbox" class="wg-check" id="loc-pref-sunmoon">
+      </div>
+      <div class="wg-cell loc-dep-cell">
+        <div class="wg-name">Timezone</div>
+        <input type="checkbox" class="wg-check" id="loc-pref-tz">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- cards — drag to reorder · click to show/hide -->
+<div class="section">
+  <h2>cards — drag to reorder · click to show / hide</h2>
+
+  <!-- weather bar pills -->
+  <div class="cs-sub">
+    <div class="cs-sub-label">weather bar</div>
+    <div class="ws-row-list drag-list" id="order-weather-pills">
+      <div class="drag-item" draggable="true" data-widget="feels">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="feels" checked><span class="drag-label">Feels like</span></div>
+      <div class="drag-item" draggable="true" data-widget="humidity">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="humidity" checked><span class="drag-label">Humidity</span></div>
+      <div class="drag-item" draggable="true" data-widget="dewpoint">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="dewpoint" checked><span class="drag-label">Dewpoint</span></div>
+      <div class="drag-item" draggable="true" data-widget="rain">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="rain" checked><span class="drag-label">Rain chance</span></div>
+      <div class="drag-item" draggable="true" data-widget="wind">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="wind" checked><span class="drag-label">Wind</span></div>
+      <div class="drag-item" draggable="true" data-widget="gusts">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="gusts" checked><span class="drag-label">Gusts</span></div>
+      <div class="drag-item" draggable="true" data-widget="pressure">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="pressure" checked><span class="drag-label">Pressure</span></div>
+      <div class="drag-item" draggable="true" data-widget="visibility">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="visibility" checked><span class="drag-label">Visibility</span></div>
+      <div class="drag-item" draggable="true" data-widget="cloudcover">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="cloudcover" checked><span class="drag-label">Cloud cover</span></div>
+      <div class="drag-item" draggable="true" data-widget="snow-depth">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="snow-depth" checked><span class="drag-label">Snow depth</span></div>
+    </div>
+  </div>
+
+  <!-- sky bar pills -->
+  <div class="cs-sub">
+    <div class="cs-sub-label">sky bar</div>
+    <div class="ws-row-list drag-list" id="order-sky-pills">
+      <div class="drag-item" draggable="true" data-widget="solar">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="solar" checked><span class="drag-label">Sun cycle</span></div>
+      <div class="drag-item" draggable="true" data-widget="lunar">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="lunar" checked><span class="drag-label">Moon cycle</span></div>
+      <div class="drag-item" draggable="true" data-widget="uv">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="uv" checked><span class="drag-label">UV index</span></div>
+      <div class="drag-item" draggable="true" data-widget="uv-peak">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="uv-peak" checked><span class="drag-label">UV peak</span></div>
+      <div class="drag-item" draggable="true" data-widget="uv-time">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="uv-time" checked><span class="drag-label">UV peak time</span></div>
+      <div class="drag-item" draggable="true" data-widget="cloudcover">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="cloudcover" checked><span class="drag-label">Cloud cover</span></div>
+      <div class="drag-item" draggable="true" data-widget="visibility">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="visibility" checked><span class="drag-label">Visibility</span></div>
+      <div class="drag-item" draggable="true" data-widget="moon-phase">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="moon-phase" checked><span class="drag-label">Moon phase</span></div>
+    </div>
+  </div>
+
+  <!-- air bar pills -->
+  <div class="cs-sub">
+    <div class="cs-sub-label">air bar</div>
+    <div class="ws-row-list drag-list" id="order-air-pills">
+      <div class="drag-item" draggable="true" data-widget="aqi">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="aqi" checked><span class="drag-label">AQI</span></div>
+      <div class="drag-item" draggable="true" data-widget="pm25">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="pm25" checked><span class="drag-label">PM 2.5</span></div>
+      <div class="drag-item" draggable="true" data-widget="pm10">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="pm10" checked><span class="drag-label">PM 10</span></div>
+      <div class="drag-item" draggable="true" data-widget="ozone">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="ozone" checked><span class="drag-label">Ozone</span></div>
+      <div class="drag-item" draggable="true" data-widget="dust">
+        <span class="drag-handle">⠿</span><input type="checkbox" class="ws-row-check" data-widget="dust" checked><span class="drag-label">Dust</span></div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- back -->
+<div class="back-row">
+  <button class="back-btn" onclick="history.back()">← back</button>
+</div>
+
+
+<script>
+// ── boot ───────────────────────────────────────────────────
+window.csFresh = url => url.split('?')[0] + '?v=' + Date.now()
+
+// cs-arrange is not loaded here — stub so cs-widgets.js doesn't throw
+// ws-rows.js handles #order-rows order separately
+window.csRestoreOrder = () => {}
+window.saveOrder      = () => {}
+
+// load once — static mini view, no reloads
+document.addEventListener('DOMContentLoaded', () => {
+  const frame = document.getElementById('preview-frame')
+  if (frame) frame.src = 'weather.html'
+})
+</script>
+
+<script src="cs-preview.js"></script>
+<script src="ws-rows.js"></script>
+<script src="bars-bars.js"></script>
+<script src="lb-location.js"></script>
+<script src="cs-location.js"></script>
+<script>csLocInit()</script>
+<script src="clock-controls.js"></script>
+
+</body>
+</html>

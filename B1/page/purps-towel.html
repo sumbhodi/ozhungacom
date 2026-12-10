@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="purple">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purps Towel — Savasana</title>
+  <link rel="stylesheet" href="../../nav/theme.css">
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--bone); font-family:-apple-system,'Segoe UI',Arial,sans-serif; font-size:14px; }
+    a { color:inherit; text-decoration:none; }
+    .crumb { padding:.7rem 1.5rem; font-size:.78rem; color:var(--muted); }
+    .crumb a { color:var(--blue); } .crumb span { margin:0 .4rem; color:var(--line); }
+    .product { display:grid; grid-template-columns:1.1fr 1.15fr .85fr; gap:2rem; max-width:1280px; margin:0 auto; padding:1rem 1.5rem 3rem; }
+    @media (max-width:900px){ .product { grid-template-columns:1fr; } }
+    .g-main { background:#fff; border-radius:.6rem; aspect-ratio:1/1; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .g-main img { width:82%; height:82%; object-fit:contain; }
+    .g-thumbs { display:flex; gap:.5rem; margin-top:.7rem; }
+    .g-th { width:64px; height:64px; border:1px solid var(--line); border-radius:.4rem; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center; }
+    .g-th.on { border-color:var(--purple); } .g-th img { width:82%; height:82%; object-fit:contain; }
+    .info h1 { font-size:1.5rem; font-weight:700; line-height:1.25; margin-bottom:.3rem; }
+    .info h1 small { display:block; font-size:.82rem; font-weight:400; color:var(--muted); font-style:italic; margin-top:.3rem; }
+    .brand-lnk { color:var(--blue); font-size:.85rem; }
+    .ratings { margin:.5rem 0; font-size:.82rem; } .stars { color:var(--gold); } .r-count { color:var(--blue); margin-left:.4rem; }
+    hr { border:none; border-top:1px solid var(--line); margin:.9rem 0; }
+    .price-lbl { font-size:.78rem; color:var(--muted); } .price-big { font-size:1.9rem; font-weight:700; } .price-big sup { font-size:1rem; }
+    .prime-row { font-size:.82rem; color:var(--muted); margin-top:.3rem; }
+    .sec-lbl { font-size:.85rem; font-weight:700; margin:1rem 0 .5rem; }
+    .v-grid { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .v-btn { background:var(--surface); border:1px solid var(--line); border-radius:.4rem; padding:.5rem .8rem; color:var(--bone); font-size:.8rem; text-align:center; line-height:1.3; }
+    .v-btn .v-sub { display:block; font-size:.72rem; color:var(--muted); } .v-btn.on { border-color:var(--purple); background:var(--panel2); }
+    .about-ttl { font-size:1rem; margin:1.2rem 0 .5rem; }
+    .about-ul { list-style:none; } .about-ul li { position:relative; padding-left:1rem; margin-bottom:.4rem; font-size:.85rem; line-height:1.5; }
+    .about-ul li::before { content:'‣'; position:absolute; left:0; color:var(--purple); }
+    .specs { margin-top:1.2rem; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .specs-ttl { background:var(--panel2); padding:.5rem .8rem; font-weight:700; font-size:.85rem; }
+    .spec-r { display:grid; grid-template-columns:.8fr 1.2fr; border-top:1px solid var(--line); }
+    .spec-r .k { padding:.5rem .8rem; color:var(--muted); font-size:.8rem; } .spec-r .v { padding:.5rem .8rem; font-size:.8rem; }
+    .buy { background:var(--surface); border:1px solid var(--line); border-radius:.6rem; padding:1.2rem; height:fit-content; position:sticky; top:1rem; }
+    .buy-price { font-size:1.7rem; font-weight:700; } .buy-price sup { font-size:.9rem; }
+    .del-line { font-size:.82rem; color:var(--muted); margin:.5rem 0; } .in-stk { color:var(--green); font-size:.9rem; margin-bottom:.9rem; }
+    .btn-cart, .btn-buy { width:100%; padding:.7rem; border:none; border-radius:1.4rem; font-family:inherit; font-size:.9rem; font-weight:700; cursor:pointer; display:block; text-align:center; }
+    .btn-cart { background:var(--gold); color:#08080f; margin-bottom:.6rem; } .btn-buy { background:var(--purple); color:#fff; border:1px solid var(--purple); }
+    .buy-meta { margin-top:1rem; font-size:.78rem; }
+    .buy-meta .r { display:flex; justify-content:space-between; padding:.3rem 0; border-top:1px solid var(--line); color:var(--muted); }
+    .buy-meta .r span:last-child { color:var(--bone); text-align:right; }
+    .tier-tag { display:inline-block; background:#7a5cc0; color:#fff; font-size:.68rem; font-weight:700; padding:.15rem .5rem; border-radius:1rem; letter-spacing:.04em; margin-left:.4rem; }
+
+  </style>
+</head>
+<body>
+
+<div id="oz-nav"></div>
+<script>window.OZ_NAV = { page:'wei', theme:'purple', acctTop:'Hello, Jaims', acctBot:'Account &amp; Savasana ▾', retTop:'Returns', retBot:'&amp; Rebirth' }</script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/cart.js"></script>
+
+<div class="crumb"><a href="index.html">Ozhunga</a><span>›</span><a href="index.html">~by the Wei</a><span>›</span>Purps Towel · Purple Tier</div>
+
+<div class="product">
+
+  <div class="gallery">
+    <div class="g-main"><img id="main-img" src="assets/shop/the-wei/purps-towel.jpg" alt="Purps Towel — your final pose will always be Savasana"></div>
+    <div class="g-thumbs"><div class="g-th on"><img src="assets/shop/the-wei/purps-towel.jpg" alt=""></div></div>
+  </div>
+
+  <div class="info">
+    <h1>Purps Towel <span class="tier-tag">Purple Tier</span><small id="v-desc">Microfiber yoga towel · Savasana · I did not consent to autocorrect — the original cut</small></h1>
+    <a class="brand-lnk" href="index.html">Brand: Ozhunga · The Wei — Purple Tier</a>
+    <div class="ratings"><span class="stars">★★★★★</span><a class="r-count" href="#">(I did not consent to autocorrect)</a></div>
+    <hr>
+    <div class="price-lbl">Price:</div>
+    <div class="price-big"><sup>$</sup><span>21.90</span></div>
+    <div class="prime-row">Microfiber · quick-dry · deep purple · the Savasana print (yes, the red squiggle is on purpose)</div>
+    <hr>
+    <div class="sec-lbl">Size</div>
+    <div class="v-grid"><button class="v-btn on">Towel<span class="v-sub">yoga · gym · beach · the last one</span></button></div>
+    <div class="sec-lbl">The print</div>
+    <div class="v-grid"><button class="v-btn on">Savasana · red squiggle<span class="v-sub">I DID NOT CONSENT TO AUTOCORRECT</span></button></div>
+    <h2 class="about-ttl">About this item</h2>
+    <ul class="about-ul">
+      <li>Savasana — corpse pose — is where every class ends, and where every practitioner is, eventually, headed. The towel just prints the schedule.</li>
+      <li><b>I did not consent to autocorrect.</b> The red squiggle under <em>Savasana</em> is printed on, permanent — spellcheck wanted <em>savanna</em>; I wanted the word I actually said.</li>
+      <li>It's a protest, Mom. My pronouns are <em>the wrong there</em> — I'll answer to <em>their</em>, <em>they're</em>, whichever one it underlines in red.</li>
+      <li>I prefer <b>Jaims</b> — out loud it's my deadname, spelled my way it's the name I chose, so as long as I never fill out a form we're fine. <b>Gym</b> works too: say "Jim," spell it like the room with the squat racks — fitting, for a towel. But what I actually answer to is <b>Sumbhodi</b>. Somebody. Sum bodhi. A fistful of enlightenment, spelled wrong on purpose. Autocorrect hates all three.</li>
+      <li>This is the original cut. Somewhere past the third red line I lost my composure and hit print. Frack it.</li>
+      <li>Deep purple · Purple tier · microfiber, quick-dry, corpse-pose ready. The composed version — spellcheck killed, gradient tuned, consent restored — is the <a href="lav-towel.html" style="color:var(--blue)">Lav Towel →</a></li>
+    </ul>
+    <div class="specs">
+      <div class="specs-ttl">Product details</div>
+      <div class="spec-r"><div class="k">Brand</div><div class="v">Ozhunga · The Wei</div></div>
+      <div class="spec-r"><div class="k">Type</div><div class="v">Microfiber yoga / bath towel</div></div>
+      <div class="spec-r"><div class="k">Tier</div><div class="v">Purple</div></div>
+      <div class="spec-r"><div class="k">Design</div><div class="v">Savasana — your final pose will always be Savasana</div></div>
+      <div class="spec-r"><div class="k">Sold by</div><div class="v">studwei on Etsy</div></div>
+      <div class="spec-r"><div class="k">Returns</div><div class="v">Accepted. So is impermanence.</div></div>
+    </div>
+  </div>
+
+  <div class="buy">
+    <div class="buy-price"><sup>$</sup><span id="buy-p">21.90</span></div>
+    <div class="del-line">made to order · ships worldwide<br>Roll it out. Assume the final pose.</div>
+    <div class="in-stk">Ships from studwei · New York, NY</div>
+    <button class="btn-cart" onclick="addList()">Add to List</button>
+    <a class="btn-buy" data-oz-gate="buy" data-oz-drop="2026-07-06" data-oz-name="Purps Towel" href="https://www.etsy.com/listing/4533601696/purps-towel-by-the-wei" target="_blank" rel="noopener">Buy on Etsy ↗</a>
+    <div class="buy-meta">
+      <div class="r"><span>Material</span><span>Microfiber · quick-dry</span></div>
+      <div class="r"><span>Design</span><span>Savasana · red squiggle</span></div>
+      <div class="r"><span>Tier</span><span>Purple</span></div>
+      <div class="r"><span>Sold by</span><span>studwei · Etsy</span></div>
+      <div class="r"><span>Returns</span><span>Accepted (so is impermanence)</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  var ETSY = 'https://www.etsy.com/listing/4533601696/purps-towel-by-the-wei'
+  function addList(){
+    if (window.OZ_CART) { OZ_CART.add({ id:'purps-towel', name:'Purps Towel — Savasana', price:21.90, img:'assets/shop/the-wei/purps-towel.jpg', href:ETSY, page:'purps-towel.html' }); var b=document.querySelector('.btn-cart'); b.textContent='Added to your list ✓'; setTimeout(function(){b.textContent='Add to List'},1600) }
+    else { window.open(ETSY,'_blank') }
+  }
+</script>
+<script src="../../nav/nav-inject.js"></script>
+</body>
+</html>

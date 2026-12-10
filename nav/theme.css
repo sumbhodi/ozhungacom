@@ -1,0 +1,87 @@
+/* ════════════════════════════════════════════════════════════════════
+   theme.css — the ONE source of truth for store tier themes (design tokens)
+   ────────────────────────────────────────────────────────────────────
+   Load render-blocking in <head>:  <link rel="stylesheet" href="…/nav/theme.css">
+   Theme a page by setting the attribute:  <html data-theme="periwinkle">
+   No attribute = the dark "house" default (the neutral "All" view).
+   The store swaps it live:  document.documentElement.dataset.theme = tier
+
+   A NEW STORE = a new palette block below + a gag top bar. Nothing else.
+   ════════════════════════════════════════════════════════════════════ */
+
+:root {                                   /* dark house default (tier: none / "All") */
+  --bg:#0a0012; --nav:#140020; --nav2:#16002a; --bone:#f0ead8; --gold:#c8a84b;
+  --red:#7a5cc0; --red2:#b9a7e8; --red-ink:#fff; --purple:#7a5cc0; --purple2:#b9a7e8;
+  --pink:#9b8cff; --blue:#00d4ff; --muted:#8079a0; --green:#86efac;
+  --surface:#140022; --panel2:#160026; --line:rgba(122,92,192,.35); --border:rgba(122,92,192,.35);
+  --bar1:#130020; --bar2:#16002a; --bar3:#0d0018; --bar-ink:#f0e6ff;
+  --glow:rgba(122,92,192,.4); --wash:rgba(122,92,192,.12);
+}
+html[data-theme="periwinkle"] {           /* light pinkish-lavender */
+  --bg:#efdff0; --nav:#e7cfe9; --nav2:#f0dff2; --bone:#2c1a33; --gold:#a8842b;
+  --red:#7a5cc0; --red2:#6a4bb0; --red-ink:#fff; --purple:#7a5cc0; --purple2:#fff;
+  --pink:#7a5cc0; --blue:#4a45c0; --muted:#7a6882; --green:#2e7d4f;
+  --surface:#ffffff; --panel2:#f6ecf6; --line:#e3cbe8; --border:#e3cbe8;
+  --bar1:#e7cfe9; --bar2:#f0dff2; --bar3:#ddc0e4; --bar-ink:#3a2340;
+  --glow:rgba(190,130,205,.4); --wash:rgba(240,214,236,.4);
+}
+html[data-theme="lavender"] {             /* lavender purple */
+  --bg:#ddcaf2; --nav:#cfb6ee; --nav2:#ddcbf5; --bone:#281545; --gold:#a8842b;
+  --red:#6a4bb0; --red2:#5433a0; --red-ink:#fff; --purple:#6a4bb0; --purple2:#fff;
+  --pink:#6a4bb0; --blue:#3a45c8; --muted:#695a86; --green:#2e7d4f;
+  --surface:#f8f3ff; --panel2:#ece1fb; --line:#ccb6ea; --border:#ccb6ea;
+  --bar1:#cfb6ee; --bar2:#ddcbf5; --bar3:#c3a8e8; --bar-ink:#2c1a4d;
+  --glow:rgba(150,110,215,.4); --wash:rgba(203,166,232,.4);
+}
+html[data-theme="purple"] {               /* light purple */
+  --bg:#c6b0ea; --nav:#b6a2e2; --nav2:#cabaef; --bone:#241040; --gold:#8f6f1f;
+  --red:#5433a0; --red2:#3a2580; --red-ink:#fff; --purple:#5433a0; --purple2:#fff;
+  --pink:#5433a0; --blue:#3538c8; --muted:#5e4c80; --green:#2e7d4f;
+  --surface:#f4eeff; --panel2:#dccbf4; --line:#b9a2e2; --border:#b9a2e2;
+  --bar1:#b6a2e2; --bar2:#cabaef; --bar3:#ab93de; --bar-ink:#241040;
+  --glow:rgba(120,80,195,.4); --wash:rgba(140,100,210,.35);
+}
+html[data-theme="blue"] {                 /* light blue */
+  --bg:#b0c8ef; --nav:#a0bde9; --nav2:#c3d6f3; --bone:#10233f; --gold:#7a5f18;
+  --red:#2f57ad; --red2:#1f3f90; --red-ink:#fff; --purple:#2f57ad; --purple2:#fff;
+  --pink:#2f57ad; --blue:#1f49b0; --muted:#4a6088; --green:#2e7d4f;
+  --surface:#eef3fd; --panel2:#cddef6; --line:#a0bde9; --border:#a0bde9;
+  --bar1:#a0bde9; --bar2:#c3d6f3; --bar3:#90b2e4; --bar-ink:#10233f;
+  --glow:rgba(80,120,210,.4); --wash:rgba(108,140,224,.4);
+}
+
+/* ── the theming rules, written ONCE — every surface + all top bars follow the tokens ── */
+body{background:var(--bg)!important}
+/* shared nav (nav.js top bars) — grid nav.css forces body#111 + opacity:.7, so !important */
+.ozn-nav1{background:var(--bar1)!important;border-bottom-color:var(--line)!important}
+.ozn-nav2{background:var(--bar2)!important;border-bottom-color:var(--line)!important}
+.ozn-nav3{background:var(--bar3)!important;border-bottom-color:var(--line)!important}
+.ozn-loc,.ozn-loc strong,.ozn-acct,.ozn-acct strong,.ozn-n2a,.ozn-n3a,.ozn-cart,.ozn-cc{color:var(--bar-ink)!important;opacity:1!important}
+.ozn-search input{background:var(--surface)!important;color:var(--bone)!important}
+.ozn-search input::placeholder{color:var(--muted)!important}
+.ozn-search select{background:var(--bar2)!important;color:var(--bar-ink)!important}
+.ozn-logo{color:var(--red)!important}
+.ozn-active{color:var(--red)!important;border-bottom-color:var(--red)!important}
+.ozn-all{color:var(--red)!important;background:transparent!important}
+.ozn-pill{color:var(--red)!important;border-color:var(--red)!important}
+/* store surfaces (rules are inert on pages that don't have these elements) */
+.hero-wrap{background:linear-gradient(135deg,var(--wash),transparent 62%),var(--bg)!important}
+.hero-h1{color:var(--bone)!important}
+.hero-img::before{background:linear-gradient(90deg,var(--bg) 0%,transparent 40%)!important}
+.prod-card{background:var(--surface)!important;border-color:var(--line)!important}
+.prod-card-name,.prod-card-price{color:var(--bone)!important}
+.tier-bar{background:var(--bar3)!important;border-bottom-color:var(--line)!important}
+.ad-strip{background:var(--bar2)!important;border-top-color:var(--line)!important;border-bottom-color:var(--line)!important}
+.pline{border-top-color:var(--line)!important}
+.pline-head h2{color:var(--bone)!important}
+.doctrine p{color:var(--muted)!important}
+footer{background:var(--bar1)!important;color:var(--muted)!important;border-top-color:var(--red)!important}
+
+/* ── PORTRAIT / phone: the shared Amazon-style nav wraps instead of overflowing ── */
+@media (max-width: 640px){
+  .ozn-nav1{flex-wrap:wrap!important;padding:.4rem .7rem!important;gap:.4rem!important}
+  .ozn-loc{display:none!important}
+  .ozn-search{order:9;flex-basis:100%!important;height:36px!important}
+  .ozn-logo{font-size:1.25rem!important}
+  .ozn-acct{padding:0 .35rem!important}
+}

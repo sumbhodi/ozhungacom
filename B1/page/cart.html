@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — Ozhunga</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0a0a; color: #f0ead8;
+           font-family: -apple-system,'Segoe UI',Arial,sans-serif; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    h1 { font-size: 1.6rem; font-weight: 700;
+         color: #f0ead8; margin-bottom: 1.5rem;
+         border-bottom: 1px solid #1a1a1a; padding-bottom: 1rem; }
+
+    /* ── cart items ── */
+    #cart-items { display: flex; flex-direction: column; gap: 0; }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid #111;
+    }
+    .ci-img {
+      width: 72px; height: 72px;
+      background: #111; border-radius: .3rem;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .ci-img img { width: 90%; height: 90%; object-fit: contain; }
+    .ci-name { font-size: .9rem; color: #f0ead8; margin-bottom: .3rem; }
+    .ci-controls { display: flex; align-items: center; gap: .5rem; margin-top: .5rem; }
+    .ci-qty {
+      background: #1a1a1a; border: 1px solid #333;
+      color: #f0ead8; width: 50px; text-align: center;
+      padding: .2rem; border-radius: .2rem; font-size: .85rem;
+    }
+    .ci-remove {
+      background: none; border: none; color: #555;
+      font-size: .78rem; cursor: pointer; padding: .2rem .4rem;
+      transition: color .1s;
+    }
+    .ci-remove:hover { color: #cc0000; }
+    .ci-price { font-size: 1rem; font-weight: 700; white-space: nowrap; }
+
+    .cart-empty {
+      text-align: center; padding: 4rem 2rem;
+      color: #444; font-style: italic;
+    }
+    .cart-empty a { color: #c8a84b; }
+
+    /* ── summary box ── */
+    .summary {
+      background: #111; border: 1px solid #1a1a1a;
+      border-radius: .4rem; padding: 1.5rem;
+      height: fit-content;
+      position: sticky; top: 80px;
+    }
+    .summary h2 { font-size: 1rem; font-weight: 700;
+                  margin-bottom: 1rem; color: #f0ead8; }
+    .sum-row {
+      display: flex; justify-content: space-between;
+      font-size: .85rem; color: #888;
+      margin-bottom: .5rem;
+    }
+    .sum-total {
+      display: flex; justify-content: space-between;
+      font-size: 1.1rem; font-weight: 700; color: #f0ead8;
+      border-top: 1px solid #1a1a1a;
+      padding-top: .75rem; margin-top: .75rem;
+    }
+    .btn-checkout {
+      width: 100%; margin-top: 1rem;
+      background: #c8a84b; color: #0a0a0a;
+      border: none; border-radius: .3rem;
+      padding: .75rem; font-size: .95rem;
+      font-weight: 700; cursor: pointer;
+      letter-spacing: .04em; transition: background .1s;
+    }
+    .btn-checkout:hover { background: #ff1a1a; color: #fff; }
+    .checkout-note {
+      font-size: .72rem; color: #444;
+      text-align: center; margin-top: .75rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<div id="oz-nav"></div>
+<script>window.OZ_NAV = { page: '', theme: 'red',
+  acctTop: 'Hello, Jaims', acctBot: 'Account &amp; Debts ▾',
+  retTop: 'Returns', retBot: '&amp; Regrets' }
+</script>
+<script src="assets/js/nav.js"></script>
+
+<div class="layout">
+  <div>
+    <h1>Shopping Cart</h1>
+    <div id="cart-items"></div>
+  </div>
+
+  <div class="summary">
+    <h2>Order Summary</h2>
+    <div class="sum-row"><span>Items</span><span id="sum-count">0</span></div>
+    <div class="sum-row"><span>Shipping</span><span>Calculated at checkout</span></div>
+    <div class="sum-total"><span>Total</span><span id="sum-total">$0.00</span></div>
+    <button class="btn-checkout"
+      onclick="alert('POD checkout coming soon.\nWe appreciate your willingness to spend.\nCash or Death.')">
+      Proceed to Checkout
+    </button>
+    <div class="checkout-note">
+      Fulfilled via POD. Ships 3–5 business days from the void.
+      <a href="returns.html" style="color:#c8a84b;">30-day returns.</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// wait for cart.js to load
+window.addEventListener('load', renderCart)
+window.addEventListener('oz:cart', renderCart)
+
+function renderCart() {
+  var items  = window.OZ_CART ? OZ_CART.get() : []
+  var el     = document.getElementById('cart-items')
+  var count  = document.getElementById('sum-count')
+  var total  = document.getElementById('sum-total')
+
+  if (!items.length) {
+    el.innerHTML = '<div class="cart-empty">'
+      + 'Your cart is empty.<br><br>'
+      + 'The void, however, is full.<br><br>'
+      + '<a href="all.html">Shop all stores →</a>'
+      + '</div>'
+    if (count) count.textContent = '0'
+    if (total) total.textContent = '$0.00'
+    return
+  }
+
+  el.innerHTML = items.map(function(item) {
+    return '<div class="cart-item" data-id="' + item.id + '">'
+      + '<div class="ci-img"><img src="' + (item.img||'') + '" onerror="this.style.display=\'none\'"></div>'
+      + '<div>'
+      + '<div class="ci-name">' + item.name + '</div>'
+      + '<div class="ci-controls">'
+      + '<span style="font-size:.78rem;color:#555;">Qty:</span>'
+      + '<input class="ci-qty" type="number" min="1" value="' + (item.qty||1) + '" '
+      + 'onchange="updateQty(\'' + item.id + '\',this.value)">'
+      + '<button class="ci-remove" onclick="removeItem(\'' + item.id + '\')">Remove</button>'
+      + '</div>'
+      + '</div>'
+      + '<div class="ci-price">$' + ((item.price||0) * (item.qty||1)).toFixed(2) + '</div>'
+      + '</div>'
+  }).join('')
+
+  var qty = items.reduce(function(n,i){ return n+(i.qty||1) }, 0)
+  var sum = items.reduce(function(n,i){ return n+(i.price||0)*(i.qty||1) }, 0)
+  if (count) count.textContent = qty
+  if (total) total.textContent = '$' + sum.toFixed(2)
+}
+
+function removeItem(id) {
+  if (window.OZ_CART) OZ_CART.remove(id)
+  renderCart()
+}
+
+function updateQty(id, val) {
+  if (!window.OZ_CART) return
+  var items = OZ_CART.get()
+  var item = items.find(function(i){ return i.id === id })
+  if (item) { item.qty = Math.max(1, parseInt(val)||1) }
+  localStorage.setItem('oz_cart', JSON.stringify(items))
+  window.dispatchEvent(new CustomEvent('oz:cart', { detail: { items: items } }))
+  renderCart()
+}
+</script>
+
+<script src="../../nav/nav-inject.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+/* historian.css — an OPEN BOOK flattened to ink on a clean surface; serif within.
+   the book frame and shelf art are gone — a flat panel holds the serif ink. */
+
+.convo[data-skin="historian"] {
+  background: var(--surface);
+  border: none; border-radius: 0; padding: 0;
+}
+.convo[data-skin="historian"] .convo-screen {
+  background: transparent;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: var(--hist-text); line-height: 1.7;
+  padding: 13% 12% 8%;
+}
+.convo[data-skin="historian"] .msg-u   { color: var(--hist-user); font-style: italic; }
+.convo[data-skin="historian"] .msg-u::before { content: '— '; color: var(--hist-mark); }
+.convo[data-skin="historian"] .msg-bot { color: var(--hist-text); }
+.convo[data-skin="historian"] .msg-stream:empty::before { color: var(--hist-ph); }
+
+/* the agent-bar head — flat panel where the bookshelf panorama used to sit */
+
+.agent-bar[data-skin="historian"] .ab-head {
+  background: var(--surface-2);
+  border-bottom: 2px solid var(--rt-shelf);
+}
+.agent-bar[data-skin="historian"] { background: #0e0c0a; border-color: var(--rt-shelf); }
+.agent-bar[data-skin="historian"] .ab-name {
+  color: var(--rt-shelf-text); font-family: 'Georgia', 'Times New Roman', serif; letter-spacing: 0.5px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+}
+.agent-bar[data-skin="historian"] .ab-grip,
+.agent-bar[data-skin="historian"] .ab-add { color: var(--rt-shelf-text); text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
+
+/* the convo box's own top bar */
+.convo[data-skin="historian"] .convo-head { background: var(--surface-2); border-bottom: 2px solid var(--rt-shelf); }
+.convo[data-skin="historian"] .head-title { color: var(--rt-shelf-text); font-family: 'Georgia', serif; text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
+
+/* ── THE BEAN — a CARD wearing the book skin (makeCard wear:'historian' → [data-skin] on the card).
+      card-head = the bookshelf (same shelf the agent bar wears); card-body = the book frame, content inset
+      into the window. so learn + tiptap read as the writer/tutor's open book. ── */
+.card[data-skin="historian"] > .card-head {
+  background: var(--surface-2);
+  border-bottom: 2px solid var(--rt-shelf);
+}
+.card[data-skin="historian"] > .card-head .card-icon { filter: drop-shadow(0 1px 3px rgba(0,0,0,0.85)); }
+.card[data-skin="historian"] > .card-head .card-title { color: var(--rt-shelf-text); font-family: 'Georgia', 'Times New Roman', serif; letter-spacing: 1px; text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
+.card[data-skin="historian"] > .card-head::after { color: var(--rt-shelf-text); text-shadow: 0 1px 3px rgba(0,0,0,0.85); }
+.card[data-skin="historian"] > .card-body {
+  background: var(--surface);
+  padding: 5% 5.5% 5%;
+}

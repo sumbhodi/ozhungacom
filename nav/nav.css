@@ -1,0 +1,170 @@
+/*
+  nav.css · canvas/ · shared nav styles · june 2026
+  ═══════════════════════════════════════════════════════════════════
+  FOR HUMANS:
+    styles for the spatial nav grid.
+    dark glass tabs at viewport edges. ⊞ zoom button bottom-right.
+    .off hides a tab when no cell exists in that direction.
+    .tap overlays appear during zoom-out — tap to snap in.
+
+  FOR AI:
+    all selectors here are shared across every canvas/ page.
+    do not add page-specific rules here — keep those inline or
+    in a page-level <style> block.
+    .cell is the base style — override background per cell inline.
+    no will-change anywhere — see nav.js FOR AI note.
+
+  RESOURCES:
+    nav.js       — engine, initNav(), window.NAV
+    3x3.html     — primary working canvas
+  ═══════════════════════════════════════════════════════════════════
+*/
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { width: 100vw; height: 100vh; overflow: hidden; background: #111; }
+
+/* ── canvas grid ───────────────────────────────────── */
+
+#canvas {
+  display: grid;
+  transform-origin: 0 0;
+}
+#canvas.snap { transition: transform 180ms ease; }
+
+/* ── cells ─────────────────────────────────────────── */
+
+.cell {
+  width: 100vw; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  font: bold 56px/1 monospace;
+  color: #3a3f58;
+  letter-spacing: 0.08em;
+  overflow-y: auto;
+}
+
+/* ── nav tabs ──────────────────────────────────────── */
+
+.nav {
+  position: fixed; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10,10,20,0.65);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  cursor: pointer; font-size: 15px;
+  transition: color 0.15s;
+}
+.nav:hover { color: #fff; }
+.nav.off    { opacity: 0; pointer-events: none; }
+.nav.hidden { opacity: 0; pointer-events: none; }
+
+#nav-u {
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 60px; height: 26px;
+  border-top: none; border-radius: 0 0 8px 8px;
+}
+#nav-d {
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 60px; height: 26px;
+  border-bottom: none; border-radius: 8px 8px 0 0;
+}
+#nav-l {
+  left: 0; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 72px;
+  border-left: none; border-radius: 0 8px 8px 0;
+}
+#nav-r {
+  right: 0; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 72px;
+  border-right: none; border-radius: 8px 0 0 8px;
+}
+
+/* ── zoom button ───────────────────────────────────── */
+
+#btn-zoom {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: transparent; color: #fff;
+  font-size: 16px; cursor: pointer;
+  transition: color 0.15s;
+  display: flex; align-items: center; justify-content: center;
+}
+#btn-zoom:hover { color: #ccd0da; }
+#btn-zoom.hidden { opacity: 0; pointer-events: none; }
+
+/* ── control panel — theme / zoom / gear ───────────── */
+/* sits above the ↓ tab. toggle slides it up/down.      */
+
+#ctrl-panel {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 18px 24px;
+}
+#ctrl-panel.hidden {
+  opacity: 0; pointer-events: none;
+}
+
+.ctrl-row {
+  display: flex; align-items: center; gap: 16px;
+}
+.ctrl-arrow {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: transparent; color: #fff;
+  font-size: 18px; cursor: pointer; transition: opacity 0.15s;
+  display: flex; align-items: center; justify-content: center;
+}
+.ctrl-name {
+  min-width: 72px; text-align: center;
+  font: bold 13px/1 monospace;
+  letter-spacing: 0.12em; color: #fff;
+}
+.ctrl-val {
+  min-width: 40px; text-align: center;
+  font: 14px/1 monospace; color: #fff;
+}
+.ctrl-gear {
+  background: transparent; border: none;
+  color: #fff; font-size: 15px;
+  cursor: pointer;
+}
+
+/* ── zoom-out tap targets ──────────────────────────── */
+
+.tap {
+  position: fixed; z-index: 200; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  transition: border-color 0.15s;
+}
+.tap:hover { border-color: rgba(255,255,255,0.6); }
+
+/* ── fix: scrollbar gutter was covering the right (→) nav tab ──
+   hide the top-level scrollbars so they can't overlap the edge-pinned
+   nav tabs; scrolling still works (wheel / trackpad). framework-wide cure. */
+html, body, #cell-main { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#cell-main::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* ── fix: nav tabs auto-hid to 0 and got lost on long/scrolling beans ──
+   keep DIRECTIONAL tabs that HAVE a neighbor dimly visible (.55) at all times
+   so they're always findable; full opacity on hover / mouse activity.
+   :not(.off) leaves edge cells' no-neighbor tabs hidden, as they should be.
+   framework-wide cure (church, store, every cell). */
+.nav.hidden:not(.off)        { opacity: .55 !important; pointer-events: auto !important; }
+.nav.hidden:not(.off):hover  { opacity: 1   !important; }
+#btn-zoom.hidden             { opacity: .55 !important; pointer-events: auto !important; }
+#btn-zoom.hidden:hover       { opacity: 1   !important; }
+
+/* ── touch / phone — kill pull-to-refresh + fat-finger the nav tabs ──
+     nav-inject.js adds swipe→neighbor (horizontal always; vertical at a scroll edge).
+     overscroll-behavior stops the browser's pull-down-to-reload from eating an up-swipe. */
+html, body { overscroll-behavior: none; }
+.cell      { overscroll-behavior: contain; }
+
+@media (pointer: coarse) {
+  #nav-u, #nav-d { width: 84px; height: 42px;  font-size: 20px; }
+  #nav-l, #nav-r { width: 34px; height: 108px; font-size: 20px; }
+  #btn-zoom      { width: 50px; height: 50px;  font-size: 21px; bottom: 18px; right: 18px; }
+}

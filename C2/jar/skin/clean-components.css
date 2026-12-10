@@ -1,0 +1,64 @@
+/* clean-components.css — the CLEAN injection + woodshop, done right.
+   the 💉 injection card and 🪓 woodshop carry their own ~50 color tokens (--inj-* · --med · --wood-*),
+   hard-set in oz's :root, so they ignore the skin and render green-CRT / white-cardstock / amber-wood
+   in EVERY skin. element-by-element overrides leaked (missed spots). the fix: redefine the TOKENS.
+
+   SCOPED to the cards (.p-injection / .p-forge) so it can't bleed into the white nurse bar, which
+   shares some --inj-* tokens. same JS, same 3-column logic + layout — boring flat colors only.
+
+   ── UNIFORMIZED (Session 5, item 5) ──────────────────────────────────────────────────────────────
+   each clean skin now has just FOUR knobs: ONE surface · ONE text · ONE dim · ONE line. EVERY
+   --inj-*/--wood-* token folds into one of the four (below), so the injection + woodshop read as flat,
+   boring, identical-feeling panels. the token→knob MAPPING is byte-identical for clinical + corporate —
+   only the four knob VALUES differ (clinical = dark-on-light, corporate = light-on-dark). "all one color
+   on a background, high contrast." — Sum. (semantic red + the drop-shadow are the only non-knob values;
+   they're functional, not flair.) tweak a whole tier by editing its four knobs. fantasy skins untouched.
+
+   ⚠ the woodshop EDITOR is a sealed iframe — these reach the forge CARD's outer DOM, not the iframe's
+   guts; the iframe interior is de-themed separately via ?tier=clean → html.tier-clean (Session 5, item 1). */
+
+/* ═══════════════ THE FOUR KNOBS — one surface · one text · one dim · one line, per skin ═══════════════ */
+[data-skin="clinical"] .p-injection,
+[data-skin="clinical"] .p-forge {
+  --clean-surface:#ffffff;   /* ONE surface — every panel, column, field, chart */
+  --clean-text:#1a1a1a;      /* ONE text — high contrast, never faded */
+  --clean-dim:#5a5a5a;       /* ONE secondary — hints / placeholders (still readable) */
+  --clean-line:#cccccc;      /* ONE line — the only structure (no surface tints) */
+}
+[data-skin="corporate"] .p-injection,
+[data-skin="corporate"] .p-forge {
+  --clean-surface:#1a1426;
+  --clean-text:#ece9f5;
+  --clean-dim:#9089a8;
+  --clean-line:#3a3350;
+}
+
+/* ═══════════════ 💉 INJECTION — every token folds into the four knobs (mapping shared by both skins) ═══════════════ */
+[data-skin="clinical"] .p-injection,
+[data-skin="corporate"] .p-injection {
+  --inj-chrome:var(--clean-surface); --inj-white:var(--clean-surface); --inj-sub-bg:var(--clean-surface);
+  --inj-scope-bg:var(--clean-surface); --inj-chart-bg:var(--clean-surface); --inj-chart-body:var(--clean-surface);
+  --inj-ink:var(--clean-text); --inj-ctrl:var(--clean-text); --inj-crt-text:var(--clean-text);
+  --inj-chart-ink:var(--clean-text); --inj-sub-text:var(--clean-text); --inj-chart-warm:var(--clean-text);
+  --inj-scope-accent:var(--clean-text);
+  --med:var(--clean-text); --med-bright:var(--clean-text); --med-deep:var(--clean-text);
+  --inj-dim:var(--clean-dim); --inj-chart-dim:var(--clean-dim); --inj-scope-dim:var(--clean-dim);
+  --inj-chr-line:var(--clean-line); --inj-ctrl-line:var(--clean-line); --inj-scope-border:var(--clean-line);
+  --inj-chart-border:var(--clean-line); --inj-sub-line:var(--clean-line);
+}
+[data-skin="clinical"] .p-injection  { --inj-red:#cc0000; }   /* semantic (delete/warn) — not flair, kept */
+[data-skin="corporate"] .p-injection { --inj-red:#ff6b6b; }
+
+/* ═══════════════ 🪓 WOODSHOP card chrome — same four knobs (iframe interior is de-themed via ?tier=clean) ═══════════════ */
+[data-skin="clinical"] .p-forge,
+[data-skin="corporate"] .p-forge {
+  --wood-bg:var(--clean-surface); --wood-card:var(--clean-surface); --wood-card-dim:var(--clean-surface);
+  --wood-plank:var(--clean-surface); --wood-dark:var(--clean-surface);
+  --wood-card-ink:var(--clean-text); --wood-card-btn:var(--clean-text);
+  --wood:var(--clean-text); --wood-bright:var(--clean-text); --wood-text:var(--clean-text); --wood-ink:var(--clean-text);
+  --wood-gold:var(--clean-text); --wood-light:var(--clean-text); --wood-user:var(--clean-text); --wood-ctrl:var(--clean-text);
+  --wood-card-text:var(--clean-dim); --wood-pale:var(--clean-dim); --wood-dim:var(--clean-dim); --wood-grip:var(--clean-dim);
+  --wood-border:var(--clean-line); --wood-ring:var(--clean-line);
+}
+[data-skin="clinical"] .p-forge  { --wood-shadow:rgba(0,0,0,0.12); }
+[data-skin="corporate"] .p-forge { --wood-shadow:rgba(0,0,0,0.5); }

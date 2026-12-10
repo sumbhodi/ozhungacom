@@ -1,0 +1,102 @@
+/* convo.css — THE ONE BOX. a conversation + a traditional chat input. the universal element
+   every skin dresses. stripped from toto's chat skins (oz4.2 + toto). folio header at ship.
+
+   the input: a plain textarea + a ➤ send button, pinned at the bottom of the box (outside the
+   scroller). Enter sends · Shift+Enter = a newline. messages append to the screen above it. */
+
+.convo {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.convo-screen {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.convo-screen::-webkit-scrollbar { width: 4px; }
+.convo-screen::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.4); border-radius: 2px; }
+
+.msg { display: block; max-width: 100%; word-wrap: break-word; line-height: 1.5; }
+
+/* the conductor's glass box — the bot working, in plain words (set by chatUI in workspace.js). */
+.msg-act  { color: var(--text-dim); font-style: italic; }            /* a one-line "what I'm doing" */
+.msg-act::before { content: "▸ "; font-style: normal; }
+.msg-note { color: var(--text-dim); }                                 /* a glass-box status line */
+.msg-note-plan   { color: var(--accent); }                            /* 🪵 the milled queue */
+.msg-note-strike,
+.msg-note-out    { color: var(--danger, #c0594a); }                   /* a strike / strikeout */
+.msg-note-walk,
+.msg-note-capped { color: var(--accent); }                            /* asked the human / capped at 9 */
+
+/* the code detector — a ```fence``` collapses to one line + copy; expand to read (set in workspace.js). */
+.code-bar  { display: block; margin: 5px 0; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.code-head { font: inherit; color: var(--text-dim); background: none; border: none; cursor: pointer; padding: 5px 10px; letter-spacing: .04em; }
+.code-copy { float: right; font: inherit; color: var(--text-dim); background: none; border: none; cursor: pointer; padding: 5px 10px; }
+.code-copy:hover, .code-head:hover { color: var(--text); }
+.code-body { margin: 0; padding: 9px 11px; max-height: 320px; overflow: auto; font-family: ui-monospace, 'SF Mono', monospace; font-size: 13px; line-height: 1.45; color: var(--text); white-space: pre; border-top: 1px solid var(--line); }
+
+/* ── the input bar — a traditional chat box: textarea + ➤ send, pinned below the scroller.
+   tokenized so every skin dresses it (clinical flattens it, the dirty-dozen tint it). ── */
+.ab-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.ab-input {
+  flex: 1;
+  resize: none;
+  min-height: 2.4em;
+  max-height: 40vh;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+  line-height: 1.4;
+}
+.ab-input::placeholder { color: var(--text-dim); }
+.ab-input:focus { border-color: var(--accent); }
+.ab-send {
+  flex-shrink: 0;
+  align-self: stretch;
+  min-width: 44px;
+  padding: 0 14px;
+  font: inherit; font-size: 16px; line-height: 1;
+  color: #fff;
+  background: var(--btn, var(--accent));
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.ab-send:hover { filter: brightness(1.08); }
+.ab-send:active { transform: translateY(1px); }
+
+/* ── the top bar — themed per skin (some wear stolen panorama art). ── */
+.convo-head {
+  flex-shrink: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  overflow: hidden;
+}
+.convo-head .head-icon  { height: 30px; width: auto; object-fit: contain; flex-shrink: 0; }
+.convo-head .head-emoji { font-size: 24px; line-height: 1; }
+.convo-head .head-title { font-size: 18px; }

@@ -1,0 +1,68 @@
+/* base.css — structure tokens. no color lives here. (skin owns color.)
+   build phase: lean. full folio header at ship.
+   tokens = law. change here, everything updates. */
+
+:root {
+  /* spacing — the invisible grid (alignment + placement) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  /* type — large print is the baseline, not a setting (pharma grade) */
+  --fs-chrome: 18px;
+  --fs-label:  20px;
+  --fs-body:   28px;
+  --fs-title:  30px;
+
+  /* radii */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+
+  /* hit targets — palsy rule: never below 30px. topbar runs roomier. */
+  --hit: 44px;
+  --topbar-h: 56px;
+  --topbar-text: #ececec;   /* the topbar is ALWAYS dark — its text stays light, never flips with the skin */
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; overflow: hidden; }   /* page never scrolls. cards do. */
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── bevel — repetition: one definition, used everywhere. ───────────
+   the offsets are structure (here). the colors are skin (there). */
+
+.bevel {
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-light),
+    inset -1px -1px 0 var(--bevel-dark);
+}
+
+/* ── btn — physical object, has mass. can you pick it up? ───────────── */
+
+.btn {
+  background: var(--btn);
+  color: var(--text);
+  border: none;
+  border-radius: var(--r-md);
+  box-shadow: 0 3px 0 var(--btn-sh);
+  min-height: var(--hit);
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--btn-sh); }

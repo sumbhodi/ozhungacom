@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>join oz — the auto-decay demo</title>
+<!-- Working prototype of the tier-decay model. No accounts, no money yet — it just shows the LOGIC:
+     each drop unlocks per tier at periwinkle +0d / lavender +30d / purple +60d / blue +90d.
+     Content (book, podcast) decays; store products (stickers, clothes, food) are buy-anytime.
+     Real version: "join oz" = Firebase Auth; "go periwinkle" = a merchant-of-record (you never touch money). -->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#faf8f3;color:#241f1a;font-family:'Newsreader',Georgia,serif;line-height:1.5;padding:2.4rem 1rem 5rem}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-family:Georgia,serif;font-size:2rem;letter-spacing:-.01em}
+  .honest{font-style:italic;color:#5a5048;margin:.5rem 0 1.6rem;border-left:3px solid #6c5ce0;padding-left:.9rem}
+  .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1.4rem}
+  .tier{border:1px solid #ddd6c8;border-radius:8px;padding:.7rem;text-align:center;cursor:pointer;background:#fff}
+  .tier.sel{border-color:#6c5ce0;box-shadow:0 0 0 2px #6c5ce033}
+  .tier .dot{width:14px;height:14px;border-radius:50%;margin:0 auto .4rem}
+  .tier .name{font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+  .tier .price{font-size:.84rem;color:#5a5048}
+  .tier .delay{font-size:.7rem;color:#9a9080;margin-top:.2rem}
+  .spoiler{background:#efe9f8;border:1px solid #cdbfee;border-radius:8px;padding:.7rem .9rem;font-size:.86rem;color:#4a3f6a;margin-bottom:1.3rem;display:none}
+  .spoiler.on{display:block}
+  h2{font-family:Georgia,serif;font-size:1.1rem;margin:1.4rem 0 .6rem;border-bottom:1px solid #e6dfd2;padding-bottom:.3rem}
+  .item{display:flex;align-items:center;gap:.8rem;padding:.55rem 0;border-bottom:1px solid #efe9dd}
+  .item .t{flex:1}
+  .item .ttl{font-weight:500}
+  .item .meta{font-size:.74rem;color:#9a9080}
+  .badge{font-size:.72rem;font-weight:600;padding:.22rem .6rem;border-radius:20px;white-space:nowrap}
+  .open{background:#e3f5e8;color:#2e7d4f}
+  .lock{background:#f3efe6;color:#a08f6f}
+  .store .badge{background:#fff3e0;color:#b07a2a}
+  .join{margin-top:2rem;display:flex;gap:.7rem;flex-wrap:wrap}
+  button{background:#6c5ce0;color:#fff;border:none;border-radius:24px;padding:.6rem 1.2rem;font-size:.9rem;cursor:pointer}
+  button.ghost{background:#fff;color:#6c5ce0;border:1px solid #6c5ce0}
+  .note{margin-top:2rem;font-size:.74rem;color:#8a8070;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>join oz</h1>
+  <div class="honest">You're not buying the work. It goes free to everyone in 90 days.* You're buying it <b>sooner</b> — first in line. Tips, never donations.</div>
+  <div style="font-size:.72rem;color:#8a8070;margin:-.9rem 0 1.4rem">* selected items rated for all audiences only</div>
+
+  <div class="tiers" id="tiers"></div>
+  <div class="spoiler" id="spoiler">You're ahead of the blues by up to three months. <b>No spoilers</b> — for the book or the podcast. Let them get there.</div>
+
+  <h2>The book &amp; the podcast <span style="font-weight:400;font-size:.8rem;color:#9a9080">— auto-decays by tier</span></h2>
+  <div id="content"></div>
+
+  <h2 class="store">The store <span style="font-weight:400;font-size:.8rem;color:#9a9080">— stickers · clothes · food · buy anytime</span></h2>
+  <div id="store"></div>
+
+  <div class="join">
+    <button id="join">join oz (username + password)</button>
+    <button class="ghost" id="up">go periwinkle — $19.99</button>
+  </div>
+  <div class="note">
+    Prototype: this only shows the decay <em>logic</em>. Live version — <b>join</b> = Firebase Auth (your IQ+ stack);
+    <b>periwinkle</b> = a merchant-of-record checkout (they hold the money, pay you out, you never touch it);
+    a webhook sets your tier in Firestore; the gate below is what the site already does. All-audiences items still go free at 90 days.
+  </div>
+</div>
+<script>
+(function(){
+  var TIERS=[
+    {id:'periwinkle',price:'$19.99/mo',delay:0, color:'#9b8cff'},
+    {id:'lavender',  price:'$9.99/mo', delay:30,color:'#b9a7e8'},
+    {id:'purple',    price:'$1.99/mo', delay:60,color:'#7a5cc0'},
+    {id:'blue',      price:'free',     delay:90,color:'#6c8ce0'}
+  ];
+  // drop = days since this piece first dropped to periwinkle (negative = drops in the future)
+  var CONTENT=[
+    {type:'book',    title:'$1B — Chapter 1',  drop:104},
+    {type:'podcast', title:'Podcast — Ep. 1',  drop:104},
+    {type:'book',    title:'$1B — Chapter 2',  drop:72},
+    {type:'podcast', title:'Podcast — Ep. 2',  drop:72},
+    {type:'book',    title:'$1B — Chapter 3',  drop:38},
+    {type:'podcast', title:'Podcast — Ep. 3',  drop:6},
+    {type:'book',    title:'$1B — Chapter 4',  drop:-3}
+  ];
+  var STORE=[
+    {title:'Cash or Death sticker'}, {title:'GymD tee'}, {title:'Burrito LLC ration kit'}
+  ];
+  var tier='blue';
+  function day(n){ return n===0?'today':(n+' day'+(n===1?'':'s')); }
+  function render(){
+    var t=TIERS.find(function(x){return x.id===tier;});
+    document.getElementById('spoiler').className='spoiler'+((tier==='periwinkle'||tier==='lavender')?' on':'');
+    // tiers
+    document.getElementById('tiers').innerHTML=TIERS.map(function(x){
+      return '<div class="tier'+(x.id===tier?' sel':'')+'" data-t="'+x.id+'">'
+        +'<div class="dot" style="background:'+x.color+'"></div>'
+        +'<div class="name">'+x.id+'</div><div class="price">'+x.price+'</div>'
+        +'<div class="delay">'+(x.delay===0?'first':'+'+x.delay+'d')+'</div></div>';
+    }).join('');
+    // content (decays): unlocked when (days since drop) >= tier.delay
+    document.getElementById('content').innerHTML=CONTENT.map(function(c){
+      var since=c.drop;                 // days since periwinkle drop
+      var open = since >= t.delay;      // this tier has reached it
+      var badge;
+      if(since<0){ badge='<span class="badge lock">drops in '+(-since)+'d</span>'; }
+      else if(open){ badge='<span class="badge open">unlocked</span>'; }
+      else { badge='<span class="badge lock">unlocks in '+(t.delay-since)+'d</span>'; }
+      return '<div class="item"><div class="t"><div class="ttl">'+c.title+'</div>'
+        +'<div class="meta">'+c.type+' · periwinkle got it '+day(since<0?-since+' days from now':since+' ago')+'</div></div>'+badge+'</div>';
+    }).join('');
+    // store (no decay)
+    document.getElementById('store').innerHTML=STORE.map(function(s){
+      return '<div class="item store"><div class="t"><div class="ttl">'+s.title+'</div>'
+        +'<div class="meta">store product</div></div><span class="badge">buy anytime</span></div>';
+    }).join('');
+  }
+  document.getElementById('tiers').addEventListener('click',function(e){
+    var el=e.target.closest('[data-t]'); if(el){ tier=el.getAttribute('data-t'); render(); }
+  });
+  document.getElementById('join').onclick=function(){ alert('Live: Firebase Auth — pick a username + password, you are now a blue member of oz.'); };
+  document.getElementById('up').onclick=function(){ alert('Live: opens the merchant-of-record checkout. They take the $19.99; you never touch it. Your tier becomes periwinkle.'); };
+  render();
+})();
+</script>
+<!-- the access layer (29 Nov 2026, Jaims's a11y pass): a sealed page with no nav loads the one shared file -->
+<script src="../../nav/a11y.js"></script>
+</body>
+</html>

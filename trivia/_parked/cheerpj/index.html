@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<!--
+  trivia/index.html — the Trivia Game, playing in the browser · ozhunga.com/trivia/ · 29 Nov 2026
+  ════════════════════════════════════════════════════════════════════════════
+  FOR HUMANS: Cooper Walbeck's and Jaims's CS-1410 team project (SLCC, Fall 2026),
+  the real Java Swing jar, run in the page by CheerpJ (a Java virtual machine
+  written for the browser). Reached from the free-will page (B2): the THIRD press
+  on the sticker shows the door here.
+
+  ⚠ THIS URL IS PRINTED. It is on the Jamboree video's end card and in a QR code,
+  so it is forever (memory: shipped-urls-are-forever). Move the room if you like,
+  but keep /trivia/ serving, or a redirect from it, for good.
+
+  SEALED ROOM (the grid's rule, README.md): every path here is relative or /app/,
+  nothing reaches into another cell. No nav-inject on purpose: his call, 29 Nov,
+  "just the game for now" (no ads, no tool links; the tools banner comes after 14 Dec).
+
+  THE FILES
+    TriviaGame.jar  the game, byte for byte ~/Desktop/cs1410/Trivia/phase3/TriviaGame.jar
+                    (source: ~/Desktop/cs1410/assignments/Trivia/handoff-7/Trivia_Game_7/). Not edited.
+    seat.jar        seat/Seat.java: copies the game's jar into the browser's storage and
+                    starts it there, so the game can save beside it. Read its header for why.
+    CORRECTION 29 Nov (preview deploy): CheerpJ does NOT read these from /app/ any more.
+    Pages refuses HTTP Range, which /app/ needs, so the script fetches both jars whole and
+    puts them in /str/ (CheerpJ's in-memory files). Seat's header still says /app/trivia/;
+    that is only its default, and the page passes /str/ in.
+    home.png        the 0z house, copied from 0zweb/oz/shell/icons/home.png. Not redrawn.
+
+  WHAT A SAVE IS, IN A BROWSER
+    Java writes high scores to /files/trivia/highscores.txt (beside the jar's copy). /files/ is
+    CheerpJ's store in the browser's IndexedDB: it survives closing the tab and coming
+    back, in the SAME browser on the SAME machine. It does not travel to anyone else,
+    and it goes when the site's data is cleared, in a private window, or if the browser
+    evicts it for space. The scoreboard is per player, not shared.
+
+  CHEERPJ, checked 29 Nov 2026 (cheerpj.com/docs/licensing): version 5.0, loader at
+  cjrtnc.leaningtech.com/5.0/loader.js. Community licence, free: "personal, educational
+  and hobby use"; their own example row, "a Java game or educational applet … on your
+  own website", is Community, free. With no licence key it shows a small non-commercial
+  notice on the Java display; that is expected, not a bug.
+
+  Made with AI assistance (Claude), for Jaims.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trivia Game · ozhunga</title>
+<meta name="description" content="Play the Trivia Game in your browser: a Java Swing game by Cooper Walbeck and Jaims, CS-1410 at SLCC, Fall 2026.">
+<link rel="canonical" href="https://ozhunga.com/trivia/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trivia Game">
+<meta property="og:description" content="A Java game by Cooper Walbeck and Jaims. Plays in your browser.">
+<meta property="og:url" content="https://ozhunga.com/trivia/">
+<link rel="icon" href="home.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+
+<style>
+/* tokens: the free-will page's (B2/free-will/index.html :root), copied */
+:root {
+  --black: #0a0a0a;
+  --bone:  #f0ead8;
+  --gold:  #c8a84b;
+  --dim:   #a9a290;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--black); color: var(--bone); }
+body {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center;
+  font-family: Georgia, serif;
+}
+
+/* ── top bar: home on the left, the title in the middle ── */
+header {
+  width: 100%;
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 1rem 1.2rem .6rem;
+}
+.home {
+  display: flex; align-items: center; gap: .7rem;
+  min-height: 72px;
+  padding: .35rem 1.1rem .35rem .35rem;
+  border-radius: .7rem;
+  background: #161410;
+  border: 2px solid #3a3426;
+  color: var(--bone);
+  text-decoration: none;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.3rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 0 #000;
+  transition: transform .12s, box-shadow .12s, border-color .12s;
+}
+.home img { width: 64px; height: 64px; display: block; border-radius: .45rem; }
+.home:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 #000; border-color: var(--gold); }
+.home:active { transform: translateY(2px);  box-shadow: none; }
+.home:focus-visible, .big:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; }
+
+h1 {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+/* keeps the title centred: the same width as the home button, empty */
+.balance { width: 190px; flex-shrink: 0; }
+
+.byline {
+  margin: 0 0 .9rem;
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--dim);
+}
+.byline b { color: var(--bone); font-weight: normal; }
+
+/* ── the stage: Java's "screen" is this box. The game asks for a 1280×800 window and
+      Swing fits it to the box, so the box keeps the game's shape (16:10).
+      ⚠ No CSS transform/scale on the stage: CheerpJ measures the box AS DRAWN and sizes
+      Java's screen to that, so a scale shrinks the game twice (tried 29 Nov, 877 → 600 px). ── */
+#fit {
+  position: relative;
+  /* width only, not height: under ~1000 px wide the game's question text clips at the
+     picture (its layout is drawn for 1280×800). Better the page scrolls a little. */
+  width: min(98vw, 1280px);
+  aspect-ratio: 1280 / 800;
+  min-width: 320px;
+}
+#stage {
+  position: absolute; inset: 0;
+  background: #000;
+  border-radius: .4rem;
+  overflow: hidden;
+}
+
+/* the cover over the stage until Play is pressed (and after the game closes) */
+#cover {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
+  background: radial-gradient(circle at 50% 40%, #1d1a12 0%, #0a0a0a 70%);
+  border: 2px solid #2a261c;
+  border-radius: .4rem;
+  text-align: center;
+  padding: 1rem;
+}
+#cover[hidden] { display: none; }
+.big {
+  min-width: 260px; min-height: 84px;
+  padding: .6rem 2.4rem;
+  border: none; border-radius: .8rem;
+  background: var(--gold); color: #120f08;
+  font-family: 'Cinzel', Georgia, serif; font-weight: 700;
+  font-size: 1.9rem; letter-spacing: .16em; text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #5e4c1c;
+  transition: transform .12s, box-shadow .12s;
+}
+.big:hover  { transform: translateY(-2px); box-shadow: 0 6px 0 #5e4c1c; }
+.big:active { transform: translateY(2px);  box-shadow: none; }
+#status { min-height: 1.6em; font-size: 1.15rem; color: var(--bone); }
+
+footer {
+  max-width: 62rem;
+  padding: 1rem 1.2rem 1.6rem;
+  text-align: center;
+  font-size: .95rem; line-height: 1.6;
+  color: var(--dim);
+}
+
+@media (max-width: 700px) {
+  header { flex-wrap: wrap; justify-content: center; }
+  .balance { display: none; }
+  h1 { flex-basis: 100%; order: -1; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="home" href="../" aria-label="Home: back to ozhunga">
+    <img src="home.png" alt="">
+    <span>Home</span>
+  </a>
+  <h1>Trivia Game</h1>
+  <span class="balance" aria-hidden="true"></span>
+</header>
+
+<p class="byline">by <b>Cooper Walbeck</b> and <b>Jaims</b> · CS-1410 team project, SLCC, Fall 2026</p>
+
+<main id="fit" aria-label="The game">
+  <div id="stage"></div>
+  <div id="cover">
+    <button class="big" id="play" type="button">Play</button>
+    <p id="status" role="status" aria-live="polite">The game is real Java. The first load takes a little while.</p>
+  </div>
+</main>
+
+<footer>
+  Your high scores are kept in this browser, on this computer: close the tab and they are still here next time.
+  They are not shared with other players, and clearing this site's data or using a private window starts the board fresh.
+  Best on a computer with a keyboard (you type your name).<br>
+  The game is written in Java (Swing) and runs here on CheerpJ, a Java virtual machine for the browser.
+  Made with AI assistance.
+</footer>
+
+<script>
+  var stage = document.getElementById('stage')
+
+  // ── play: start Java once; when the game closes itself, offer Play again ──
+  var cover = document.getElementById('cover')
+  var play = document.getElementById('play')
+  var statusLine = document.getElementById('status')   // not "status": a top-level var status IS window.status, which turns the element into a string (29 Nov)
+  var started = false
+
+  play.addEventListener('click', async function () {
+    if (started) { location.reload(); return }   // a closed JVM is not restarted in place
+    started = true
+    play.disabled = true
+    statusLine.textContent = 'Loading Java…'
+    try {
+      await cheerpjInit({
+        version: 17,
+        status: 'splash'
+        // ⚠ not javaProperties user.dir: in CheerpJ it renames the working folder without
+        // moving it (tried 29 Nov). The seat moves the JAR instead; see seat/Seat.java.
+      })
+      // ⚠ 29 Nov, found on the preview deploy: Cloudflare Pages does not answer HTTP Range
+      // requests, and CheerpJ's /app/ road needs them ("HTTP server does not support the
+      // 'Range' header. CheerpJ cannot run."). So both jars are fetched WHOLE, like any file,
+      // and handed to CheerpJ's in-memory store /str/, which needs no server at all.
+      // The local test server (range-serve.py) did ranges, which is why this hid until Pages.
+      statusLine.textContent = 'Loading the game…'
+      for (var name of ['seat.jar', 'TriviaGame.jar']) {
+        var res = await fetch(name)
+        if (!res.ok) throw new Error(name + ': HTTP ' + res.status)
+        cheerpOSAddStringFile('/str/' + name, new Uint8Array(await res.arrayBuffer()))
+      }
+      cheerpjCreateDisplay(-1, -1, stage)   // -1, -1 = fill the stage box
+      cover.hidden = true
+      // the seat copies the game's jar from /str/ (memory, gone on reload) into this
+      // browser's storage /files/ (kept) and starts it there, so the game saves beside it
+      var code = await cheerpjRunJar('/str/seat.jar', '/str/TriviaGame.jar', '/files/trivia')
+      // only reached when the game ends itself (its Close button or the window's ×)
+      cover.hidden = false
+      play.disabled = false
+      play.textContent = 'Play again'
+      statusLine.textContent = 'Thanks for playing. Your scores are saved in this browser.'
+    } catch (e) {
+      cover.hidden = false
+      play.disabled = false
+      play.textContent = 'Try again'
+      statusLine.textContent = 'The game could not start in this browser: ' + (e && e.message ? e.message : e)
+      started = true
+    }
+  })
+</script>
+</body>
+</html>

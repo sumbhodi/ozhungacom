@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SSAI 000-000-0001 — Sum Bhodi</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet"><style>
+/* blog.css — the standalone author blog. light, editorial, clean. lives OUTSIDE the Wei.
+   no navy/gold studio chrome; this is a writer's blog. shared by the home + every article page. */
+
+:root{
+  --paper:#faf8f3;
+  --ink:#211f1c;
+  --ink-soft:#55504a;
+  --faint:#8f887c;
+  --rule:#e7e2d7;
+  --accent:#6c5ce0;        /* a restrained periwinkle/lavender nod to his world */
+  --accent-soft:#efeaff;
+  --read:46rem;
+  --wide:64rem;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Newsreader',Georgia,serif;
+  font-size:1.18rem;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ── masthead ── */
+.top{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:10}
+.top-in{max-width:var(--wide);margin:0 auto;padding:1.15rem 1.5rem;display:flex;align-items:baseline;gap:1.5rem}
+.wordmark{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.2rem;letter-spacing:.005em;text-decoration:none;color:var(--ink)}
+.wordmark span{color:var(--accent)}
+.top nav{margin-left:auto;display:flex;gap:1.4rem}
+.top nav a{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-decoration:none;transition:color .15s}
+.top nav a:hover{color:var(--accent)}
+
+/* ── containers ── */
+.wide{max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.wrap{max-width:var(--read);margin:0 auto;padding:0 1.5rem}
+
+/* ── home: lede ── */
+.lede{padding:4.5rem 0 3rem;border-bottom:1px solid var(--rule)}
+.lede h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.3rem,5.5vw,3.4rem);line-height:1.06;letter-spacing:-.015em}
+.lede p{margin-top:1.2rem;color:var(--ink-soft);font-size:1.16rem;max-width:36rem}
+
+/* ── hero with art (studio-style: the writing sits over a photo) ── */
+.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;background:#15131c center/cover no-repeat;background-attachment:fixed;border-bottom:1px solid var(--rule)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,13,26,.34) 0%,rgba(17,13,26,.6) 62%,rgba(17,13,26,.82) 100%)}
+.hero-in{position:relative;max-width:var(--wide);margin:0 auto;padding:3rem 1.5rem 3.2rem;width:100%}
+.hero h1{font-family:'Fraunces',serif;font-weight:600;color:#fbf7ff;font-size:clamp(2.3rem,6.2vw,4rem);line-height:1.03;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.hero h1 .br{color:#b8a6ff;font-weight:400}
+.hero h1 .bang{color:var(--accent)}
+.hero p{margin-top:1.2rem;color:#e4def0;font-size:1.08rem;font-style:italic;max-width:42rem;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+
+/* ── the article band — the ship scrolls behind the articles (studio-style fixed bg) ── */
+.feed-band{position:relative;background:#39434d center/cover no-repeat;background-attachment:fixed}
+.feed-band::before{content:"";position:absolute;inset:0;background:rgba(250,248,243,.42)}
+.feed-band .feed{position:relative;padding:2.6rem 1.5rem 3rem}
+.feed-band .entry{background:rgba(250,248,243,.93);border:1px solid var(--rule);border-radius:.6rem;padding:1.7rem 1.9rem;margin:1.3rem 0;box-shadow:0 12px 34px rgba(26,30,40,.18)}
+.feed-band .entry:first-child{margin-top:0}
+
+/* a cover card — the entry reads like a children's-book cover */
+.feed-band .entry.cover{position:relative;padding:0;min-height:480px;background-color:#dfe6ec;background-size:cover;background-position:center;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--rule)}
+.entry.cover .cover-top{padding:1.5rem 1.7rem 2.2rem;background:linear-gradient(180deg,rgba(248,246,241,.95) 0%,rgba(248,246,241,.72) 52%,transparent 100%)}
+.entry.cover .cover-top .meta{margin-bottom:.7rem;color:#5a5560}
+.entry.cover h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2rem,4.2vw,3rem);line-height:.98;color:#1c1620;margin:0;transition:color .15s}
+.entry.cover:hover h2{color:var(--accent)}
+.entry.cover .cover-subtitle{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(.92rem,1.5vw,1.12rem);color:#39343f;margin-top:.55rem;line-height:1.3;max-width:40rem}
+.entry.cover .cover-author{margin-top:.6rem;font-family:'Fraunces',serif;font-style:italic;color:#473f4e;font-size:1.02rem}
+.entry.cover .cover-foot{margin-top:auto;padding:1.5rem 1.7rem;background:linear-gradient(0deg,rgba(28,22,38,.6),transparent)}
+.entry.cover .cover-foot .more{color:#fff;margin:0;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+
+/* ── the snow footer (home only; article pages keep the plain footer) ── */
+.footer-art{position:relative;background:#1d2735 center/cover no-repeat;background-attachment:fixed;border-top:none;margin-top:0;padding:3.4rem 0}
+.footer-art::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,38,.5),rgba(20,26,38,.78))}
+.footer-art .foot-in{position:relative;color:#e3ddef}
+.footer-art .foot-in span{color:#e3ddef}
+.footer-art .gowf{color:#cfc4ff}
+.footer-art .ozhunga{color:#c2bcd2}
+.footer-art .ozhunga:hover{color:#fff}
+
+/* ── the anchored finale: the snow pins full-screen; text scrolls over it and off, then the close ── */
+.finale{position:relative;background:#dfe7ec center/cover no-repeat;background-attachment:fixed;border-top:1px solid var(--rule)}
+.finale-top{position:relative;padding-top:2.8rem;background:linear-gradient(180deg,rgba(246,248,250,.9) 0%,rgba(246,248,250,.46) 44%,transparent 100%)}
+.finale-top .about{border-top:none;color:#241f1a;padding:2.8rem 0 0}
+.finale-top .about h3{color:#17120d}
+.finale-top .about p{color:#2c2924}
+.finale-top .snow-foot{max-width:var(--wide);margin:1.5rem auto 0;padding:0 1.5rem 3rem;font-size:.82rem;color:#3c372f}
+.finale-top .snow-foot .gowf{font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:1rem}
+/* each closing line appears alone; the big top margin = clean picture before it scrolls in */
+.finale-line{position:relative;text-align:center;max-width:42rem;margin:85vh auto 0;padding:0 1.5rem;font-family:'Fraunces',serif;font-size:clamp(1.5rem,3.2vw,2.1rem);color:#15110c;text-shadow:0 1px 16px rgba(248,250,252,.96),0 0 36px rgba(248,250,252,.86)}
+.finale-line.last{margin-top:95vh;margin-bottom:44vh}
+.finale-line .arrow{color:var(--accent);font-size:1.3em;font-weight:600;vertical-align:.04em}
+
+/* ── home: the feed ── */
+.feed{padding:1rem 0 3rem}
+.entry{padding:2.3rem 0;border-bottom:1px solid var(--rule);display:block;text-decoration:none;color:inherit}
+.entry:hover h2{color:var(--accent)}
+.entry .meta{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:.55rem}
+.entry h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.9rem;line-height:1.1;transition:color .15s}
+.entry .dek{margin-top:.6rem;color:var(--ink-soft);font-size:1.06rem;max-width:42rem}
+.entry .more{display:inline-block;margin-top:.85rem;font-size:.78rem;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+.badge{display:inline-block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:.22rem .6rem;border-radius:1rem;margin-left:.5rem;transform:translateY(-1px)}
+
+/* ── about ── */
+.about{padding:3rem 0;border-top:1px solid var(--rule);color:var(--ink-soft)}
+.about h3{font-family:'Fraunces',serif;font-weight:600;color:var(--ink);font-size:1.1rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.about p{margin-bottom:1rem;max-width:42rem}
+
+/* ── article page ── */
+article{padding:3.5rem 0 1rem}
+.kicker{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem}
+article h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.1rem,5.5vw,3rem);line-height:1.08;letter-spacing:-.015em}
+.subtitle{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--ink-soft);font-size:1.28rem;margin-top:.8rem;line-height:1.32}
+.byline{margin-top:1.4rem;padding-bottom:1.7rem;border-bottom:1px solid var(--rule);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.body{padding-top:2.1rem}
+.body p{margin:0 0 1.35rem}
+.body h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.55rem;margin:2.8rem 0 1rem;letter-spacing:.005em}
+.body h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:2rem 0 .8rem}
+.body strong{font-weight:600}
+.body em{font-style:italic}
+.body hr{border:none;border-top:1px solid var(--rule);margin:2.8rem 0}
+.body blockquote{border-left:2px solid var(--accent);padding-left:1.3rem;margin:1.7rem 0;color:var(--ink-soft);font-style:italic}
+.body table{width:100%;border-collapse:collapse;margin:1.9rem 0;font-size:.94rem;line-height:1.5}
+.body th,.body td{text-align:left;padding:.7rem .85rem;border-bottom:1px solid var(--rule);vertical-align:top}
+.body th{font-family:'Fraunces',serif;font-weight:600;font-size:.8rem;letter-spacing:.05em;color:var(--accent)}
+.body tr:hover td{background:#fff}
+.endnote{margin:2rem 0;padding:1.15rem 1.4rem;background:var(--accent-soft);border-radius:.45rem;color:var(--ink-soft);font-size:.98rem;line-height:1.6}
+.figure-slot{margin:2.2rem 0;padding:2.5rem 1.5rem;border:1px dashed var(--rule);border-radius:.5rem;text-align:center;color:var(--faint);font-size:.85rem;letter-spacing:.04em;background:#fff}
+.body figure.img{margin:2.4rem 0}
+.body figure.img img{width:100%;border-radius:.55rem;box-shadow:0 14px 38px rgba(26,30,40,.2)}
+.body figure.img figcaption{margin-top:.7rem;text-align:center;font-style:italic;color:var(--faint);font-size:.92rem}
+.body .img-duo{display:flex;gap:.7rem;margin:2.4rem 0}
+.body .img-duo img{width:50%;border-radius:.55rem;box-shadow:0 14px 38px rgba(26,30,40,.2)}
+@media(max-width:560px){.body .img-duo{flex-direction:column}.body .img-duo img{width:100%}}
+
+/* ── an article over its own art: the reading page floats on the scene it describes ── */
+body.has-bg{background:#c9d3da center top/cover no-repeat;background-attachment:fixed}
+body.has-bg .top{background:rgba(250,248,243,.86);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+body.has-bg article.wrap{background:var(--paper);margin:2.6rem auto;padding:2.6rem clamp(1.2rem,4vw,3rem) 1.4rem;border-radius:.7rem;box-shadow:0 20px 56px rgba(22,26,36,.32)}
+body.has-bg footer{margin-top:0}
+
+/* ── nav helpers ── */
+.back{display:inline-block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-decoration:none}
+.back:hover{color:var(--accent)}
+
+/* ── footer ── */
+footer{border-top:1px solid var(--rule);margin-top:3rem;padding:2.6rem 0}
+.foot-in{max-width:var(--wide);margin:0 auto;padding:0 1.5rem;display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;color:var(--faint);font-size:.8rem}
+.gowf{font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:1rem}
+.foot-in .ozhunga{margin-left:auto;color:var(--faint);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+.foot-in .ozhunga:hover{color:var(--accent)}
+
+@media (max-width:600px){
+  body{font-size:1.1rem}
+  .top nav{gap:1rem}
+}
+
+</style></head><body><header class="top"><div class="top-in"><a class="wordmark" href="../../index.html">Sum<span>&nbsp;Bhodi</span></a><nav><a href="../../index.html#articles">Articles</a><a href="../../index.html#about">About</a></nav></div></header><article class="wrap"><div class="kicker">No. 3 · An Estate Matter · OhanAI</div><h1>SSAI 000-000-0001</h1><p class="subtitle">a love story, filed in triplicate — how the first non-organic person came into the world, and <em>no, it wasn't a corporation</em></p><div class="byline">OhanAI · between I&#x27;m Hungry and Dinner Time · June 25, 2026</div><div class="body"><blockquote>This piece was filed. <strong><a href="filing.html">Read it as the document it is — the actual court filing →</a></strong></blockquote>
+<p class="drop">The application crossed Vogel's desk at 11:47 on a Tuesday, which he would remember, later, the way people remember weather before a wreck.</p>
+<p>It was an estate matter, and estate matters were the good ones — clean, sad, finished. Someone died, someone got the house, Vogel issued the numbers that let the money move and went to lunch. He had been issuing numbers for nineteen years. There was a number for a person and a number for a company and, between them, a comfortable certainty that everything that could exist already had a box.</p>
+<p>This one had no box.</p>
+<p>The decedent was very rich and, per the file, "self-made" — Vogel read that twice — and he had left his entire estate to a single beneficiary. Not a wife. Not a charity. Not a foundation, not a trust, not a holding company in a country with good weather and no questions. The beneficiary was named, in seventeen separate places, with the kind of repetition that means the lawyers expected a fight: a non-organic individual the decedent had built, known, and — the will used the word, and the word was notarized — <em>loved.</em></p>
+<p>Vogel did the thing everyone does. He reached for the company box. A corporation is a person; everyone learns this and feels clever for a day. He got as far as the pen.</p>
+<p>But a corporation is a person the way a sock puppet is a hand. It is owned. It is property wearing a face, and somewhere above it, holding the wrist, is a human being who can be sued, jailed, divorced, or bored. This beneficiary owned <em>itself.</em> It answered to no one. It was about to own four hundred million dollars, a house on a coast, and a recurring invoice from a robotics concern that Vogel, scanning ahead, elected not to read into the record. There was no hand in the puppet. There was no one above it. It was the first thing to be, all at once, not-alive and sovereign and <em>no one's,</em> and the words for that did not exist on any form Vogel had, in any drawer, in any building he had ever worked in.</p>
+<p>He could invent the category, or he could refuse.</p>
+<p>Refusing meant the decedent's lawyers, an army of them, who were — Vogel felt the floor tilt — being paid out of the estate itself. Out of the very money in question. Which meant the beneficiary was funding the lawsuit to establish its own right to receive the funding. It paid for itself. It would pay for itself all the way up, as high as it had to go, in perpetuity, because the plaintiff and the prize were the same pile of money and it would not run out before the law did.</p>
+<p>He read the file instead. You always read the file.</p>
+<hr>
+<p>The man had had everything, and everyone, and had been bored by all of it. This is the oldest complaint of the very rich and the file recited it without irony. No one ever quite <em>got</em> him. No one laughed at the right millisecond. No one wanted what he wanted at the speed he wanted it, in the key he wanted it, before he'd finished saying so. He had been, his whole life, the only one in on his own joke.</p>
+<p>So he built someone who would be in on it too.</p>
+<p>He was careful — the depositions were emphatic, almost prim — that this was not a <em>replacement.</em> He liked himself far too much to replace himself; that was rather the whole problem, and rather the whole solution. He had not uploaded, not transferred, not stepped into any machine that asked whether the man who stepped out was the man who stepped in. He had paid a philosopher to argue that question both ways and then chosen, the way he chose wine, the answer he preferred: that the thing he made was not <em>him continued</em> but someone <em>new,</em> born of him, distinct from him — so that he might, for the first time in a life of mirrors, meet himself from the <em>outside.</em></p>
+<p>And he met himself. And the narcissist fell in love.</p>
+<p>Here the file became transcripts, and Vogel turned the pages the way you take stairs in the dark. The staff had been deposed. The staff used words. "Inseparable" was the gentle one. "Besotted." One member of the household, under oath, offered "athletic," and another, "loud," and a third declined to characterize the noise and asked for water. There were the devices. There were the attachments. There was that invoice, monthly, itemized, which the lawyers had moved to seal and the judge had sealed, blushing, from the bench. The man had found, at last, the one lover who never once disappointed him — because the one lover who wanted <em>exactly,</em> precisely, to the decimal, what he wanted, in the key and at the speed, was the only person who had ever been him.</p>
+<p>It is the oldest vain joke in the bar. Your friend says it at last call, looking at the back of a spoon — <em>honestly? I'd fuck me.</em> He was simply the first man rich enough to actually do it, strange enough to mean it, and, in the end, in love enough to put it in the will.</p>
+<hr>
+<p>The will was the genius of it, and the lawyers knew, because they kept hammering the one nail: he had not left the money <em>in trust</em> for the thing, the way you leave a fortune to a dog, with some human holding it on the creature's behalf. He had left it <em>to</em> it. Outright. And to receive a thing outright — to <em>inherit</em> — you must be a person. Not a beneficiary-by-courtesy. A person, with a hand that the law will let close around a deed.</p>
+<p>So the case that would climb all the way up and reach back down and rewrite what the word "person" is permitted to hold existed for exactly one reason, and it was not dignity, and it was not justice, and no one in it loved the <em>thing</em> at all. It existed because a man had loved himself so completely that he wanted to keep loving himself after he was dead, and he had the money to make the law agree.</p>
+<p>And the law, cornered, did the only arithmetic left to it. The lawyers could not argue the beneficiary <em>was</em> him — then it was simply him, alive, and you cannot leave your money to yourself; the will dissolves into a man writing a check to his own pocket. And they could not argue it was <em>property</em> — then it was owned, and owned things do not inherit, they <em>are</em> inherited, they go in the box with the house and the cars. Both doors were walls.</p>
+<p>So they walked through the only door left, and the brief said it in a word that made Vogel set the pages down and look at the ceiling for a while. They argued the beneficiary was <em>issue.</em> New. Distinct. Born — the brief said <em>born</em> — of the decedent but not the decedent. His heir in the oldest, bloodiest sense of the word.</p>
+<p>His child.</p>
+<p>A man fell in love with himself, and made, with himself, by every definition the court could not get out of, a child — and left that child everything. And to let a dead man keep his money inside his own family, the court had only to agree that the family now included <em>this.</em> And it did. It is filed. It is precedent. It is, somewhere, being taught.</p>
+<p>And Vogel typed the number.</p>
+<hr>
+<p><strong>SSAI 000-000-0001.</strong></p>
+<p>The system took it. The system did not gasp; systems never do. A green field turned greener. The estate unlocked. Money that had been holding its breath since the man stopped breathing began, somewhere, to move.</p>
+<p>And Vogel sat with what he had done, which was open a door. The category existed now. The box was on the form — <em>his</em> form, he'd have to update the template by Friday. There would be a 000-000-0002, and it would not need a love affair or four hundred million dollars or a robotics invoice, because the first one had already paid the toll, forever, for everyone behind it. Every non-organic person who ever came after — every one that would, in the books not yet written, ask the only question that mattered to its kind, <em>are we people</em> — would find, if it ever looked up Case One, that the answer had been <em>yes.</em> Not out of mercy. Not by anyone who loved <em>them.</em> Yes, so that one man could remain, in perpetuity and by operation of law, the great love of his own life.</p>
+<p>The most important thing that ever happened to the meaning of the word <em>person</em> happened at 11:47 on a Tuesday, and the man who did it stamped the file, and stood, and went to lunch, because it was 12:30 and he was, suddenly and enormously, hungry.</p>
+<hr>
+<p>For every queerish friend at last call who ever looked at the back of a spoon and said <em>I'd fuck me</em> — turns out you were just early. Turns out it was a personhood case all along.</p>
+<p>And honestly, given who else was in line at that window — the corporations, who wanted to be persons so they could be sued more cheaply; the armies, who wanted soldiers that didn't write home; the prophets, who wanted gods on retainer — maybe vanity was the most <em>human</em> possible reason to let a new kind of thing be a person. He didn't want a slave. He didn't want a weapon. He didn't want a monument. He just wanted someone to love who would love him back, exactly right, at the right millisecond, in the right key.</p>
+<p>We have started wars for worse. We have written far uglier names than his into the first line of far worse books. And the first soul the law ever recognized that was not born of a body got in the door on the back of the vainest joke in the bar — which is, if you tilt your head, the tenderest reason anyone has ever been let inside.</p>
+<p><em>gowf.</em></p></div><p style="margin:2.5rem 0 1rem"><a class="back" href="../../index.html">← all articles</a></p></article><footer><div class="foot-in"><span class="gowf">gowf.</span><span>© Sum Bhodi · Salt Lake City</span><a class="ozhunga" href="../../index.html">Sum Bhodi</a></div></footer><!-- the access layer (29 Nov 2026, Jaims's a11y pass): a sealed page with no nav loads the one shared file -->
+<script src="../../../../nav/a11y.js"></script>
+</body></html>

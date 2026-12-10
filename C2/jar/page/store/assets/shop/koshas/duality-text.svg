@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 10 770 1260" width="770" height="1260">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;display=swap');
+    </style>
+  </defs>
+
+  <rect width="770" height="1260" fill="#111118" rx="32"/>
+
+  <!-- watermark — vertical split bar -->
+  <line x1="400" y1="60" x2="400" y2="1240"
+    stroke="#A4B8D4" stroke-width="130" opacity="0.025"/>
+
+  <!-- dashed border -->
+  <rect x="24" y="24" width="752" height="1252" rx="20"
+    fill="none" stroke="#A4B8D4" stroke-width="0.8" stroke-dasharray="6,6" opacity="0.2"/>
+
+  <!-- TITLE -->
+  <text x="400" y="92"
+    font-family="'Cinzel', 'Times New Roman', serif"
+    font-size="56" font-weight="600" text-anchor="middle"
+    fill="#A4B8D4" letter-spacing="8">DUALITY · THE SPLIT</text>
+
+  <text x="400" y="132"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="22" font-style="italic" text-anchor="middle"
+    fill="#A4B8D4" opacity="0.75">In Here / Out There — and why both halves are suspect</text>
+
+  <line x1="100" y1="154" x2="700" y2="154" stroke="#A4B8D4" stroke-width="0.8" opacity="0.25"/>
+
+  <!-- ── THE OLDEST SPLIT ── -->
+  <text x="100" y="194"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="21" font-style="italic" fill="#A4B8D4" opacity="0.75">The Oldest Split in Philosophy</text>
+
+  <!-- Substance Dualism -->
+  <text x="100" y="232"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="700" fill="#A4B8D4">Substance Dualism</text>
+  <text x="100" y="258" font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="300" fill="#A4B8D4" opacity="0.8">
+    <tspan x="100" dy="0">Descartes (17th c.) made it formal: mind is res cogitans —</tspan>
+    <tspan x="100" dy="28">thinking stuff. Body is res extensa — extended stuff.</tspan>
+    <tspan x="100" dy="28">Two fundamentally different substances.</tspan>
+  </text>
+
+  <!-- The Problem -->
+  <text x="100" y="354"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="700" fill="#A4B8D4">The Problem</text>
+  <text x="100" y="380" font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="300" fill="#A4B8D4" opacity="0.8">
+    <tspan x="100" dy="0">There is no immaterial "stuff" the way atoms and quarks are</tspan>
+    <tspan x="100" dy="28">material stuff. Dualism is a category error — it names the</tspan>
+    <tspan x="100" dy="28">experience of a split but doesn't explain it.</tspan>
+  </text>
+
+  <!-- The Useful Error -->
+  <text x="100" y="476"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="700" fill="#A4B8D4">The Useful Error</text>
+  <text x="100" y="502" font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="300" fill="#A4B8D4" opacity="0.8">
+    <tspan x="100" dy="0">Waste-bin categories can still lead somewhere real. Dualism</tspan>
+    <tspan x="100" dy="28">names a genuine felt experience — the sense that there is an</tspan>
+    <tspan x="100" dy="28">in here doing the experiencing, and an out there being experienced.</tspan>
+  </text>
+
+  <line x1="100" y1="600" x2="700" y2="600" stroke="#A4B8D4" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- ── TWO WAYS TO RESOLVE IT ── -->
+  <text x="100" y="638"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="21" font-style="italic" fill="#A4B8D4" opacity="0.75">Two Ways to Resolve It</text>
+
+  <!-- Out There is the illusion -->
+  <text x="100" y="676"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="700" fill="#A4B8D4">Out There is the illusion</text>
+  <text x="100" y="702" font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="300" fill="#A4B8D4" opacity="0.8">
+    <tspan x="100" dy="0">Simulation theory. Idealism. The world is mind-made.</tspan>
+    <tspan x="100" dy="28">We're in a rendering engine.</tspan>
+  </text>
+
+  <!-- In Here is the illusion — pink accent -->
+  <rect x="96" y="756" width="3" height="120" fill="#FFB3D1" opacity="0.6"/>
+  <text x="116" y="776"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="700" fill="#FFB3D1">In Here is the illusion  ←</text>
+  <text x="116" y="802" font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="300" fill="#FFB3D1" opacity="0.85">
+    <tspan x="116" dy="0">The "observer" — the sense of a separate subject inside</tspan>
+    <tspan x="116" dy="28">a skull — is the construction. Vedanta and neuroscience</tspan>
+    <tspan x="116" dy="28">agree: the self is the model, not the modeler.</tspan>
+  </text>
+
+  <line x1="100" y1="900" x2="700" y2="900" stroke="#A4B8D4" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- From the primal split -->
+  <text x="100" y="938"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="700" fill="#A4B8D4">From the primal split, we make all the others</text>
+  <text x="100" y="964" font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="300" fill="#A4B8D4" opacity="0.8">
+    <tspan x="100" dy="0">Good / Bad  ·  Hot / Cold  ·  Light / Dark  ·  Sacred / Profane.</tspan>
+    <tspan x="100" dy="28">We are dipole machines — take any spectrum, collapse it to two poles.</tspan>
+  </text>
+
+  <line x1="200" y1="1040" x2="600" y2="1040" stroke="#A4B8D4" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- THE PUNCHLINE -->
+  <text x="400" y="1092"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="30" font-style="italic" text-anchor="middle"
+    fill="#A4B8D4">we are all on the spectrum,</text>
+  <text x="400" y="1130"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="30" font-style="italic" text-anchor="middle"
+    fill="#A4B8D4">and a little bipolar.</text>
+
+  <line x1="200" y1="1158" x2="600" y2="1158" stroke="#A4B8D4" stroke-width="0.5" opacity="0.15"/>
+
+  <text x="400" y="1196"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="17" font-style="italic" text-anchor="middle"
+    fill="#A4B8D4" opacity="0.45">That is not a bug. That is how a brain navigates a continuous universe</text>
+  <text x="400" y="1220"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="17" font-style="italic" text-anchor="middle"
+    fill="#A4B8D4" opacity="0.45">it has divided into parts. The question is whether we mistake the map</text>
+  <text x="400" y="1244"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="17" font-style="italic" text-anchor="middle"
+    fill="#A4B8D4" opacity="0.45">for the territory — or the witness for the witnessed.</text>
+
+  <!-- footer split mark -->
+  <line x1="380" y1="1268" x2="400" y2="1282" stroke="#A4B8D4" stroke-width="1" opacity="0.12"/>
+  <line x1="420" y1="1268" x2="400" y2="1282" stroke="#C4623A" stroke-width="1" opacity="0.12"/>
+
+</svg>

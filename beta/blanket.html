@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  beta/blanket.html — THE BLANKET, close up · a MOCK for the film · 1 Dec 2026, main
+  CORRECTION (1 Dec 2026, the same evening): built as a mock in making-of/film/ozhunga-mock-beta, now LIVE in ~/Local/ozhunga/beta on his go.
+  FOR HUMANS: the three floppies on the wool, each with its token standing on it, each lettered with its app's name. Press one.
+  His words: "three floppy disks on the blanket … make 3d tokens of a lion a bear and a toy car, like action figures … click on floppy
+    with monaco name or car, gets its own page."  car = Monaco GP · bear = Cubby · lion = Leonardo.
+  The positions are measured off art/blanket-AI.jpg in PERCENT of the picture, so they hold at any width. Move a token: change its left/top.
+  Leonardo's page is not built yet (his "riff leo more"), so its floppy says so instead of going nowhere.
+  CORRECTION (1 Dec, later): it is built now (leonardo/), and the lion floppy goes there.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Blanket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="beta.css">
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← back to the stall</a>
+  <h1>Three apps on a blanket</h1>
+  <p class="lede">Press a floppy.</p>
+
+  <div class="scene">
+    <img src="art/blanket-AI.jpg" alt="Close up: three floppy disks fanned out on a wool blanket in the snow, the camp soft behind. A red toy race car stands on the left disk, a white polar bear cub on the middle one, a golden lion on the right.">
+
+    <!-- the tokens, standing on the disks -->
+    <img class="token" src="art/token-car-AI.png"  alt="" style="left:29%; top:57%; width:14%">
+    <img class="token" src="art/token-bear-AI.png" alt="" style="left:49%; top:46%; width:12%">
+    <img class="token" src="art/token-lion-AI.png" alt="" style="left:66%; top:45%; width:12%">
+
+    <!-- the names, lettered onto each disk's paper label -->
+    <div class="label" style="left:35.5%; top:81%; width:12%; transform:rotate(-12deg)">Monaco GP</div>
+    <div class="label" style="left:51%; top:70%; width:10%; transform:rotate(-3deg)">Cubby</div>
+    <div class="label" style="left:65.5%; top:75.5%; width:14%; transform:rotate(10deg)">Leonardo</div>
+
+    <!-- the presses: one per disk, token and all -->
+    <a class="hot" href="monaco/" style="left:26%; top:44%; width:24%; height:50%" aria-label="Monaco GP, the race car: its page"><span>Monaco GP</span></a>
+    <a class="hot" href="cubby/" style="left:47%; top:30%; width:17%; height:47%" aria-label="Cubby, the bear: its page"><span>Cubby</span></a>
+    <a class="hot" href="leonardo/" style="left:63%; top:28%; width:22%; height:58%" aria-label="Leonardo, the lion: its page"><span>Leonardo</span></a>
+  </div>
+
+  <div class="row" style="justify-content:center">
+    <a class="btn" href="monaco/">🏎️ Monaco GP</a>
+    <a class="btn" href="cubby/">🐻‍❄️ Cubby</a>
+    <a class="btn" href="leonardo/">🦁 Leonardo</a>
+  </div>
+
+  <!-- (1 Dec) the "mock page" line is off for the live copy. -->
+</main>
+<script src="../nav/nav-inject.js"></script>
+</body>
+</html>

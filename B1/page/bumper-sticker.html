@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Bumper Sticker — it's a magnet</title>
+  <style>
+    :root { --bg:#0a0000; --surface:#140000; --line:#2a0808; --bone:#f0ead8; --gold:#c8a84b; --red:#cc0000; --red2:#ff1a1a; --blue:#00d4ff; --muted:#8a6a6a; --green:#86efac; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--bone); font-family:-apple-system,'Segoe UI',Arial,sans-serif; font-size:14px; }
+    a { color:inherit; text-decoration:none; }
+    .crumb { padding:.7rem 1.5rem; font-size:.78rem; color:var(--muted); }
+    .crumb a { color:var(--blue); } .crumb span { margin:0 .4rem; color:var(--line); }
+    .product { display:grid; grid-template-columns:1.1fr 1.15fr .85fr; gap:2rem; max-width:1280px; margin:0 auto; padding:1rem 1.5rem 3rem; }
+    @media (max-width:900px){ .product { grid-template-columns:1fr; } }
+    .g-main { background:#fff; border-radius:.6rem; aspect-ratio:1/1; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .g-main img { width:92%; height:92%; object-fit:contain; }
+    .g-thumbs { display:flex; gap:.5rem; margin-top:.7rem; }
+    .g-th { width:64px; height:64px; border:1px solid var(--line); border-radius:.4rem; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center; }
+    .g-th.on { border-color:var(--red); } .g-th img { width:90%; height:90%; object-fit:contain; }
+    .info h1 { font-size:1.5rem; font-weight:700; line-height:1.25; margin-bottom:.3rem; }
+    .info h1 small { display:block; font-size:.82rem; font-weight:400; color:var(--muted); font-style:italic; margin-top:.3rem; }
+    .brand-lnk { color:var(--blue); font-size:.85rem; }
+    .ratings { margin:.5rem 0; font-size:.82rem; } .stars { color:var(--gold); } .r-count { color:var(--blue); margin-left:.4rem; }
+    hr { border:none; border-top:1px solid var(--line); margin:.9rem 0; }
+    .price-lbl { font-size:.78rem; color:var(--muted); } .price-big { font-size:1.9rem; font-weight:700; } .price-big sup { font-size:1rem; }
+    .prime-row { font-size:.82rem; color:var(--muted); margin-top:.3rem; }
+    .sec-lbl { font-size:.85rem; font-weight:700; margin:1rem 0 .5rem; }
+    .v-grid { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .v-btn { background:var(--surface); border:1px solid var(--line); border-radius:.4rem; padding:.5rem .8rem; color:var(--bone); font-size:.8rem; text-align:center; line-height:1.3; }
+    .v-btn .v-sub { display:block; font-size:.72rem; color:var(--muted); } .v-btn.on { border-color:var(--red); background:#1e0606; }
+    .about-ttl { font-size:1rem; margin:1.2rem 0 .5rem; }
+    .about-ul { list-style:none; } .about-ul li { position:relative; padding-left:1rem; margin-bottom:.4rem; font-size:.85rem; line-height:1.5; }
+    .about-ul li::before { content:'‣'; position:absolute; left:0; color:var(--red); }
+    .specs { margin-top:1.2rem; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .specs-ttl { background:#180000; padding:.5rem .8rem; font-weight:700; font-size:.85rem; }
+    .spec-r { display:grid; grid-template-columns:.8fr 1.2fr; border-top:1px solid var(--line); }
+    .spec-r .k { padding:.5rem .8rem; color:var(--muted); font-size:.8rem; } .spec-r .v { padding:.5rem .8rem; font-size:.8rem; }
+    .buy { background:var(--surface); border:1px solid var(--line); border-radius:.6rem; padding:1.2rem; height:fit-content; position:sticky; top:1rem; }
+    .buy-price { font-size:1.7rem; font-weight:700; } .buy-price sup { font-size:.9rem; }
+    .del-line { font-size:.82rem; color:var(--muted); margin:.5rem 0; } .in-stk { color:var(--green); font-size:.9rem; margin-bottom:.9rem; }
+    .btn-cart, .btn-buy { width:100%; padding:.7rem; border:none; border-radius:1.4rem; font-family:inherit; font-size:.9rem; font-weight:700; cursor:pointer; display:block; text-align:center; }
+    .btn-cart { background:var(--gold); color:#08080f; margin-bottom:.6rem; } .btn-buy { background:#3a0808; color:var(--red2); border:1px solid var(--red); }
+    .buy-meta { margin-top:1rem; font-size:.78rem; }
+    .buy-meta .r { display:flex; justify-content:space-between; padding:.3rem 0; border-top:1px solid var(--line); color:var(--muted); }
+    .buy-meta .r span:last-child { color:var(--bone); text-align:right; }
+  </style>
+</head>
+<body>
+
+<div id="oz-nav"></div>
+<script>window.OZ_NAV = { page:'cash-or-death', theme:'red', acctTop:'Hello, Jaims', acctBot:'Account &amp; Debts ▾', retTop:'Returns', retBot:'&amp; Regrets' }</script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/cart.js"></script>
+
+<div class="crumb"><a href="cash-or-death.html">Ozhunga</a><span>›</span><a href="cash-or-death.html">Cash or Death</a><span>›</span>The Bumper Sticker</div>
+
+<div class="product">
+
+  <div class="gallery">
+    <div class="g-main"><img id="main-img" src="assets/shop/cash-or-death/magnet.jpg" alt="The Bumper Sticker — 4×6 magnet"></div>
+    <div class="g-thumbs"><div class="g-th on"><img src="assets/shop/cash-or-death/magnet.jpg" alt=""></div></div>
+  </div>
+
+  <div class="info">
+    <h1>The Bumper Sticker<small id="v-desc">It's a magnet. 4×6. Green $ · black slash · red skull.</small></h1>
+    <a class="brand-lnk" href="cash-or-death.html">Brand: Ozhunga · Cash or Death Division</a>
+    <div class="ratings"><span class="stars">★★★★★</span><a class="r-count" href="#">(the market has spoken)</a></div>
+    <hr>
+    <div class="price-lbl">Price:</div>
+    <div class="price-big"><sup>$</sup><span>9.40</span></div>
+    <div class="prime-row">Premium 4×6 photo magnet · weatherproof · not a sticker</div>
+    <hr>
+    <div class="sec-lbl">Format</div>
+    <div class="v-grid"><button class="v-btn on">4×6 Car Magnet<span class="v-sub">weatherproof · ships worldwide</span></button></div>
+    <h2 class="about-ttl">About this item</h2>
+    <ul class="about-ul">
+      <li>The whole diagnostic in three symbols: green dollar, black slash, red skull. Cash or death.</li>
+      <li>A 4×6 car magnet — because a sticker is forever and the free market is not.</li>
+      <li>It is called The Bumper Sticker. It is a magnet. The market rewards this honesty.</li>
+      <li>Sticks to the fridge, the filing cabinet, the car — reposition as your fortunes turn.</li>
+      <li>Weatherproof. Recession-proof™ it is not.</li>
+    </ul>
+    <div class="specs">
+      <div class="specs-ttl">Product details</div>
+      <div class="spec-r"><div class="k">Brand</div><div class="v">Ozhunga · Cash or Death</div></div>
+      <div class="spec-r"><div class="k">Format</div><div class="v">4×6 in photo magnet</div></div>
+      <div class="spec-r"><div class="k">Graphic</div><div class="v">Cash or Death — $ / ☠</div></div>
+      <div class="spec-r"><div class="k">Sold by</div><div class="v">studwei on Etsy</div></div>
+      <div class="spec-r"><div class="k">Returns</div><div class="v">None — no refunds in the afterlife</div></div>
+    </div>
+  </div>
+
+  <div class="buy">
+    <div class="buy-price"><sup>$</sup><span id="buy-p">9.40</span></div>
+    <div class="del-line">made to order · ships worldwide<br>It is called The Bumper Sticker. It is a magnet. Both are true.</div>
+    <div class="in-stk">Ships from studwei · New York, NY</div>
+    <button class="btn-cart" onclick="addList()">Add to List</button>
+    <a class="btn-buy" data-oz-gate="buy" data-oz-drop="2026-07-06" data-oz-name="The Bumper Sticker" href="https://www.etsy.com/listing/4533237831/the-bumper-sticker" target="_blank" rel="noopener">Buy on Etsy ↗</a>
+    <div class="buy-meta">
+      <div class="r"><span>Format</span><span>4×6 photo magnet (not a sticker)</span></div>
+      <div class="r"><span>Graphic</span><span>Cash or Death — $ / ☠</span></div>
+      <div class="r"><span>Ships</span><span>Made to order · worldwide</span></div>
+      <div class="r"><span>Sold by</span><span>studwei · Etsy</span></div>
+      <div class="r"><span>Returns</span><span>No refunds in the free market</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  var ETSY = 'https://www.etsy.com/listing/4533237831/the-bumper-sticker'
+  function addList(){
+    if (window.OZ_CART) { OZ_CART.add({ id:'bumper-sticker', name:'The Bumper Sticker — magnet', price:9.40, img:'assets/shop/cash-or-death/magnet.jpg', href:ETSY, page:'bumper-sticker.html' }); var b=document.querySelector('.btn-cart'); b.textContent='Added to your list ✓'; setTimeout(function(){b.textContent='Add to List'},1600) }
+    else { window.open(ETSY,'_blank') }
+  }
+</script>
+<script src="../../nav/nav-inject.js"></script>
+</body>
+</html>

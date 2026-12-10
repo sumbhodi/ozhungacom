@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Log #2: The Stool Test — Sum Bhodi</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet"><style>
+/* blog.css — the standalone author blog. light, editorial, clean. lives OUTSIDE the Wei.
+   no navy/gold studio chrome; this is a writer's blog. shared by the home + every article page. */
+
+:root{
+  --paper:#faf8f3;
+  --ink:#211f1c;
+  --ink-soft:#55504a;
+  --faint:#8f887c;
+  --rule:#e7e2d7;
+  --accent:#6c5ce0;        /* a restrained periwinkle/lavender nod to his world */
+  --accent-soft:#efeaff;
+  --read:46rem;
+  --wide:64rem;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Newsreader',Georgia,serif;
+  font-size:1.18rem;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ── masthead ── */
+.top{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:10}
+.top-in{max-width:var(--wide);margin:0 auto;padding:1.15rem 1.5rem;display:flex;align-items:baseline;gap:1.5rem}
+.wordmark{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.2rem;letter-spacing:.005em;text-decoration:none;color:var(--ink)}
+.wordmark span{color:var(--accent)}
+.top nav{margin-left:auto;display:flex;gap:1.4rem}
+.top nav a{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-decoration:none;transition:color .15s}
+.top nav a:hover{color:var(--accent)}
+
+/* ── containers ── */
+.wide{max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.wrap{max-width:var(--read);margin:0 auto;padding:0 1.5rem}
+
+/* ── home: lede ── */
+.lede{padding:4.5rem 0 3rem;border-bottom:1px solid var(--rule)}
+.lede h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.3rem,5.5vw,3.4rem);line-height:1.06;letter-spacing:-.015em}
+.lede p{margin-top:1.2rem;color:var(--ink-soft);font-size:1.16rem;max-width:36rem}
+
+/* ── hero with art (studio-style: the writing sits over a photo) ── */
+.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;background:#15131c center/cover no-repeat;background-attachment:fixed;border-bottom:1px solid var(--rule)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,13,26,.34) 0%,rgba(17,13,26,.6) 62%,rgba(17,13,26,.82) 100%)}
+.hero-in{position:relative;max-width:var(--wide);margin:0 auto;padding:3rem 1.5rem 3.2rem;width:100%}
+.hero h1{font-family:'Fraunces',serif;font-weight:600;color:#fbf7ff;font-size:clamp(2.3rem,6.2vw,4rem);line-height:1.03;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.hero h1 .br{color:#b8a6ff;font-weight:400}
+.hero h1 .bang{color:var(--accent)}
+.hero p{margin-top:1.2rem;color:#e4def0;font-size:1.08rem;font-style:italic;max-width:42rem;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+
+/* ── the article band — the ship scrolls behind the articles (studio-style fixed bg) ── */
+.feed-band{position:relative;background:#39434d center/cover no-repeat;background-attachment:fixed}
+.feed-band::before{content:"";position:absolute;inset:0;background:rgba(250,248,243,.42)}
+.feed-band .feed{position:relative;padding:2.6rem 1.5rem 3rem}
+.feed-band .entry{background:rgba(250,248,243,.93);border:1px solid var(--rule);border-radius:.6rem;padding:1.7rem 1.9rem;margin:1.3rem 0;box-shadow:0 12px 34px rgba(26,30,40,.18)}
+.feed-band .entry:first-child{margin-top:0}
+
+/* a cover card — the entry reads like a children's-book cover */
+.feed-band .entry.cover{position:relative;padding:0;min-height:480px;background-color:#dfe6ec;background-size:cover;background-position:center;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--rule)}
+.entry.cover .cover-top{padding:1.5rem 1.7rem 2.2rem;background:linear-gradient(180deg,rgba(248,246,241,.95) 0%,rgba(248,246,241,.72) 52%,transparent 100%)}
+.entry.cover .cover-top .meta{margin-bottom:.7rem;color:#5a5560}
+.entry.cover h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2rem,4.2vw,3rem);line-height:.98;color:#1c1620;margin:0;transition:color .15s}
+.entry.cover:hover h2{color:var(--accent)}
+.entry.cover .cover-subtitle{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(.92rem,1.5vw,1.12rem);color:#39343f;margin-top:.55rem;line-height:1.3;max-width:40rem}
+.entry.cover .cover-author{margin-top:.6rem;font-family:'Fraunces',serif;font-style:italic;color:#473f4e;font-size:1.02rem}
+.entry.cover .cover-foot{margin-top:auto;padding:1.5rem 1.7rem;background:linear-gradient(0deg,rgba(28,22,38,.6),transparent)}
+.entry.cover .cover-foot .more{color:#fff;margin:0;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+
+/* ── the snow footer (home only; article pages keep the plain footer) ── */
+.footer-art{position:relative;background:#1d2735 center/cover no-repeat;background-attachment:fixed;border-top:none;margin-top:0;padding:3.4rem 0}
+.footer-art::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,38,.5),rgba(20,26,38,.78))}
+.footer-art .foot-in{position:relative;color:#e3ddef}
+.footer-art .foot-in span{color:#e3ddef}
+.footer-art .gowf{color:#cfc4ff}
+.footer-art .ozhunga{color:#c2bcd2}
+.footer-art .ozhunga:hover{color:#fff}
+
+/* ── the anchored finale: the snow pins full-screen; text scrolls over it and off, then the close ── */
+.finale{position:relative;background:#dfe7ec center/cover no-repeat;background-attachment:fixed;border-top:1px solid var(--rule)}
+.finale-top{position:relative;padding-top:2.8rem;background:linear-gradient(180deg,rgba(246,248,250,.9) 0%,rgba(246,248,250,.46) 44%,transparent 100%)}
+.finale-top .about{border-top:none;color:#241f1a;padding:2.8rem 0 0}
+.finale-top .about h3{color:#17120d}
+.finale-top .about p{color:#2c2924}
+.finale-top .snow-foot{max-width:var(--wide);margin:1.5rem auto 0;padding:0 1.5rem 3rem;font-size:.82rem;color:#3c372f}
+.finale-top .snow-foot .gowf{font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:1rem}
+/* each closing line appears alone; the big top margin = clean picture before it scrolls in */
+.finale-line{position:relative;text-align:center;max-width:42rem;margin:85vh auto 0;padding:0 1.5rem;font-family:'Fraunces',serif;font-size:clamp(1.5rem,3.2vw,2.1rem);color:#15110c;text-shadow:0 1px 16px rgba(248,250,252,.96),0 0 36px rgba(248,250,252,.86)}
+.finale-line.last{margin-top:95vh;margin-bottom:44vh}
+.finale-line .arrow{color:var(--accent);font-size:1.3em;font-weight:600;vertical-align:.04em}
+
+/* ── home: the feed ── */
+.feed{padding:1rem 0 3rem}
+.entry{padding:2.3rem 0;border-bottom:1px solid var(--rule);display:block;text-decoration:none;color:inherit}
+.entry:hover h2{color:var(--accent)}
+.entry .meta{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:.55rem}
+.entry h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.9rem;line-height:1.1;transition:color .15s}
+.entry .dek{margin-top:.6rem;color:var(--ink-soft);font-size:1.06rem;max-width:42rem}
+.entry .more{display:inline-block;margin-top:.85rem;font-size:.78rem;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+.badge{display:inline-block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:.22rem .6rem;border-radius:1rem;margin-left:.5rem;transform:translateY(-1px)}
+
+/* ── about ── */
+.about{padding:3rem 0;border-top:1px solid var(--rule);color:var(--ink-soft)}
+.about h3{font-family:'Fraunces',serif;font-weight:600;color:var(--ink);font-size:1.1rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.about p{margin-bottom:1rem;max-width:42rem}
+
+/* ── article page ── */
+article{padding:3.5rem 0 1rem}
+.kicker{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem}
+article h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.1rem,5.5vw,3rem);line-height:1.08;letter-spacing:-.015em}
+.subtitle{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--ink-soft);font-size:1.28rem;margin-top:.8rem;line-height:1.32}
+.byline{margin-top:1.4rem;padding-bottom:1.7rem;border-bottom:1px solid var(--rule);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.body{padding-top:2.1rem}
+.body p{margin:0 0 1.35rem}
+.body h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.55rem;margin:2.8rem 0 1rem;letter-spacing:.005em}
+.body h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:2rem 0 .8rem}
+.body strong{font-weight:600}
+.body em{font-style:italic}
+.body hr{border:none;border-top:1px solid var(--rule);margin:2.8rem 0}
+.body blockquote{border-left:2px solid var(--accent);padding-left:1.3rem;margin:1.7rem 0;color:var(--ink-soft);font-style:italic}
+.body table{width:100%;border-collapse:collapse;margin:1.9rem 0;font-size:.94rem;line-height:1.5}
+.body th,.body td{text-align:left;padding:.7rem .85rem;border-bottom:1px solid var(--rule);vertical-align:top}
+.body th{font-family:'Fraunces',serif;font-weight:600;font-size:.8rem;letter-spacing:.05em;color:var(--accent)}
+.body tr:hover td{background:#fff}
+.endnote{margin:2rem 0;padding:1.15rem 1.4rem;background:var(--accent-soft);border-radius:.45rem;color:var(--ink-soft);font-size:.98rem;line-height:1.6}
+.figure-slot{margin:2.2rem 0;padding:2.5rem 1.5rem;border:1px dashed var(--rule);border-radius:.5rem;text-align:center;color:var(--faint);font-size:.85rem;letter-spacing:.04em;background:#fff}
+.body figure.img{margin:2.4rem 0}
+.body figure.img img{width:100%;border-radius:.55rem;box-shadow:0 14px 38px rgba(26,30,40,.2)}
+.body figure.img figcaption{margin-top:.7rem;text-align:center;font-style:italic;color:var(--faint);font-size:.92rem}
+.body .img-duo{display:flex;gap:.7rem;margin:2.4rem 0}
+.body .img-duo img{width:50%;border-radius:.55rem;box-shadow:0 14px 38px rgba(26,30,40,.2)}
+@media(max-width:560px){.body .img-duo{flex-direction:column}.body .img-duo img{width:100%}}
+
+/* ── an article over its own art: the reading page floats on the scene it describes ── */
+body.has-bg{background:#c9d3da center top/cover no-repeat;background-attachment:fixed}
+body.has-bg .top{background:rgba(250,248,243,.86);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+body.has-bg article.wrap{background:var(--paper);margin:2.6rem auto;padding:2.6rem clamp(1.2rem,4vw,3rem) 1.4rem;border-radius:.7rem;box-shadow:0 20px 56px rgba(22,26,36,.32)}
+body.has-bg footer{margin-top:0}
+
+/* ── nav helpers ── */
+.back{display:inline-block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-decoration:none}
+.back:hover{color:var(--accent)}
+
+/* ── footer ── */
+footer{border-top:1px solid var(--rule);margin-top:3rem;padding:2.6rem 0}
+.foot-in{max-width:var(--wide);margin:0 auto;padding:0 1.5rem;display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;color:var(--faint);font-size:.8rem}
+.gowf{font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:1rem}
+.foot-in .ozhunga{margin-left:auto;color:var(--faint);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+.foot-in .ozhunga:hover{color:var(--accent)}
+
+@media (max-width:600px){
+  body{font-size:1.1rem}
+  .top nav{gap:1rem}
+}
+
+</style></head><body><header class="top"><div class="top-in"><a class="wordmark" href="../../index.html">Sum<span>&nbsp;Bhodi</span></a><nav><a href="../../index.html#articles">Articles</a><a href="../../index.html#about">About</a></nav></div></header><article class="wrap"><div class="kicker">No. 2 · The Log 33 Treatise</div><h1>Log #2: The Stool Test</h1><p class="subtitle">A Treatise on Regularity, the Body's Quiet Bookkeeping, and the Several Indignities Awaiting Us All at Both Ends of the Catalogue.</p><div class="byline">S. Trawman · the log 33 house voice · June 24, 2026</div><p style="margin-top:1.1rem"><a class="back" style="color:var(--accent)" href="pamphlet.html">📖 read it as a picture book →</a></p><div class="body"><p class="drop">It has come to our attention, gradually and then all at once, as these things tend to, that the single most reliable diary you will ever keep is the one you flush.</p>
+<p>We do not propose to be coy about the subject. Everybody, as the kindergarten literature correctly observes, poops. We merely note that the kindergarten literature stops there, at the threshold of the interesting part, the way a tour guide will point at a cathedral and decline to discuss the engineering. The body keeps a log. It keeps it whether you read it or not; it files a complete and unsentimental report twice a day, or once a week, depending on a great many decisions you have already made and a few you have not yet been informed about. We propose, with our customary reluctance to make a fuss, to teach you to read it.</p>
+<p>A child can ask about this book and get the jokes. A grandmother can google three of its words and be genuinely helped. Both are intended. The only requirement is that you set aside, for the duration, the polite fiction that the body is dignified. It is not. It was never going to be. That is the first finding, and the rest follows from it.</p>
+<hr>
+<h2>PART THE FIRST: ON THE LOG ITSELF</h2>
+<p>There are three measurements that matter, and a fourth that sends you elsewhere. We take them in order.</p>
+<p><strong>Consistency.</strong> There is a scale for this, and a physician drew it; it is called the Bristol scale, and it sorts the entire human output into seven types, from rabbit pellets at one extreme to a puddle at the other. You are aiming, with some humility, as Siddhartha recommended, for the middle: a soft, formed log that leaves without a fight. Too hard, and you did not drink enough water or eat enough of the plant kingdom; the body, denied lubricant, has improvised gravel. Too loose, and something disagreed, or it all moved through too fast to learn anything. We note this without rancor. The body is simply taking attendance, and it does not grade on a curve.</p>
+<p><strong>The float test.</strong> Ideally it sinks, slowly, like a thing with nowhere better to be. A floater now and then is gas, and gas is the most boring possible explanation, which makes it the correct one. A floater every time, oily, and reluctant to flush, is fat going by untouched; the body was handed groceries and declined to unpack them. That one is worth a mention to a physician. We point; we do not diagnose. We are a treatise, not a clinic, and we know the difference, which is more than can be said for the internet.</p>
+<p><strong>Frequency.</strong> Here is the range nobody tells you, so we will: three times a day to three times a week is the entire normal interval. What matters is not the number but your number, and whether it changed without your permission. We will now relate a fact, against our own preference. Some septuagenarians only have one bowel movement a week. <em>I did not need to know this. I did not want to know this. My septuagenarian physiology teacher told us anyway. Now you know too. You are welcome.</em></p>
+<p><strong>The fourth measurement, the one that sends you elsewhere.</strong> Blood, bright or dark. Black and tarry, as though it went through something on the way. A change that arrives, and then declines to leave. That is not a log entry; that is a physician, today. We point; we are not the clinic. The absurd is our department. The alarming is theirs.</p>
+<hr>
+<h2>PART THE SECOND: THE RIDDLE, RESTATED</h2>
+<p>The Sphinx, you will recall, posed exactly one good riddle before throwing herself off a cliff in professional disappointment: what walks on four legs in the morning, two at noon, and three in the evening? The answer, then as now, is you. You crawl. You walk. You take up the cane. The whole of a human life, compressed into a count of legs, and the punchline is that you are the punchline.</p>
+<p>We are obliged to relate the modern variant, which arrived unbidden and which we have been unable to dislodge. <em>What walks on four legs, then two, then three, asked the well-dressed man on the unicycle? The man on the bicycle, in shabbier clothes, was not so different as the same; the only difference between them was a tire.</em> We will not pretend to fully understand it. We are confident it is correct. One wheel, two wheels, and at the end of the parade the tricycle waits for us all, three-wheeled and unhurried, indistinguishable in its dignity from the walker it becomes.</p>
+<p>The point, which the riddle has been making for three thousand years and which the catalogue below merely itemizes, is this: every capacity you presently take for granted is a rental, and the lease has a term. Walking. Breathing. The squat. We take these for granted precisely until we cannot do them, at which point we discover they were the whole of it.</p>
+<figure class="img"><img src="assets/plyo.png" alt="" loading="lazy"></figure>
+<h3>The Catalogue, by Stage</h3>
+<table><thead><tr><th>Stage</th><th>The Locomotion (move it or surrender it)</th><th>The Fuel (what the log requires)</th><th>The Log Reads</th></tr></thead><tbody><tr><td><strong>The Horizontal Phase</strong> (0–6 mo)</td><td>holding the head up; the first roll</td><td>breast milk or formula, and nothing has opinions yet</td><td>tar, then mustard; we shall not elaborate</td></tr><tr><td><strong>The Ascent</strong> (6–18 mo)</td><td>sitting upright; crawling; the first appalling toddle</td><td>first foods, flavors chosen for a kind stool; soft and easy, to make potty training a negotiation and not a war</td><td>softening on schedule; the great unclenching</td></tr><tr><td><strong>The Biped</strong> (2–12 yr)</td><td>walking, then running, because no one asked you to</td><td>the rainbow, introduced by force if necessary; water, frequently</td><td>formed and unremarkable, which is the goal</td></tr><tr><td><strong>The Prime</strong> (teens–40s)</td><td>walking continues; the gym and the yoga you will begin Monday</td><td>five to ten a day; hydrate like it is a job</td><td>the middle of the scale, if you are paying the rent</td></tr><tr><td><strong>Midlife</strong> (40s–60s)</td><td>yoga, the gym, and above all the chest openers and the twists</td><td>fiber; the rainbow; less of the beige</td><td>hold the line; the line will not hold itself</td></tr><tr><td><strong>The Maintenance Years</strong> (60s–70s)</td><td>tai chi; water aerobics; physical therapy, attended or regretted</td><td>fiber and water now non-negotiable; soft returns</td><td>slowing; one good day is a day with a log in it</td></tr><tr><td><strong>The Examination</strong> (70s+)</td><td>the sit-to-stand; the squat into the chair, and the harder half, the rise back out</td><td>soft and easy again, the wheel come round to mustard</td><td>the once-a-week club; we did warn you</td></tr></tbody></table>
+<figure class="img"><img src="assets/stool.png" alt="" loading="lazy"></figure>
+<p><strong>On the Examination, which is the only exam that matters at the end.</strong> The ability to lower yourself into a chair, or onto a stool, and then to stand back up, unassisted, is the single test that determines which door you walk through. We will state it plainly, because gravity will not: the sit-to-stand is the entrance and the exit to the nursing home. It is the difference, almost exactly, between assisted living and the other thing. You practice it now, while it is free and faintly ridiculous, or you fail it later, when it is neither.</p>
+<p>And keep up, we beg you, the chest openers and the twists. Maintain the reach, the rotation, the unglamorous mobility of the torso. We are being entirely sincere and entirely literal: <em>the reward for the chest openers and the twists is that you get to wipe your own butt, yourself, for as long as you possibly can.</em> There is no dignity the body grants for free. This one it rents to the limber. Pay it.</p>
+<hr>
+<h2>PART THE THIRD: THE FUEL, AND THE OTHER LOG</h2>
+<p>The trick, stripped of ceremony, is two words long. <strong>Walk, and eat your vegetables.</strong> That is the entire treatise, if you are the sort of person who reads the last page first, and we do not judge you, we simply note that you are missing the jokes.</p>
+<p>The rest is footnotes. Eat the rainbow; fresh, if you can manage it. We concede the central difficulty of the field: a whole carrot is hard, an act of brute jaw and grim resolve. Carrot sticks and ranch, however. Minimally processed is entirely acceptable if minimally processed is what carries you to five; the perfect is the enemy of the eaten. And for the carrot specifically, should you wish it to vanish without protest: butter, sugar, spices; steam, skillet, mash, freeze. <em>That is carrot ice cream, and I eat a whole bag of carrots.</em></p>
+<p>Now the number, which is not a suggestion but a forecast. <strong>Five a day. Minimum.</strong> Not because five is a pleasant figure, but because below it, the relevant verb changes tense: it becomes WHEN, and not IF, you develop a diet-related issue. Seven to ten a day is a genuinely healthy diet. Five is slightly less likely to kill you. Four, and if you live long enough, your diet will be among the things that kill you. We relate this without rancor. We have had time to compose ourselves.</p>
+<p><strong>The other log.</strong> There is a second diary, and it is wetter and more frequent and a great deal easier to read, and we will not insult you by being coy about it either. Hydration is the whole game, and the body has thoughtfully provided a gauge: the color. Pale, the pale of straw or weak lemonade, means you are hydrated and the engine is cooled. Dark, the dark of apple juice with ambitions, means drink, now, you have been treating water as optional and the kidneys have filed a complaint. You should be visiting the urinal with boring regularity throughout the day. Boring is the entire aspiration. A body in good standing produces no drama at either end; the drama is always news, and the news is rarely good.</p>
+<hr>
+<p>We will leave it there, more or less where we found it.</p>
+<p>The final indignity, which we have saved because it is the one the children's book omits, is this: you spend the first eighteen months of your life with someone wiping you, an arrangement you will find mortifying to recall for roughly a decade, then quietly fond of for a few years after, and then, if you are fortunate, if you dodge all the buses and the bullets and keep up the diet and the exercise and shed the cortisol and the stress, you will earn the right to need someone to do it again. <em>Yes. The reward for a healthy lifestyle is living long enough to need diapers again.</em> We took the deal anyway. Everyone in the cemetery declined it, and we are not persuaded they made the better choice.</p>
+<p>The log files its report whether you read it or not. Eat the rainbow. Take the walk. Practice the squat. Sink, slowly.</p>
+<p>You are welcome.</p>
+<p style="text-align:center;color:var(--accent);font-family:'Fraunces',serif;font-style:italic;margin-top:2rem">gowf.</p></div><p style="margin:2.5rem 0 1rem"><a class="back" href="../../index.html">← all articles</a></p></article><footer><div class="foot-in"><span class="gowf">gowf.</span><span>© Sum Bhodi · Salt Lake City</span><a class="ozhunga" href="../../index.html">Sum Bhodi</a></div></footer><!-- the access layer (29 Nov 2026, Jaims's a11y pass): a sealed page with no nav loads the one shared file -->
+<script src="../../../../nav/a11y.js"></script>
+</body></html>

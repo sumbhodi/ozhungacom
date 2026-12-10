@@ -1,0 +1,52 @@
+/* phone.css — a PRESET, up for grabs (it was the nurse's; she's clinical now). an iMessage-bubble shell
+   — pick it for any agent in the injection config. the bezel rides as an edge on .convo; the bubbles
+   inset into the window. the top bar runs flat — art deleted, surface flattened to the clinical tier. */
+.convo[data-skin="phone"] {
+  background: var(--phone-bg);
+  border: none; border-radius: 0; padding: 0;
+  position: relative; overflow: hidden;
+}
+/* the frame art is gone — so the window is just a flat-bordered flex column now: the screen scrolls,
+   the input bar pins at the bottom (same as every other skin). the old fixed-% inset only existed to
+   line the glass up inside the bezel png; with the png deleted, normal flow does the job. */
+.convo[data-skin="phone"]::after {
+  content: ''; position: absolute; inset: 0;
+  border: 1px solid var(--line);
+  pointer-events: none; z-index: 2;
+}
+
+.convo[data-skin="phone"] .convo-screen {
+  flex: 1; min-height: 0; margin: 0; background: none;
+  display: flex; flex-direction: column; gap: 6px;
+  overflow-y: auto; overflow-x: hidden;
+}
+.agent-bar[data-edge] .convo[data-skin="phone"] .convo-screen { padding: 3% 5% 4%; }
+/* FULL-WIDTH bubbles — both speakers fill the inner screen within the bevels; COLOR codes who's talking
+   (bot vs user), so the old left/right alignment was just wasted half-screen. stacked from the top. */
+.convo[data-skin="phone"] .msg {
+  max-width: 100%; padding: 8px 13px; border-radius: 14px;
+  font-family: -apple-system, system-ui, 'Helvetica Neue', sans-serif; font-size: 0.95em;
+}
+.convo[data-skin="phone"] .msg-bot { background: var(--phone-bot);  color: var(--phone-bot-text); box-shadow: 0 3px 0 var(--phone-bot-sh); }
+.convo[data-skin="phone"] .msg-u   { background: var(--phone-user); color: var(--phone-user-txt); box-shadow: 0 3px 0 var(--phone-user-sh); }
+.convo[data-skin="phone"] .msg-stream {
+  max-width: 100%; padding: 8px 13px; border-radius: 14px;
+  background: var(--phone-user); color: var(--phone-user-txt); box-shadow: 0 3px 0 var(--phone-user-sh);
+}
+.convo[data-skin="phone"] .msg-stream:empty { background: none; box-shadow: none; padding: 2px 4px; }
+.convo[data-skin="phone"] .msg-stream:empty::before { color: var(--phone-ph); }
+
+/* the agent-bar head ran the city skyline — flattened to a clean surface, art deleted */
+.agent-bar[data-skin="phone"] .ab-head {
+  border-bottom: 2px solid var(--rt-shelf);
+  box-shadow: inset 0 -38px 28px -20px rgba(0,0,0,0.58);
+  background: var(--surface-2);
+}
+.agent-bar[data-skin="phone"] { background: var(--phone-bg); border-color: rgba(80,50,120,0.4); }
+.agent-bar[data-skin="phone"] .ab-name { color: #ffffff; text-shadow: 0 1px 4px rgba(0,0,0,0.95); }
+.agent-bar[data-skin="phone"] .ab-grip,
+.agent-bar[data-skin="phone"] .ab-add { color: var(--phone-text); text-shadow: 0 1px 4px rgba(0,0,0,0.95); }
+
+/* the convo box's own top bar — flattened, art deleted */
+.convo[data-skin="phone"] .convo-head { box-shadow: inset 0 -38px 28px -20px rgba(0,0,0,0.55); background: var(--surface-2); }
+.convo[data-skin="phone"] .head-title { color: #ffffff; text-shadow: 0 1px 4px rgba(0,0,0,0.9); }

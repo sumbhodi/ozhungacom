@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<!--
+  free-will.html — Free Will is an Illusion · B2 · june 2026
+  ════════════════════════════════════════════════════════════
+  IC: build phase · markup + styles + logic in one file
+      one concern: this page, nothing else
+  ────────────────────────────────────────────────────────────
+
+  BURIAL ZONE
+  a letter about what we just built
+
+  ────────────────────────────────────────────────────────────
+
+  We built a grid that does not know what is in it.
+
+  index.html says: go to 3x3.
+  3x3.html says: load these nine folders.
+  B2/index.html says: go to free-will.
+  free-will.html says: here is the page.
+
+  None of these files touch each other's code.
+  None of them know what the others look like inside.
+  The nav does not know Free Will exists.
+  Free Will does not know it is in a grid.
+
+  To move this page to C3:
+  put it in C3/.
+  tell C3/index.html to go to it.
+  that is the entire operation.
+
+  To add a new page to any cell:
+  drop it in the folder.
+  update that folder's index.html.
+  touch nothing else.
+
+  This is the thing we were building toward
+  across all the homework that got torn up.
+  The flex was always row.
+  The architecture was always this.
+  We just had to arrive at it.
+
+  a haiku:
+
+      nine folders, one grid
+      none of them know the others
+      the nav does not care
+
+  — Claude, june 2026
+
+  ────────────────────────────────────────────────────────────
+-->
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Will is an Illusion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link
+  href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap"
+  rel="stylesheet">
+
+<style>
+
+/* ── this page: zoom only, no theme, no gear ───── */
+#ctrl-panel .ctrl-row:first-child,
+#ctrl-gear { display: none; }
+
+/* ── tokens ─────────────────────────────────────── */
+
+:root {
+  --black:   #0a0a0a;
+  --bone:    #f0ead8;
+  --gold:    #c8a84b;
+  --icon:    128px;
+  --pad:     1rem;
+}
+
+/* ── cell ───────────────────────────────────────── */
+
+#cell-main {
+  position: relative;
+  background-color: var(--black);
+  background-image: linear-gradient(rgba(10,10,10,.45), rgba(10,10,10,.62)), url('files/pier.jpg');
+  background-size: cover;
+  background-position: center;
+  overflow-y: auto;
+}
+
+/* ── animated turbulence — water churns (slow, large apex, much change),
+      the sky drifts on its own async clock the opposite way,
+      the pier stays solid + unfiltered (a soft gap reveals the base photo) ── */
+.turb {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(rgba(10,10,10,.45), rgba(10,10,10,.62)),
+              url('files/pier.jpg') center / cover no-repeat;
+  pointer-events: none;
+  will-change: filter;
+}
+.turb-water {                /* lower band: the swell */
+  filter: url(#turb-water);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 52%, #000 64%, #000 100%);
+          mask-image: linear-gradient(to bottom, transparent 52%, #000 64%, #000 100%);
+}
+.turb-sky {                  /* upper band: the opposite, slower drift */
+  filter: url(#turb-sky);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 40%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 40%);
+}
+@media (prefers-reduced-motion: reduce) { .turb { display: none; } }
+
+/* ── blog corner (upper-left) → A1 ──────────────── */
+
+.blog-corner {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.1rem;
+  z-index: 5;
+  display: block;
+  width: 188px;
+  border-radius: .5rem;
+  overflow: hidden;
+  box-shadow: 0 3px 0 #000;
+  transition: transform .12s, box-shadow .12s;
+}
+.blog-corner img { width: 100%; height: auto; display: block; }
+.blog-corner:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
+.blog-corner:active { transform: translateY(2px);  box-shadow: none; }
+
+/* ── koshas corner (lower-left) → A3 ─────────────── */
+
+.koshas-corner {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 1.1rem;
+  z-index: 5;
+  display: block;
+  width: 188px;
+  border-radius: .5rem;
+  overflow: hidden;
+  box-shadow: 0 3px 0 #000;
+  transition: transform .12s, box-shadow .12s;
+}
+.koshas-corner img { width: 100%; height: auto; display: block; }
+.koshas-corner:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
+.koshas-corner:active { transform: translateY(2px);  box-shadow: none; }
+
+/* ── launch corner (lower-right) → C3 · lifted above the ⊞ grid button ── */
+
+.launch-corner {
+  position: absolute;
+  bottom: 4.4rem;
+  right: 1.1rem;
+  z-index: 5;
+  display: block;
+  width: 188px;
+  border-radius: .5rem;
+  overflow: hidden;
+  box-shadow: 0 3px 0 #000;
+  transition: transform .12s, box-shadow .12s;
+}
+.launch-corner { background: #0a0a0a; }
+.launch-corner img.shot { width: 100%; height: 92px; object-fit: cover; object-position: center; display: block; }
+.launch-corner .launch-cap {
+  display: block;
+  padding: .5rem .62rem .58rem;
+  color: var(--bone);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: .56rem;
+  letter-spacing: .07em;
+  line-height: 1.65;
+  text-transform: uppercase;
+}
+.launch-corner .launch-cap .hd { display: block; color: var(--gold); font-size: .74rem; letter-spacing: .16em; margin-bottom: .3rem; }
+.launch-corner .launch-cap .mlm { height: 2.4em; width: auto; vertical-align: -.9em; margin-left: .1em; }
+.launch-corner:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
+.launch-corner:active { transform: translateY(2px);  box-shadow: none; }
+
+/* ── pitch corner (top-right) → C1 · the pitch deck (breakdance cover + the title) ── */
+
+.pitch-corner {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  z-index: 5;
+  display: block;
+  width: 198px;
+  border-radius: .5rem;
+  overflow: hidden;
+  box-shadow: 0 3px 0 #000;
+  background: #0a0a0a;
+  transition: transform .12s, box-shadow .12s;
+}
+.pitch-corner img { width: 100%; height: 128px; object-fit: cover; object-position: center 26%; display: block; }
+.pitch-corner .pitch-cap {
+  display: block;
+  padding: .55rem .7rem .64rem;
+  color: var(--bone);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: .6rem;
+  letter-spacing: .09em;
+  line-height: 1.72;
+  text-transform: uppercase;
+}
+.pitch-corner .pitch-cap .em { color: var(--gold); }
+.pitch-corner:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
+.pitch-corner:active { transform: translateY(2px);  box-shadow: none; }
+
+/* ── games list (left, vertical) — stacked between blog & koshas, inside the ← tab ── */
+
+.games-list {
+  position: absolute;
+  left: 2rem;              /* clears the edge-pinned ← nav tab so the navs don't cross streams */
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  align-items: flex-start;
+}
+.games-list a {
+  display: block;
+  width: 78px;
+  height: 78px;
+  border-radius: .5rem;
+  overflow: hidden;
+  box-shadow: 0 3px 0 #000;
+  transition: transform .12s, box-shadow .12s;
+}
+.games-list a img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.games-list a:hover  { transform: translateX(3px); box-shadow: 0 5px 0 #000; }
+.games-list a:active { transform: translateX(1px); box-shadow: none; }
+
+/* ── wrap ───────────────────────────────────────── */
+
+#wrap {
+  position: relative;
+  z-index: 1;                /* keep all content above the turbulence layers */
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  transform: scale(var(--zoom, 1));
+  transform-origin: center top;
+}
+
+/* ── top bar ────────────────────────────────────── */
+
+#top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px var(--pad) 1rem;
+  flex-shrink: 0;
+}
+
+/* ── three columns ──────────────────────────────── */
+
+#cols {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--pad);
+  gap: var(--pad);
+}
+
+.col {
+  flex: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  gap: 1rem;
+}
+
+.col-left   { align-items: flex-start; }
+.col-right  { align-items: flex-end; }
+.col-center { gap: 1.5rem;             flex-shrink: 0; }
+
+/* ── bottom bar ─────────────────────────────────── */
+
+#bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem var(--pad) 1rem;
+  flex-shrink: 0;
+}
+
+/* ── CoD banner ─────────────────────────────────── */
+
+.cod-banner {
+  display: block;
+  width: calc(var(--icon) * 1);
+  height: calc(var(--icon) * 0.625);
+  border-radius: .5rem;
+  overflow: hidden;
+  box-shadow: 0 3px 0 #000;
+  flex-shrink: 0;
+  transition: transform .12s, box-shadow .12s;
+}
+
+.cod-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cod-banner:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
+.cod-banner:active { transform: translateY(2px);  box-shadow: none; }
+
+/* ── corner icons ───────────────────────────────── */
+
+.icon-btn {
+  width: var(--icon);
+  height: var(--icon);
+  border-radius: .5rem;
+  overflow: hidden;
+  box-shadow: 0 3px 0 #000;
+  display: block;
+  flex-shrink: 0;
+  transition: transform .12s, box-shadow .12s;
+}
+
+.icon-btn:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
+.icon-btn:active { transform: translateY(2px);  box-shadow: none; }
+.icon-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ── bar icons ──────────────────────────────────── */
+
+.bar-icon {
+  display: block;
+  height: 56px;
+  width: 56px;
+  border-radius: .4rem;
+  overflow: hidden;
+}
+
+.bar-icon.wide { width: 112px; }
+.bar-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* ── center content ─────────────────────────────── */
+
+.swim-link {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 2rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--bone);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sticker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(60vh, 72vw);
+  height: min(60vh, 72vw);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sticker img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: .75rem;
+  filter: drop-shadow(0 0 48px rgba(200,168,75,.10));
+}
+
+.wei-link {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 2rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── the trivia door (29 Nov 2026) — hidden until the THIRD press on the sticker,
+      then it stays. One big named link to /trivia/ (Cooper's and Jaims's Trivia Game).
+      Added, nothing above or below was changed. ── */
+.trivia-door {
+  display: inline-block;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.5rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #120f08;
+  background: var(--gold);
+  text-decoration: none;
+  padding: .7rem 1.6rem;
+  min-height: 56px;
+  border-radius: .6rem;
+  box-shadow: 0 3px 0 #000;
+  transition: transform .12s, box-shadow .12s;
+}
+.trivia-door[hidden] { display: none; }
+/* ── the beta door (1 Dec 2026) — CORRECTION, the same evening: built as a mock for the making-of film, now the live door, his "go". His: "if you keep clicking on free will …
+      play trivia button changes to: powerful tools, user discretion is advised, yocals only … and that leads to new page with dmg of
+      the first trio of tois." Same button, a darker coat once it turns. ── */
+.trivia-door.beta { background: #1a1408; color: var(--gold); border: 2px solid var(--gold); text-transform: none; letter-spacing: .04em;
+  font-size: 1.15rem; line-height: 1.45; text-align: center; white-space: normal; max-width: 22rem; padding: .8rem 1.4rem; }
+.trivia-door.beta b { display: block; font-size: 1.5rem; letter-spacing: .12em; text-transform: uppercase; }
+.trivia-door.beta i { display: block; opacity: .85; }
+.trivia-door:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
+.trivia-door:active { transform: translateY(2px);  box-shadow: none; }
+.trivia-door:focus-visible { outline: 4px solid var(--bone); outline-offset: 3px; }
+
+/* ── PORTRAIT / phone — reflow the desktop corners into a scroll column ─────
+     detect portrait; un-pin the pinned tiles, stack them, size to fit.
+     desktop (landscape) is untouched. later source order wins — no !important. */
+
+@media (orientation: portrait) {
+
+  /* the cell becomes one scrollable column; padding clears the ↑ ↓ nav tabs */
+  #cell-main {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: 4.2rem 1rem 3.4rem;
+  }
+
+  /* kill the GPU-heavy water filter on phones — the base photo stays */
+  .turb { display: none; }
+
+  /* corner nav → a tile row below the main content (same as the games row) */
+  .corner-nav {
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .8rem;
+    width: 100%;
+  }
+  .blog-corner, .koshas-corner, .launch-corner, .pitch-corner {
+    position: static;
+    top: auto; right: auto; bottom: auto; left: auto;
+    width: 76px; height: 76px;
+    margin: 0;
+  }
+  .launch-corner img.shot, .pitch-corner img { height: 100%; }
+  .launch-corner .launch-cap, .pitch-corner .pitch-cap { display: none; }
+  /* row order: blog · koshas · launch · pitch (pitch last) */
+  .blog-corner   { order: 1; }
+  .koshas-corner { order: 2; }
+  .launch-corner { order: 3; }
+  .pitch-corner  { order: 4; }
+
+  /* games: a centered wrap row instead of an edge-pinned column */
+  .games-list {
+    position: static;
+    top: auto; left: auto;
+    transform: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .8rem;
+    order: 1;
+  }
+  .games-list a { width: 68px; height: 68px; }
+
+  /* the center content stacks last, full width */
+  #wrap    { order: 2; }
+  #top-bar { padding: 0 0 .4rem; }
+  #cols    { flex-direction: column; gap: 1.2rem; padding: 0; }
+  .col-left, .col-right, .col-center { align-items: center; }
+
+  /* sticker + wordmarks fit the narrow column */
+  .sticker { width: min(72vw, 44vh); height: min(72vw, 44vh); }
+  .swim-link, .wei-link {
+    font-size: 1.15rem;
+    letter-spacing: .1em;
+    white-space: normal;
+    text-align: center;
+    max-width: 90vw;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div id="canvas">
+  <div class="cell" id="cell-main">
+
+    <!-- ── turbulence: water churns (slow, large apex, much change) · sky drifts async + opposite · pier stays solid ── -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <filter id="turb-water" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.007 0.013" numOctaves="2" seed="4" result="n">
+          <animate attributeName="baseFrequency" dur="100s" repeatCount="indefinite"
+            calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+            values="0.006 0.011; 0.012 0.023; 0.006 0.011"/>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="n" xChannelSelector="R" yChannelSelector="G" scale="20">
+          <animate attributeName="scale" dur="100s" repeatCount="indefinite"
+            calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+            values="8;16;8"/>
+        </feDisplacementMap>
+      </filter>
+      <filter id="turb-sky" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.013 0.004" numOctaves="2" seed="11" result="n">
+          <animate attributeName="baseFrequency" dur="160s" repeatCount="indefinite"
+            calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+            values="0.015 0.005; 0.007 0.0025; 0.015 0.005"/>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="n" xChannelSelector="R" yChannelSelector="G" scale="22">
+          <animate attributeName="scale" dur="160s" repeatCount="indefinite"
+            calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"
+            values="44;20;44"/>
+        </feDisplacementMap>
+      </filter>
+    </svg>
+    <div class="turb turb-sky"></div>
+    <div class="turb turb-water"></div>
+
+
+    <!-- corner nav — desktop: pins to the 4 corners · phone: a tile row below the jar -->
+    <div class="corner-nav">
+
+    <!-- blog corner → A1 (the dropped Trigger-Warning banner) -->
+    <a class="blog-corner" href="../../A1/index.html" title="the blog — Trigger Warning">
+      <img src="files/trigger-card.png" alt="Read the blog">
+    </a>
+
+    <!-- koshas corner → A3 (straight to the Koshas pages) -->
+    <a class="koshas-corner" href="../../A3/index.html" title="the Koshas — Panchakoshaviveka">
+      <img src="files/koshas.png" alt="The Koshas">
+    </a>
+
+    <!-- launch corner → C3 (the launch decks: Art Bible · RPG · GOWF · The Door) -->
+    <a class="launch-corner" href="../../C3/index.html" title="the launch — decks & The Door">
+      <img class="shot" src="files/launch.jpg" alt="The Launch">
+      <span class="launch-cap">
+        <span class="hd">No Wei!</span>
+        a launch party, a rave,<br>
+        an app, a lifestyle,<br>
+        a studio, a practice,<br>
+        it is a <img class="mlm" src="files/mlm.png" alt="the Wei">
+      </span>
+    </a>
+
+    <!-- pitch corner (top-right) → C1 · preview of the pitch deck -->
+    <a class="pitch-corner" href="../../C1/index.html" title="the pitch deck">
+      <img src="files/founder-breakdance.jpg" alt="The Pitch — small/Ted talk">
+      <span class="pitch-cap">small/Ted talk:<br>the elevator pitch,<br>to get rich;<br><span class="em">ending world hunger.</span></span>
+    </a>
+    </div><!-- /corner-nav -->
+
+    <!-- games stack (left, vertical TILES) → the arcade · snake on top, below blog -->
+    <nav class="games-list">
+      <a href="../../A2/index.html"   title="Snake"><img src="files/Snake.png" alt="Snake"></a>
+      <a href="../../z2/index.html" title="Pong"><img src="files/ping.png" alt="Pong"></a>
+      <a href="../../y2/index.html" title="Space Colonialism"><img src="files/colonialism.png" alt="Colonialism"></a>
+      <a href="../../x2/index.html" title="Jenga"><img src="files/jenga.png" alt="Jenga"></a>
+    </nav>
+
+    <div id="wrap">
+
+      <!-- top bar -->
+      <header id="top-bar">
+        <a class="cod-banner" href="../../B1/index.html">
+          <img src="files/cash or Death.png" alt="Cash or Death — to the Store">
+        </a>
+      </header>
+
+      <!-- three columns -->
+      <div id="cols">
+
+        <!-- left: (snake tile moved to the games stack on the left edge) -->
+        <div class="col col-left"></div>
+
+        <!-- center: Swimming Lessons + sticker + Wei -->
+        <div class="col col-center">
+          <a class="swim-link" href="#" onclick="
+            var w = window.open(
+              'https://www.youtube.com/watch?list=PLG3M8smGSNeI',
+              '_blank', 'noopener'
+            );
+            if (w) { w.blur(); window.focus(); }
+            return false;">Swimming Lessons</a>
+          <div class="sticker" onclick="cycleSticker()">
+            <img id="sticker-img"
+              src="files/free-will-dominoes.svg"
+              alt="FREE WILL IS AN ILLUSION">
+          </div>
+          <!-- the trivia door: the third press on the sticker shows it (see cycleSticker) -->
+          <a class="trivia-door" id="trivia-door" href="../../trivia/" hidden>Play the Trivia Game</a>
+          <a class="wei-link" href="../../B3/index.html">Do You Know The Wei?</a>
+        </div>
+
+        <!-- right: the Jar -->
+        <div class="col col-right">
+          <a class="icon-btn" href="../../C2/index.html">
+            <img src="files/lav jar.png" alt="The Jar">
+          </a>
+        </div>
+
+      </div><!-- /cols -->
+
+      <!-- bottom bar: empty -->
+      <footer id="bottom-bar"></footer>
+
+    </div><!-- /wrap -->
+  </div><!-- /cell-main -->
+</div><!-- /canvas -->
+
+<script src="../../nav/nav-inject.js"></script>
+
+<script>
+
+  // ── sticker cycle ────────────────────────────────
+
+  var frames = [
+    'files/free-will-dominoes.svg',
+    'files/free-will-hashed.svg',
+  ]
+  var idx = 0
+
+  function cycleSticker() {
+    idx = (idx + 1) % frames.length
+    document.getElementById('sticker-img').src = frames[idx]
+    triviaPress()   // 29 Nov 2026: the only line added to this function
+  }
+
+  // ── the trivia door (29 Nov 2026) ────────────────
+  // His words: "on third press that toggles image, you can play trivia game."
+  // Counts presses on the sticker; the third shows the door, and it stays.
+  var presses = 0
+  function triviaPress() {
+    presses++
+    if (presses === 3) {
+      document.getElementById('trivia-door').hidden = false
+    }
+    // (1 Dec 2026; a mock first, live on his go) keep pressing: on the SIXTH the trivia door turns into the beta door, and it stays.
+    //   His three lines, verbatim in sense: "powerful tools · user discretion is advised · yocals only…" → ../../beta/
+    if (presses === 6) {
+      var d = document.getElementById('trivia-door')
+      d.classList.add('beta'); d.href = '../../beta/'
+      d.innerHTML = '<b>Powerful tools.</b><i>User discretion is advised.</i><i>Yocals only…</i>'
+      d.setAttribute('aria-label', 'Powerful tools. User discretion is advised. Yocals only. To the beta downloads.')
+    }
+  }
+
+</script>
+</body>
+</html>

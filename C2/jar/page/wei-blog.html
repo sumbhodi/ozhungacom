@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Reading Room — The Wei</title>
+  <!--
+    toto2-blog/index.html — THE BLOG. the public reading room for the writings.
+    BLOG = READ. (podcast = listen, lives next door.) same design system as the studio
+    (Cinzel + EB Garamond, navy/gold), but self-contained: CSS-only background, no image
+    dependency, so it ports clean into the jar with no asset wiring.
+    surfaces: the latest flash memoir (read in full) · the flash-memoir series · the shelf
+    (published books) · what drops this summer (in waves, by new moon).
+    canon home — edit HERE, then port-jar → jar/page/wei-blog.html → push.
+    one content, three forms. built 2026-06-23.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #07070e;
+      --deep: #0a0a14;
+      --surface: #0d0d1a;
+      --surface-2: #101022;
+      --border: #1a1a2a;
+      --gold: #c8a84b;
+      --gold-bright: #dfc05f;
+      --gold-dim: #7a6228;
+      --cream: #f0ead8;
+      --paper: #f4eede;
+      --muted: #8b8674;
+      --faint: #2a2a3a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      /* self-contained night sky — no photo dependency, ports clean */
+      background:
+        radial-gradient(1200px 700px at 78% -8%, rgba(40,36,70,.55), transparent 60%),
+        radial-gradient(900px 600px at 10% 110%, rgba(30,40,60,.45), transparent 55%),
+        linear-gradient(180deg, #07070e 0%, #0a0a14 55%, #07070e 100%);
+      background-attachment: fixed;
+      color: var(--cream);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.78;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    /* ════════ HEADER — the trinity bar, blog edition ════════ */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(7,7,14,.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .bar { display: flex; align-items: center; gap: 1.75rem; padding: .7rem 2rem; max-width: 1320px; margin: 0 auto; }
+    .brand {
+      font-family: 'Cinzel', serif; font-size: .85rem; font-weight: 900;
+      letter-spacing: .3em; color: var(--gold); text-decoration: none; white-space: nowrap;
+    }
+    .menu { display: flex; gap: 1.5rem; list-style: none; }
+    .menu a {
+      font-family: 'Cinzel', serif; font-size: .56rem; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .15s;
+    }
+    .menu a:hover { color: var(--gold); }
+    .times {
+      margin-left: auto; font-family: 'Cinzel', serif; font-size: .5rem; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--gold-dim); text-align: right; line-height: 1.7; white-space: nowrap;
+    }
+    .trinity { display: flex; gap: .5rem; align-items: center; }
+    .tb {
+      display: inline-flex; align-items: center; height: 34px; line-height: 1;
+      font-family: 'Cinzel', serif; font-size: .56rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; padding: 0 1rem; border-radius: .25rem; border: 1px solid var(--faint);
+      color: var(--gold); text-decoration: none; white-space: nowrap; background: transparent; cursor: pointer; transition: all .15s;
+    }
+    .tb:hover { border-color: var(--gold); color: var(--cream); }
+    .tb.give { background: var(--gold); color: var(--black); border-color: var(--gold); }
+    .tb.give:hover { background: var(--gold-bright); }
+    @media (max-width: 980px) { .menu, .times { display: none; } }
+
+    /* ════════ layout ════════ */
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 4.5rem 0; }
+    .eyebrow {
+      font-family: 'Cinzel', serif; font-size: .58rem; font-weight: 700; letter-spacing: .32em;
+      text-transform: uppercase; color: var(--gold-dim); margin-bottom: 1.1rem;
+    }
+    h2.section-title {
+      font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.6rem; letter-spacing: .04em;
+      color: var(--gold); margin-bottom: .4rem;
+    }
+    .section-sub { color: var(--muted); font-style: italic; margin-bottom: 2.2rem; }
+    .rule { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0 auto; max-width: 880px; }
+
+    /* ════════ HERO ════════ */
+    .hero { padding: 9rem 0 4rem; text-align: center; }
+    .hero h1 {
+      font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(2.6rem, 7vw, 4.4rem);
+      letter-spacing: .03em; line-height: 1.05; color: var(--cream);
+    }
+    .hero h1 span { color: var(--gold); display: block; }
+    .hero-sub { color: var(--muted); font-size: 1.15rem; font-style: italic; margin-top: 1.4rem; }
+    .hero-meta {
+      margin-top: 2rem; font-family: 'Cinzel', serif; font-size: .55rem; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--gold-dim);
+    }
+
+    /* ════════ the featured read ════════ */
+    .read {
+      background: linear-gradient(180deg, rgba(244,238,222,.04), rgba(244,238,222,.015));
+      border: 1px solid var(--border); border-radius: .5rem; padding: 3rem clamp(1.4rem, 5vw, 3.4rem);
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+    .read .kicker {
+      font-family: 'Cinzel', serif; font-size: .55rem; font-weight: 700; letter-spacing: .28em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: .9rem;
+    }
+    .read h3 {
+      font-family: 'Cinzel', serif; font-weight: 700; font-size: 2rem; letter-spacing: .02em;
+      color: var(--cream); margin-bottom: .3rem; line-height: 1.15;
+    }
+    .read .byline { color: var(--muted); font-style: italic; margin-bottom: 2rem; font-size: .98rem; }
+    .read .prose p { margin-bottom: 1.15rem; color: var(--paper); }
+    .read .prose p:first-of-type { font-size: 1.06rem; }
+    .read .prose em { color: var(--cream); }
+    .read .endmark {
+      text-align: center; font-family: 'Cinzel', serif; color: var(--gold-dim);
+      letter-spacing: .3em; margin-top: 2rem; font-size: .7rem;
+    }
+    .illus-note {
+      margin-top: 2rem; padding: 1rem 1.3rem; border-left: 2px solid var(--gold-dim);
+      background: rgba(200,168,75,.05); color: var(--muted); font-size: .92rem; font-style: italic;
+    }
+
+    /* ════════ memoir list ════════ */
+    .pieces { display: grid; gap: 1rem; }
+    .piece {
+      border: 1px solid var(--border); border-radius: .4rem; overflow: hidden;
+      background: rgba(16,16,34,.4); transition: border-color .15s;
+    }
+    .piece[open] { border-color: var(--gold-dim); }
+    .piece summary {
+      list-style: none; cursor: pointer; padding: 1.3rem 1.6rem; display: flex;
+      align-items: baseline; gap: 1rem; transition: background .15s;
+    }
+    .piece summary::-webkit-details-marker { display: none; }
+    .piece summary:hover { background: rgba(200,168,75,.04); }
+    .piece .num {
+      font-family: 'Cinzel', serif; font-size: .9rem; color: var(--gold-dim); font-weight: 700; min-width: 1.6rem;
+    }
+    .piece .t { font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--cream); letter-spacing: .02em; }
+    .piece .d { color: var(--muted); font-style: italic; margin-left: auto; font-size: .85rem; text-align: right; }
+    .piece .body { padding: 0 1.6rem 1.8rem; }
+    .piece .body p { margin-bottom: 1.05rem; color: var(--paper); }
+    .piece .body em { color: var(--cream); }
+    .piece .body .endmark { text-align: center; font-family: 'Cinzel', serif; color: var(--gold-dim); letter-spacing: .3em; margin-top: 1.4rem; font-size: .68rem; }
+    @media (max-width: 620px) { .piece .d { display: none; } }
+
+    /* ════════ the shelf (books) ════════ */
+    .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+    .book {
+      border: 1px solid var(--border); border-radius: .4rem; padding: 1.6rem 1.5rem;
+      background: linear-gradient(180deg, rgba(16,16,34,.55), rgba(13,13,26,.3));
+      display: flex; flex-direction: column; transition: transform .15s, border-color .15s;
+    }
+    .book:hover { transform: translateY(-3px); border-color: var(--gold-dim); }
+    .book .pen { font-family: 'Cinzel', serif; font-size: .5rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: .6rem; }
+    .book h4 { font-family: 'Cinzel', serif; font-size: 1.12rem; color: var(--cream); margin-bottom: .5rem; line-height: 1.2; }
+    .book p { color: var(--muted); font-size: .94rem; flex-grow: 1; margin-bottom: 1.1rem; }
+    .book .tag {
+      align-self: flex-start; font-family: 'Cinzel', serif; font-size: .5rem; letter-spacing: .18em;
+      text-transform: uppercase; padding: .35rem .8rem; border-radius: 2rem; border: 1px solid var(--faint); color: var(--gold);
+    }
+    .book .tag.live { background: var(--gold); color: var(--black); border-color: var(--gold); }
+
+    /* ════════ the drop calendar ════════ */
+    .drops { display: grid; gap: .7rem; }
+    .drop {
+      display: flex; align-items: baseline; gap: 1.2rem; padding: 1rem 1.4rem;
+      border: 1px solid var(--border); border-radius: .4rem; background: rgba(16,16,34,.3);
+    }
+    .drop .moon { font-size: 1.1rem; min-width: 1.6rem; }
+    .drop .t { font-family: 'Cinzel', serif; color: var(--cream); font-size: 1rem; }
+    .drop .w { color: var(--muted); font-style: italic; margin-left: auto; font-size: .85rem; text-align: right; }
+    .cadence-note {
+      text-align: center; color: var(--muted); font-style: italic; margin-top: 2rem; font-size: .95rem; line-height: 1.9;
+    }
+    @media (max-width: 620px) { .drop .w { display: none; } }
+
+    /* ════════ footer ════════ */
+    footer { border-top: 1px solid var(--border); padding: 3rem 2rem; text-align: center; margin-top: 2rem; }
+    .footer-logo { font-family: 'Cinzel', serif; font-size: .7rem; font-weight: 900; letter-spacing: .35em; color: var(--gold); opacity: .4; margin-bottom: 1.5rem; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; list-style: none; }
+    .footer-links a { font-family: 'Cinzel', serif; font-size: .55rem; letter-spacing: .18em; text-transform: uppercase; color: #46443a; text-decoration: none; }
+    .footer-links a:hover { color: var(--muted); }
+    .footer-fine { font-size: .8rem; color: #4a4940; line-height: 2.2; }
+  </style>
+</head>
+<body>
+
+<!-- ════════ HEADER ════════ -->
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">THE WEI</a>
+    <ul class="menu">
+      <li><a href="wei-church.html">The Practice</a></li>
+      <li><a href="#latest">Latest</a></li>
+      <li><a href="#memoirs">Flash Memoirs</a></li>
+      <li><a href="#shelf">The Shelf</a></li>
+      <li><a href="wei-podcast.html">Podcast</a></li>
+      <li><a href="store/wei-store.html">The Store</a></li>
+    </ul>
+    <div class="times">Drops on the new moon<br>read whenever you're wet</div>
+    <div class="trinity">
+      <a class="tb" href="wei-podcast.html">Listen</a>
+      <a class="tb give" href="wei-church.html#give">Tip</a>
+    </div>
+  </div>
+</header>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">The Wei · Writings</div>
+    <h1>The Reading<span>Room</span></h1>
+    <p class="hero-sub">A man wrote thirteen books before anyone asked.<br>This is where you read them. No charge to read. The towel is a lie, the words are real.</p>
+    <div class="hero-meta">Read here · Listen next door · Drops monthly, on the new moon</div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ════════ LATEST — read in full ════════ -->
+<section id="latest">
+  <div class="wrap">
+    <div class="eyebrow">The Latest</div>
+    <h2 class="section-title">The flash memoir that starts the series</h2>
+    <p class="section-sub">Short. True. The car chase earns the meditation. This is the first one.</p>
+
+    <article class="read">
+      <div class="kicker">Flash Memoir · No. 1</div>
+      <h3>The Last Blanket</h3>
+      <p class="byline">You're Not Schizophrenic — Epoch 4 · the homeless-professor era · by Sum Bhodi / James A. Davis</p>
+      <div class="prose">
+        <p>If you hit the same nerve with a hammer enough times it goes numb. I expected to feel something. Remorse or guilt seemed likely. Perhaps anger or frustration? What I felt instead was nothing. Maybe a bit of judgement, maybe not. I remember it to this day, but I don't remember losing any sleep over it.</p>
+        <p>The first time I was homeless I think I was in 1st Grade. I had already been to 3 schools and changed grades twice that year. I can't say I knew we were homeless. I was just confused I had to go to school when we were camping. Hygiene seemed to be a stressful issue and we were eating more McDonald's than usual, but I didn't really understand what was going on.</p>
+        <p>When I was 24 I asked my mom if she had a blanket when she dropped me off at the park. I knew what was going on that time.</p>
+        <p>I have accumulated a lot of blankets since then, like a great depression baby saves soap. In my creative experiments in shelter over the years they have come in handy. At one point my pile of blanket-shaped rags was ridiculous. Unfolded, just thrown in a pile, they were as tall as some of my shorter friends. The years of incense dust barely contained the musky scent. I knew the odor all too well as <em>"a room I've spent too much time in."</em></p>
+        <p>I remember one particularly brutal snowstorm that year. The temperature had dropped from 65 to 25 like it just saw a crossing guard. The squat I was occupying had better insulation than most, so I didn't need the blankets as much at the moment.</p>
+        <p>Our squat was on the route from downtown to one of the local cold camps. As the night fell and the temperature dropped, the usual parade began. The early settlers with their bikes and trailers were soon followed by the slower shopping cart trains. Bringing up the rear was always someone in short sleeves and the wrong length jeans.</p>
+        <p>Fashion faux pause aside, I knew he'd be fine as soon as he got to camp, but I still had some empathy left at the time.</p>
+        <p>I couldn't bring myself to throw away a good blanket — the pile was only growing larger — so I started passing out blankets to stragglers. By the end of that storm I had made a significant dent in the pile of warmth that had once been my den.</p>
+        <p>Later that month I was grabbing all the free blankets I could find. By the end of the winter, I was out.</p>
+        <p>I don't remember the last one I gave away. I do remember the next kid walking by in jean shorts and a T-shirt. I started to judge… then excused. It had been 55 at noon, after all. I finished my beer, put out my cigarette, walked inside, and went to sleep.</p>
+        <p>I'm sure he's fine.</p>
+      </div>
+      <div class="endmark">· gowf ·</div>
+      <p class="illus-note">An illustrated edition is coming — the same words, not one changed, in children's-book pictures. The softest possible frame around the hardest possible page. That's the whole point: it should hit <em>harder</em> in crayon.</p>
+    </article>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ════════ FLASH MEMOIRS ════════ -->
+<section id="memoirs">
+  <div class="wrap">
+    <div class="eyebrow">The Series</div>
+    <h2 class="section-title">Flash Memoirs</h2>
+    <p class="section-sub">A few hundred words each. One nerve at a time. New ones land all summer, on the new moon.</p>
+
+    <div class="pieces">
+      <details class="piece" open>
+        <summary><span class="num">01</span><span class="t">The Last Blanket</span><span class="d">read above ↑</span></summary>
+        <div class="body"><p>The first one. The winter the pile ran out. <a href="#latest" style="color:var(--gold)">Read it in full above.</a></p></div>
+      </details>
+
+      <details class="piece">
+        <summary><span class="num">02</span><span class="t">The Helper Has to Buy a Ticket</span><span class="d">the burrito that's legal</span></summary>
+        <div class="body">
+          <p>I tell him the burrito idea still works.</p>
+          <p>He's pouring vodka over a jar of lavender — which is its own legal problem, for another day — and he doesn't look up. "The feed-people thing."</p>
+          <p>The feed-people thing. It works. I spent an hour with a machine smarter than both of us and we ran it all the way down to the dirt, and it holds. You can feed people. You can pay for it honestly. You can even make a dollar doing it, which is the part nobody believes until you show them the spreadsheet.</p>
+          <p>"So we're making burritos."</p>
+          <p>No. That's the thing. We're <em>not</em> making the burritos.</p>
+          <p>He looks up now.</p>
+          <p>We can't. Our kitchen won't pass, and the law has strong opinions about a man handing a stranger food that came out of a home kitchen. And here's the part that took me the whole hour to love: that's <em>good.</em> If we had to build the kitchen first, we'd never start — we'd die in permits. But if we buy them off the cart down the street, already legal, already inspected, already hot, we start tomorrow. The wall was never the wall. The wall is the door.</p>
+          <p>"Okay. So I help you hand them out."</p>
+          <p>And this is where I have to go slow, because I love this man and I'm about to say something that sounds like an insult.</p>
+          <p>I can't pay you.</p>
+          <p>"You don't have any money."</p>
+          <p>Not the point. Even <em>with</em> money — I can't pay you. The second I pay you to help me give away food, you're an employee, and then it's wages and forms and an entire machine built to stop exactly the thing we're trying to do. And you can't volunteer either, because we're a business, not a church. And we can't trade for it, because the government taxes a handshake at fair market value. There is, I have learned, no legal word for <em>my friend who showed up.</em></p>
+          <p>He waits. He's good at waiting; it's why the meditation takes.</p>
+          <p>So here's the move. You get one percent of the burrito company. A real slice. You're an owner now — you ride the good days and you eat the bad ones, same as me. It's the only shape the law will let two friends pour themselves into.</p>
+          <p>"And the pay."</p>
+          <p>Right. About that. Until there's money — I can't pay you to come. You have to pay <em>me.</em></p>
+          <p>I'll teach you meditation on the bikes. Ahimsa, at speed. You pay me by the minute, I report every cent, and I send a few honest dollars into Social Security on the way to putting a burrito in the hands of a guy under the overpass. That's the only form this is allowed to take. The helper has to buy a ticket. The arrow of the money runs backwards the instant the work turns kind.</p>
+          <p>He thinks about it. Caps the lavender. Sets it down to steep for six weeks — a different file.</p>
+          <p>"So let me get this straight. To help you feed the hungry, I have to pay you for therapy."</p>
+          <p>Yeah.</p>
+          <p>"And <em>that's</em> legal."</p>
+          <p>That's the <em>only</em> part that's legal.</p>
+          <p>He laughs. We answer to a higher authority, like the hot dogs. The towel is a lie, the rice is real, and we start tomorrow.</p>
+          <p>He picks the lavender back up. "I'm in. Invoice me."</p>
+          <div class="endmark">· gowf ·</div>
+        </div>
+      </details>
+
+      <details class="piece">
+        <summary><span class="num">03</span><span class="t">Day-Olds</span><span class="d">coming — new moon</span></summary>
+        <div class="body"><p>My mother taught inner-city kids to read in 1980s LA. She fed them the bakery day-olds first, because you cannot teach a child who hasn't eaten in sixteen hours. <em>Feed them first, or the lesson doesn't land.</em> The first chapter of End World Hunger — the one that predates me. <span style="color:var(--gold-dim)">Drops this summer.</span></p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ════════ THE SHELF ════════ -->
+<section id="shelf">
+  <div class="wrap">
+    <div class="eyebrow">Published · Readable Now</div>
+    <h2 class="section-title">The Shelf</h2>
+    <p class="section-sub">"I just published because it was cheaper than toner." Thirteen of them. The done ones are out in the world.</p>
+
+    <div class="shelf">
+      <div class="book">
+        <div class="pen">Sum Bhodi</div>
+        <h4>While I'm Here</h4>
+        <p>The big one. What you do with the time, given that you have it.</p>
+        <span class="tag live">On Amazon</span>
+      </div>
+      <div class="book">
+        <div class="pen">Kalooki</div>
+        <h4>An Unfinished Line</h4>
+        <p>Book one of the trilogy. Where the line starts and refuses to stop.</p>
+        <span class="tag live">On Amazon</span>
+      </div>
+      <div class="book">
+        <div class="pen">Kalooki</div>
+        <h4>How to Make Rock Candy</h4>
+        <p>Book two. Slow crystals, supersaturated. Patience as a recipe.</p>
+        <span class="tag live">On Amazon</span>
+      </div>
+      <div class="book">
+        <div class="pen">Kalooki</div>
+        <h4>Just ASC</h4>
+        <p>Book three. The line resolves — or ascends. The longest of the three.</p>
+        <span class="tag live">On Amazon</span>
+      </div>
+      <div class="book">
+        <div class="pen">Sum Bhodi</div>
+        <h4>My Toaster the Roaster</h4>
+        <p>The joke book. Teaches you neuroscience while it makes you laugh, then taps the glass.</p>
+        <span class="tag live">On Amazon</span>
+      </div>
+      <div class="book">
+        <div class="pen">James A. Davis · 2023 · 516pp</div>
+        <h4>Cogito Ergo: Thinking Denotes Existence</h4>
+        <p>The academic one. The first time the whole argument got set down in order.</p>
+        <span class="tag live">On Amazon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ════════ DROPPING THIS SUMMER ════════ -->
+<section id="drops">
+  <div class="wrap">
+    <div class="eyebrow">In Waves</div>
+    <h2 class="section-title">Dropping This Summer</h2>
+    <p class="section-sub">The unpublished ones come out a chapter and a scene at a time — never a missed month, sometimes a bonus.</p>
+
+    <div class="drops">
+      <div class="drop"><span class="moon">🌑</span><span class="t">Eat More</span><span class="w">the EWH book · chapters in waves</span></div>
+      <div class="drop"><span class="moon">🌑</span><span class="t">A Meditation on Meditation</span><span class="w">the rendering engine, explained</span></div>
+      <div class="drop"><span class="moon">🌑</span><span class="t">A Brief History of Nothing</span><span class="w">the far shore, mapped</span></div>
+      <div class="drop"><span class="moon">🌑</span><span class="t">You're Not Schizophrenic</span><span class="w">the case study · G-rated wing first</span></div>
+      <div class="drop"><span class="moon">⚠️</span><span class="t">Trigger Warning</span><span class="w">the hard-R · wears its title · later</span></div>
+      <div class="drop"><span class="moon">🌑</span><span class="t">Still Clapping for Tinkerbell</span><span class="w">the sci-fi · "Dinner Time" is a chapter</span></div>
+    </div>
+
+    <p class="cadence-note">
+      Cadence: monthly, on the <strong style="color:var(--gold)">actual new moon</strong> — not the full one. No lunatics; the opposite.<br>
+      Two new moons in a month? That's a black moon — a bonus drop. The Wei rests when it rests, and gives when the sky is darkest.
+    </p>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="footer-logo">THE WEI · SLC, UT</div>
+  <ul class="footer-links">
+    <li><a href="wei-church.html">The Practice</a></li>
+    <li><a href="#latest">Latest</a></li>
+    <li><a href="#memoirs">Flash Memoirs</a></li>
+    <li><a href="#shelf">The Shelf</a></li>
+    <li><a href="wei-podcast.html">Podcast</a></li>
+    <li><a href="store/wei-store.html">The Store</a></li>
+  </ul>
+  <p class="footer-fine">
+    Free to read · The words are real · The towel is still a lie<br>
+    Drops on the new moon · Never a missed month · Sometimes a black-moon bonus<br>
+    © The Wei · While I Am Here · Salt Lake City, Utah · This Is The Wei
+  </p>
+</footer>
+
+</body>
+</html>

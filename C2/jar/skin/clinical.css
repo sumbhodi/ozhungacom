@@ -1,0 +1,74 @@
+/* clinical.css — maximum contrast · WCAG AAA · flat. an agent skin. color only.
+   black on white. build for the edges first — find the middle from there.
+   ported from light-bar/themes.css → toto2 token set. apply via [data-skin="clinical"]. */
+
+[data-skin="clinical"] {
+  --bg:          #ffffff;
+  --surface:     #f5f5f5;
+  --surface-2:   #e0e0e0;
+  --line:        #888888;
+
+  --text:        #000000;
+  --text-dim:    #222222;   /* still high-contrast — no faded text, ever */
+
+  --accent:      #0000cc;
+  --accent-deep: #000088;
+
+  --topbar-bg:   #1a1a1a;
+  --btn:         #0000cc;
+  --btn-sh:      #000088;
+
+  --bevel-light: rgba(0, 0, 0, 0);   /* flat — clinical commits to no depth */
+  --bevel-dark:  rgba(0, 0, 0, 0);
+
+  /* clinical is the DEFAULT skin → very, very big type (accessible, public-safe). not the max —
+     the zoom buttons still go bigger — but a roomy, readable floor. (base.css: body 28 · title 30.) */
+  --fs-chrome: 22px;
+  --fs-label:  26px;
+  --fs-body:   36px;
+  --fs-title:  40px;
+
+  /* ── per-agent topbar tints — high contrast, BLACK ink on every head (AAA). the named
+     three (nurse white · pa lavender · coder plastic) plus clean light heads for the rest.
+     no head carries an image here — clinical is "no png noise." ── */
+  --head-toto:       #e8e8ea;  --head-toto-ink:   #000000;  /* the oz agent goes clean light — no black-on-black noise */
+  --head-coder:      #dfe3e6;  --head-coder-ink:  #000000;  /* "that plastic" — cool injection-mold grey */
+  --head-writer:     #f0eee9;  --head-writer-ink: #000000;  /* warm paper-white */
+  --head-tutor:      #eef0f2;  --head-tutor-ink:  #000000;
+  --head-pa:         #e9e4f5;  --head-pa-ink:     #000000;  /* lavender — pa, png stripped */
+  --nurse-paper:     #ffffff;                                /* nurse stays white */
+
+  /* flatten the decorative png-bearing tokens → clinical surfaces (kills the textured "noise") */
+  --well-bg:     #f5f5f5;  --well-screen: #ffffff;  --well-text: #000000;
+  --wood-bg:     #f5f5f5;  --wood-dark:   #ffffff;  --wood-plank: #eeeeee;
+  --phone-bg:    #f5f5f5;
+}
+
+/* strip png HEAD art (wellness crystal · lumberjack wood · pa city) → flat light heads, black
+   ink. these selectors out-specify the agent css ([data-skin] adds weight), so no !important. */
+[data-skin="clinical"] .agent-bar.agent-wellness   .ab-head,
+[data-skin="clinical"] .agent-bar.agent-lumberjack .ab-head { background: #e8e8ea; box-shadow: inset 0 -2px 0 #888888; }
+[data-skin="clinical"] .agent-bar[data-skin="phone"] .ab-head { background: var(--head-pa); box-shadow: inset 0 -2px 0 #888888; }
+[data-skin="clinical"] .agent-bar.agent-wellness   .ab-name,
+[data-skin="clinical"] .agent-bar.agent-lumberjack .ab-name,
+[data-skin="clinical"] .agent-bar[data-skin="phone"] .ab-name,
+[data-skin="clinical"] .agent-bar.agent-wellness   .ab-grip,
+[data-skin="clinical"] .agent-bar.agent-lumberjack .ab-grip,
+[data-skin="clinical"] .agent-bar[data-skin="phone"] .ab-grip { color: #000000; text-shadow: none; }
+
+/* strip the city art inside the pa head (vertical rail too) — no png noise past the head either */
+[data-skin="clinical"] .convo[data-skin="phone"] .ab-head,
+[data-skin="clinical"] .agent-bar[data-orient="vertical"][data-skin="phone"] .ab-head { background-image: none; }
+
+/* tiptap — flat light head, black title; the PAGE stays white + editable (--rt-paper untouched) */
+[data-skin="clinical"] .p-richtext .card-head { background: var(--surface-2); }
+[data-skin="clinical"] .p-richtext .card-head .card-title,
+[data-skin="clinical"] .p-richtext .card-head::after { color: #000000; text-shadow: none; }
+[data-skin="clinical"] .p-richtext .card-head .card-icon { filter: none; }
+
+/* agent message ink — the fantasy skins paint light text for dark covers; on the clinical white it washes out.
+   force dark, high-contrast ink per agent so it pops. (the cover art is gone in jar anyway.) */
+[data-skin="clinical"] .agent-bar.agent-wellness .convo .msg-bot,
+[data-skin="clinical"] .agent-bar.agent-wellness .convo .msg-u { color: #4a2a6e; }   /* wellness → dark purple */
+[data-skin="clinical"] .convo[data-skin="historian"] .msg-bot,
+[data-skin="clinical"] .convo[data-skin="historian"] .msg-u { color: #4a2f15; }      /* writer + tutor → dark brown */

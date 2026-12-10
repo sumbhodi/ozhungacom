@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 10 770 775" width="770" height="775">
+  <defs><style>@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;display=swap');</style></defs>
+  <rect width="800" height="860" fill="#0D0D1A" rx="32"/>
+  <!-- gold glow watermark -->
+  <text x="400" y="480" font-family="serif" font-size="400" text-anchor="middle" dominant-baseline="middle" fill="#C9A84C" opacity="0.04">ॐ</text>
+  <rect x="24" y="24" width="752" height="812" rx="20" fill="none" stroke="#C9A84C" stroke-width="0.8" stroke-dasharray="6,6" opacity="0.25"/>
+
+  <!-- all rings very faint, gold center dominant -->
+  <svg x="270" y="60" width="260" height="260" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="100" rx="95" ry="90" fill="#C4623A" opacity="0.07"/>
+    <ellipse cx="100" cy="100" rx="78" ry="74" fill="#7ED48A" opacity="0.07"/>
+    <ellipse cx="100" cy="100" rx="61" ry="57" fill="#7BB8D4" opacity="0.07"/>
+    <ellipse cx="100" cy="100" rx="45" ry="42" fill="#C9B8E8" opacity="0.07"/>
+    <ellipse cx="100" cy="100" rx="31" ry="29" fill="#F2A7C3" opacity="0.07"/>
+    <ellipse cx="100" cy="100" rx="17" ry="16" fill="#C9A84C"/>
+    <text x="100" y="105" text-anchor="middle" font-family="serif" font-size="14" fill="#0D0D1A" font-weight="bold">ॐ</text>
+  </svg>
+
+  <text x="400" y="370" font-family="'Cinzel',serif" font-size="72" font-weight="600" text-anchor="middle" fill="#C9A84C" letter-spacing="16">ATMAN</text>
+  <text x="400" y="414" font-family="'Cormorant Garamond',Georgia,serif" font-size="26" font-style="italic" text-anchor="middle" fill="#C9A84C" opacity="0.8">The True Self — Pure Consciousness</text>
+  <line x1="200" y1="440" x2="600" y2="440" stroke="#C9A84C" stroke-width="0.8" opacity="0.25"/>
+
+  <text x="400" y="498" font-family="'Cormorant Garamond',Georgia,serif" font-size="21" font-weight="300" text-anchor="middle" fill="#C9A84C" opacity="0.9">
+    <tspan x="400" dy="0">Eternal, boundless, without attribute —</tspan>
+    <tspan x="400" dy="32">not a layer, but the ground beneath all layers.</tspan>
+  </text>
+
+  <text x="400" y="592" font-family="'Cormorant Garamond',Georgia,serif" font-size="19" font-weight="300" text-anchor="middle" fill="#C9A84C" opacity="0.7">
+    <tspan x="400" dy="0">The Atman is what remains when every sheath of Maya</tspan>
+    <tspan x="400" dy="28">is seen through and set aside.</tspan>
+  </text>
+
+  <line x1="240" y1="652" x2="560" y2="652" stroke="#C9A84C" stroke-width="0.5" opacity="0.2"/>
+
+  <text x="400" y="704" font-family="'Cormorant Garamond',Georgia,serif" font-size="28" font-style="italic" text-anchor="middle" fill="#C9A84C" letter-spacing="2">Tat tvam asi</text>
+  <text x="400" y="742" font-family="'Cormorant Garamond',Georgia,serif" font-size="20" text-anchor="middle" fill="#C9A84C" opacity="0.6">Thou art That</text>
+
+  <text x="400" y="820" font-family="serif" font-size="16" text-anchor="middle" fill="#C9A84C" opacity="0.2">ॐ</text>
+</svg>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account — Ozhunga</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0a0a; color: #f0ead8;
+           font-family: -apple-system,'Segoe UI',Arial,sans-serif; }
+
+    .layout {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 640px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    /* ── sidebar ── */
+    .sidebar {
+      background: #111;
+      border: 1px solid #1a1a1a;
+      border-radius: .4rem;
+      overflow: hidden;
+      position: sticky;
+      top: 80px;
+    }
+    .acct-head {
+      padding: 1.25rem 1rem;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .acct-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #f0ead8;
+    }
+    .acct-since {
+      font-size: .7rem;
+      color: #444;
+      margin-top: .2rem;
+    }
+    .sidebar-nav a {
+      display: block;
+      padding: .75rem 1rem;
+      font-size: .82rem;
+      color: #888;
+      text-decoration: none;
+      border-bottom: 1px solid #0f0f0f;
+      transition: color .1s, background .1s;
+    }
+    .sidebar-nav a:hover { color: #f0ead8; background: #0f0f0f; }
+    .sidebar-nav a.active { color: #c8a84b; border-left: 2px solid #c8a84b; }
+
+    /* ── main ── */
+    .main h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #f0ead8;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    /* ── profile card ── */
+    .profile-card {
+      background: #111;
+      border: 1px solid #1a1a1a;
+      border-radius: .4rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .profile-card h2 {
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #c8a84b;
+      margin-bottom: 1rem;
+    }
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: .75rem;
+    }
+    .profile-label {
+      font-size: .72rem;
+      color: #444;
+      width: 80px;
+      flex-shrink: 0;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .profile-val {
+      font-size: .88rem;
+      color: #f0ead8;
+    }
+    .profile-val input {
+      background: #0a0a0a;
+      border: 1px solid #222;
+      color: #f0ead8;
+      padding: .35rem .6rem;
+      border-radius: .25rem;
+      font-size: .85rem;
+      outline: none;
+      width: 200px;
+    }
+    .profile-val input:focus { border-color: #c8a84b; }
+
+    .btn-save {
+      margin-top: 1rem;
+      background: #c8a84b;
+      color: #0a0a0a;
+      border: none;
+      padding: .5rem 1.25rem;
+      border-radius: .3rem;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: .04em;
+      transition: background .1s;
+    }
+    .btn-save:hover { background: #dfc05f; }
+    .save-confirm {
+      display: inline-block;
+      font-size: .72rem;
+      color: #7ed48a;
+      margin-left: .75rem;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    /* ── orders ── */
+    .orders-card {
+      background: #111;
+      border: 1px solid #1a1a1a;
+      border-radius: .4rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .orders-card h2 {
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #c8a84b;
+      margin-bottom: 1rem;
+    }
+    .order-empty {
+      font-size: .82rem;
+      color: #333;
+      font-style: italic;
+      line-height: 2;
+    }
+    .order-empty a { color: #c8a84b; }
+
+    /* ── danger zone ── */
+    .danger-card {
+      background: #110000;
+      border: 1px solid #330000;
+      border-radius: .4rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .danger-card h2 {
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #cc0000;
+      opacity: .6;
+      margin-bottom: .75rem;
+    }
+    .danger-card p {
+      font-size: .78rem;
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: .75rem;
+    }
+    .btn-danger {
+      background: transparent;
+      border: 1px solid #330000;
+      color: #660000;
+      padding: .4rem .9rem;
+      border-radius: .3rem;
+      font-size: .75rem;
+      cursor: pointer;
+      transition: all .1s;
+    }
+    .btn-danger:hover { border-color: #cc0000; color: #cc0000; }
+  </style>
+</head>
+<body>
+
+<div id="oz-nav"></div>
+<script>window.OZ_NAV = { page: '', theme: 'red',
+  acctTop: 'Hello, Jaims', acctBot: 'Account &amp; Debts ▾',
+  retTop: 'Returns', retBot: '&amp; Regrets' }
+</script>
+<script src="assets/js/nav.js"></script>
+
+<div class="layout">
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar">
+    <div class="acct-head">
+      <div class="acct-name" id="sb-name">Jaims</div>
+      <div class="acct-since" id="sb-since">Member since —</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="account.html" class="active">Account</a>
+      <a href="cart.html">Cart</a>
+      <a href="returns.html">Returns &amp; Orders</a>
+      <a href="all.html">All Shops</a>
+    </nav>
+  </div>
+
+  <!-- ── MAIN ── -->
+  <div class="main">
+    <h1>Your Account</h1>
+
+    <!-- profile -->
+    <div class="profile-card">
+      <h2>Profile</h2>
+      <div class="profile-row">
+        <span class="profile-label">Name</span>
+        <span class="profile-val"><input id="acct-name-input" type="text" placeholder="Your name"></span>
+      </div>
+      <div class="profile-row">
+        <span class="profile-label">Email</span>
+        <span class="profile-val"><input id="acct-email-input" type="email" placeholder="your@email.com"></span>
+      </div>
+      <div class="profile-row">
+        <span class="profile-label">Location</span>
+        <span class="profile-val" id="acct-loc" style="color:#555;font-style:italic;">—</span>
+      </div>
+      <button class="btn-save" onclick="saveProfile()">Save</button>
+      <span class="save-confirm" id="save-confirm">Saved ✓</span>
+    </div>
+
+    <!-- orders -->
+    <div class="orders-card">
+      <h2>Orders</h2>
+      <div class="order-empty" id="order-list">
+        No orders yet.<br>
+        The void awaits your contribution.<br><br>
+        <a href="all.html">Shop all stores →</a>
+      </div>
+    </div>
+
+    <!-- danger -->
+    <div class="danger-card">
+      <h2>Danger Zone</h2>
+      <p>Clear your account data from this browser.<br>
+         This does not cancel any real orders, because we don't have those yet.</p>
+      <button class="btn-danger" onclick="clearAccount()">Clear Account Data</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function loadAccount() {
+  var acct = window.OZ_ACCT ? OZ_ACCT.get() : {}
+  var name  = acct.name  || ''
+  var email = acct.email || ''
+  var joined = acct.joined
+    ? new Date(acct.joined).toLocaleDateString('en-US', { year:'numeric', month:'long' })
+    : '—'
+
+  document.getElementById('acct-name-input').value  = name
+  document.getElementById('acct-email-input').value = email
+  document.getElementById('sb-name').textContent    = name || 'Guest'
+  document.getElementById('sb-since').textContent   = 'Member since ' + joined
+
+  // show saved location
+  var loc = window.OZ_LOC ? OZ_LOC.get() : '—'
+  document.getElementById('acct-loc').textContent = loc
+}
+
+function saveProfile() {
+  if (!window.OZ_ACCT) return
+  OZ_ACCT.set({
+    name:  document.getElementById('acct-name-input').value.trim(),
+    email: document.getElementById('acct-email-input').value.trim()
+  })
+  loadAccount()
+
+  // flash confirm
+  var c = document.getElementById('save-confirm')
+  c.style.opacity = '1'
+  setTimeout(function(){ c.style.opacity = '0' }, 2000)
+
+  // update nav greeting
+  document.querySelectorAll('.ozn-acct span').forEach(function(el){
+    if (el.textContent.startsWith('Hello')) {
+      el.textContent = 'Hello, ' + (document.getElementById('acct-name-input').value.trim() || 'Jaims')
+    }
+  })
+}
+
+function clearAccount() {
+  if (!confirm('Clear all account data from this browser?')) return
+  if (window.OZ_ACCT) OZ_ACCT.clear()
+  loadAccount()
+}
+
+// wait for modules to load
+window.addEventListener('load', loadAccount)
+window.addEventListener('oz:account', loadAccount)
+</script>
+
+</body>
+</html>

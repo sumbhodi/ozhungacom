@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!-- 🧱 JENGA — the physics stacker (Sum, 2026-06-19 · rebuilt 2026-06-29). full-width planks slide across;
+     drop them to stack a tower straight up. NO shearing — every block keeps its full width. the tower is
+     anchored to the floor (no scroll). reach the CEILING and you win. but it obeys gravity: if the centre of
+     mass of the blocks above any joint leans past the block beneath, the stack topples — just like real life.
+     greenfield, self-contained (one file), zero deps, plays with no API. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>JENGA</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #14110d; font-family: 'Bebas Neue', system-ui, sans-serif; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; touch-action: none; }
+  #hud { position: fixed; top: 18px; left: 0; right: 0; text-align: center; pointer-events: none; color: #f3e3c0; }
+  #score { font-size: 64px; font-weight: 700; line-height: 1; letter-spacing: 2px; text-shadow: 0 3px 0 rgba(0,0,0,.5); font-family: 'Bebas Neue', system-ui, sans-serif; }
+  #tag { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #b59a6f; margin-top: 4px; }
+  #combo { position: fixed; top: 96px; left: 0; right: 0; text-align: center; pointer-events: none;
+           color: #ffd56b; font-size: 22px; letter-spacing: 3px; text-transform: uppercase; opacity: 0; transition: opacity .25s; }
+  #over { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+          background: rgba(20,17,13,.82); color: #f3e3c0; text-align: center; }
+  #over h1 { font-size: 88px; letter-spacing: 4px; }
+  #over p  { font-size: 18px; letter-spacing: 2px; color: #b59a6f; text-transform: uppercase; margin-top: 6px; }
+  #over .big { font-size: 40px; color: #ffd56b; margin-top: 18px; }
+  #over .go  { margin-top: 26px; font-size: 22px; letter-spacing: 3px; text-transform: uppercase; color: #14110d;
+               background: #c8a96b; padding: 12px 30px; border-radius: 8px; box-shadow: 0 4px 0 #8a6d44; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c"></canvas></div>
+<div id="hud"><div id="score">1</div><div id="tag">stack to the ceiling · space / tap to drop</div></div>
+<div id="combo"></div>
+<div id="over"><h1>TIMBER</h1><p>the tower toppled</p><div class="big" id="finalScore">0 high</div><div class="go">tap to rebuild</div></div>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d')
+const scoreEl = document.getElementById('score'), comboEl = document.getElementById('combo')
+const overEl = document.getElementById('over'), finalEl = document.getElementById('finalScore')
+const overH1 = overEl.querySelector('h1'), overP = overEl.querySelector('p')
+let W, H, DPR, BLOCK_W, GROUND_Y, CEIL_Y
+const BH = 30                      // block height
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1)
+  W = Math.min(560, window.innerWidth); H = window.innerHeight
+  cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px'
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0)
+  BLOCK_W = Math.max(120, Math.min(210, W * 0.42))   // full-width plank (leaves room to slide)
+  GROUND_Y = H - 40                                  // the floor
+  CEIL_Y = 120                                       // the goal line (clears the HUD); hit it to win
+}
+window.addEventListener('resize', resize); resize()
+
+const grains = ['#c8a96b', '#bd9a5c', '#b5894f', '#c2a063', '#b08047']
+function shade(hex, d) {
+  const n = parseInt(hex.slice(1), 16)
+  let r = (n >> 16) + d, g = ((n >> 8) & 255) + d, b = (n & 255) + d
+  r = Math.max(0, Math.min(255, r)); g = Math.max(0, Math.min(255, g)); b = Math.max(0, Math.min(255, b))
+  return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')
+}
+function woodFill(y, col) {
+  const g = ctx.createLinearGradient(0, y, 0, y + BH)
+  g.addColorStop(0, col); g.addColorStop(.5, shade(col, 14)); g.addColorStop(1, shade(col, -22)); return g
+}
+function plank(x, y, w, col) {
+  ctx.fillStyle = woodFill(y, col); ctx.fillRect(x, y, w, BH)
+  ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fillRect(x, y, w, 3)
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(x, y + BH - 3, w, 3)
+  ctx.strokeStyle = 'rgba(0,0,0,.22)'; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y + .5, w - 1, BH - 1)
+}
+
+let tower, current, debris, best = 0, speed, state
+function blockY(i) { return GROUND_Y - (i + 1) * BH }   // top-left y of block i (0 = base on the floor)
+
+function reset() {
+  tower = [{ x: W / 2 - BLOCK_W / 2, col: grains[0] }]   // base placed dead-centre on the floor
+  debris = []; speed = 2.0; state = 'play'
+  scoreEl.textContent = '1'; overEl.style.display = 'none'
+  spawn()
+}
+function spawn() {
+  current = { x: 0, dir: 1, col: grains[tower.length % grains.length] }   // a full-width plank slides across
+}
+
+// the physics: for every joint i (1..top), the centre of mass of the blocks AT/ABOVE i must sit within the
+// footprint of the block beneath (i-1). if it leans past that edge, the stack tips there. returns the lowest
+// failing joint, or -1 if the whole tower is balanced. (the base rests on the full-width floor — always ok.)
+function failingJoint() {
+  const N = tower.length
+  for (let i = 1; i < N; i++) {
+    let sum = 0
+    for (let k = i; k < N; k++) sum += tower[k].x + BLOCK_W / 2
+    const com = sum / (N - i)
+    const support = tower[i - 1]
+    if (com < support.x || com > support.x + BLOCK_W) return i
+  }
+  return -1
+}
+
+function drop() {
+  if (state !== 'play') return
+  tower.push({ x: current.x, col: current.col })          // lock it in — FULL WIDTH, no shearing
+  scoreEl.textContent = tower.length
+  if (blockY(tower.length - 1) <= CEIL_Y) { win(); return }   // the new block reached the ceiling → win
+  const joint = failingJoint()
+  if (joint >= 0) { topple(joint); return }               // it would fall in real life → it falls
+  speed = Math.min(6, speed + 0.1)                         // each level slides a touch faster
+  spawn()
+}
+
+function topple(joint) {
+  state = 'over'; best = Math.max(best, tower.length)
+  finalEl.textContent = tower.length + ' high · ' + best + ' best'
+  let sum = 0; for (let k = joint; k < tower.length; k++) sum += tower[k].x + BLOCK_W / 2
+  const com = sum / (tower.length - joint), pivot = tower[joint - 1]
+  const dir = com > pivot.x + BLOCK_W / 2 ? 1 : -1        // tip toward the lean
+  for (let k = joint; k < tower.length; k++) {
+    const b = tower[k]
+    debris.push({ x: b.x, y: blockY(k), w: BLOCK_W, col: b.col,
+      vy: -1 - Math.random() * 2, vx: dir * (2 + Math.random() * 3), rot: 0, vr: dir * (0.04 + Math.random() * 0.09) })
+  }
+  tower = tower.slice(0, joint)                            // the balanced lower part stays standing
+  overH1.textContent = 'TIMBER'; overP.textContent = 'the tower toppled'
+  setTimeout(() => { overEl.style.display = 'flex' }, 750)
+}
+
+function win() {
+  state = 'won'; best = Math.max(best, tower.length)
+  finalEl.textContent = tower.length + ' blocks to the ceiling'
+  overH1.textContent = 'YOU WIN'; overP.textContent = 'you hit the ceiling'
+  setTimeout(() => { overEl.style.display = 'flex' }, 250)
+}
+
+function loop() {
+  ctx.clearRect(0, 0, W, H)
+  const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1b1710'); bg.addColorStop(1, '#0e0c08')
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H)
+  // the ceiling — the win line
+  ctx.strokeStyle = 'rgba(255,213,107,.30)'; ctx.lineWidth = 2; ctx.setLineDash([9, 9])
+  ctx.beginPath(); ctx.moveTo(0, CEIL_Y); ctx.lineTo(W, CEIL_Y); ctx.stroke(); ctx.setLineDash([])
+  // the floor
+  ctx.fillStyle = '#0c0a06'; ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y)
+  ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(0, GROUND_Y, W, 2)
+  // the tower
+  tower.forEach((b, i) => plank(b.x, blockY(i), BLOCK_W, b.col))
+  // the sliding plank
+  if (state === 'play') {
+    current.x += current.dir * speed
+    if (current.x + BLOCK_W > W) { current.x = W - BLOCK_W; current.dir = -1 }
+    if (current.x < 0) { current.x = 0; current.dir = 1 }
+    plank(current.x, blockY(tower.length), BLOCK_W, current.col)
+  }
+  // toppled debris falling under gravity
+  debris.forEach(d => { d.vy += 0.5; d.y += d.vy; d.x += d.vx; d.rot += d.vr
+    ctx.save(); ctx.translate(d.x + d.w / 2, d.y + BH / 2); ctx.rotate(d.rot)
+    plank(-d.w / 2, -BH / 2, d.w, d.col); ctx.restore() })
+  debris = debris.filter(d => d.y < H + 160)
+  requestAnimationFrame(loop)
+}
+
+function tap() { if (state === 'play') drop(); else if (state === 'over' || state === 'won') reset() }
+window.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); tap() } })
+window.addEventListener('pointerdown', tap)
+reset(); loop()
+</script>
+<script src="../../nav/nav-inject.js"></script>
+</body>
+</html>

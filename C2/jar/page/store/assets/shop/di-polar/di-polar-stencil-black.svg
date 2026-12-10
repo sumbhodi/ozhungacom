@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 510" width="600" height="510">
+
+  <!-- black background -->
+  <rect width="600" height="510" fill="#0a0a0a" rx="32"/>
+
+  <!-- title — white on black -->
+  <text x="300" y="118"
+    font-family="Impact, 'Arial Black', sans-serif"
+    font-size="128" text-anchor="middle"
+    fill="white" letter-spacing="-2">Di-Polar</text>
+
+  <!-- bonds — white -->
+  <line x1="300" y1="265" x2="148" y2="375"
+    stroke="white" stroke-width="28" stroke-linecap="butt"/>
+  <line x1="300" y1="265" x2="452" y2="375"
+    stroke="white" stroke-width="28" stroke-linecap="butt"/>
+
+  <!-- H spheres — black fill, white ring -->
+  <circle cx="148" cy="375" r="52" fill="#0a0a0a" stroke="white" stroke-width="18"/>
+  <circle cx="452" cy="375" r="52" fill="#0a0a0a" stroke="white" stroke-width="18"/>
+
+  <!-- O sphere — white solid -->
+  <circle cx="300" cy="265" r="74" fill="white"/>
+  <!-- subtle inner shadow to give it presence -->
+  <circle cx="300" cy="265" r="52" fill="#0a0a0a" opacity="0.1"/>
+
+  <!-- registration marks — white -->
+  <g stroke="white" stroke-width="1.5" opacity="0.3">
+    <line x1="28" y1="20" x2="28" y2="44"/>
+    <line x1="16" y1="32" x2="40" y2="32"/>
+    <line x1="572" y1="20" x2="572" y2="44"/>
+    <line x1="560" y1="32" x2="584" y2="32"/>
+    <line x1="28" y1="482" x2="28" y2="494"/>
+    <line x1="16" y1="488" x2="40" y2="488"/>
+    <line x1="572" y1="482" x2="572" y2="494"/>
+    <line x1="560" y1="488" x2="584" y2="488"/>
+  </g>
+
+</svg>

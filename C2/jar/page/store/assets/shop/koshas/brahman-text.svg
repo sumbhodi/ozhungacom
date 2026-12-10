@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 10 770 1000" width="770" height="1000">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;display=swap');
+    </style>
+  </defs>
+
+  <rect width="770" height="1000" fill="#111118" rx="32"/>
+
+  <!-- watermark -->
+  <text x="400" y="540" font-family="'Cinzel', serif" font-size="440"
+    text-anchor="middle" dominant-baseline="middle"
+    fill="#E8D080" opacity="0.04">ब्रह्म</text>
+
+  <!-- dashed border -->
+  <rect x="24" y="24" width="752" height="972" rx="20"
+    fill="none" stroke="#E8D080" stroke-width="0.8" stroke-dasharray="6,6" opacity="0.2"/>
+
+  <!-- BRAHMAN -->
+  <text x="400" y="96"
+    font-family="'Cinzel', 'Times New Roman', serif"
+    font-size="74" font-weight="600" text-anchor="middle"
+    fill="#E8D080" letter-spacing="14">BRAHMAN</text>
+
+  <text x="400" y="138"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="24" font-style="italic" text-anchor="middle"
+    fill="#E8D080" opacity="0.8">The Undivided Ground of All Being</text>
+
+  <line x1="120" y1="160" x2="680" y2="160" stroke="#E8D080" stroke-width="0.8" opacity="0.25"/>
+
+  <!-- lead line — bold -->
+  <text x="400" y="198" font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="21" font-weight="600" text-anchor="middle" fill="#E8D080">
+    All things arise from, subsist in, and return to this —</text>
+  <text x="400" y="224" font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="21" font-weight="600" text-anchor="middle" fill="#E8D080">
+    not a place, not a God, but the fabric itself.</text>
+
+  <!-- paragraph 1 -->
+  <text x="100" y="270" font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="300" fill="#E8D080" opacity="0.85">
+    <tspan x="100" dy="0">In Advaita Vedanta (non-dual philosophy), Brahman is the single,</tspan>
+    <tspan x="100" dy="29">undivided reality. No second thing exists. The universe is not a</tspan>
+    <tspan x="100" dy="29">container that holds things — it is what things are. There are no</tspan>
+    <tspan x="100" dy="29">seams, no inside and outside, no pockets of here and there.</tspan>
+    <tspan x="100" dy="29">The whole show is one continuous movement.</tspan>
+  </text>
+
+  <!-- paragraph 2 -->
+  <text x="100" y="430" font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="300" fill="#E8D080" opacity="0.85">
+    <tspan x="100" dy="0">The koshas, the Atman — these are Brahman wearing increasingly</tspan>
+    <tspan x="100" dy="29">transparent veils. Peel them all back and you don't find a self</tspan>
+    <tspan x="100" dy="29">meeting a world. You find the universe being aware of itself</tspan>
+    <tspan x="100" dy="29">through this particular arrangement of matter. The individual</tspan>
+    <tspan x="100" dy="29">witness and the witnessed are the same thing looking at itself.</tspan>
+  </text>
+
+  <line x1="120" y1="590" x2="680" y2="590" stroke="#E8D080" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- the line -->
+  <text x="400" y="634" font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="22" font-style="italic" text-anchor="middle" fill="#E8D080" opacity="0.7">
+    This is why the universe is always losing its keys.</text>
+  <text x="400" y="664" font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="22" font-style="italic" text-anchor="middle" fill="#E8D080" opacity="0.7">
+    No pockets.</text>
+
+  <line x1="200" y1="694" x2="600" y2="694" stroke="#E8D080" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- mahavakya -->
+  <text x="400" y="744"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="32" font-style="italic" text-anchor="middle"
+    fill="#E8D080" letter-spacing="2">Aham Brahmasmi</text>
+  <text x="400" y="782"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="22" text-anchor="middle"
+    fill="#E8D080" opacity="0.65">I am Brahman</text>
+  <text x="400" y="816"
+    font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="15" font-style="italic" text-anchor="middle"
+    fill="#E8D080" opacity="0.4">— Brihadaranyaka Upanishad</text>
+
+  <line x1="120" y1="844" x2="680" y2="844" stroke="#E8D080" stroke-width="0.5" opacity="0.15"/>
+
+  <!-- second body paragraph — the non-dual explanation -->
+  <text x="100" y="882" font-family="'Cormorant Garamond', Georgia, serif"
+    font-size="19" font-weight="300" fill="#E8D080" opacity="0.55">
+    <tspan x="100" dy="0">No second thing. No observer standing apart from what is observed.</tspan>
+    <tspan x="100" dy="29">No in here and out there. The split that feels most real —</tspan>
+    <tspan x="100" dy="29">the self inside a skull, facing a world — is the last veil.</tspan>
+  </text>
+
+  <!-- OM -->
+  <text x="400" y="990" font-family="serif" font-size="20"
+    text-anchor="middle" fill="#E8D080" opacity="0.15">ॐ</text>
+
+</svg>

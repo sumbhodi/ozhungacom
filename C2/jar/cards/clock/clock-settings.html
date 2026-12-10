@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<!--
+  clock-settings.html
+  ───────────────────────────────────────────────────────────────
+  Shell: CSS link + mount points + boot.
+  All logic lives in focused modules:
+
+    clock-settings.css  — all styles
+    cs-preview.js       — zoom + skin switcher + refreshPreview
+    cs-arrange.js       — drag-and-drop order + saveOrder
+    cs-widgets.js       — visibility state (save/restore/toggle)
+    cs-location.js      — locInit (DOM wiring for location section)
+    lb-location.js      — LBLocation module (shared)
+    clock-controls.js   — nav tabs
+
+  boot block (below) handles:
+    - csFresh()      — cache-bust helper, shared across modules
+    - applyTheme()   — sets data-theme on html
+    - preview src    — busted on every load
+
+  ───────────────────────────────────────────────────────────────
+  refactor note: at folder pass move to app/ or settings/
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>clock · settings</title>
+<link rel="icon" href="favicon.svg">
+<script src="clock-defaults.js"></script>
+<link rel="stylesheet" href="clock-settings.css">
+</head>
+<body>
+
+<!-- preview stripped — the clock runs through the card builder (the bean); no in-page preview needed. -->
+<script>window.refreshPreview = function () {}</script>
+
+
+<!-- arrange — drag to reorder -->
+<div class="section">
+  <h2>layout order — drag to reorder</h2>
+
+  <div class="order-grid">
+
+    <!-- left column -->
+    <div class="order-col">
+      <h3>left column</h3>
+      <div class="drag-list" id="order-left">
+        <div class="drag-item" draggable="true" data-widget="uv"><span class="drag-handle">⠿</span><span class="drag-label">UV</span></div>
+        <div class="drag-item" draggable="true" data-widget="uv-peak"><span class="drag-handle">⠿</span><span class="drag-label">UV peak</span></div>
+        <div class="drag-item" draggable="true" data-widget="uv-time"><span class="drag-handle">⠿</span><span class="drag-label">UV peak time</span></div>
+        <div class="drag-item" draggable="true" data-widget="aqi"><span class="drag-handle">⠿</span><span class="drag-label">AQI</span></div>
+        <div class="drag-item" draggable="true" data-widget="pm25"><span class="drag-handle">⠿</span><span class="drag-label">PM 2.5</span></div>
+        <div class="drag-item" draggable="true" data-widget="pm10"><span class="drag-handle">⠿</span><span class="drag-label">PM 10</span></div>
+        <div class="drag-item" draggable="true" data-widget="ozone"><span class="drag-handle">⠿</span><span class="drag-label">Ozone</span></div>
+        <div class="drag-item" draggable="true" data-widget="dust"><span class="drag-handle">⠿</span><span class="drag-label">Dust</span></div>
+        <div class="drag-item" draggable="true" data-widget="humidity"><span class="drag-handle">⠿</span><span class="drag-label">Humidity</span></div>
+        <div class="drag-item" draggable="true" data-widget="dewpoint"><span class="drag-handle">⠿</span><span class="drag-label">Dewpoint</span></div>
+        <div class="drag-item" draggable="true" data-widget="wind"><span class="drag-handle">⠿</span><span class="drag-label">Wind</span></div>
+        <div class="drag-item" draggable="true" data-widget="gusts"><span class="drag-handle">⠿</span><span class="drag-label">Gusts</span></div>
+        <div class="drag-item" draggable="true" data-widget="rain"><span class="drag-handle">⠿</span><span class="drag-label">Rain chance</span></div>
+        <div class="drag-item" draggable="true" data-widget="hourly-rain"><span class="drag-handle">⠿</span><span class="drag-label">Rain timing</span></div>
+        <div class="drag-item" draggable="true" data-widget="precip-total"><span class="drag-handle">⠿</span><span class="drag-label">Precip total</span></div>
+        <div class="drag-item" draggable="true" data-widget="snow-depth"><span class="drag-handle">⠿</span><span class="drag-label">Snow depth</span></div>
+        <div class="drag-item" draggable="true" data-widget="feels"><span class="drag-handle">⠿</span><span class="drag-label">Feels like</span></div>
+        <div class="drag-item" draggable="true" data-widget="pressure"><span class="drag-handle">⠿</span><span class="drag-label">Pressure</span></div>
+        <div class="drag-item" draggable="true" data-widget="visibility"><span class="drag-handle">⠿</span><span class="drag-label">Visibility</span></div>
+        <div class="drag-item" draggable="true" data-widget="cloudcover"><span class="drag-handle">⠿</span><span class="drag-label">Cloud cover</span></div>
+      </div>
+    </div>
+
+    <!-- bars — center -->
+    <div class="order-col">
+      <h3>center</h3>
+      <div class="drag-list" id="order-bars">
+        <div class="drag-item" draggable="true" data-widget="date-row">
+          <span class="drag-handle">⠿</span>
+          <span class="drag-label">date row</span>
+        </div>
+        <div class="drag-item" draggable="true" data-widget="time">
+          <span class="drag-handle">⠿</span>
+          <span class="drag-label">Time</span>
+        </div>
+        <div class="drag-item" draggable="true" data-widget="forecast">
+          <span class="drag-handle">⠿</span>
+          <span class="drag-label">forecast</span>
+        </div>
+        <div class="drag-item" draggable="true" data-widget="bar-weather">
+          <span class="drag-handle">⠿</span>
+          <span class="drag-label">weather bar</span>
+        </div>
+        <div class="drag-item" draggable="true" data-widget="bar-sky">
+          <span class="drag-handle">⠿</span>
+          <span class="drag-label">sky bar</span>
+        </div>
+        <div class="drag-item" draggable="true" data-widget="bar-air">
+          <span class="drag-handle">⠿</span>
+          <span class="drag-label">air bar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- right column -->
+    <div class="order-col">
+      <h3>right column</h3>
+      <div class="drag-list" id="order-right">
+        <div class="drag-item" draggable="true" data-widget="bic-state"><span class="drag-handle">⠿</span><span class="drag-label">BIC state</span></div>
+        <div class="drag-item" draggable="true" data-widget="weather"><span class="drag-handle">⠿</span><span class="drag-label">Weather</span></div>
+        <div class="drag-item" draggable="true" data-widget="solar"><span class="drag-handle">⠿</span><span class="drag-label">Solar</span></div>
+        <div class="drag-item" draggable="true" data-widget="sun-arc"><span class="drag-handle">⠿</span><span class="drag-label">Sun arc</span></div>
+        <div class="drag-item" draggable="true" data-widget="lunar"><span class="drag-handle">⠿</span><span class="drag-label">Lunar</span></div>
+        <div class="drag-item" draggable="true" data-widget="moon-phase"><span class="drag-handle">⠿</span><span class="drag-label">Moon phase</span></div>
+        <div class="drag-item" draggable="true" data-widget="bic-next"><span class="drag-handle">⠿</span><span class="drag-label">BIC next</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- location -->
+<div class="section">
+  <h2>location</h2>
+
+  <div class="loc-row">
+    <span class="loc-pin">📍</span>
+    <input id="loc-label" class="loc-input" placeholder="city, state" spellcheck="false">
+    <span  id="loc-coords" class="loc-coords">—</span>
+    <button id="loc-detect" class="loc-btn">detect</button>
+  </div>
+  <div id="loc-status" class="loc-status"></div>
+
+  <div class="widget-section">
+    <div class="widget-section-label">adaptive — uses detected location instead of home</div>
+    <div class="wg-grid-4">
+      <div class="wg-cell">
+        <div class="wg-name">Detect GPS</div>
+        <input type="checkbox" class="wg-check" id="loc-pref-detect">
+      </div>
+      <div class="wg-cell loc-dep-cell">
+        <div class="wg-name">Weather</div>
+        <input type="checkbox" class="wg-check" id="loc-pref-weather">
+      </div>
+      <div class="wg-cell loc-dep-cell">
+        <div class="wg-name">Sun &amp; Moon</div>
+        <input type="checkbox" class="wg-check" id="loc-pref-sunmoon">
+      </div>
+      <div class="wg-cell loc-dep-cell">
+        <div class="wg-name">Timezone</div>
+        <input type="checkbox" class="wg-check" id="loc-pref-tz">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- choose — widget visibility -->
+<div class="section">
+  <h2>cards</h2>
+
+  <!-- bars subsection -->
+  <div class="cs-sub">
+    <div class="cs-sub-label">bars</div>
+    <div class="widget-section">
+      <div class="wg-grid-3">
+        <div class="wg-cell"><div class="wg-name">Time</div>
+          <input type="checkbox" class="wg-check wg-toggle" data-widget="time" checked></div>
+        <div class="wg-cell"><div class="wg-name">Date row</div>
+          <input type="checkbox" class="wg-check wg-toggle" data-widget="date-row" checked></div>
+        <div class="wg-cell"><div class="wg-name">Forecast</div>
+          <input type="checkbox" class="wg-check wg-toggle" data-widget="forecast" checked></div>
+        <div class="wg-cell"><div class="wg-name">Weather</div>
+          <input type="checkbox" class="wg-check wg-toggle" data-widget="bar-weather" checked></div>
+        <div class="wg-cell"><div class="wg-name">Sky</div>
+          <input type="checkbox" class="wg-check wg-toggle" data-widget="bar-sky" checked></div>
+        <div class="wg-cell"><div class="wg-name">Air</div>
+          <input type="checkbox" class="wg-check wg-toggle" data-widget="bar-air" checked></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- widgets subsection -->
+  <div class="cs-sub">
+    <div class="cs-sub-label">widgets</div>
+
+  <!-- current conditions -->
+  <div class="widget-section">
+    <div class="widget-section-label">current conditions</div>
+    <div class="wg-grid-4">
+      <div class="wg-cell"><div class="wg-name">Weather</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="weather" checked></div>
+      <div class="wg-cell"><div class="wg-name">Feels like</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="feels" checked></div>
+      <div class="wg-cell"><div class="wg-name">Humidity</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="humidity" checked></div>
+      <div class="wg-cell"><div class="wg-name">Dewpoint</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="dewpoint" checked></div>
+    </div>
+  </div>
+
+  <!-- wind & precipitation -->
+  <div class="widget-section">
+    <div class="widget-section-label">wind &amp; precipitation</div>
+    <div class="wg-grid-6">
+      <div class="wg-cell"><div class="wg-name">Wind</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="wind" checked></div>
+      <div class="wg-cell"><div class="wg-name">Gusts</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="gusts" checked></div>
+      <div class="wg-cell"><div class="wg-name">Rain chance</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="rain" checked></div>
+      <div class="wg-cell"><div class="wg-name">Rain timing</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="hourly-rain" checked></div>
+      <div class="wg-cell"><div class="wg-name">Precip total</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="precip-total" checked></div>
+      <div class="wg-cell"><div class="wg-name">Snow depth</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="snow-depth" checked></div>
+    </div>
+  </div>
+
+  <!-- air quality -->
+  <div class="widget-section">
+    <div class="widget-section-label">air quality</div>
+    <div class="wg-grid-8">
+      <div class="wg-cell"><div class="wg-name">UV</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="uv" checked></div>
+      <div class="wg-cell"><div class="wg-name">UV peak</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="uv-peak" checked></div>
+      <div class="wg-cell"><div class="wg-name">UV peak time</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="uv-time" checked></div>
+      <div class="wg-cell"><div class="wg-name">AQI</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="aqi" checked></div>
+      <div class="wg-cell"><div class="wg-name">PM 2.5</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="pm25" checked></div>
+      <div class="wg-cell"><div class="wg-name">PM 10</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="pm10" checked></div>
+      <div class="wg-cell"><div class="wg-name">Ozone</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="ozone" checked></div>
+      <div class="wg-cell"><div class="wg-name">Dust</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="dust" checked></div>
+    </div>
+  </div>
+
+  <!-- atmosphere -->
+  <div class="widget-section">
+    <div class="widget-section-label">atmosphere</div>
+    <div class="wg-grid-3">
+      <div class="wg-cell"><div class="wg-name">Pressure</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="pressure" checked></div>
+      <div class="wg-cell"><div class="wg-name">Visibility</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="visibility" checked></div>
+      <div class="wg-cell"><div class="wg-name">Cloud cover</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="cloudcover" checked></div>
+    </div>
+  </div>
+
+  <!-- sky & celestial -->
+  <div class="widget-section">
+    <div class="widget-section-label">sky &amp; celestial</div>
+    <div class="wg-grid-4">
+      <div class="wg-cell"><div class="wg-name">Sun cycle</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="solar" checked></div>
+      <div class="wg-cell"><div class="wg-name">Moon cycle</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="lunar" checked></div>
+      <div class="wg-cell"><div class="wg-name">Sun tracker</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="sun-arc" checked></div>
+      <div class="wg-cell"><div class="wg-name">Moon phase</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="moon-phase" checked></div>
+    </div>
+  </div>
+
+  <!-- clock state -->
+  <div class="widget-section">
+    <div class="widget-section-label">clock state</div>
+    <div class="wg-grid-3">
+      <div class="wg-cell"><div class="wg-name">BIC state</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="bic-state" checked></div>
+      <div class="wg-cell"><div class="wg-name">BIC next</div>
+        <input type="checkbox" class="wg-check wg-toggle" data-widget="bic-next" checked></div>
+    </div>
+  </div>
+
+  </div><!-- /widgets subsection -->
+
+</div><!-- /choose -->
+
+
+<!-- bars settings link -->
+<a class="bars-link" href="#" onclick="window.location.href='wx-settings.html?v='+Date.now();return false;">
+  <div class="bars-link-left">
+    <span>🌤</span>
+    <div>
+      <div class="bars-link-label">bar settings</div>
+      <div class="bars-link-sub">weather · sky · air</div>
+    </div>
+  </div>
+  <span class="bars-link-arrow">›</span>
+</a>
+
+
+<!-- back -->
+<div class="back-row">
+  <button class="back-btn" onclick="history.back()">← back</button>
+</div>
+
+
+<script>
+// ── boot — runs before modules load ───────────────────────────
+// csFresh: cache-bust helper. shared across all cs-*.js modules.
+window.csFresh = url => url.split('?')[0] + '?v=' + Date.now()
+
+// applyTheme — changes settings page only, not the preview
+window.applyTheme = function(t) {
+  document.documentElement.setAttribute('data-theme', t)
+  localStorage.setItem('clock-theme', t)
+}
+window.applyTheme(localStorage.getItem('clock-theme') || 'flip')
+</script>
+
+<!-- modules — preview stripped; refreshPreview is stubbed above. arrange · location · controls remain. -->
+<script src="cs-arrange.js"></script>
+<script src="bars-clock.js"></script>
+<script src="lb-location.js"></script>
+<script src="cs-location.js"></script>
+<script>csLocInit()</script>
+<script src="clock-controls.js"></script>
+
+</body>
+</html>

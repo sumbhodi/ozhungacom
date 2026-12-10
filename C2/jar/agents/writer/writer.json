@@ -1,0 +1,23 @@
+{
+  "id": "writer",
+  "name": "writer",
+  "icon": {
+    "emoji": "🪶"
+  },
+  "nav": [
+    "tiptap"
+  ],
+  "also": [
+    "monaco",
+    "webview"
+  ],
+  "tools": [
+    "doc_read",
+    "doc_list",
+    "doc_new",
+    "doc_append",
+    "doc_heading",
+    "doc_replace",
+    "doc_clear"
+  ]
+}

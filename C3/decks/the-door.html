@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Door — pay your way in</title>
+<!-- Promotions / pricing page for the launch party. Self-contained, portable.
+     SLC pricing: $500 VIP dropped (won't move here). The GOLDEN TICKET (gold card) is now the $100 top tier,
+     combined onto one lanyard with the tradable face card.
+     PRINT RUNS: 100 GOLD CARDS (the golden tickets, on lanyards) + 100 PAPER TICKETS (tear-off collectable stub, art in batches) + the deck face cards.
+     Lanyards, not wristbands. Resale + barter + the $10 floor are all on the page, all disclosed. -->
+<style>
+  :root{
+    --ink:#f3ede1; --ink-soft:#c4bcd2;
+    --peri:#9b8cff; --lav:#b9a7e8;
+    --gold:#f4c95d; --gold-deep:#caa12f;
+    --bg0:#15122a; --bg1:#241b3f;
+    --line:rgba(255,255,255,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:Georgia,'Times New Roman',serif; color:var(--ink); line-height:1.5;
+    background:radial-gradient(120% 80% at 50% -10%, rgba(155,140,255,.18), transparent 60%),
+               linear-gradient(165deg,var(--bg1),var(--bg0));
+    min-height:100vh; padding:3rem 1.1rem 4rem; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  header{text-align:center;margin-bottom:2.4rem}
+  h1{font-size:clamp(2.4rem,9vw,3.6rem);font-weight:400;letter-spacing:.01em;line-height:1}
+  h1 .dot{color:var(--peri)}
+  .sub{font-style:italic;color:var(--ink-soft);margin-top:.7rem;font-size:1.08rem}
+  .lede{max-width:520px;margin:1.1rem auto 0;color:var(--ink);opacity:.95}
+
+  .tier{border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.4rem;margin:1rem 0;background:rgba(255,255,255,.025)}
+  .tier .top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .tier .name{font-size:1.15rem;letter-spacing:.02em}
+  .tier .price{font-size:1.7rem;font-weight:400}
+  .tier p{margin-top:.7rem;color:var(--ink);opacity:.95}
+  .tier .resale{margin-top:.8rem;font-size:.92rem;color:var(--lav);border-top:1px dashed var(--line);padding-top:.7rem}
+
+  /* the design performs the flex: each tier louder than the last */
+  .floor{background:rgba(243,237,225,.05)}
+  .floor .price{color:var(--ink-soft)}
+  .ticket .price{color:var(--lav)}
+  .bracelet{border-color:rgba(155,140,255,.5);box-shadow:0 0 0 1px rgba(155,140,255,.15)}
+  .bracelet .price{color:var(--peri)}
+  .bracelet .name{color:var(--peri)}
+  .vip{
+    border-color:var(--gold-deep);
+    background:linear-gradient(165deg,rgba(244,201,93,.14),rgba(202,161,47,.05));
+    box-shadow:0 0 0 1px var(--gold-deep),0 10px 40px rgba(244,201,93,.12);
+  }
+  .vip .name,.vip .price{color:var(--gold)}
+  .vip .name{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:1.05rem}
+  .vip .flex-note{font-size:.85rem;color:var(--gold-deep);font-style:italic;margin-top:.6rem}
+
+  h2{margin:2.6rem 0 .7rem;font-size:1.25rem;font-weight:400;color:var(--peri);border-bottom:1px solid var(--line);padding-bottom:.4rem}
+  .body p{margin-top:.7rem;color:var(--ink);opacity:.95}
+  .body .quiet{color:var(--ink-soft);font-size:.95rem}
+  ul{margin:.6rem 0 0 1.1rem;color:var(--ink-soft);font-size:.95rem}
+  li{margin:.25rem 0}
+
+  footer{margin-top:3rem;text-align:center;color:var(--ink-soft);font-size:.85rem;border-top:1px solid var(--line);padding-top:1.4rem}
+  footer .big{color:var(--ink);font-size:1rem;font-style:italic}
+  .sep{color:var(--peri);padding:0 .3rem}
+  .gowf{display:block;margin-top:.6rem;color:var(--lav);font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The Door<span class="dot">.</span></h1>
+    <div class="sub">pay what you can. beg if you have to. flex if you want to. everyone gets in.</div>
+    <p class="lede">Three ways through the door, top to bottom, all of them honest. Begging, scalping,
+    bartering, and flexing are on the menu. We disclosed every one of them. That's the whole point.</p>
+  </header>
+
+  <!-- FLOOR -->
+  <div class="tier floor">
+    <div class="top"><span class="name">The Floor</span><span class="price">$10 &amp; under</span></div>
+    <p>No one is turned away. Bring what you've got. If it's under ten, you make the ten by asking
+    the people in line behind you for the difference — out loud, hand open. That isn't a punishment.
+    It's the oldest ticket there is, and the first thing the Wei teaches: asking is allowed here.</p>
+  </div>
+
+  <!-- TICKET -->
+  <div class="tier ticket">
+    <div class="top"><span class="name">The Ticket</span><span class="price">$20</span></div>
+    <p>Standard in: a real <b>paper ticket</b>, the kind with a tear-off stub. You keep the stub. Each
+    run is illustrated — art that drops in batches, like the invites — so the ticket is a collectable
+    before it's a memory. A hundred printed.</p>
+    <div class="resale">The moment you have one, you can buy more at <b>$10</b> apiece and sell them
+    to your friends for <b>$20</b>. That's a 100% markup. Yes — we are letting you scalp your own
+    friends, on purpose, and telling you so.</div>
+  </div>
+
+  <!-- GOLDEN TICKET (top tier; the old $100 + the VIP combined — $500 won't move in SLC, so the gold drops to $100) -->
+  <div class="tier vip">
+    <div class="top"><span class="name">★ The Golden Ticket &amp; the Face Card</span><span class="price">$100</span></div>
+    <p>One lanyard, two cards, the top of the house. The first is a literal <b>golden ticket</b> — a gold
+    card, one of only a hundred — and its only job is to glint: it gets you in, and it tells the room you
+    came correct. The second is a <b>tradable face card</b> from the deck, the hero of its suit, one of a
+    kind. Keep them both as collectables, or spend the face card: walk it to any booth and trade. It's
+    worth whatever you can talk it into. And depending how deep you go, the gold can come with the
+    <b>whole deck</b> — fifty-two cards, the heroes of every suit, a real game (GOWF) for the afterparty.</p>
+    <ul>
+      <li>a towel, or a water bottle</li>
+      <li>two stickers and a mug</li>
+      <li>one print-on-a-sticker</li>
+      <li>whatever you can haggle — everything's negotiable; the haggling <em>is</em> the game</li>
+    </ul>
+    <p class="quiet">The big prints you order by QR at the booth (print-on-demand, ships to your door),
+    so what's on the table is the small stuff: prints, stickers, the bottle, the towel, the mug.</p>
+    <p class="flex-note">The founder plays along: he'll lift your lanyard to read it, and if there's no
+    gold on it he'll wander off mid-sentence to find someone golden. He's doing the bit on purpose — and
+    at a hundred, in this town, you can actually afford to be in on it.</p>
+    <div class="resale">Same deal as the ticket: restock lanyards at <b>$50</b>, sell at <b>$100</b>.
+    You bought the golden ticket; congratulations, you're a golden-ticket dealer.</div>
+  </div>
+
+  <h2>The barter economy</h2>
+  <div class="body">
+    <p>The face card is a token, not a fixed price. Its value is a conversation. Walk it up to a booth,
+    name what you want, hear what they'll give, and meet in the middle. A towel's a towel; a bottle's a
+    bottle; past that, you negotiate. We kept the expensive prints off the table and behind a QR on
+    purpose, so the floor stays cheap to barter and nobody's haggling over the costly stuff.</p>
+  </div>
+
+  <h2>Yes, you can resell</h2>
+  <div class="body">
+    <p>Buy in at the top of a tier, restock at half, resell at full, keep the spread. Tickets:
+    $20 in, $10 to restock, sell for $20. Golden tickets: $100 in, $50 to restock, sell for $100. The math
+    is on the wall, the markup is yours, and we said the quiet part first. One level, no downline —
+    you earn on what you sell, never on who you sign up. And the product is a really good party.</p>
+  </div>
+
+  <h2>Why we sell the flex</h2>
+  <div class="body">
+    <p>The golden ticket is the exclusivity bit, performed out loud, so you can laugh at it while you're
+    standing inside it. We're not hiding the velvet rope; we're handing you a working model of it and
+    a receipt. You buy the status, you get the status, and everybody — including the person at the
+    floor with nine dollars and a borrowed one — is at the same party.</p>
+  </div>
+
+  <h2>How it spreads</h2>
+  <div class="body">
+    <p>Disclosed, like everything else. Here's how the room fills — and the moment you walk out with
+    more than one ticket, you stop being a guest and become a partner:</p>
+    <ul>
+      <li><b>Become an affiliate.</b> Want to make money off us? Good. Buy a stack at half, sell at full,
+      the spread is yours — one level, no downline, paid for what you sell. We'll hand you a title that
+      means nothing and a margin that's real.</li>
+      <li><b>Flyer for a ticket.</b> Paper a neighborhood, earn your way in. We're not staying up past
+      our bedtime — you are, and we'll pay you in entry: a stack of flyers out, a free ticket back.</li>
+      <li><b>The card is the flyer.</b> Hand a face card at any show, catch the tail of any party. It's a
+      collectable, a barter token, and an invite at once — the cheapest billboard there is, walking itself
+      home in someone's pocket.</li>
+      <li><b>Art that stops you.</b> Posters built to make you halt on the sidewalk and go <em>wait, what,</em>
+      with a QR in the corner. The confusion is the click.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span class="big">The golden ticket's a joke. The rice is real.</span><br>
+    pay what you can <span class="sep">·</span> beg if you have to <span class="sep">·</span> flex if you want to <span class="sep">·</span> everyone gets in
+    <span class="gowf">gowf.</span>
+  </footer>
+</div>
+</body>
+</html>

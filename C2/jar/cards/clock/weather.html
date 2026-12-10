@@ -1,0 +1,635 @@
+<!--
+  weather.html — bic lite · sum + claude · june 2026
+
+  ── a letter ─────────────────────────────────────────────────
+
+  the left tab is a hack.
+  it is hardcoded directly into this file as #wx-tab-left.
+  it does not belong to clock-controls.js.
+  it does not apologise for existing.
+
+  it exists because clock-controls treats every non-clock page
+  as a settings page, and hides the left tab accordingly.
+  weather.html is not a settings page.
+  it is not a clock page.
+  it is a third thing, and the nav system did not know that yet.
+
+  the right fix is a nav system that knows about three page types:
+  clock · settings · weather.
+  each type owns its own tab visibility rules.
+  weather owns its own left tab until that system exists.
+
+  `--wx-text` was once `--wx-sz-big` — "big" with no "small" to be
+  big against. one honest size now, honestly named. shame applied,
+  then lifted. (the confession survives in letters.md.)
+
+  build from here.
+  do not be ashamed of the hack.
+  be ashamed only if the hack ships without this letter.
+
+  — sum + claude, june 2026
+
+  ─────────────────────────────────────────────────────────────
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
+  <title>weather</title>
+  <link rel="icon" href="favicon.svg">
+  <script src="clock-defaults.js"></script>
+  <script src="wx-icons.js"></script>
+  <script src="wx-derive.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+
+    /* ── flip tokens ─────────────────────────────────────── */
+    :root {
+      --bg:       #1a1a2e;
+      --card:     #f0e8d8;
+      --card-dim: #e4d9c4;
+      --text:     #1a1a2e;
+      --muted:    #998877;
+      --shadow:   0 3px 0 #c4b89a;
+      --radius:   10px;
+      --font:     'Georgia', serif;
+
+      /* ── weather type scale ─────────────────────────────── */
+      --wx-text:     16px;  /* pill value size (was --wx-sz-big) */
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--card);        /* nav chrome: light text on navy */
+      min-height: 100vh;
+      padding-bottom: 60px;
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+
+    /* ── topbar ──────────────────────────────────────────── */
+    .wx-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--bg);
+      border-bottom: 1px solid rgba(240,232,216,0.12);
+    }
+    .wx-title       { font-size: var(--wx-text); letter-spacing: 0.04em; flex-shrink: 0 }
+    .wx-loc-pills   { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; flex: 1; padding: 0 8px; scrollbar-width: none }
+    .wx-loc-pills::-webkit-scrollbar { display: none }
+    .wx-loc-pill {
+      display: flex; align-items: center; gap: 5px;
+      background: var(--card-dim); color: var(--text);
+      border-radius: 20px; padding: 4px 10px 4px 12px;
+      font-size: var(--wx-text); white-space: nowrap; cursor: pointer;
+      box-shadow: var(--shadow); border: none; font-family: var(--font);
+      transition: background 0.15s;
+    }
+    .wx-loc-pill:hover  { background: var(--card) }
+    .wx-loc-pill.active { background: var(--card); box-shadow: 0 1px 0 #c4b89a }
+    .wx-loc-pill-x { background: none; border: none; color: var(--muted); cursor: pointer; font-size: var(--wx-text); padding: 0 1px; line-height: 1 }
+    .wx-loc-pill-x:hover { color: var(--text) }
+    .wx-btn-sm { padding: 4px 10px; font-size: var(--wx-text); flex-shrink: 0 }
+
+    /* ── geocode results dropdown ─────────────────────────── */
+    .wx-results {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0; right: 0;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 0 #c4b89a;
+      z-index: 200;
+      overflow: hidden;
+    }
+    .wx-result-item {
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+      border-bottom: 1px solid var(--card-dim);
+    }
+    .wx-result-item:last-child { border-bottom: none }
+    .wx-result-item:hover { background: var(--card-dim) }
+    .wx-result-sub { font-size: 11px; color: var(--muted); margin-top: 2px }
+
+    /* ── location input bar ──────────────────────────────── */
+    .wx-loc-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(240,232,216,0.08);
+    }
+    .wx-loc-input {
+      flex: 1;
+      background: rgba(240,232,216,0.07);
+      border: 1px solid rgba(240,232,216,0.15);
+      border-radius: var(--radius);
+      color: var(--card);
+      font-family: var(--font);
+      font-size: 14px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    .wx-loc-input::placeholder { color: var(--muted) }
+    .wx-loc-input:focus { border-color: rgba(240,232,216,0.3) }
+
+    .wx-btn {
+      background: var(--card-dim);
+      border: none;
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13px;
+      padding: 6px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow);
+    }
+    .wx-btn:hover    { background: var(--card) }
+    .wx-btn:disabled { opacity: 0.4; cursor: default }
+
+    /* ── saved location chips ─────────────────────────────── */
+    .wx-saved { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px 4px }
+    .wx-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-dim);
+      border-radius: 20px;
+      padding: 4px 10px 4px 12px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: background 0.15s;
+    }
+    .wx-chip:hover  { background: var(--card) }
+    .wx-chip.active { background: var(--card); box-shadow: 0 1px 0 #c4b89a }
+    .wx-chip-del {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    .wx-chip-del:hover { color: var(--text) }
+
+    /* ── weather grid ─────────────────────────────────────── */
+    .wx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      padding: 20px 16px;
+    }
+
+    /* ── cards — parchment on navy ────────────────────────── */
+    .wx-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      color: var(--text);
+      transition: box-shadow 0.15s;
+    }
+    .wx-card:hover { box-shadow: 0 4px 0 #c4b89a }
+    .wx-card-summary {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 22px 20px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .wx-card-icon  { font-size: 36px; line-height: 1; flex-shrink: 0; margin-top: 2px }
+    .wx-card-body  { flex: 1; min-width: 0 }
+    .wx-card-value { font-size: var(--wx-text); font-weight: 700; line-height: 1.1; color: var(--text) }
+    .wx-card-label {
+      font-size: var(--wx-text);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .wx-card-sub   { font-size: var(--wx-text); color: var(--muted); margin-top: 4px }
+    .wx-card-prose { font-size: var(--wx-text); color: var(--muted); margin-top: 10px; line-height: 1.5; font-style: italic }
+    .wx-card-arrow { font-size: 12px; color: var(--muted); transition: transform 0.2s; flex-shrink: 0; align-self: flex-start; margin-top: 4px }
+    .wx-card.open .wx-card-arrow { transform: rotate(180deg) }
+
+    /* expand panel — push layout, not overlay */
+    .wx-card-detail {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+    .wx-card.open .wx-card-detail { max-height: 700px }
+    .wx-card-detail-inner {
+      padding: 14px 16px 18px;
+      border-top: 1px solid var(--card-dim);
+      background: var(--card-dim);
+      font-size: var(--wx-text);
+      line-height: 1.6;
+    }
+    .wx-detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 7px 0;
+      font-size: var(--wx-text);
+      border-bottom: 1px solid rgba(26,26,46,0.07);
+    }
+    .wx-detail-row:last-child { border-bottom: none }
+    .wx-detail-key { color: var(--muted) }
+    .wx-detail-val { font-weight: 700 }
+
+    /* ── hero card ──────────────────────────────────────────── */
+    /* hero / pill / expand / toggle styles now live ONLY in
+       lb-wx-hero.css — single source of truth, shared with clock.html.
+       the inline copy that used to live here drifted out of date and
+       broke the popups (missing .wx-bar-expand{display:none}). deleted
+       so it can never drift again. edit the hero in lb-wx-hero.css. */
+
+    /* forecast strip inside detail */
+    .wx-fc-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 0 2px;
+      scrollbar-width: none;
+    }
+    .wx-fc-strip::-webkit-scrollbar { display: none }
+    .wx-fc-day   { text-align: center; min-width: 42px; flex-shrink: 0 }
+    .wx-fc-dname { font-size: var(--wx-text); color: var(--muted) }
+    .wx-fc-icon  { font-size: 22px; margin: 4px 0 }
+    .wx-fc-temps { font-size: var(--wx-text) }
+    .wx-fc-lo    { color: var(--muted) }
+
+    /* ── 8-day forecast bar ──────────────────────────────── */
+    .wx-fc-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 16px 16px 8px;
+      border-bottom: 1px solid rgba(240,232,216,0.1);
+      scrollbar-width: none;
+    }
+    .wx-fc-bar::-webkit-scrollbar { display: none }
+
+    .wx-fc-tile {
+      flex: 1;
+      min-width: 0;
+      background: var(--card-dim);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 10px 8px 12px;
+      text-align: center;
+      color: var(--text);
+      cursor: default;
+      transition: background 0.15s;
+    }
+    .wx-fc-tile:hover { background: var(--card) }
+    .wx-fc-tile.today { background: var(--card); box-shadow: 0 4px 0 #b8ab8c }
+
+    .wx-fc-tday   { font-size: var(--wx-text); text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 4px }
+    .wx-fc-trow   { display: flex; align-items: center; gap: 10px; justify-content: center }
+    .wx-fc-ticon  { font-size: 38px; line-height: 1; }
+    .wx-fc-ttemps { display: flex; flex-direction: column; }
+    .wx-fc-thi    { font-size: var(--wx-text); font-weight: 700; }
+    .wx-fc-tlo    { font-size: var(--wx-text); color: var(--muted) }
+    .wx-fc-tdesc {
+      font-size: var(--wx-text);
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+    .wx-fc-train {
+      font-size: var(--wx-text);
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+    .wx-fc-train.has-rain { color: #6a8fbf }
+
+    /* ── empty / status ───────────────────────────────────── */
+    .wx-empty {
+      grid-column: 1/-1;
+      padding: 48px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* ── mod overrides — void, float, no parchment ────────── */
+    [data-theme="mod"] {
+      --bg:    #04040e;
+      --text:  rgba(255,255,255,0.90);
+      --muted: rgba(255,255,255,0.38);
+      --card:  transparent;
+      --card-dim: transparent;
+      --shadow: none;
+      --font:  system-ui, sans-serif;
+    }
+    [data-theme="mod"] body { color: var(--text) }
+    [data-theme="mod"] .wx-topbar {
+      background: rgba(255,255,255,0.02);
+      border-bottom-color: rgba(255,255,255,0.06);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+    [data-theme="mod"] .wx-loc-input {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.90);
+    }
+    [data-theme="mod"] .wx-btn {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.90);
+      box-shadow: none;
+    }
+    [data-theme="mod"] .wx-btn:hover { background: rgba(255,255,255,0.14) }
+    [data-theme="mod"] .wx-loc-pill {
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.90);
+      box-shadow: none;
+    }
+    [data-theme="mod"] .wx-loc-pill:hover,
+    [data-theme="mod"] .wx-loc-pill.active { background: rgba(255,255,255,0.12); box-shadow: none }
+    [data-theme="mod"] .wx-card {
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      color: rgba(255,255,255,0.90);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    [data-theme="mod"] .wx-card:hover { box-shadow: none; border-bottom-color: rgba(255,255,255,0.14) }
+    [data-theme="mod"] .wx-card-value { font-size: 34px; color: rgba(255,255,255,0.90) }
+    [data-theme="mod"] .wx-card-detail-inner {
+      background: transparent;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    [data-theme="mod"] .wx-fc-bar { border-bottom-color: rgba(255,255,255,0.06) }
+    [data-theme="mod"] .wx-fc-tile {
+      background: rgba(255,255,255,0.04);
+      box-shadow: none;
+      color: rgba(255,255,255,0.90);
+    }
+    [data-theme="mod"] .wx-fc-tile:hover,
+    [data-theme="mod"] .wx-fc-tile.today { background: rgba(255,255,255,0.08) }
+    [data-theme="mod"] .wx-fc-thi  { color: rgba(255,255,255,0.90) }
+    [data-theme="mod"] .wx-fc-train.has-rain { color: #90b8e8 }
+  </style>
+  <!-- canonical hero styles — single source of truth, shared with clock.html.
+       supplies .wx-bar-expand{display:none} + the .wx-pill-btn / .wx-info-btn
+       popup classes the inline CSS above predates. loaded last so it wins. -->
+  <link rel="stylesheet" href="lb-wx-hero.css">
+</head>
+<body>
+
+  <div id="wx-tab-left" onclick="window.location.href='wx-settings.html?v='+Date.now()" style="position:fixed;left:0;top:50%;transform:translateY(-50%);width:28px;height:120px;border-radius:0 12px 12px 0;border-top:1px solid rgba(255,255,255,0.4);border-right:1px solid rgba(255,255,255,0.4);border-bottom:1px solid rgba(255,255,255,0.4);background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5);font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9999;">⚙</div>
+
+  <div class="wx-topbar">
+    <span class="wx-title">🌤 weather</span>
+    <div id="wx-loc-pills" class="wx-loc-pills"></div>
+    <button id="wx-add-btn" class="wx-btn wx-btn-sm" title="add location">＋</button>
+  </div>
+
+  <div id="wx-loc-bar" class="wx-loc-bar" style="display:none">
+    <span style="font-size:18px;flex-shrink:0">📍</span>
+    <div style="flex:1;position:relative">
+      <input id="wx-input" class="wx-loc-input" placeholder="city, state…" spellcheck="false" autocomplete="off" style="width:100%">
+      <div id="wx-results" class="wx-results"></div>
+    </div>
+    <button id="wx-detect" class="wx-btn">detect</button>
+    <button id="wx-save"   class="wx-btn" style="display:none">save</button>
+  </div>
+
+  <!-- 8-day forecast bar -->
+  <div id="wx-fc-bar" class="wx-fc-bar"></div>
+
+  <!-- hero card -->
+  <div id="wx-hero-wrap" class="wx-hero-wrap"></div>
+
+  <!-- sky hero card -->
+  <div id="wx-sky-wrap" class="wx-hero-wrap"></div>
+
+  <!-- air quality hero card -->
+  <div id="wx-air-wrap" class="wx-hero-wrap"></div>
+
+  <div id="wx-grid"  class="wx-grid"><div class="wx-empty">fetching weather…</div></div>
+
+  <script>
+  // ── applyRowOrder — respects wx-settings drag order ──────
+  // reads clock-widget-order['order-rows'], reorders wx-*-wrap divs
+  function applyRowOrder() {
+    let order = {}
+    try { order = JSON.parse(localStorage.getItem('clock-widget-order') || '{}') } catch {}
+    const ids = order['order-rows']
+    if (!ids || !ids.length) return
+    const container = document.querySelector('#wx-hero-wrap')?.parentElement
+    if (!container) return
+    ids.forEach(id => {
+      const map = { 'bar-weather': 'wx-hero-wrap', 'bar-sky': 'wx-sky-wrap', 'bar-air': 'wx-air-wrap' }
+      const el = document.getElementById(map[id])
+      if (el) container.insertBefore(el, document.getElementById('wx-grid'))
+    })
+  }
+  applyRowOrder()
+  </script>
+
+  <script src="lb-location.js"></script>
+  <script src="lb-weather-data.js"></script>
+  <script src="lb-weather-forecast.js"></script>
+  <script src="lb-weather-hero.js"></script>
+  <script src="lb-weather-sky.js"></script>
+  <script src="lb-weather-air.js"></script>
+  <script src="lb-weather-grid.js"></script>
+
+  <script>
+  // ── location plumbing ─────────────────────────────────────
+  const EXTRA_KEY = 'weather-extra-locs'
+  const SLC = { lat: 40.76, lon: -111.89 }
+
+  // ── locations ─────────────────────────────────────────────
+  const getSaved = () => { try { return JSON.parse(localStorage.getItem(EXTRA_KEY)||'[]') } catch { return [] } }
+  const setSaved = a  => localStorage.setItem(EXTRA_KEY, JSON.stringify(a))
+
+  let _pending  = null
+  let _homeLoc  = null   // set on init, never changes
+
+  function goHome() {
+    window.wxSetActive(null)
+    renderPills()
+    if (_homeLoc) window.wxFetchAll(_homeLoc)
+  }
+
+  function goLoc(loc) {
+    window.wxSetActive(loc)
+    document.getElementById('wx-loc-bar').style.display = 'none'
+    document.getElementById('wx-input').value = ''
+    document.getElementById('wx-save').style.display = 'none'
+    _pending = null
+    renderPills()
+    window.wxFetchAll(loc)
+  }
+
+  function renderPills() {
+    const wrap = document.getElementById('wx-loc-pills')
+    wrap.innerHTML = ''
+
+    // home pill — always first
+    const home = document.createElement('button')
+    home.className = 'wx-loc-pill' + (!window.wxGetActive() ? ' active' : '')
+    home.textContent = '🏠 home'
+    home.addEventListener('click', goHome)
+    wrap.appendChild(home)
+
+    // saved location pills
+    getSaved().forEach((loc, i) => {
+      const pill = document.createElement('button')
+      pill.className = 'wx-loc-pill' + (window.wxGetActive()?.label===loc.label ? ' active' : '')
+      pill.innerHTML = `📍 ${loc.label} <button class="wx-loc-pill-x" data-i="${i}">−</button>`
+      pill.addEventListener('click', e => {
+        if (e.target.classList.contains('wx-loc-pill-x')) return
+        goLoc(loc)
+      })
+      pill.querySelector('.wx-loc-pill-x').addEventListener('click', e => {
+        e.stopPropagation()
+        const arr = getSaved(); arr.splice(i,1); setSaved(arr)
+        if (window.wxGetActive()?.label===loc.label) goHome()
+        else renderPills()
+      })
+      wrap.appendChild(pill)
+    })
+  }
+
+  // ── geocode search ────────────────────────────────────────
+  let _searchTimer = null
+  const input   = document.getElementById('wx-input')
+  const results = document.getElementById('wx-results')
+
+  function clearResults() { results.innerHTML = '' }
+
+  async function geocodeSearch(q) {
+    if (!q.trim()) { clearResults(); return }
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=5&addressdetails=1`, { headers: { 'Accept-Language': 'en' } })
+      const items = await r.json()
+      results.innerHTML = ''
+      if (!items.length) {
+        results.innerHTML = '<div class="wx-result-item" style="color:var(--muted)">No results</div>'
+        return
+      }
+      items.forEach(item => {
+        const a   = item.address || {}
+        const city = a.city || a.town || a.village || a.county || item.name || ''
+        const region = [a.state, a.country].filter(Boolean).join(', ')
+        const el = document.createElement('div')
+        el.className = 'wx-result-item'
+        el.innerHTML = `<div>${city}</div><div class="wx-result-sub">${region}</div>`
+        el.addEventListener('click', () => {
+          _pending = { lat: parseFloat(item.lat), lon: parseFloat(item.lon), label: [city, a.state].filter(Boolean).join(', ') }
+          input.value = _pending.label
+          clearResults()
+          document.getElementById('wx-save').style.display = ''
+          window.wxFetchAll(_pending)
+        })
+        results.appendChild(el)
+      })
+    } catch { clearResults() }
+  }
+
+  input.addEventListener('input', () => {
+    clearTimeout(_searchTimer)
+    _searchTimer = setTimeout(() => geocodeSearch(input.value), 400)
+  })
+
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { clearResults(); document.getElementById('wx-loc-bar').style.display = 'none' }
+  })
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#wx-loc-bar')) clearResults()
+  })
+
+  // ＋ button — toggle search bar
+  document.getElementById('wx-add-btn').addEventListener('click', () => {
+    const bar = document.getElementById('wx-loc-bar')
+    const open = bar.style.display !== 'none'
+    bar.style.display = open ? 'none' : 'flex'
+    if (!open) document.getElementById('wx-input').focus()
+  })
+
+  document.getElementById('wx-detect').addEventListener('click', async () => {
+    const btn = document.getElementById('wx-detect')
+    btn.textContent = '…'; btn.disabled = true
+    try {
+      const loc   = await LBLocation.detect()
+      const label = await LBLocation.reverseGeocode(loc.lat, loc.lon)
+      _pending = { lat: loc.lat, lon: loc.lon, label: label || `${loc.lat.toFixed(2)}, ${loc.lon.toFixed(2)}` }
+      document.getElementById('wx-input').value = _pending.label
+      document.getElementById('wx-save').style.display = ''
+      window.wxFetchAll(_pending)
+    } catch { btn.textContent = 'failed'; setTimeout(() => { btn.textContent = 'detect'; btn.disabled = false }, 2000); return }
+    btn.textContent = 'detect'; btn.disabled = false
+  })
+
+  document.getElementById('wx-save').addEventListener('click', () => {
+    if (!_pending) return
+    const arr = getSaved()
+    if (!arr.find(l => l.label===_pending.label)) { arr.push(_pending); setSaved(arr) }
+    goLoc(_pending)
+  })
+
+  // ── init ──────────────────────────────────────────────────
+  async function init() {
+    _homeLoc = await window.wxGetLoc()
+    renderPills()
+    window.wxFetchAll(_homeLoc)
+    setInterval(() => window.wxFetchAll(window.wxGetActive() || _homeLoc), 10*60*1000)
+  }
+
+  init()
+
+  // ── live update from wx-settings ─────────────────────────
+  // mirrors clock.html storage listener — responds to bar settings changes
+  window.addEventListener('storage', e => {
+    if (e.key === 'weather-widgets') {
+      ;['renderHero','renderSkyHero','renderAirHero']
+        .forEach(fn => { if (typeof window[fn] === 'function') window[fn]() })
+    }
+    if (e.key === 'clock-widget-order') {
+      applyRowOrder()
+    }
+  })
+
+  // ── clock-controls hooks ──────────────────────────────────
+  // applyTheme: called by clock-controls.js on theme switch
+  window.applyTheme = function(t) {
+    document.body.setAttribute('data-theme', t)
+    // rebuild flip tokens when switching to flip from mod
+    document.body.style.removeProperty('zoom')
+  }
+  // apply saved theme now (before clock-controls loads)
+  window.applyTheme(localStorage.getItem('clock-theme') || 'flip')
+
+  // zoom: clock-controls sets --clock-scale on documentElement
+  // observe it and apply to body zoom
+  new MutationObserver(() => {
+    const s = getComputedStyle(document.documentElement).getPropertyValue('--clock-scale').trim()
+    if (s) document.body.style.zoom = s
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] })
+  </script>
+  <script src="clock-controls.js"></script>
+</body>
+</html>

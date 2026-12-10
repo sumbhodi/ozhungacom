@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="periwinkle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perri Wei — This is the Wei</title>
+  <link rel="stylesheet" href="../../nav/theme.css">
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--bone); font-family:-apple-system,'Segoe UI',Arial,sans-serif; font-size:14px; }
+    a { color:inherit; text-decoration:none; }
+    .crumb { padding:.7rem 1.5rem; font-size:.78rem; color:var(--muted); }
+    .crumb a { color:var(--blue); } .crumb span { margin:0 .4rem; color:var(--line); }
+
+    .product { display:grid; grid-template-columns:1.1fr 1.15fr .85fr; gap:2rem; max-width:1280px; margin:0 auto; padding:1rem 1.5rem 3rem; }
+    @media (max-width:900px){ .product { grid-template-columns:1fr; } }
+
+    /* gallery */
+    .g-main { background:#fff; border-radius:.6rem; aspect-ratio:1/1; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .g-main img { width:100%; height:100%; object-fit:cover; }
+    .g-thumbs { display:flex; gap:.5rem; margin-top:.7rem; }
+    .g-th { width:64px; height:64px; border:1px solid var(--line); border-radius:.4rem; overflow:hidden; cursor:pointer; background:#fff; }
+    .g-th.on { border-color:var(--purple); }
+    .g-th img { width:100%; height:100%; object-fit:cover; }
+
+    /* info */
+    .info h1 { font-size:1.5rem; font-weight:700; line-height:1.25; margin-bottom:.3rem; }
+    .info h1 small { display:block; font-size:.82rem; font-weight:400; color:var(--muted); font-style:italic; margin-top:.3rem; }
+    .brand-lnk { color:var(--blue); font-size:.85rem; }
+    .ratings { margin:.5rem 0; font-size:.82rem; } .stars { color:var(--gold); } .r-count { color:var(--blue); margin-left:.4rem; }
+    hr { border:none; border-top:1px solid var(--line); margin:.9rem 0; }
+    .price-lbl { font-size:.78rem; color:var(--muted); }
+    .price-big { font-size:1.9rem; font-weight:700; } .price-big sup { font-size:1rem; }
+    .prime-row { font-size:.82rem; color:var(--muted); margin-top:.3rem; }
+    .prime-bd { color:var(--purple2); font-weight:700; }
+    .sec-lbl { font-size:.85rem; font-weight:700; margin:1rem 0 .5rem; }
+    .v-grid { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .v-btn { background:var(--surface); border:1px solid var(--line); border-radius:.4rem; padding:.5rem .8rem; color:var(--bone); font-size:.8rem; cursor:pointer; text-align:center; line-height:1.3; }
+    .v-btn .v-sub { display:block; font-size:.72rem; color:var(--muted); }
+    .v-btn.on { border-color:var(--purple); background:var(--panel2); }
+    .about-ttl { font-size:1rem; margin:1.2rem 0 .5rem; }
+    .about-ul { list-style:none; } .about-ul li { position:relative; padding-left:1rem; margin-bottom:.4rem; font-size:.85rem; line-height:1.5; }
+    .about-ul li::before { content:'‣'; position:absolute; left:0; color:var(--purple); }
+    .specs { margin-top:1.2rem; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; }
+    .specs-ttl { background:var(--panel2); padding:.5rem .8rem; font-weight:700; font-size:.85rem; }
+    .spec-r { display:grid; grid-template-columns:.8fr 1.2fr; border-top:1px solid var(--line); }
+    .spec-r .k { padding:.5rem .8rem; color:var(--muted); font-size:.8rem; } .spec-r .v { padding:.5rem .8rem; font-size:.8rem; }
+
+    /* buy */
+    .buy { background:var(--surface); border:1px solid var(--line); border-radius:.6rem; padding:1.2rem; height:fit-content; position:sticky; top:1rem; }
+    .buy-price { font-size:1.7rem; font-weight:700; } .buy-price sup { font-size:.9rem; }
+    .del-line { font-size:.82rem; color:var(--muted); margin:.5rem 0; }
+    .in-stk { color:var(--green); font-size:.9rem; margin-bottom:.9rem; }
+    .btn-cart, .btn-buy { width:100%; padding:.7rem; border:none; border-radius:1.4rem; font-family:inherit; font-size:.9rem; font-weight:700; cursor:pointer; display:block; text-align:center; }
+    .btn-cart { background:var(--gold); color:#08080f; margin-bottom:.6rem; }
+    .btn-buy { background:var(--purple); color:#fff; border:1px solid var(--purple); }
+    .buy-meta { margin-top:1rem; font-size:.78rem; }
+    .buy-meta .r { display:flex; justify-content:space-between; padding:.3rem 0; border-top:1px solid var(--line); color:var(--muted); }
+    .buy-meta .r span:last-child { color:var(--bone); text-align:right; }
+
+  </style>
+</head>
+<body>
+
+<div id="oz-nav"></div>
+<script>window.OZ_NAV = { page:'wei', theme:'purple', acctTop:'Hello, Jaims', acctBot:'Account &amp; Towel ▾', retTop:'Returns', retBot:'&amp; Rebirth' }</script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/cart.js"></script>
+
+<div class="crumb"><a href="index.html">Ozhunga</a><span>›</span><a href="index.html">~by the Wei</a><span>›</span>Perri Wei · This is the Wei</div>
+
+<div class="product">
+
+  <!-- GALLERY -->
+  <div class="gallery">
+    <div class="g-main"><img id="main-img" src="assets/shop/the-wei/perri-wei.jpg" alt="Perri Wei"></div>
+    <div class="g-thumbs">
+      <div class="g-th on" onclick="swap(this,'assets/shop/the-wei/perri-wei.jpg')"><img src="assets/shop/the-wei/perri-wei.jpg" alt=""></div>
+      <div class="g-th" onclick="swap(this,'assets/shop/the-wei/perri-wei-silver.jpg')"><img src="assets/shop/the-wei/perri-wei-silver.jpg" alt=""></div>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div class="info">
+    <h1>Perri Wei — <span id="v-name">Black</span><small id="v-desc">Matte black · “This is the Wei” — Klean Kanteen 20oz insulated</small></h1>
+    <a class="brand-lnk" href="index.html">Brand: Ozhunga · The Wei — Periwinkle Tier</a>
+    <div class="ratings"><span class="stars">★★★★★</span><a class="r-count" href="#">(one indivisible expanse of reviews)</a></div>
+    <hr>
+    <div class="price-lbl">Price:</div>
+    <div class="price-big"><sup>$</sup><span id="price">65.90</span></div>
+    <div class="prime-row">Klean Kanteen eco · double-wall vacuum insulated · 20oz</div>
+    <hr>
+    <div class="sec-lbl">Color</div>
+    <div class="v-grid">
+      <button class="v-btn on" onclick="pick(this,'Black','65.90','Matte black · “This is the Wei” — Klean Kanteen 20oz insulated','assets/shop/the-wei/perri-wei.jpg')">Black<span class="v-sub">$65.90</span></button>
+      <button class="v-btn" onclick="pick(this,'Silver','75.90','Brushed stainless · “This is the Wei” — the premium finish','assets/shop/the-wei/perri-wei-silver.jpg')">Silver<span class="v-sub">$75.90</span></button>
+      <button class="v-btn" onclick="pick(this,'White','65.90','White finish · “This is the Wei” — full photos on Etsy','assets/shop/the-wei/perri-wei.jpg')">White<span class="v-sub">$65.90</span></button>
+    </div>
+    <div class="sec-lbl">The vessel</div>
+    <div class="v-grid"><button class="v-btn on">Klean Kanteen 20oz<span class="v-sub">insulated · ships worldwide</span></button></div>
+    <h2 class="about-ttl">About this item</h2>
+    <ul class="about-ul">
+      <li>This is water. This is the Wei. The bottle says exactly what it holds.</li>
+      <li>Klean Kanteen eco insulated 20oz — double-wall vacuum, cold ~24h / hot ~12h.</li>
+      <li>A living billboard for the single most critical baseline fact of human survival.</li>
+      <li>Periwinkle tier — the premium vessel. Perri Wei, by the Wei.</li>
+      <li>It contains water. You need water. The universe matches up perfectly.</li>
+    </ul>
+    <div class="specs">
+      <div class="specs-ttl">Product details</div>
+      <div class="spec-r"><div class="k">Brand</div><div class="v">Ozhunga · The Wei</div></div>
+      <div class="spec-r"><div class="k">Vessel</div><div class="v">Klean Kanteen Eco Insulated, 20oz</div></div>
+      <div class="spec-r"><div class="k">Colors</div><div class="v">Black · Silver · White</div></div>
+      <div class="spec-r"><div class="k">Insulation</div><div class="v">Double-wall vacuum — cold ~24h, hot ~12h</div></div>
+      <div class="spec-r"><div class="k">Sold by</div><div class="v">studwei on Etsy</div></div>
+      <div class="spec-r"><div class="k">Returns</div><div class="v">None. This is the Wei.</div></div>
+    </div>
+  </div>
+
+  <!-- BUY -->
+  <div class="buy">
+    <div class="buy-price"><sup>$</sup><span id="buy-p">65.90</span></div>
+    <div class="del-line">made to order · ships worldwide<br>Insulated: cold ~24h, hot ~12h. Contents: water.</div>
+    <div class="in-stk">Ships from studwei · New York, NY</div>
+    <button class="btn-cart" onclick="addList()">Add to List</button>
+    <a class="btn-buy" data-oz-gate="buy" data-oz-drop="2026-07-06" data-oz-name="Perri Wei" href="https://www.etsy.com/listing/4533236821/klean-kanteen-eco-insulated-water" target="_blank" rel="noopener">Buy on Etsy ↗</a>
+    <div class="buy-meta">
+      <div class="r"><span>Vessel</span><span>Klean Kanteen 20oz insulated</span></div>
+      <div class="r"><span>Print</span><span>“This is the Wei”</span></div>
+      <div class="r"><span>Ships</span><span>Made to order · worldwide</span></div>
+      <div class="r"><span>Sold by</span><span>studwei · Etsy</span></div>
+      <div class="r"><span>Returns</span><span>The universe is non-refundable</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  var ETSY = 'https://www.etsy.com/listing/4533236821/klean-kanteen-eco-insulated-water'
+  function swap(th, src){ document.querySelectorAll('.g-th').forEach(function(t){t.classList.remove('on')}); th.classList.add('on'); document.getElementById('main-img').src = src }
+  function pick(btn, name, price, desc, img){
+    document.querySelectorAll('.v-grid .v-btn').forEach(function(b){ if(b.parentNode===btn.parentNode) b.classList.remove('on') }); btn.classList.add('on')
+    document.getElementById('v-name').textContent = name
+    document.getElementById('v-desc').textContent = desc
+    document.getElementById('price').textContent = price
+    document.getElementById('buy-p').textContent = price
+    document.getElementById('main-img').src = img
+    document.querySelectorAll('.g-th').forEach(function(t){ t.classList.toggle('on', t.querySelector('img').src.indexOf(img.split('/').pop())>-1) })
+  }
+  function addList(){
+    if (window.OZ_CART) { OZ_CART.add({ id:'perri-wei', name:'Perri Wei — This is the Wei', price:parseFloat(document.getElementById('buy-p').textContent), img:'assets/shop/the-wei/perri-wei.jpg', href:ETSY, page:'bottle.html' }); var b=document.querySelector('.btn-cart'); b.textContent='Added to your list ✓'; setTimeout(function(){b.textContent='Add to List'},1600) }
+    else { window.open(ETSY,'_blank') }
+  }
+</script>
+<script src="../../nav/nav-inject.js"></script>
+</body>
+</html>

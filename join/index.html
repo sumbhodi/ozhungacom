@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>get in line · ozhunga</title>
+
+<!-- ════════════════════════════════════════════════════════════════════
+     ozhunga · JOIN — the place-in-line paywall (a sealed bean)
+     ───────────────────────────────────────────────────────────────────
+     FOR HUMANS:
+       you are not selling a thing. you are selling FIRST.
+       everyone reads it free in 90 days. the front row pays to hold it
+       sooner — and the front row's money feeds the free row (burritos).
+       four doors: periwinkle · lavender · purple · blue(free).
+       the paid three open a Lemon Squeezy checkout. blue just reads.
+
+     FOR AI:
+       1. all money config lives in ONE place — the CONFIG block below.
+       2. never hard-code a checkout link in the markup. render from CONFIG.
+       3. every paid button is a REAL <a href> to a Lemon Squeezy checkout link —
+          a hosted checkout page. no library, no overlay; the link IS the checkout.
+       4. an empty checkout link = TEST MODE. show the banner, disable the
+          button. do not let anyone click into a checkout that isn't wired.
+       5. mobile-first. the tier grid stacks to one column on a phone.
+     ════════════════════════════════════════════════════════════════════ -->
+
+<style>
+  /* ── tokens — one place, every value that repeats ── */
+  :root{
+    --paper:#faf8f3;        --ink:#211f1c;         --ink-soft:#55504a;
+    --faint:#8f887c;        --rule:#e7e2d7;        --card:#ffffff;
+    --accent:#6c5ce0;       --accent-soft:#efeaff;
+    --periwinkle:#9b8cff;   --lavender:#b9a7e8;    --purple:#7a5cc0;   --blue:#6c8ce0;
+    --food:#e8a13a;
+    --space-sm:.55rem;      --space-md:1rem;       --space-lg:1.8rem;
+    --radius:14px;          --bevel:0 3px 0;
+    --read:76rem;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    position:relative; overflow-x:hidden;
+    /* page is as tall as the photo — whole frame shows, snow left blank at the bottom to write on */
+    min-height:calc(100vw * 1.6);
+    background:#0d1420 url('camp.jpg') center top/100% auto no-repeat;
+    color:var(--ink);
+    font-family:'Newsreader',Georgia,serif; line-height:1.6;
+    -webkit-font-smoothing:antialiased; padding:0 var(--space-md) 4rem;
+  }
+  /* top scrim — sits over the hero and scrolls away with it */
+  body::before{
+    content:''; position:absolute; left:0; right:0; top:0; height:440px; z-index:0; pointer-events:none;
+    background:linear-gradient(180deg,rgba(12,16,26,.62) 0%,rgba(12,16,26,.28) 46%,rgba(12,16,26,0) 100%);
+  }
+  .wrap{position:relative; z-index:1; max-width:var(--read); margin:0 auto}
+
+  /* the content floats on a paper panel over the mountain */
+  .panel{
+    background:rgba(250,248,243,.90);
+    backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
+    border:1px solid rgba(255,255,255,.55); border-radius:22px;
+    box-shadow:0 28px 70px rgba(8,12,20,.5);
+    padding:1.2rem clamp(1.1rem,3.5vw,2rem) 1.4rem;
+  }
+
+  /* ── top strip — home + free-read, always reachable ── */
+  .strip{
+    display:flex; align-items:center; gap:var(--space-md);
+    padding:1rem .2rem; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
+  }
+  .strip a{color:#e9e3f2; text-decoration:none; text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .strip a:hover{color:#fff}
+  .strip .home{font-size:1.1rem; letter-spacing:0}
+  .strip .spacer{margin-left:auto}
+
+  /* ── test banner — only shows when a checkout link is missing ── */
+  #test-banner{
+    display:none; background:#2a2440; color:#efeaff; border-radius:var(--radius);
+    padding:.8rem 1rem; margin:.4rem 0 1.4rem; font-size:.82rem; line-height:1.5;
+  }
+  #test-banner b{color:#c9bcff}
+
+  /* ── hero ── */
+  .hero{padding:2.2rem 0 1.8rem; text-align:center}
+  .hero .eyebrow{font-size:.74rem; letter-spacing:.24em; text-transform:uppercase; color:#cdbcff; text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .hero h1{font-size:clamp(2.4rem,7.5vw,3.8rem); line-height:1.02; letter-spacing:-.02em; margin:.7rem 0; color:#fbf7ff; text-shadow:0 2px 26px rgba(0,0,0,.55)}
+  .hero .say{font-style:italic; color:#ece6f5; font-size:1.14rem; max-width:34rem; margin:0 auto; text-shadow:0 1px 14px rgba(0,0,0,.6)}
+  .hero .say b{color:#fff}
+
+  /* ── the honest pitch ── */
+  .pitch{
+    background:var(--accent-soft); border-left:4px solid var(--accent);
+    border-radius:10px; padding:.95rem 1.2rem; margin:1.1rem 0;
+    font-size:1.02rem; color:#3a3358;
+  }
+  .pitch b{color:#2a2350}
+  .pitch .fine{display:block; margin-top:.5rem; font-size:.78rem; color:#6a6288}
+
+  /* ── the tiers — mobile-first: stacks to 1 col, up to 4 across when wide ── */
+  .tiers{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:var(--space-md); margin:1rem 0 .4rem;
+  }
+  .tier{
+    background:var(--card); border:1px solid var(--rule); border-radius:var(--radius);
+    box-shadow:var(--bevel) #e4ddcf; padding:.95rem 1rem 1.05rem;
+    display:flex; flex-direction:column; text-align:center;
+  }
+  .tier .dot{width:18px; height:18px; border-radius:50%; margin:0 auto .6rem; box-shadow:0 2px 6px #0002}
+  .tier .name{font-weight:600; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--ink)}
+  .tier .price{font-family:'Fraunces',Georgia,serif; font-size:2rem; margin:.35rem 0 0; letter-spacing:-.02em}
+  .tier .per{font-size:.9rem; color:var(--faint)}
+  .tier .when{font-size:.84rem; color:var(--ink-soft); margin:.4rem 0 .7rem; min-height:2em; line-height:1.3}
+  .tier .delay{font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin-bottom:.7rem}
+
+  /* the CTA — a physical button you could pick up */
+  .cta{
+    margin-top:auto; display:block; text-align:center; text-decoration:none;
+    font-family:'Newsreader',Georgia,serif; font-size:.98rem; font-weight:500;
+    padding:.7rem 1rem; border-radius:24px; cursor:pointer; border:none;
+    background:var(--accent); color:#fff; box-shadow:0 3px 0 #4d3fb0; transition:transform .1s, box-shadow .1s;
+  }
+  .cta:hover{filter:brightness(1.05)}
+  .cta:active{transform:translateY(2px); box-shadow:0 1px 0 #4d3fb0}
+  .cta.free{background:#fff; color:var(--blue); border:1.5px solid var(--blue); box-shadow:0 3px 0 #c7d3ee}
+  .cta.free:active{box-shadow:0 1px 0 #c7d3ee}
+  .cta.off{background:#eee7d8; color:#9a9080; box-shadow:0 3px 0 #ded5c4; cursor:not-allowed}
+
+  /* ── how the line moves ── */
+  .how{margin:1.4rem 0 0; padding:1rem 0 0; border-top:1px solid var(--rule)}
+  .how h2{font-family:'Fraunces',Georgia,serif; font-size:1.3rem; margin-bottom:.5rem}
+  .how p{color:var(--ink-soft); max-width:44rem}
+  .how a.demo{display:inline-block; margin-top:.8rem; color:var(--accent); font-size:.9rem; text-decoration:none; border-bottom:1px solid var(--accent)}
+
+  /* ── close ── */
+  .close{margin:1.6rem 0 0; text-align:center; color:var(--faint); font-size:.86rem; font-style:italic}
+  .close .gowf{font-family:'Fraunces',Georgia,serif; color:var(--accent); font-style:italic}
+
+  /* ══ THE DROP GAG ═══════════════════════════════════════════════════
+     the snowfield at the bottom is a RECURRING bit that CHANGES EACH DROP
+     (each new moon). swap the contents of #drop-gag for the next one.
+     THIS DROP: July 4 2026 — America turns 250. fireworks + a 250 seal.
+     (the seal is an ORIGINAL homage, NOT the trademarked America250 mark.
+      drop an official america250.svg/png in this folder to swap it in.)
+     ═══════════════════════════════════════════════════════════════════ */
+  .gag{position:absolute; left:0; right:0; bottom:5vh; z-index:2; text-align:center; padding:0 1rem; pointer-events:none}
+  .fw-wrap{position:relative; display:inline-block; width:130px; height:130px}
+  .e250{position:relative; z-index:1; width:110px; height:110px; margin:10px; filter:drop-shadow(0 6px 14px rgba(10,20,40,.4))}
+  .fw{position:absolute; width:120px; height:120px; opacity:0; animation:burst 2.6s ease-out infinite}
+  .fw-a{left:-98px; top:-42px; color:#e23b3b; animation-delay:0s}
+  .fw-b{left:96px;  top:-30px; color:#2f66d8; animation-delay:.9s}
+  .fw-c{left:2px;   top:-74px; color:#e6b400; animation-delay:1.7s}
+  @keyframes burst{
+    0%{transform:scale(.25); opacity:0}
+    12%{opacity:1}
+    55%{opacity:.95}
+    100%{transform:scale(1.15); opacity:0}
+  }
+  .hbd{margin-top:.25rem; font-family:'Fraunces',Georgia,serif; font-weight:700; font-size:clamp(1.6rem,4.6vw,2.7rem); color:#0a2352; letter-spacing:-.01em; text-shadow:0 1px 12px rgba(255,255,255,.9),0 2px 28px rgba(255,255,255,.6)}
+  .hbd-sub{margin-top:.15rem; font-family:Georgia,serif; font-style:italic; color:#14233f; font-size:.95rem; text-shadow:0 1px 10px rgba(255,255,255,.95)}
+  /* respect motion-sensitivity — bursts hold instead of looping */
+  @media (prefers-reduced-motion: reduce){ .fw{animation:none; opacity:.85; transform:scale(1)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="strip">
+    <a class="home" href="../3x3.html" title="the map — you can never get lost">⊞</a>
+    <a href="../3x3.html">ozhunga</a>
+    <span class="spacer"></span>
+    <a id="free-top" href="../A1/blog/index.html">the free shelf →</a>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">a place in line</div>
+    <h1>get in line.</h1>
+    <p class="say">the free shelf is real —<br>the <b>good stuff</b> lives behind the line.</p>
+  </div>
+
+  <div class="panel">
+
+  <div id="test-banner">
+    <b>test mode — not taking money yet.</b>
+    the checkout links aren't wired. paste your three Lemon Squeezy checkout links into
+    <b>CONFIG.checkout</b> (top of the script in this file), and the buttons go live.
+    see <b>join/README.md</b> for the ten-minute setup.
+  </div>
+
+  <div class="pitch">
+    there's a free shelf, and it's real.* selected all-audiences work,
+    a few tools that make the world a little better, and every bad dad
+    joke i've got. the <b>good stuff</b> — the sharp tech, the full apps,
+    the books and cartoons — lives behind the line. members hold it first;
+    some of it drops to the free shelf later, some of it never leaves.
+    <b>tips, never donations.</b> pause anytime.
+    <span class="fine">* the free shelf is the gradeschool cut — selected, all-audiences, some redacted to the bare minimum. the store's open to everyone: towels, merch, buy anytime, no tier needed.</span>
+  </div>
+
+  <!-- rendered from CONFIG.TIERS -->
+  <div class="tiers" id="tiers"></div>
+
+  <div class="how">
+    <h2>how the line moves</h2>
+    <p>
+      a new drop lands on the dark moon. members hold it first — <b>periwinkle</b> the
+      day it lands, then <b>lavender</b>, then <b>purple</b>. selected all-audiences work
+      slides to the <b>free shelf</b> on a delay — another thirty days back — so the shelf
+      keeps filling. the good stuff doesn't all decay: the sharp tech, the full apps, the
+      premium reads — that part you hold by being in the line.
+    </p>
+    <a class="demo" id="demo-link" href="../A1/blog/oz-membership-demo.html">watch the line move — the tier demo →</a>
+  </div>
+
+  <p class="close">
+    <span class="gowf">gowf.</span> &nbsp; look into the void and tell me when it turns lavender.
+  </p>
+
+  </div><!-- .panel -->
+
+</div>
+
+<!-- the firework burst, defined once and reused -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="burst" viewBox="0 0 120 120">
+    <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+      <line x1="60" y1="60" x2="60" y2="16"/><line x1="60" y1="60" x2="91" y2="29"/>
+      <line x1="60" y1="60" x2="104" y2="60"/><line x1="60" y1="60" x2="91" y2="91"/>
+      <line x1="60" y1="60" x2="60" y2="104"/><line x1="60" y1="60" x2="29" y2="91"/>
+      <line x1="60" y1="60" x2="16" y2="60"/><line x1="60" y1="60" x2="29" y2="29"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="60" cy="16" r="3.2"/><circle cx="91" cy="29" r="3.2"/><circle cx="104" cy="60" r="3.2"/>
+      <circle cx="91" cy="91" r="3.2"/><circle cx="60" cy="104" r="3.2"/><circle cx="29" cy="91" r="3.2"/>
+      <circle cx="16" cy="60" r="3.2"/><circle cx="29" cy="29" r="3.2"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ══ THE DROP GAG — swap this block each new moon. this drop: America 250. ══ -->
+<div class="gag" id="drop-gag">
+  <div class="fw-wrap">
+    <svg class="fw fw-a" viewBox="0 0 120 120"><use href="#burst"/></svg>
+    <svg class="fw fw-b" viewBox="0 0 120 120"><use href="#burst"/></svg>
+    <svg class="fw fw-c" viewBox="0 0 120 120"><use href="#burst"/></svg>
+    <svg class="e250" viewBox="0 0 120 120" role="img" aria-label="250 years, 1776 to 2026">
+      <circle cx="60" cy="60" r="57" fill="#0a2352"/>
+      <circle cx="60" cy="60" r="57" fill="none" stroke="#c9a227" stroke-width="3"/>
+      <circle cx="60" cy="60" r="46" fill="#f7f4ec"/>
+      <text x="60" y="45" text-anchor="middle" font-size="12" fill="#b22234" letter-spacing="3">★★★</text>
+      <text x="60" y="76" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="34" fill="#b22234" letter-spacing="1">250</text>
+      <text x="60" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" fill="#0a2352" letter-spacing="2">1776 · 2026</text>
+    </svg>
+  </div>
+  <div class="hbd">Happy Birthday, America 🎆</div>
+  <div class="hbd-sub">two hundred fifty years · 1776–2026</div>
+</div>
+
+<script>
+(function(){
+
+  // ══════════════════════════════════════════════════════════════════
+  //  CONFIG — the ONLY thing you edit to go live.
+  //  each link is a Lemon Squeezy checkout link (LS → Products → Share → copy URL).
+  //  set each to a MONTHLY recurring price so the "/mo" copy stays honest.
+  //  leave a link empty '' and that button stays in safe test mode.
+  // ══════════════════════════════════════════════════════════════════
+  var CONFIG = {
+    checkout: {
+      periwinkle: 'https://ozhunga.lemonsqueezy.com/checkout/buy/d9001cc7-c77c-4507-a32b-317e394783dc',  // $19.99/mo · +0 days · front of the line
+      lavender:   'https://ozhunga.lemonsqueezy.com/checkout/buy/a9c84133-e654-4f55-b5f0-ca5eb42d60dc',  // $9.99/mo  · +30 days
+      purple:     'https://ozhunga.lemonsqueezy.com/checkout/buy/93d4ce2e-9f97-4c31-8524-0474a9696693'   // $1.99/mo  · +60 days
+    },
+    freeRead: '../A1/blog/index.html'   // the blue door — no checkout, just read
+  }
+
+  // the four doors. price + when-you-get-it + which checkout key.
+  var TIERS = [
+    { name:'Periwinkle', price:'$19.99', per:'/mo', delay:'+0d',
+      when:'first — the moment it drops',        color:'var(--periwinkle)', key:'periwinkle' },
+    { name:'Lavender',   price:'$9.99',  per:'/mo', delay:'+30d',
+      when:'thirty days back — still way ahead',  color:'var(--lavender)',   key:'lavender' },
+    { name:'Purple',     price:'$1.99',  per:'/mo', delay:'+60d',
+      when:'later still, but still early',        color:'var(--purple)',     key:'purple' },
+    { name:'Blue',       price:'free',   per:'',    delay:'the free shelf',
+      when:'selected all-audiences works · the gradeschool cut', color:'var(--blue)', key:'free' }
+  ]
+
+  // ── render the tiers; flip test mode on if any paid door is unwired ──
+  var testMode = false
+
+  var html = TIERS.map(function(t){
+    var cta
+    if (t.key === 'free') {
+      // the blue door just reads — no money, no checkout
+      cta = '<a class="cta free" href="' + CONFIG.freeRead + '">browse the free shelf</a>'
+    } else {
+      var url = CONFIG.checkout[t.key]
+      if (url) {
+        // Lemon Squeezy checkout link — a hosted checkout page. the link IS the checkout.
+        cta = '<a class="cta" href="' + url + '">go ' + t.name.toLowerCase() + '</a>'
+      } else {
+        // unwired — do not let anyone click into a broken checkout
+        testMode = true
+        cta = '<button class="cta off" disabled title="paste this link into CONFIG.checkout.'
+            + t.key + '">not wired yet</button>'
+      }
+    }
+    return '<div class="tier">'
+      + '<div class="dot" style="background:' + t.color + '"></div>'
+      + '<div class="name">' + t.name + '</div>'
+      + '<div class="price">' + t.price + '<span class="per">' + t.per + '</span></div>'
+      + '<div class="when">' + t.when + '</div>'
+      + '<div class="delay">' + t.delay + '</div>'
+      + cta
+      + '</div>'
+  }).join('')
+
+  document.getElementById('tiers').innerHTML = html
+  if (testMode) document.getElementById('test-banner').style.display = 'block'
+
+})()
+</script>
+</body>
+</html>

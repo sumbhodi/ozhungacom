@@ -1,0 +1,225 @@
+/* desk.css — the workspace: agent bars (toto · tutor · …) + the main column.
+   each agent bar docks to ANY edge (drag the head), collapses to a floating strip
+   (click the head), resizes (inner handle), toggles on/off. the desk is a grid of
+   4 edge zones + the center. form only. */
+
+#desk {
+  flex: 1; min-height: 0; position: relative; overflow: hidden;
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "t t t" "l m r" "b b b";
+}
+
+/* ── edge zones — agent bars live here; an empty zone collapses to nothing ── */
+.zone { display: flex; min-width: 0; min-height: 0; position: relative; }   /* collapsed rails float within their zone (middle row), not over the top/bottom */
+.zone[data-edge="top"]    { grid-area: t; flex-direction: row; }
+.zone[data-edge="bottom"] { grid-area: b; flex-direction: row; }
+.zone[data-edge="left"]   { grid-area: l; flex-direction: column; }
+.zone[data-edge="right"]  { grid-area: r; flex-direction: column; }
+.zone:empty { display: none; }
+
+/* ── an agent bar — header + convo, dockable / collapsible / resizable ── */
+.agent-bar {
+  display: flex; flex-direction: column; position: relative;
+  flex: 1 1 auto; min-width: 0; min-height: 0;   /* shrink to the zone so the convo SCROLLS, not the bar */
+  background: var(--surface); border: 1px solid var(--line);
+}
+.zone[data-edge="left"] .agent-bar, .zone[data-edge="right"] .agent-bar { width: var(--ab-size, 340px); }
+.zone[data-edge="top"]  .agent-bar, .zone[data-edge="bottom"] .agent-bar { height: var(--ab-size, 240px); }
+
+.ab-head {
+  flex-shrink: 0; height: 46px;
+  display: flex; align-items: center; gap: 8px; padding: 0 12px;
+  background: var(--head, var(--surface-2)); border-bottom: 1px solid var(--line);
+  cursor: grab; user-select: none;
+}
+.ab-head:active { cursor: grabbing; }
+.ab-grip  { color: var(--head-ink, var(--text-dim)); font-size: 16px; }
+.ab-icon  { width: 26px; height: 26px; object-fit: contain; }
+.ab-icon-css { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }  /* a drawn {css} icon — an svg fills the 26px box */
+.ab-icon-css svg { width: 100%; height: 100%; display: block; }
+.ab-emoji { font-size: 24px; line-height: 1; }
+.ab-name  { font-size: var(--fs-label); font-weight: 700; color: var(--head-ink, var(--text)); letter-spacing: 1px; }
+
+/* the head's right cluster — jewels · STOP · ＋. the .ab-fill spacer eats the slack first,
+   so they sit together at the right (the ＋'s old margin-left:auto becomes a no-op). jewels
+   + STOP are the SHARED chrome the cards wear (.card-jewels/.cj/.card-stop) — written once.
+   the STOP rides a touch smaller to fit the 46px bar head, still fat + red. all three (and
+   the spacer) hide on a collapsed RAIL — no room. */
+.ab-fill { flex: 1; min-width: 0; }
+.agent-bar .ab-head .card-jewels { flex-shrink: 0; }
+.agent-bar .ab-head .card-stop { min-width: 30px; height: 26px; padding: 0 9px; font-size: 13px; }
+.agent-bar.collapsed .ab-fill { display: none; }   /* the spacer is the expanded strip's device only */
+
+/* jewels + the STOP stay LIVE on a collapsed rail too — the halt is always reachable. they
+   gain the bar's rotational awareness: on a vertical RAIL the head stacks into a column and
+   the jewels stack down it with the bar; the STOP is a square — no rotation, it just rides
+   along. (.collapsed .ab-head already centers the cluster in the rail.) */
+.agent-bar[data-orient="vertical"] .ab-head { flex-direction: column; gap: 10px; }
+.agent-bar[data-orient="vertical"] .card-jewels { flex-direction: column; }
+
+.agent-bar .convo { flex: 1; min-height: 0; }
+.agent-bar .convo .msg-bot { color: var(--text); }
+.agent-bar .convo .msg-u   { color: var(--accent); }
+.agent-bar .convo .msg-stream:empty::before { color: var(--text-dim); }
+
+/* ── resize handle — how much screen this agent gets ──────────────────
+   IC BREAK · design-rules: "no resize sliders between columns."
+   oz bans them — its dashboards scroll on their own, a slider only fights them.
+   toto2 inverts the reason: here the slider IS the thesis.
+   the user dials how much room the agent takes, because the agent's whole
+   job is to get out of the way — the handle is how it steps back.
+   broken on purpose. this note is the why. */
+/* ALWAYS-ON + findable, ≥30px (design-rules palsy minimum): a subtle gray bar + a soft glow +
+   a bold grip glyph — ⇔ on the side edges (drag width), ⇕ on top/bottom (drag height). no box.
+   toto + every agent wear this gray by default; a skinned card can tint its own (learn → blue). */
+.ab-resize {
+  position: absolute; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface-2); color: var(--text);
+  font-size: 14px; font-weight: 700; line-height: 1;
+  box-shadow: inset 0 0 9px -3px rgba(255,255,255,0.18);
+  transition: background .12s, box-shadow .12s;
+}
+.ab-resize:hover { background: var(--line); box-shadow: inset 0 0 12px -2px rgba(255,255,255,0.34); }
+.agent-bar[data-edge="left"]   .ab-resize { top: 0; bottom: 0; right: 0;  width: 30px;  cursor: col-resize; }
+.agent-bar[data-edge="right"]  .ab-resize { top: 0; bottom: 0; left: 0;   width: 30px;  cursor: col-resize; }
+.agent-bar[data-edge="top"]    .ab-resize { left: 0; right: 0; bottom: 0; height: 30px; cursor: row-resize; }
+.agent-bar[data-edge="bottom"] .ab-resize { left: 0; right: 0; top: 0;    height: 30px; cursor: row-resize; }
+.agent-bar[data-edge="left"]  .ab-resize::before,
+.agent-bar[data-edge="right"] .ab-resize::before { content: '⇔'; }
+.agent-bar[data-edge="top"]    .ab-resize::before,
+.agent-bar[data-edge="bottom"] .ab-resize::before { content: '⇕'; }
+
+/* ── give the resize handle its OWN 30px gutter — so it never covers the bar's SKIN (the head
+   plastic + the convo frame/bevel), only ever sits BESIDE it. margin the content (head + convo)
+   off the handle edge; the absolute handle fills the gutter. collapsed rails opt out (handle hidden). ── */
+.agent-bar:not(.collapsed)[data-edge="right"] .ab-head,
+.agent-bar:not(.collapsed)[data-edge="right"] .convo    { margin-left:   30px; }
+.agent-bar:not(.collapsed)[data-edge="left"]  .ab-head,
+.agent-bar:not(.collapsed)[data-edge="left"]  .convo    { margin-right:  30px; }
+.agent-bar:not(.collapsed)[data-edge="top"]    .convo   { margin-bottom: 30px; }
+.agent-bar:not(.collapsed)[data-edge="bottom"] .ab-head { margin-top:    30px; }
+
+/* ── collapsed — show only the header. two modes, by zone occupancy: ──
+   SOLO in its zone → a thin RAIL floating on the edge (holds NO space).
+   SHARING the zone → a thin IN-FLOW strip that stacks beside the others (no overlap). */
+.agent-bar.collapsed { background: var(--surface); border: 1px solid var(--line); }
+.agent-bar.collapsed .convo, .agent-bar.collapsed .ab-resize, .agent-bar.collapsed .ab-grip { display: none; }
+.agent-bar.collapsed .ab-head { height: 100%; border-bottom: none; justify-content: center; }   /* whole rail is the click-to-expand target */
+
+/* solo → a thin RAIL, IN-FLOW in its zone (lives in its own grid row/col → never
+   overlaps another edge's bar, even when both are collapsed). holds a slim 46px. */
+.agent-bar.collapsed[data-solo="1"][data-edge="left"],
+.agent-bar.collapsed[data-solo="1"][data-edge="right"]  { width: 46px;  flex: 1 1 auto; }
+.agent-bar.collapsed[data-solo="1"][data-edge="top"],
+.agent-bar.collapsed[data-solo="1"][data-edge="bottom"] { height: 46px; flex: 1 1 auto; }
+
+/* sharing → in-flow, thin in the stacking direction, stacks with the rest */
+.agent-bar.collapsed[data-solo="0"] { flex: 0 0 46px; }
+
+/* the name shows only on a WIDE strip (top/bottom solo · left/right sharing) */
+.agent-bar.collapsed .ab-name { display: none; }
+.agent-bar.collapsed[data-edge="top"][data-solo="1"]    .ab-head,
+.agent-bar.collapsed[data-edge="bottom"][data-solo="1"] .ab-head,
+.agent-bar.collapsed[data-edge="left"][data-solo="0"]   .ab-head,
+.agent-bar.collapsed[data-edge="right"][data-solo="0"]  .ab-head { justify-content: flex-start; }
+.agent-bar.collapsed[data-edge="top"][data-solo="1"]    .ab-name,
+.agent-bar.collapsed[data-edge="bottom"][data-solo="1"] .ab-name,
+.agent-bar.collapsed[data-edge="left"][data-solo="0"]   .ab-name,
+.agent-bar.collapsed[data-edge="right"][data-solo="0"]  .ab-name { display: inline; }
+
+/* ── the main column — cards mount here; the brand shows when empty ── */
+#main-col {
+  grid-area: m; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; position: relative; overflow: hidden;
+}
+#card-stack { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; }
+.brand-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; user-select: none; padding: var(--space-lg); }
+
+/* ── a card — header + body + bottom resize bar (makeCard). MIGRATION-SAFE via :has():
+   not-yet-converted cards (no .card-body) keep flex:1 fill — untouched. makeCard cards
+   (have .card-body) HOLD their height + push down; the desk (#card-stack) scrolls to find
+   them. NO max-height — a card grows as tall as you drag it (the resize clamps the body at
+   1200px) and the desk scrolls for days. an 85vh cap used to let the body outgrow the card,
+   shoving the resize bar off-screen → card stuck maximized but too short to use. ── */
+.card { display: flex; flex-direction: column; margin: var(--space-xs); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+.card:not(:has(.card-body)) { flex: 1; min-height: 200px; }
+.card:has(.card-body)       { flex: 0 0 auto; }
+
+.card-head { flex-shrink: 0; height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); cursor: pointer; }
+.card-head::after { content: '▾'; color: var(--text-dim); transition: transform .15s; flex-shrink: 0; }   /* click empty head → collapse */
+.card.collapsed > *:not(.card-head) { display: none; }
+.card.collapsed .card-head { border-bottom: none; }
+.card.collapsed .card-head::after { transform: rotate(-90deg); }
+
+/* drag-to-reorder — the ⠿ grip on every card head (card-reorder.js); the card lifts while held */
+.card-grip { flex-shrink: 0; color: var(--text-dim); font-size: 16px; line-height: 1; cursor: grab; user-select: none; }
+.card-grip:hover { color: var(--text); }
+.card-grip:active { cursor: grabbing; }
+.card-dragging { position: relative; z-index: 5; box-shadow: 0 14px 34px rgba(0,0,0,0.55); }
+
+/* the SUBBAR — interior top-bar rows (the deliberate multi-row break, see cards.js). a column of
+   rows; collapses with the card (the .collapsed rule above hides everything but .card-head), so a
+   collapse leaves the main bar + its jewels + STOP. each card skins its own subbar rows. */
+.card-subbar { flex-shrink: 0; display: flex; flex-direction: column; }
+
+/* head pieces — icon · title · your controls (grow) · jewels · STOP · ▾ */
+.card-icon { font-size: 22px; line-height: 1; flex-shrink: 0; }
+.card-icon-img { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; }
+.card-title { font-size: var(--fs-label); font-weight: 700; color: var(--text); flex-shrink: 0; }
+.card-ctrls { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; }
+.card-jewels { display: flex; gap: 4px; flex-shrink: 0; }
+.cj { width: 10px; height: 10px; border-radius: 50%; background: var(--cj-off); box-shadow: inset 0 1px 2px rgba(0,0,0,0.6); }
+.cj-g.lit { background: var(--cj-green); box-shadow: 0 0 7px rgba(46,204,64,0.85); }
+.cj-a.lit { background: var(--cj-amber); box-shadow: 0 0 7px rgba(255,176,0,0.85); }
+.cj-r.lit { background: var(--cj-red); box-shadow: 0 0 7px rgba(255,65,54,0.85); }
+.cj.blink { animation: cj-blink 0.8s infinite; }
+@keyframes cj-blink { 50% { filter: brightness(0.35); } }
+
+/* the big fat red STOP — unmissable; dark + idle until a run is live (setJewel enables it) */
+.card-stop { flex-shrink: 0; min-width: 36px; height: 30px; padding: 0 11px; border: none; border-radius: 6px; background: var(--inj-red); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 var(--stop-shadow); }
+.card-stop:hover:not(:disabled) { background: var(--stop-hover); }
+.card-stop:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.card-stop:disabled { background: var(--stop-dis-bg); color: var(--stop-dis-text); cursor: default; box-shadow: 0 3px 0 var(--stop-dis-shadow); }
+
+/* the body — your content; default height the bottom bar drags (inline style) */
+.card-body { flex: 0 0 auto; height: 320px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+/* the bottom resize bar — drag to set this card's height */
+.card-bottom { flex-shrink: 0; height: 30px; cursor: ns-resize; background: var(--surface-2); border-top: 1px solid var(--line); box-shadow: inset 0 3px 9px -3px rgba(255,255,255,0.16); background-size: cover; background-position: center; display: flex; align-items: center; padding-left: 10px; }
+.card-bottom::before { content: '⇕'; font-size: 15px; font-weight: 700; color: var(--text); }   /* bold contrast, left-aligned (design-rules) */
+.card-bottom:hover { box-shadow: inset 0 3px 12px -2px rgba(255,255,255,0.3); }
+/* while resizing a card, iframes (woodshop · preview) must not eat the drag — else mouseup never lands and it sticks */
+body.resizing iframe { pointer-events: none; }
+body.resizing { cursor: ns-resize; }
+.card-bottom:hover::before { color: var(--accent); }
+
+/* shared convo + the soon stub */
+.card .convo { flex: 1; min-height: 0; }
+.card .convo .msg-bot { color: var(--text); }
+.card .convo .msg-u   { color: var(--accent); }
+.card .convo .msg-stream:empty::before { color: var(--text-dim); }
+.card-soon { flex: 1; display: grid; place-items: center; color: var(--text-dim); font-size: var(--fs-label); letter-spacing: 1px; }
+
+/* the tag — one clean dog-collar tag (the empty-desk brand). */
+.tag { width: min(42vw, 340px); height: auto; display: block; margin: 0 auto; }
+.tag-edge circle, .tag-edge rect { fill: var(--accent); }
+.tag-face circle, .tag-face rect { fill: var(--surface-2); }
+.tag-hole { fill: var(--bg); }
+.tag-text { fill: var(--text); font-family: var(--font); font-weight: 800; letter-spacing: 8px; font-size: 40px; }
+.brand-sub { margin-top: var(--space-lg); font-size: var(--fs-label); color: var(--text-dim); letter-spacing: 1px; }
+
+/* ── dock hint — the edge the bar will snap to while you drag it ── */
+#desk.docking { cursor: grabbing; }
+#desk::after { content: ''; position: absolute; background: var(--accent); opacity: 0; pointer-events: none; transition: opacity .1s; z-index: 40; }
+#desk.docking[data-dock-hint="left"]::after   { left: 0;  top: 0; bottom: 0; width: 6px;  opacity: .9; }
+#desk.docking[data-dock-hint="right"]::after  { right: 0; top: 0; bottom: 0; width: 6px;  opacity: .9; }
+#desk.docking[data-dock-hint="top"]::after    { left: 0; right: 0; top: 0;    height: 6px; opacity: .9; }
+#desk.docking[data-dock-hint="bottom"]::after { left: 0; right: 0; bottom: 0; height: 6px; opacity: .9; }
+
+/* the brand-line links — NO tell at rest (full camo); they reveal only on hover (accent color) */
+.brand-sub .hire-me { color: var(--text); text-decoration: none; font-weight: 600; cursor: pointer; }
+.brand-sub .hire-me:hover { color: var(--accent); }

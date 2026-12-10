@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SPACE COLONIALISM</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;
+    font-family:"Courier New",ui-monospace,Menlo,Consolas,monospace;color:#cfe;}
+  #wrap{position:fixed;inset:0;}
+  canvas{display:block;touch-action:none;cursor:crosshair;}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c"></canvas></div>
+<script>
+(()=>{
+"use strict";
+const cv=document.getElementById("c"), ctx=cv.getContext("2d");
+let W=0,H=0,DPR=1;
+function resize(){
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  W=window.innerWidth; H=window.innerHeight;
+  cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+"px"; cv.style.height=H+"px";
+  ctx.setTransform(DPR,0,0,DPR,0,0); ctx.imageSmoothingEnabled=true;
+}
+window.addEventListener("resize",resize); resize();
+
+// ---- starfield ----
+let stars=[];
+function seedStars(){stars=[];for(let i=0;i<140;i++)stars.push({x:Math.random()*W,y:Math.random()*H,z:Math.random()*0.8+0.2});}
+seedStars();
+
+// ---- cute creature sprites (canvas primitives, 2-frame idle wobble/blink) ----
+// Each creature is drawn to fit a box of width iw, height ih, top-left at (px,py).
+// `frame` (0/1) drives a gentle wobble/blink. Soft pastel fills, round, big-eyed.
+// A tiny colonial claim-flag is planted on top of every one.
+
+function roundRect(x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function blob(cx,cy,rx,ry){
+  ctx.beginPath();
+  ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);
+  ctx.closePath();
+}
+function eyeShine(cx,cy,r){
+  ctx.fillStyle="#1a1430"; blob(cx,cy,r,r); ctx.fill();
+  ctx.fillStyle="#ffffff"; blob(cx-r*0.32,cy-r*0.34,r*0.42,r*0.42); ctx.fill();
+}
+// little colonial claim-flag planted on top
+function plantFlag(cx,topY,iw,flag){
+  const pole=Math.max(1.4,iw*0.035);
+  const poleH=iw*0.30;
+  const fy=topY-poleH;
+  ctx.fillStyle="#cdd6e0";
+  ctx.fillRect(cx-pole/2,fy,pole,poleH);
+  ctx.fillStyle=flag;
+  ctx.beginPath();
+  ctx.moveTo(cx+pole/2,fy+1);
+  ctx.lineTo(cx+pole/2+iw*0.20,fy+iw*0.06);
+  ctx.lineTo(cx+pole/2,fy+iw*0.12);
+  ctx.closePath();
+  ctx.fill();
+}
+
+// ---- Row 0: tall slender BLUE alien folk, big luminous eyes (own design) ----
+function drawBlueAlien(px,py,iw,ih,frame,flag){
+  const cx=px+iw/2;
+  const wob=frame? -1:1;                 // gentle head tilt
+  const headR=iw*0.30;
+  const headY=py+ih*0.30;
+  // slender body
+  ctx.fillStyle="#3aa0ff";
+  roundRect(cx-iw*0.16, headY, iw*0.32, ih*0.62, iw*0.14); ctx.fill();
+  // thin arms
+  ctx.strokeStyle="#3aa0ff"; ctx.lineWidth=Math.max(2,iw*0.07); ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(cx-iw*0.13, headY+ih*0.18);
+  ctx.lineTo(cx-iw*0.30, headY+ih*0.34+wob*iw*0.05);
+  ctx.moveTo(cx+iw*0.13, headY+ih*0.18);
+  ctx.lineTo(cx+iw*0.30, headY+ih*0.34-wob*iw*0.05);
+  ctx.stroke();
+  // round head
+  ctx.fillStyle="#56b4ff";
+  blob(cx+wob*iw*0.02, headY, headR, headR*1.08); ctx.fill();
+  // faint cyan markings
+  ctx.fillStyle="rgba(180,235,255,0.5)";
+  ctx.fillRect(cx-headR*0.5+wob*iw*0.02, headY-headR*0.45, headR, Math.max(1,iw*0.03));
+  // big luminous eyes
+  const ex=headR*0.42, ey=headY+headR*0.08, er=headR*0.40;
+  ctx.shadowColor="#cdfaff"; ctx.shadowBlur=iw*0.18;
+  ctx.fillStyle="#eafcff";
+  blob(cx-ex+wob*iw*0.02,ey,er,er*1.15); ctx.fill();
+  blob(cx+ex+wob*iw*0.02,ey,er,er*1.15); ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.fillStyle="#1b2a5a";
+  blob(cx-ex+wob*iw*0.02,ey,er*0.5,er*0.6); ctx.fill();
+  blob(cx+ex+wob*iw*0.02,ey,er*0.5,er*0.6); ctx.fill();
+  ctx.fillStyle="#fff";
+  blob(cx-ex-er*0.14+wob*iw*0.02,ey-er*0.2,er*0.18,er*0.18); ctx.fill();
+  blob(cx+ex-er*0.14+wob*iw*0.02,ey-er*0.2,er*0.18,er*0.18); ctx.fill();
+  plantFlag(cx, headY-headR*1.05, iw, flag);
+}
+
+// ---- Row 1: little GREEN MARTIAN, domed helmet + brush crest (own design) ----
+function drawMartian(px,py,iw,ih,frame,flag){
+  const cx=px+iw/2;
+  const bob=frame?ih*0.03:0;
+  const headY=py+ih*0.46+bob;
+  const headR=iw*0.27;
+  // body / robe
+  ctx.fillStyle="#1f7a3a";
+  roundRect(cx-iw*0.22, headY+headR*0.4, iw*0.44, ih*0.42, iw*0.16); ctx.fill();
+  // little hands
+  ctx.fillStyle="#2fae57";
+  blob(cx-iw*0.22, headY+ih*0.30, iw*0.07, iw*0.07); ctx.fill();
+  blob(cx+iw*0.22, headY+ih*0.30, iw*0.07, iw*0.07); ctx.fill();
+  // green round face
+  ctx.fillStyle="#37c062";
+  blob(cx, headY, headR, headR); ctx.fill();
+  // domed space-helmet (translucent)
+  ctx.fillStyle="rgba(190,235,255,0.35)";
+  ctx.beginPath();
+  ctx.arc(cx,headY,headR*1.28,Math.PI,0); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle="rgba(210,245,255,0.8)"; ctx.lineWidth=Math.max(1,iw*0.03);
+  ctx.beginPath(); ctx.arc(cx,headY,headR*1.28,Math.PI,0); ctx.stroke();
+  // brush / crest on top
+  ctx.strokeStyle="#ffe14d"; ctx.lineWidth=Math.max(1.4,iw*0.045); ctx.lineCap="round";
+  const crestN=5, cw=headR*1.0;
+  for(let i=0;i<crestN;i++){
+    const t=(i/(crestN-1)-0.5)*2;
+    const bx=cx+t*cw*0.5;
+    const tilt=(frame?1:-1)*iw*0.02*t;
+    ctx.beginPath();
+    ctx.moveTo(bx, headY-headR*1.1);
+    ctx.lineTo(bx+tilt, headY-headR*1.6);
+    ctx.stroke();
+  }
+  // big eyes
+  const ex=headR*0.34, ey=headY-headR*0.02, er=headR*0.34;
+  if(frame){ // blink on frame 1
+    ctx.strokeStyle="#15331f"; ctx.lineWidth=Math.max(1.2,iw*0.035); ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(cx-ex-er*0.6,ey); ctx.lineTo(cx-ex+er*0.6,ey);
+    ctx.moveTo(cx+ex-er*0.6,ey); ctx.lineTo(cx+ex+er*0.6,ey);
+    ctx.stroke();
+  } else {
+    eyeShine(cx-ex,ey,er);
+    eyeShine(cx+ex,ey,er);
+  }
+  // tiny smile
+  ctx.strokeStyle="#15331f"; ctx.lineWidth=Math.max(1,iw*0.03); ctx.lineCap="round";
+  ctx.beginPath(); ctx.arc(cx,headY+headR*0.42,headR*0.4,0.15*Math.PI,0.85*Math.PI); ctx.stroke();
+  plantFlag(cx, headY-headR*1.6, iw, flag);
+}
+
+// ---- Row 2: cute boxy SENTIENT ROBOT, rounded, antenna, glowing dot eyes ----
+function drawRobot(px,py,iw,ih,frame,flag){
+  const cx=px+iw/2;
+  const bob=frame?ih*0.03:0;
+  const bx=px+iw*0.20, by=py+ih*0.26+bob, bw=iw*0.60, bh=ih*0.58;
+  // antenna
+  ctx.strokeStyle="#9fb3c8"; ctx.lineWidth=Math.max(1.4,iw*0.04); ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(cx,by); ctx.lineTo(cx,by-ih*0.16); ctx.stroke();
+  ctx.fillStyle=frame?"#ff7eb6":"#ff4f9a";
+  blob(cx,by-ih*0.16,iw*0.06,iw*0.06); ctx.fill();
+  // body (rounded box)
+  ctx.fillStyle="#c9d6e5";
+  roundRect(bx,by,bw,bh,iw*0.16); ctx.fill();
+  ctx.fillStyle="#aebccf";
+  roundRect(bx,by+bh*0.62,bw,bh*0.38,iw*0.12); ctx.fill();
+  // face screen
+  ctx.fillStyle="#23304a";
+  roundRect(bx+bw*0.12,by+bh*0.14,bw*0.76,bh*0.42,iw*0.08); ctx.fill();
+  // glowing dot eyes
+  const er=iw*0.075, ey=by+bh*0.33;
+  ctx.shadowColor="#6df0ff"; ctx.shadowBlur=iw*0.20;
+  ctx.fillStyle="#9ff6ff";
+  if(frame){ // blink: squashed dots
+    blob(cx-bw*0.18,ey,er,er*0.4); ctx.fill();
+    blob(cx+bw*0.18,ey,er,er*0.4); ctx.fill();
+  } else {
+    blob(cx-bw*0.18,ey,er,er); ctx.fill();
+    blob(cx+bw*0.18,ey,er,er); ctx.fill();
+  }
+  ctx.shadowBlur=0;
+  // tiny smile bar
+  ctx.strokeStyle="#9ff6ff"; ctx.lineWidth=Math.max(1,iw*0.03); ctx.lineCap="round";
+  ctx.beginPath(); ctx.arc(cx,by+bh*0.40,bw*0.16,0.15*Math.PI,0.85*Math.PI); ctx.stroke();
+  // little feet
+  ctx.fillStyle="#8ea0b6";
+  roundRect(bx+bw*0.12,by+bh-iw*0.02,bw*0.22,iw*0.08,iw*0.04); ctx.fill();
+  roundRect(bx+bw*0.66,by+bh-iw*0.02,bw*0.22,iw*0.08,iw*0.04); ctx.fill();
+  plantFlag(cx, by-ih*0.16-iw*0.06, iw, flag);
+}
+
+// ---- Row 3: cute round MOUSE, big ears, pink nose, dot eyes ----
+function drawMouse(px,py,iw,ih,frame,flag){
+  const cx=px+iw/2;
+  const headY=py+ih*0.50;
+  const headR=iw*0.30;
+  const earWob=frame?iw*0.02:-iw*0.02;
+  // big round ears
+  ctx.fillStyle="#b9b3c9";
+  blob(cx-headR*0.85, headY-headR*0.85+earWob, headR*0.62, headR*0.62); ctx.fill();
+  blob(cx+headR*0.85, headY-headR*0.85-earWob, headR*0.62, headR*0.62); ctx.fill();
+  ctx.fillStyle="#ffc6d9"; // inner ear
+  blob(cx-headR*0.85, headY-headR*0.85+earWob, headR*0.34, headR*0.34); ctx.fill();
+  blob(cx+headR*0.85, headY-headR*0.85-earWob, headR*0.34, headR*0.34); ctx.fill();
+  // round head/body
+  ctx.fillStyle="#cfcadd";
+  blob(cx, headY, headR, headR*1.02); ctx.fill();
+  // cheeks
+  ctx.fillStyle="rgba(255,170,200,0.55)";
+  blob(cx-headR*0.55, headY+headR*0.25, headR*0.22, headR*0.18); ctx.fill();
+  blob(cx+headR*0.55, headY+headR*0.25, headR*0.22, headR*0.18); ctx.fill();
+  // dot eyes (blink on frame 1)
+  const ex=headR*0.40, ey=headY-headR*0.04, er=headR*0.16;
+  if(frame){
+    ctx.strokeStyle="#241c33"; ctx.lineWidth=Math.max(1.2,iw*0.035); ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(cx-ex-er,ey); ctx.lineTo(cx-ex+er,ey);
+    ctx.moveTo(cx+ex-er,ey); ctx.lineTo(cx+ex+er,ey);
+    ctx.stroke();
+  } else {
+    ctx.fillStyle="#241c33";
+    blob(cx-ex,ey,er,er); ctx.fill();
+    blob(cx+ex,ey,er,er); ctx.fill();
+    ctx.fillStyle="#fff";
+    blob(cx-ex-er*0.3,ey-er*0.3,er*0.35,er*0.35); ctx.fill();
+    blob(cx+ex-er*0.3,ey-er*0.3,er*0.35,er*0.35); ctx.fill();
+  }
+  // tiny pink nose + whiskers
+  ctx.fillStyle="#ff7fa6";
+  blob(cx,headY+headR*0.34,headR*0.13,headR*0.10); ctx.fill();
+  ctx.strokeStyle="rgba(80,70,100,0.6)"; ctx.lineWidth=Math.max(0.8,iw*0.018);
+  ctx.beginPath();
+  ctx.moveTo(cx-headR*0.1,headY+headR*0.36); ctx.lineTo(cx-headR*0.7,headY+headR*0.30);
+  ctx.moveTo(cx-headR*0.1,headY+headR*0.40); ctx.lineTo(cx-headR*0.7,headY+headR*0.46);
+  ctx.moveTo(cx+headR*0.1,headY+headR*0.36); ctx.lineTo(cx+headR*0.7,headY+headR*0.30);
+  ctx.moveTo(cx+headR*0.1,headY+headR*0.40); ctx.lineTo(cx+headR*0.7,headY+headR*0.46);
+  ctx.stroke();
+  plantFlag(cx, headY-headR*1.4, iw, flag);
+}
+
+// ---- Row 4: MARSHMALLOW, soft white pillowy blob, dot eyes, tiny smile ----
+function drawMarshmallow(px,py,iw,ih,frame,flag){
+  const cx=px+iw/2;
+  const squish=frame?1.06:0.96;          // gentle squash-and-stretch
+  const bw=iw*0.56, bh=ih*0.52*squish;
+  const bx=cx-bw/2, by=py+ih*0.52-bh/2+(frame?ih*0.02:0);
+  // soft pillowy body with subtle shadow
+  ctx.fillStyle="#f3eee9";
+  roundRect(bx,by,bw,bh,Math.min(bw,bh)*0.42); ctx.fill();
+  ctx.fillStyle="#ffffff";
+  roundRect(bx,by,bw,bh*0.78,Math.min(bw,bh)*0.42); ctx.fill();
+  // toasty top dab
+  ctx.fillStyle="rgba(214,170,120,0.45)";
+  roundRect(bx+bw*0.18,by+bh*0.04,bw*0.64,bh*0.18,bh*0.12); ctx.fill();
+  // blush
+  ctx.fillStyle="rgba(255,180,190,0.6)";
+  blob(cx-bw*0.30, by+bh*0.55, bw*0.10, bh*0.07); ctx.fill();
+  blob(cx+bw*0.30, by+bh*0.55, bw*0.10, bh*0.07); ctx.fill();
+  // dot eyes (blink on frame 1)
+  const ex=bw*0.22, ey=by+bh*0.42, er=bw*0.07;
+  if(frame){
+    ctx.strokeStyle="#3a2f2a"; ctx.lineWidth=Math.max(1.2,iw*0.035); ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(cx-ex-er,ey); ctx.lineTo(cx-ex+er,ey);
+    ctx.moveTo(cx+ex-er,ey); ctx.lineTo(cx+ex+er,ey);
+    ctx.stroke();
+  } else {
+    ctx.fillStyle="#3a2f2a";
+    blob(cx-ex,ey,er,er*1.1); ctx.fill();
+    blob(cx+ex,ey,er,er*1.1); ctx.fill();
+  }
+  // tiny smile
+  ctx.strokeStyle="#3a2f2a"; ctx.lineWidth=Math.max(1,iw*0.03); ctx.lineCap="round";
+  ctx.beginPath(); ctx.arc(cx,by+bh*0.56,bw*0.14,0.12*Math.PI,0.88*Math.PI); ctx.stroke();
+  plantFlag(cx, by, iw, flag);
+}
+
+const ROW_DRAW=[drawBlueAlien,drawMartian,drawRobot,drawMouse,drawMarshmallow];
+// dispatch: draws the right cute creature for row r, fit to cell box
+function drawCreature(px,py,iw,ih,row,frame,flag){
+  ctx.save();
+  ctx.lineJoin="round";
+  (ROW_DRAW[row]||drawMarshmallow)(px,py,iw,ih,frame,flag);
+  ctx.restore();
+}
+
+// ============================================================================
+//  LEVELS — 5 named difficulties, a brutal curve that ENDS in the impossible.
+//  Clear a formation = advance to the next, far harder one. There is NO win:
+//  the empire always breaks. Level 5 is deliberately UNCLAMPED — it overwhelms
+//  the game on purpose. Levels 1–4 are clamped to their intended feel.
+//  Tunables (per level):
+//    drift     — continuous downward creep multiplier
+//    stepMin   — floor on ms between side-march steps (lower = faster march)
+//    stepBase  — base ms between steps (scales with remaining ratio)
+//    bombMin   — floor on ms between bomb drops (lower = more bombs)
+//    bombBase  — base ms between bomb drops (scales with ratio)
+//    bombVy    — bomb fall speed
+//    salvo     — bombs dropped per drop event
+//    bullets   — max simultaneous player bullets allowed (firepower)
+//    edgeDrop  — how far the formation lurches down on each edge hit (× ih)
+// ============================================================================
+const LEVELS=[
+  { // 1 — EASY: a forgiving warm-up. Slow creep, few bombs, lazy march.
+    name:"LEVEL 1 — EASY",
+    drift:0.55, stepMin:150, stepBase:560, bombMin:1400, bombBase:2600,
+    bombVy:3.0, salvo:1, bullets:4, edgeDrop:0.50, color:"#9cff57"
+  },
+  { // 2 — HARD: clearly faster, noticeably more bombs.
+    name:"LEVEL 2 — HARD",
+    drift:1.0, stepMin:95, stepBase:430, bombMin:760, bombBase:1500,
+    bombVy:4.0, salvo:1, bullets:3, edgeDrop:0.60, color:"#ffe14d"
+  },
+  { // 3 — EXPERT: fast, dense bombs, tight margins. The ceiling of fair skill.
+    name:"LEVEL 3 — EXPERT",
+    drift:1.7, stepMin:60, stepBase:330, bombMin:440, bombBase:950,
+    bombVy:5.2, salvo:2, bullets:3, edgeDrop:0.72, color:"#ff9f4f"
+  },
+  { // 4 — NOT HUMANLY POSSIBLE: superhuman reflexes only. Realistically uncleared.
+    name:"LEVEL 4 — NOT HUMANLY POSSIBLE",
+    drift:3.0, stepMin:30, stepBase:200, bombMin:180, bombBase:480,
+    bombVy:6.8, salvo:3, bullets:2, edgeDrop:0.90, color:"#ff4f9a"
+  },
+  { // 5 — IMPOSSIBLE: breaks the game's physics. UNCLAMPED on purpose.
+    //      The formation plummets, bombs everywhere, more than the screen holds.
+    //      Not completable even for a perfect bot. Let it visibly overwhelm.
+    name:"LEVEL 5 — IMPOSSIBLE",
+    drift:14.0, stepMin:4, stepBase:40, bombMin:14, bombBase:60,
+    bombVy:13.0, salvo:11, bullets:1, edgeDrop:1.6, color:"#ff2d6e"
+  },
+];
+// Deadpan game-over lines that name the joke: you can't finish colonizing.
+const ENDLINES=[
+  "YOU CAN'T FINISH COLONIZING. NOBODY CAN.",
+  "NO EMPIRE LASTS. THAT'S THE GAME.",
+  "THE MAP HAS NO EDGE. THE EMPIRE BREAKS.",
+  "SPACE IS BIGGER THAN YOUR FLAG SUPPLY.",
+  "EVERY EMPIRE OVERREACHES. YOURS DID TOO.",
+];
+
+// ---- game state ----
+const ROWS=5,COLS=9;
+const ROWCOLOR=["#56b4ff","#37c062","#9ff6ff","#cfcadd","#ffffff"]; // soft puff tints per row
+const ROWFLAG=["#9cff57","#ffe14d","#ff4f9a","#ffc6d9","#ff8ad8"];
+const ROWSCORE=[40,40,20,20,10];
+const MAX_LEVEL=LEVELS.length; // reaching/clearing this many = the joke
+let G; // bundle
+
+// Build a fresh formation for the CURRENT level without resetting score/lives.
+function buildFormation(){
+  const m=Math.min(W,H);
+  const cell=Math.max(2,Math.round(m/170));   // base scale unit
+  const iw=11*cell, ih=10*cell;               // cute creatures get a touch more height
+  const gapX=iw*0.55, gapY=ih*0.42;
+  const formW=COLS*iw+(COLS-1)*gapX;
+  const startX=(W-formW)/2;
+  const startY=Math.max(70,H*0.12);
+  const targets=[];
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    targets.push({c,r,alive:true,
+      x:startX+c*(iw+gapX), y:startY+r*(ih+gapY)});
+  }
+  G.cell=cell; G.iw=iw; G.ih=ih; G.gapX=gapX; G.gapY=gapY;
+  G.targets=targets; G.dir=1; G.frame=0; G.stepTimer=0;
+  G.bullets=[]; G.bombs=[]; G.bombTimer=0; G.total=ROWS*COLS;
+}
+
+function newGame(){
+  G={
+    cell:1,iw:1,ih:1,gapX:0,gapY:0,
+    targets:[], dir:1, frame:0, stepTimer:0,
+    ship:{x:W/2,y:H-46,w:Math.max(28,8*13),h:Math.max(12,8*6),
+          cool:0,lives:3,inv:0},
+    bullets:[], bombs:[], parts:[],
+    bombTimer:0, score:0, level:0, systems:0, state:"start",
+    muzzle:0, total:ROWS*COLS, shake:0, loseMsg:"",
+  };
+  // ship sized to cell after formation built
+  buildFormation();
+  G.ship.w=Math.max(28,G.cell*13); G.ship.h=Math.max(12,G.cell*6);
+}
+newGame();
+
+// Advance to the next formation. Level 5 never "completes" — but we still let
+// the player roll INTO it; once they're in 5 it's designed to be uncompletable.
+function nextLevel(){
+  G.level++;
+  if(G.level>=MAX_LEVEL){ G.level=MAX_LEVEL-1; } // clamp index; 5 is the last, forever
+  buildFormation();
+  G.ship.inv=900; // brief breather entering the next, harder formation
+}
+
+// ---- input ----
+const keys={};
+let mouseX=null, useMouse=false;
+function curLevel(){ return LEVELS[Math.min(G.level,LEVELS.length-1)]; }
+function fire(){
+  if(G.state!=="play")return;
+  const cap=curLevel().bullets;
+  if(G.ship.cool>0||G.bullets.length>=cap)return;
+  G.ship.cool=220; G.muzzle=6;
+  G.bullets.push({x:G.ship.x,y:G.ship.y-G.ship.h/2,vy:-9});
+}
+addEventListener("keydown",e=>{
+  const k=e.key.toLowerCase();
+  if(["arrowleft","arrowright","arrowup","arrowdown"," "].includes(e.key.toLowerCase())||k===" ")e.preventDefault();
+  keys[k]=true;
+  if(k===" "){ if(G.state==="play")fire(); else start(); }
+  if(k==="p"&&(G.state==="play"||G.state==="pause"))
+    G.state=G.state==="play"?"pause":"play";
+});
+addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;});
+addEventListener("mousemove",e=>{mouseX=e.clientX;useMouse=true;});
+addEventListener("mousedown",e=>{ if(G.state==="play")fire(); else start(); });
+cv.addEventListener("touchstart",e=>{e.preventDefault();
+  const t=e.touches[0]; mouseX=t.clientX; useMouse=true;
+  if(G.state==="play")fire(); else start();},{passive:false});
+cv.addEventListener("touchmove",e=>{e.preventDefault();
+  mouseX=e.touches[0].clientX; useMouse=true;},{passive:false});
+function start(){ if(G.state==="start"||G.state==="lose"){newGame();G.state="play";} }
+
+// ---- cute "colonized" puff: stars / hearts / sparkles, not gore ----
+function boom(x,y,color){
+  for(let i=0;i<12;i++){
+    const a=Math.random()*Math.PI*2, s=Math.random()*2.4+0.6;
+    const kind=(Math.random()*3)|0; // 0 star, 1 heart, 2 sparkle
+    G.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-0.8,
+      life:1, rot:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.3,
+      size:Math.random()*4+4, kind,
+      color:["#ffd1ec","#fff4b0","#bff7ff","#d8ffcf"][(Math.random()*4)|0]});
+  }
+}
+function drawStar(x,y,r,rot,col){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot);
+  ctx.fillStyle=col; ctx.beginPath();
+  for(let i=0;i<5;i++){
+    const a=(i/5)*Math.PI*2-Math.PI/2;
+    ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);
+    const a2=a+Math.PI/5;
+    ctx.lineTo(Math.cos(a2)*r*0.45,Math.sin(a2)*r*0.45);
+  }
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function drawHeart(x,y,r,rot,col){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.scale(r/10,r/10);
+  ctx.fillStyle=col; ctx.beginPath();
+  ctx.moveTo(0,3);
+  ctx.bezierCurveTo(0,-2,-5,-2,-5,1.5);
+  ctx.bezierCurveTo(-5,5,0,7,0,9);
+  ctx.bezierCurveTo(0,7,5,5,5,1.5);
+  ctx.bezierCurveTo(5,-2,0,-2,0,3);
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function drawSparkle(x,y,r,col){
+  ctx.fillStyle=col;
+  ctx.beginPath();
+  ctx.moveTo(x,y-r); ctx.lineTo(x+r*0.28,y-r*0.28);
+  ctx.lineTo(x+r,y); ctx.lineTo(x+r*0.28,y+r*0.28);
+  ctx.lineTo(x,y+r); ctx.lineTo(x-r*0.28,y+r*0.28);
+  ctx.lineTo(x-r,y); ctx.lineTo(x-r*0.28,y-r*0.28);
+  ctx.closePath(); ctx.fill();
+}
+
+// ---- update ----
+function update(dt){
+  // starfield drift
+  for(const s of stars){s.y+=s.z*0.4*dt; if(s.y>H){s.y=0;s.x=Math.random()*W;}}
+  if(G.shake>0)G.shake-=dt;
+  if(G.state!=="play")return;
+  const L=curLevel();
+  const sh=G.ship;
+  // ship movement: keys
+  let vx=0;
+  if(keys["arrowleft"]||keys["a"])vx-=1;
+  if(keys["arrowright"]||keys["d"])vx+=1;
+  if(vx!==0){useMouse=false; sh.x+=vx*7*dt;}
+  else if(useMouse&&mouseX!=null){ sh.x+=(mouseX-sh.x)*Math.min(1,0.35*dt); }
+  sh.x=Math.max(sh.w/2,Math.min(W-sh.w/2,sh.x));
+  sh.y=H-46;
+  if(sh.cool>0)sh.cool-=dt*16.667;
+  if(sh.inv>0)sh.inv-=dt*16.667;
+  if(G.muzzle>0)G.muzzle-=dt;
+
+  // formation edges from ALIVE targets
+  const alive=G.targets.filter(t=>t.alive);
+  // cleared this formation -> advance to the next, harder level
+  if(alive.length===0){
+    G.systems+=G.total;           // every claimed system counts toward the real score
+    nextLevel();
+    return;
+  }
+  let minX=Infinity,maxX=-Infinity,maxY=-Infinity;
+  for(const t of alive){minX=Math.min(minX,t.x);maxX=Math.max(maxX,t.x+G.iw);maxY=Math.max(maxY,t.y+G.ih);}
+  // march speed scales as fewer remain
+  const ratio=alive.length/G.total;
+
+  // slow CONTINUOUS downward drift of the whole formation, scaled by level.
+  // Level 5's huge drift makes the formation plummet — by design.
+  const driftPxPerFrame=(0.10+(1-ratio)*0.20)*(G.cell/3)*L.drift;
+  const dy=driftPxPerFrame*dt;
+  for(const t of G.targets)t.y+=dy;
+  maxY+=dy;
+
+  // ms between side-march steps; lower floor + base per level = faster march.
+  const stepInterval=Math.max(L.stepMin,L.stepBase*(0.18+ratio*0.82));
+  const stepPx=G.iw*0.22;
+  G.stepTimer+=dt*16.667;
+  // allow multiple steps per frame at insane (level 5) speeds — don't clamp 5
+  let guard=0;
+  while(G.stepTimer>=stepInterval && guard++<40){
+    G.stepTimer-=stepInterval; G.frame^=1;
+    let hitEdge=false;
+    if((G.dir>0&&maxX+stepPx>=W-8)||(G.dir<0&&minX-stepPx<=8))hitEdge=true;
+    if(hitEdge){
+      G.dir*=-1;
+      for(const t of G.targets){t.y+=G.ih*L.edgeDrop;}
+      maxY+=G.ih*L.edgeDrop;
+      minX=Infinity;maxX=-Infinity;
+      for(const t of alive){minX=Math.min(minX,t.x);maxX=Math.max(maxX,t.x+G.iw);}
+    }else{
+      for(const t of G.targets)t.x+=G.dir*stepPx;
+      minX+=G.dir*stepPx; maxX+=G.dir*stepPx;
+    }
+  }
+  // lose if formation reached cruiser row (drift + steps both count)
+  if(maxY>=sh.y-sh.h){ G.state="lose"; G.loseMsg=endLine(); G.shake=10; return; }
+
+  // bullets
+  for(const b of G.bullets)b.y+=b.vy*dt;
+  G.bullets=G.bullets.filter(b=>b.y>-10);
+  // bullet vs target
+  for(const b of G.bullets){
+    for(const t of alive){
+      if(!t.alive)continue;
+      if(b.x>=t.x&&b.x<=t.x+G.iw&&b.y>=t.y&&b.y<=t.y+G.ih){
+        t.alive=false; b.dead=true;
+        G.score+=ROWSCORE[t.r];
+        boom(t.x+G.iw/2,t.y+G.ih/2,ROWCOLOR[t.r]);
+        break;
+      }
+    }
+  }
+  G.bullets=G.bullets.filter(b=>!b.dead&&b.y>-10);
+
+  // bombs drop — rate + salvo + speed all scale per level.
+  G.bombTimer+=dt*16.667;
+  const bombEvery=Math.max(L.bombMin,L.bombBase*(0.18+ratio*0.82));
+  if(G.bombTimer>=bombEvery&&alive.length){
+    G.bombTimer=0;
+    const n=Math.min(L.salvo,alive.length);
+    for(let i=0;i<n;i++){
+      const shooter=alive[(Math.random()*alive.length)|0];
+      G.bombs.push({x:shooter.x+G.iw/2,y:shooter.y+G.ih,vy:L.bombVy});
+    }
+  }
+  for(const bm of G.bombs)bm.y+=bm.vy*dt;
+  // bomb vs ship
+  for(const bm of G.bombs){
+    if(bm.y>=sh.y-sh.h/2&&bm.x>=sh.x-sh.w/2&&bm.x<=sh.x+sh.w/2&&sh.inv<=0){
+      bm.dead=true; sh.lives--; sh.inv=1100; G.shake=6;
+      boom(sh.x,sh.y,"#ff7755");
+      if(sh.lives<=0){G.state="lose";G.loseMsg=endLine();G.shake=10;}
+    }
+  }
+  G.bombs=G.bombs.filter(bm=>!bm.dead&&bm.y<H+10);
+
+  // particles
+  for(const p of G.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=0.04*dt;
+    p.rot+=(p.vr||0)*dt;p.life-=0.022*dt;}
+  G.parts=G.parts.filter(p=>p.life>0);
+}
+function endLine(){
+  // On level 5, lean hardest into the joke; otherwise rotate the deadpan lines.
+  if(G.level>=MAX_LEVEL-1) return "THE EMPIRE BROKE. IT ALWAYS DOES.";
+  return ENDLINES[(G.systems+G.score)%ENDLINES.length];
+}
+
+// ---- render ----
+function txt(s,x,y,size,col,al){ctx.fillStyle=col;ctx.font="bold "+size+'px "Courier New",monospace';
+  ctx.textAlign=al||"center";ctx.fillText(s,x,y);}
+function render(){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+  // screen shake offset (impacts + breaking level 5)
+  ctx.save();
+  if(G.shake>0){
+    const s=G.shake;
+    ctx.translate((Math.random()-0.5)*s,(Math.random()-0.5)*s);
+  }
+  // stars
+  for(const s of stars){ctx.fillStyle="rgba(180,210,255,"+(s.z*0.8)+")";
+    ctx.fillRect(s.x,s.y,s.z<0.5?1:2,s.z<0.5?1:2);}
+
+  if(G.state!=="start"){
+    const L=curLevel();
+    // targets — cute creatures, one type per row
+    for(const t of G.targets){ if(!t.alive)continue;
+      drawCreature(t.x,t.y,G.iw,G.ih,t.r,G.frame,ROWFLAG[t.r]); }
+    // bombs
+    ctx.fillStyle="#ff5a5a";
+    for(const bm of G.bombs)ctx.fillRect(bm.x-2,bm.y-6,4,12);
+    // bullets
+    ctx.fillStyle="#bfffd0";
+    for(const b of G.bullets)ctx.fillRect(b.x-1.5,b.y-9,3,12);
+    // particles — cute puff: stars / hearts / sparkles
+    for(const p of G.parts){
+      ctx.globalAlpha=Math.max(0,p.life);
+      const r=(p.size||5)*(0.6+p.life*0.6);
+      if(p.kind===1) drawHeart(p.x,p.y,r,p.rot||0,p.color);
+      else if(p.kind===2) drawSparkle(p.x,p.y,r,p.color);
+      else drawStar(p.x,p.y,r,p.rot||0,p.color);
+    }
+    ctx.globalAlpha=1;
+    // ship (colonial cruiser)
+    const sh=G.ship;
+    if(!(sh.inv>0&&((sh.inv/90)|0)%2)){
+      ctx.fillStyle="#9fe8ff";
+      const x=sh.x-sh.w/2,y=sh.y-sh.h/2,w=sh.w,h=sh.h;
+      ctx.fillRect(x,y+h*0.55,w,h*0.45);
+      ctx.fillRect(x+w*0.18,y+h*0.25,w*0.64,h*0.4);
+      ctx.fillStyle="#ffd166"; // cannon
+      ctx.fillRect(sh.x-2,y-h*0.35,4,h*0.5);
+      ctx.fillStyle="#57b6ff"; // empire flag accent
+      ctx.fillRect(sh.x-1,y-h*0.35-6,2,6);
+      if(G.muzzle>0){ctx.fillStyle="#fff6c0";
+        ctx.fillRect(sh.x-4,y-h*0.35-8,8,8);}
+    }
+    // HUD
+    txt("SYSTEMS CLAIMED  "+(G.systems+G.score),14,28,18,"#9cff57","left");
+    let lstr="";for(let i=0;i<G.ship.lives;i++)lstr+="▲ ";
+    txt("CRUISERS  "+lstr,W-14,28,18,"#9fe8ff","right");
+    // level name front and center in the HUD
+    txt(L.name,W/2,28,Math.min(16,W*0.028),L.color,"center");
+    txt(G.targets.filter(t=>t.alive).length+" UNCLAIMED",W/2,48,12,"#778","center");
+  }
+  ctx.restore();
+
+  // overlays
+  if(G.state==="start"){
+    txt("SPACE",W/2,H/2-110,Math.min(72,W*0.13),"#ff5a7a");
+    txt("COLONIALISM",W/2,H/2-44,Math.min(72,W*0.13),"#ffd166");
+    txt("CLAIM EVERY STAR SYSTEM. PLANT YOUR FLAG.",W/2,H/2+8,16,"#9fe8ff");
+    txt("5 LEVELS · EASY → IMPOSSIBLE · THE EMPIRE ALWAYS BREAKS",W/2,H/2+34,13,"#c9a0ff");
+    txt("← →  /  A D  /  MOUSE  ·  SPACE / CLICK TO FIRE  ·  P PAUSES",W/2,H/2+60,13,"#889");
+    txt("PRESS SPACE · CLICK · TAP TO BEGIN THE EXPANSION",W/2,H/2+98,15,blink());
+    // a few cute demo creatures
+    const dw=64,dh=58,dy=H/2+120;
+    drawCreature(W/2-150,dy,dw,dh,0,0,ROWFLAG[0]);
+    drawCreature(W/2-78,dy,dw,dh,1,1,ROWFLAG[1]);
+    drawCreature(W/2-6,dy,dw,dh,2,0,ROWFLAG[2]);
+    drawCreature(W/2+66,dy,dw,dh,3,1,ROWFLAG[3]);
+    drawCreature(W/2+138,dy,dw,dh,4,0,ROWFLAG[4]);
+  }
+  if(G.state==="pause"){
+    shade(); txt("PAUSED",W/2,H/2,Math.min(56,W*0.1),"#ffd166");
+    txt("PRESS P TO RESUME THE CONQUEST",W/2,H/2+40,15,"#9fe8ff");
+  }
+  if(G.state==="lose"){
+    shade();
+    // The real joke: there is no win. The empire broke.
+    txt("GAME OVER",W/2,H/2-86,Math.min(54,W*0.095),"#ff5a7a");
+    txt(G.loseMsg||"THE EMPIRE BROKE. IT ALWAYS DOES.",W/2,H/2-44,Math.min(20,W*0.04),"#ffd166");
+    txt("REACHED  "+curLevel().name,W/2,H/2-6,Math.min(16,W*0.03),curLevel().color);
+    txt("SYSTEMS CLAIMED  "+(G.systems+G.score),W/2,H/2+30,18,"#9cff57");
+    txt("YOU CAN'T FINISH. THAT IS THE POINT.",W/2,H/2+58,13,"#778");
+    txt("PRESS SPACE · TAP TO OVERREACH AGAIN",W/2,H/2+96,15,blink());
+  }
+}
+function shade(){ctx.fillStyle="rgba(0,0,0,0.66)";ctx.fillRect(0,0,W,H);}
+function blink(){return (performance.now()%1000<500)?"#fff":"#667";}
+
+// ---- loop ----
+let last=performance.now();
+function loop(ts){
+  const dt=Math.min(2,Math.max(0.2,(ts-last)/16.667)); last=ts;
+  update(dt); render();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+<script src="../../nav/nav-inject.js"></script>
+</body>
+</html>

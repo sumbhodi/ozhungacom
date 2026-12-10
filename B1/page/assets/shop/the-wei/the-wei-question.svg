@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <defs><style>@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;display=swap');</style></defs>
+  <rect width="480" height="480" fill="#0D0D1A" rx="28"/>
+
+  <!-- "do YOU know" — uniform, no stress -->
+  <text x="60" y="210"
+        font-family="'Cinzel',Georgia,serif"
+        font-weight="400"
+        font-size="68" fill="#f0ead8"
+        textLength="360" lengthAdjust="spacingAndGlyphs">do YOU know</text>
+
+  <!-- "THE WEI" — big, same left+right edge -->
+  <text x="60" y="336"
+        font-family="'Cinzel',Georgia,serif"
+        font-weight="700"
+        font-size="112" fill="#f0ead8"
+        textLength="360" lengthAdjust="spacingAndGlyphs">THE WEI</text>
+
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 10 770 890" width="770" height="890">
+  <defs><style>@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;display=swap');</style></defs>
+  <rect width="800" height="920" fill="#0D0D1A" rx="32"/>
+  <rect x="24" y="24" width="752" height="872" rx="20" fill="none" stroke="#C9A84C" stroke-width="0.8" stroke-dasharray="6,6" opacity="0.2"/>
+
+  <text x="400" y="82" font-family="'Cinzel',serif" font-size="38" font-weight="600" text-anchor="middle" fill="#C9A84C" letter-spacing="10">QUICK REFERENCE</text>
+  <text x="400" y="116" font-family="'Cormorant Garamond',Georgia,serif" font-size="18" font-style="italic" text-anchor="middle" fill="#C9A84C" opacity="0.55">The Five Sheaths of Being</text>
+  <line x1="80" y1="136" x2="720" y2="136" stroke="#C9A84C" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- column headers -->
+  <g font-family="'Cinzel',serif" font-size="11" fill="#C9A84C" opacity="0.35" letter-spacing="2">
+    <text x="112" y="162">NAME</text>
+    <text x="320" y="162">ALSO CALLED</text>
+    <text x="460" y="162">DOMAIN</text>
+    <text x="638" y="162">KEY IDEA</text>
+  </g>
+  <line x1="80" y1="172" x2="720" y2="172" stroke="#C9A84C" stroke-width="0.3" opacity="0.15"/>
+
+  <!-- K1 -->
+  <rect x="80" y="182" width="3" height="68" rx="1" fill="#C4623A"/>
+  <text x="112" y="208" font-family="'Cinzel',serif" font-size="15" font-weight="600" fill="#C4623A" letter-spacing="1">1  ANNAMAYA</text>
+  <text x="112" y="232" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" font-style="italic" fill="#C4623A" opacity="0.7">KOSHA</text>
+  <text x="320" y="208" font-family="'Cormorant Garamond',Georgia,serif" font-size="15" font-style="italic" fill="#C4623A" opacity="0.8">The Food Body</text>
+  <text x="460" y="208" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" fill="#C4623A" opacity="0.8">Flesh, bone &amp; earth</text>
+  <text x="638" y="208" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" fill="#C4623A" opacity="0.7">Outermost veil</text>
+  <line x1="80" y1="254" x2="720" y2="254" stroke="#C4623A" stroke-width="0.3" opacity="0.12"/>
+
+  <!-- K2 -->
+  <rect x="80" y="262" width="3" height="68" rx="1" fill="#7ED48A"/>
+  <text x="112" y="288" font-family="'Cinzel',serif" font-size="15" font-weight="600" fill="#7ED48A" letter-spacing="1">2  PRANAMAYA</text>
+  <text x="112" y="312" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" font-style="italic" fill="#7ED48A" opacity="0.7">KOSHA</text>
+  <text x="320" y="288" font-family="'Cormorant Garamond',Georgia,serif" font-size="15" font-style="italic" fill="#7ED48A" opacity="0.8">The Vital Body</text>
+  <text x="460" y="288" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" fill="#7ED48A" opacity="0.8">Breath &amp; prana</text>
+  <text x="638" y="288" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" fill="#7ED48A" opacity="0.7">Animates all form</text>
+  <line x1="80" y1="334" x2="720" y2="334" stroke="#7ED48A" stroke-width="0.3" opacity="0.12"/>
+
+  <!-- K3 -->
+  <rect x="80" y="342" width="3" height="68" rx="1" fill="#7BB8D4"/>
+  <text x="112" y="368" font-family="'Cinzel',serif" font-size="15" font-weight="600" fill="#7BB8D4" letter-spacing="1">3  MANOMAYA</text>
+  <text x="112" y="392" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" font-style="italic" fill="#7BB8D4" opacity="0.7">KOSHA</text>
+  <text x="320" y="368" font-family="'Cormorant Garamond',Georgia,serif" font-size="15" font-style="italic" fill="#7BB8D4" opacity="0.8">The Mental Body</text>
+  <text x="460" y="368" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" fill="#7BB8D4" opacity="0.8">Thoughts &amp; emotion</text>
+  <text x="638" y="368" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" fill="#7BB8D4" opacity="0.7">Restless current</text>
+  <line x1="80" y1="414" x2="720" y2="414" stroke="#7BB8D4" stroke-width="0.3" opacity="0.12"/>
+
+  <!-- K4 -->
+  <rect x="80" y="422" width="3" height="68" rx="1" fill="#C9B8E8"/>
+  <text x="112" y="448" font-family="'Cinzel',serif" font-size="15" font-weight="600" fill="#C9B8E8" letter-spacing="1">4  VIJNANAMAYA</text>
+  <text x="112" y="472" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" font-style="italic" fill="#C9B8E8" opacity="0.7">KOSHA</text>
+  <text x="320" y="448" font-family="'Cormorant Garamond',Georgia,serif" font-size="15" font-style="italic" fill="#C9B8E8" opacity="0.8">The Wisdom Body</text>
+  <text x="460" y="448" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" fill="#C9B8E8" opacity="0.8">Intellect &amp; viveka</text>
+  <text x="638" y="448" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" fill="#C9B8E8" opacity="0.7">Witnessing mind</text>
+  <line x1="80" y1="494" x2="720" y2="494" stroke="#C9B8E8" stroke-width="0.3" opacity="0.12"/>
+
+  <!-- K5 -->
+  <rect x="80" y="502" width="3" height="68" rx="1" fill="#F2A7C3"/>
+  <text x="112" y="528" font-family="'Cinzel',serif" font-size="15" font-weight="600" fill="#F2A7C3" letter-spacing="1">5  ANANDAMAYA</text>
+  <text x="112" y="552" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" font-style="italic" fill="#F2A7C3" opacity="0.7">KOSHA</text>
+  <text x="320" y="528" font-family="'Cormorant Garamond',Georgia,serif" font-size="15" font-style="italic" fill="#F2A7C3" opacity="0.8">The Bliss Body</text>
+  <text x="460" y="528" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" fill="#F2A7C3" opacity="0.8">Causeless joy</text>
+  <text x="638" y="528" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" fill="#F2A7C3" opacity="0.7">Innermost veil</text>
+  <line x1="80" y1="574" x2="720" y2="574" stroke="#F2A7C3" stroke-width="0.3" opacity="0.12"/>
+
+  <!-- Atman -->
+  <rect x="80" y="582" width="3" height="68" rx="1" fill="#C9A84C"/>
+  <text x="112" y="608" font-family="'Cinzel',serif" font-size="15" font-weight="600" fill="#C9A84C" letter-spacing="1">·  ATMAN</text>
+  <text x="320" y="608" font-family="'Cormorant Garamond',Georgia,serif" font-size="15" font-style="italic" fill="#C9A84C" opacity="0.8">The True Self</text>
+  <text x="460" y="608" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" fill="#C9A84C" opacity="0.8">Pure Consciousness</text>
+  <text x="638" y="608" font-family="'Cormorant Garamond',Georgia,serif" font-size="14" fill="#C9A84C" opacity="0.7">Ground beneath all</text>
+
+  <line x1="80" y1="660" x2="720" y2="660" stroke="#C9A84C" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- mini diagram -->
+  <svg x="270" y="674" width="260" height="160" viewBox="0 0 260 160">
+    <ellipse cx="130" cy="80" rx="122" ry="72" fill="#C4623A"/>
+    <ellipse cx="130" cy="80" rx="100" ry="59" fill="#7ED48A"/>
+    <ellipse cx="130" cy="80" rx="78" ry="46" fill="#7BB8D4"/>
+    <ellipse cx="130" cy="80" rx="56" ry="33" fill="#C9B8E8"/>
+    <ellipse cx="130" cy="80" rx="38" ry="22" fill="#F2A7C3"/>
+    <ellipse cx="130" cy="80" rx="20" ry="12" fill="#C9A84C"/>
+    <text x="130" y="84" text-anchor="middle" font-family="serif" font-size="10" fill="#0D0D1A" font-weight="bold">ॐ</text>
+  </svg>
+
+  <text x="400" y="880" font-family="'Cormorant Garamond',Georgia,serif" font-size="18" font-style="italic" text-anchor="middle" fill="#C9A84C" opacity="0.35" letter-spacing="3">Tat tvam asi  ·  Thou art That</text>
+</svg>

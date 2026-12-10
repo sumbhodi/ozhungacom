@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 380" width="500" height="380">
+  <!-- light 2: crimson #c0003c = rgb(192,0,60) on white -->
+  <rect width="500" height="380" fill="white" rx="28"/>
+
+  <text x="250" y="80"
+    font-family="cursive" font-size="44"
+    text-anchor="middle" fill="#c0003c"
+    font-style="italic"
+    textLength="380" lengthAdjust="spacing">"on the spectrum"</text>
+
+  <!-- R: 192/255 → 271px fill, cx=331 -->
+  <text x="40" y="164" font-family="'Courier New', monospace" font-size="14" fill="#cc3333" font-weight="bold">R</text>
+  <rect x="60" y="152" width="360" height="10" rx="5" fill="#fce8e8"/>
+  <rect x="60" y="152" width="271" height="10" rx="5" fill="#cc3333" opacity="0.5"/>
+  <circle cx="331" cy="157" r="8" fill="#cc3333"/>
+  <text x="346" y="161" font-family="'Courier New', monospace" font-size="11" fill="#cc3333">192</text>
+
+  <!-- G: 0 → thumb pinned left -->
+  <text x="40" y="224" font-family="'Courier New', monospace" font-size="14" fill="#339966" font-weight="bold">G</text>
+  <rect x="60" y="212" width="360" height="10" rx="5" fill="#e8f5ee"/>
+  <circle cx="60" cy="217" r="8" fill="#339966"/>
+  <text x="76" y="221" font-family="'Courier New', monospace" font-size="11" fill="#339966">0</text>
+
+  <!-- B: 60/255 → 85px fill, cx=145 -->
+  <text x="40" y="284" font-family="'Courier New', monospace" font-size="14" fill="#1a7acc" font-weight="bold">B</text>
+  <rect x="60" y="272" width="360" height="10" rx="5" fill="#e8f3fb"/>
+  <rect x="60" y="272" width="85" height="10" rx="5" fill="#1a7acc" opacity="0.4"/>
+  <circle cx="145" cy="277" r="8" fill="#1a7acc"/>
+  <text x="160" y="281" font-family="'Courier New', monospace" font-size="11" fill="#1a7acc">60</text>
+</svg>

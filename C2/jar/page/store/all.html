@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Shops — Ozhunga</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #080808; color: #f0ead8;
+           font-family: -apple-system,'Segoe UI',Arial,sans-serif; }
+
+    .page-head {
+      padding: 2rem 2rem 1rem;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .page-head h1 {
+      font-family: Impact,sans-serif;
+      font-size: 1.6rem; letter-spacing: .06em;
+      color: #f0ead8; font-weight: 400;
+    }
+    .page-head p { font-size: .85rem; color: #555; margin-top: .3rem; }
+
+    /* ── shop grid ── */
+    .shops {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1px;
+      background: #111;
+      border-top: 1px solid #111;
+    }
+
+    .shop-card {
+      background: #0a0a0a;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-decoration: none;
+      color: inherit;
+      transition: background .15s;
+      border-bottom: 3px solid transparent;
+    }
+    .shop-card:hover { background: #111; }
+
+    .shop-card.cod  { border-color: #cc0000; }
+    .shop-card.wei  { border-color: #c8a84b; }
+    .shop-card.drtl { border-color: #7ed48a; }
+    .shop-card.gymd { border-color: #7bb8d4; opacity: .6; pointer-events: none; }
+
+    .shop-tag {
+      font-size: .72rem; letter-spacing: .16em;
+      text-transform: uppercase; font-weight: 700;
+    }
+    .cod  .shop-tag { color: #cc0000; }
+    .wei  .shop-tag { color: #c8a84b; }
+    .drtl .shop-tag { color: #7ed48a; }
+    .gymd .shop-tag { color: #7bb8d4; }
+
+    .shop-name {
+      font-family: Impact,sans-serif;
+      font-size: 2.4rem; letter-spacing: .04em;
+      line-height: 1; color: #f0ead8;
+    }
+    .wei .shop-name { font-family: 'Cinzel',Georgia,serif; font-weight: 700; }
+
+    .shop-line {
+      font-size: .85rem; color: #666;
+      font-style: italic; line-height: 1.5;
+    }
+
+    .shop-products {
+      display: flex; gap: .5rem; flex-wrap: wrap;
+      margin-top: .5rem;
+    }
+    .shop-pill {
+      font-size: .72rem; padding: .2rem .6rem;
+      border-radius: 2rem;
+      border: 1px solid #222; color: #555;
+    }
+
+    .shop-cta {
+      margin-top: auto;
+      font-size: .82rem; font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .cod  .shop-cta { color: #cc0000; }
+    .wei  .shop-cta { color: #c8a84b; }
+    .drtl .shop-cta { color: #7ed48a; }
+    .gymd .shop-cta { color: #7bb8d4; }
+
+    /* ── featured strip ── */
+    .featured {
+      padding: 2rem;
+      border-top: 1px solid #111;
+    }
+    .featured h2 {
+      font-size: 1rem; font-weight: 700;
+      color: #f0ead8; margin-bottom: 1rem;
+    }
+    .feat-row {
+      display: flex; gap: .75rem; overflow-x: auto; padding-bottom: .5rem;
+    }
+    .feat-row::-webkit-scrollbar { height: 3px; }
+    .feat-row::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+    .feat-card {
+      flex-shrink: 0; width: 150px;
+      background: #111; border: 1px solid #1a1a1a;
+      border-radius: .4rem; overflow: hidden;
+      text-decoration: none; color: inherit;
+      transition: border-color .12s;
+    }
+    .feat-card:hover { border-color: #c8a84b; }
+    .feat-img {
+      width: 100%; aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feat-img img { width: 85%; height: 85%; object-fit: contain; }
+    .feat-img.light { background: #f4f0e8; }
+    .feat-img.dark  { background: #0a0a12; }
+    .feat-img.black { background: #050505; }
+    .feat-img.koshas { background: #0D0D1A; }
+    .feat-info { padding: .5rem .6rem .7rem; }
+    .feat-name { font-size: .75rem; color: #f0ead8; line-height: 1.3; margin-bottom: .2rem; }
+    .feat-price { font-size: .88rem; font-weight: 700; color: #f0ead8; }
+  </style>
+</head>
+<body>
+
+<div id="oz-nav"></div>
+<script>window.OZ_NAV = { page: 'store', theme: 'red',
+  acctTop: 'Hello, Jaims', acctBot: 'Account &amp; Debts ▾',
+  retTop: 'Returns', retBot: '&amp; Regrets' }
+</script>
+<script src="assets/js/nav.js"></script>
+
+<div class="page-head">
+  <h1>☰ All Shops</h1>
+  <p>Four lines. One universe. Cash optional.</p>
+</div>
+
+<div class="shops">
+
+  <a class="shop-card cod" href="cash-or-death.html">
+    <div class="shop-tag">Cash or Death Division</div>
+    <div class="shop-name">CASH OR DEATH</div>
+    <div class="shop-line">
+      Make money or die — an accurate description.<br>
+      Prints · Stickers · Shirts · Mugs
+    </div>
+    <div class="shop-products">
+      <span class="shop-pill">Art Prints</span>
+      <span class="shop-pill">Die-Cut Stickers</span>
+      <span class="shop-pill">T-Shirts</span>
+      <span class="shop-pill">Mugs</span>
+    </div>
+    <div class="shop-cta">Shop Cash or Death →</div>
+  </a>
+
+  <a class="shop-card wei" href="wei.html">
+    <div class="shop-tag">The Wei · Philosophy Studio</div>
+    <div class="shop-name">The Wei</div>
+    <div class="shop-line">
+      We worship the towel.<br>
+      This is the Wei.
+    </div>
+    <div class="shop-products">
+      <span class="shop-pill">Stickers</span>
+      <span class="shop-pill">The Koshas</span>
+      <span class="shop-pill">Books</span>
+    </div>
+    <div class="shop-cta">Shop The Wei →</div>
+  </a>
+
+  <a class="shop-card drtl" href="#">
+    <div class="shop-tag">DRTL · Didn't Read The Label</div>
+    <div class="shop-name">DRTL</div>
+    <div class="shop-line">
+      Bodega tier. Socially unacceptable.<br>
+      Bee Well. On the spectrum.
+    </div>
+    <div class="shop-products">
+      <span class="shop-pill">Stickers</span>
+      <span class="shop-pill">Shirts</span>
+      <span class="shop-pill">Di-Polar</span>
+    </div>
+    <div class="shop-cta">Shop DRTL →</div>
+  </a>
+
+  <div class="shop-card gymd">
+    <div class="shop-tag">GymD · Coming Eventually</div>
+    <div class="shop-name">GymD</div>
+    <div class="shop-line">
+      Post-apocalyptic functional luxury.<br>
+      Just in case.
+    </div>
+    <div class="shop-products">
+      <span class="shop-pill">Apparel</span>
+      <span class="shop-pill">GymD</span>
+      <span class="shop-pill">Just in Case</span>
+    </div>
+    <div class="shop-cta">Coming Eventually</div>
+  </div>
+
+</div>
+
+<div class="featured">
+  <h2>Featured across all shops</h2>
+  <div class="feat-row" id="feat-row">
+    <!-- populated by JS from products.json -->
+  </div>
+</div>
+
+<script>
+fetch('assets/data/products.json')
+  .then(function(r){ return r.json() })
+  .then(function(products){
+    var featured = [
+      'cod-3color-dark','fw-sticker','k-brahman','dp-3d',
+      'wei-question','fw-dominoes','k-annamaya','cod-mono-white'
+    ]
+    var row = document.getElementById('feat-row')
+    featured.forEach(function(id){
+      var p = products.find(function(x){ return x.id === id })
+      if (!p) return
+      var bg = p.img.includes('white') ? 'light'
+             : p.img.includes('dark')  ? 'dark'
+             : p.img.includes('kosha') || p.img.includes('brahman') ? 'koshas'
+             : 'black'
+      row.innerHTML += '<a class="feat-card" href="' + p.page + '">'
+        + '<div class="feat-img ' + bg + '"><img src="' + p.img + '"></div>'
+        + '<div class="feat-info">'
+        + '<div class="feat-name">' + p.name + '</div>'
+        + '<div class="feat-price">' + (p.price ? '$' + p.price.toFixed(2) : 'Free') + '</div>'
+        + '</div></a>'
+    })
+  })
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>clock</title>
+<link rel="icon" href="favicon.svg">
+
+<script src="clock-defaults.js"></script>
+<script src="geo.js"></script>
+<script src="wx-icons.js"></script>
+<script src="wx-derive.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── theme tokens ───────────────────────────────────
+   three themes: analog (default) · modern · retro
+   [data-theme] on <html> — swap tokens only, no selectors
+   ─────────────────────────────────────────────────── */
+
+:root, [data-theme="flip"] {
+  --bg:            #1a1a2e;
+  --card-bg:       #f0e8d8;
+  --card-bg-dim:   #e4d9c4;
+  --card-shadow:   inset 0 1px 0 rgba(255,255,255,0.8),
+                   inset 0 -1px 0 rgba(0,0,0,0.1);
+  --card-outer:    0 2px 4px rgba(0,0,0,0.3);
+  --text:          #1a1a2e;
+  --text-muted:    #998877;
+  --colon-color:   #f0e8d8;
+  --colon-opacity: 0.45;
+  --font:          'Georgia', serif;
+  --border-line:   rgba(0,0,0,0.35);
+  --divider:       rgba(0,0,0,0.2);
+  --track-bg:      rgba(240,232,216,0.15);
+  --track-fill:    rgba(240,232,216,0.45);
+  --ctrl-bg:       rgba(240,232,216,0.10);
+  --ctrl-border:   rgba(240,232,216,0.25);
+  --ctrl-text:     rgba(240,232,216,0.7);
+  --theme-active:  #f0e8d8;
+  --nav-bars:      rgba(196,174,216,0.6);   /* bars tab */
+}
+
+/* mod: no cards, no lines, no surfaces — everything floats */
+[data-theme="mod"] .aq-box,
+[data-theme="mod"] .rs-box,
+[data-theme="mod"] .fc-card,
+[data-theme="mod"] .digit,
+[data-theme="mod"] .sf { border-radius: 0; }
+
+[data-theme="mod"] .digit::after    { display: none; }   /* center split line */
+[data-theme="mod"] .rs-divider      { display: none; }   /* rs-box center line */
+[data-theme="mod"] .steps-divider   { display: none; }   /* steps center line */
+[data-theme="mod"] .colon           { display: none; }   /* colon between hours and minutes */
+
+[data-theme="mod"] {
+  --bg:            #080810;
+  --card-bg:       transparent;      /* no cards — content floats in space */
+  --card-bg-dim:   transparent;
+  --card-shadow:   none;
+  --card-outer:    none;
+  --text:          #e2e2ee;
+  --text-muted:    #44445a;
+  --colon-color:   #e2e2ee;
+  --colon-opacity: 0.2;
+  --font:          'Inter', 'Helvetica Neue', sans-serif;
+  --border-line:   rgba(226,226,238,0.12);
+  --divider:       rgba(226,226,238,0.10);
+  --track-bg:      rgba(226,226,238,0.08);
+  --track-fill:    rgba(226,226,238,0.25);
+  --ctrl-bg:       transparent;
+  --ctrl-border:   rgba(226,226,238,0.15);
+  --ctrl-text:     rgba(226,226,238,0.4);
+  --theme-active:  #e2e2ee;
+  --nav-bars:      rgba(160,120,200,0.4);
+}
+
+
+body {
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: auto;             /* scroll if anything ever pushes off screen */
+  font-family: var(--font);
+  padding-bottom: 16px;
+}
+
+/* ═══════════════════════════════════════════════════
+   ZONE GRID
+   5 named zones. clock = anchor. everything else snaps.
+
+   .    top    .        ← date row, clock-width
+   left clock right     ← flanks stretch to clock height
+   .    bot    .        ← forecast, clock-width
+
+   data-zone attrs = hooks for future drag-drop builder.
+   ═══════════════════════════════════════════════════ */
+
+.clock-layout {
+  display: inline-grid;
+  grid-template-areas: "left center right";
+  grid-template-columns: auto auto auto;
+  column-gap: 12px;
+  transform: scale(var(--clock-scale, 1));
+  transform-origin: top center;
+}
+
+[data-zone="left"]   { grid-area: left;   align-self: center;
+                        display: flex; flex-direction: column;
+                        justify-content: center; gap: 8px; }
+[data-zone="center"] { grid-area: center; display: flex; flex-direction: column; gap: 8px; }
+[data-zone="right"]  { grid-area: right;  align-self: center;
+                        display: flex; flex-direction: column;
+                        justify-content: center; gap: 8px; }
+
+/* time bar — centers flip clock within the column */
+.time-bar { display: flex; justify-content: center; }
+
+
+/* ── date row — top zone ────────────────────────── */
+.date-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+/* shared split-flap card shell */
+.sf {
+  position: relative;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.sf-top, .sf-bot {
+  position: absolute;
+  left: 0; width: 100%; height: 50%;
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+}
+.sf-bot { top: 50%; border-radius: 0 0 6px 6px; }
+
+.sf-face {
+  position: absolute;
+  left: 0; width: 100%; height: 200%;
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: var(--text);
+  border-radius: 6px;
+  box-shadow: var(--card-shadow);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sf-bot .sf-face { top: -100%; }
+
+.sf-flap-top {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 50%;
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+  transform-origin: bottom center;
+  animation: flipTop 0.3s ease-in forwards;
+  z-index: 5;
+}
+.sf-flap-top .sf-face { background: var(--card-bg-dim); }
+
+.sf-flap-bot {
+  position: absolute;
+  top: 50%; left: 0; width: 100%; height: 50%;
+  overflow: hidden;
+  border-radius: 0 0 6px 6px;
+  transform-origin: top center;
+  animation: flipBot 0.3s ease-out 0.15s forwards;
+  z-index: 5;
+}
+.sf-flap-bot .sf-face { top: -100%; background: var(--card-bg-dim); }
+
+
+/* ── flip clock — center zone ───────────────────── */
+/* digit size → drives clock width → drives all zones */
+
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.colon {
+  font-size: 148px;
+  color: var(--colon-color);
+  font-weight: bold;
+  line-height: 1;
+  margin-bottom: 15px;
+  opacity: var(--colon-opacity);
+  width: 44px;
+  text-align: center;
+}
+
+.digit {
+  position: relative;
+  width: 216px;
+  height: 290px;
+}
+
+.card-top, .card-bot {
+  position: absolute;
+  left: 0; width: 100%; height: 50%;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+.card-bot { top: 50%; border-radius: 0 0 12px 12px; }
+
+.face {
+  position: absolute;
+  left: 0; width: 100%; height: 200%;
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 278px;
+  font-weight: bold;
+  color: var(--text);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  padding-bottom: 75px;
+}
+.card-bot .face { top: -100%; }
+
+.digit::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0;
+  width: 100%; height: 2px;
+  background: var(--border-line);
+  z-index: 10;
+}
+
+.flap-top {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 50%;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  transform-origin: bottom center;
+  animation: flipTop 0.3s ease-in forwards;
+  z-index: 5;
+}
+.flap-top .face { background: var(--card-bg-dim); }
+
+.flap-bot {
+  position: absolute;
+  top: 50%; left: 0; width: 100%; height: 50%;
+  overflow: hidden;
+  border-radius: 0 0 12px 12px;
+  transform-origin: top center;
+  animation: flipBot 0.3s ease-out 0.15s forwards;
+  z-index: 5;
+}
+.flap-bot .face { top: -100%; background: var(--card-bg-dim); }
+
+@keyframes flipTop {
+  from { transform: rotateX(0deg); }
+  to   { transform: rotateX(-90deg); }
+}
+@keyframes flipBot {
+  from { transform: rotateX(90deg); }
+  to   { transform: rotateX(0deg); }
+}
+
+
+/* ── left zone — UV / AQI / PM2.5 ──────────────── */
+
+.aq-box {
+  width: 112px;
+  min-height: 80px;
+  background: var(--card-bg);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: var(--card-outer);
+  padding: 8px 4px;
+}
+
+.aq-label {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.aq-label .aq-icon {
+  font-size: 36px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.aq-val {
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--text);
+  line-height: 1;
+}
+
+.aq-sub {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+.aq-lung {
+  font-size: 36px;
+  line-height: 1;
+  display: inline-block;
+}
+
+.aq-wind {
+  filter: sepia(1) hue-rotate(185deg) saturate(5) brightness(0.6);
+}
+
+.aq-dot {
+  display: inline-block;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: #22c55e;
+  vertical-align: middle;
+  margin-left: 6px;
+  box-shadow: 0 0 8px currentColor;
+  transition: background 0.4s;
+}
+
+
+/* ── right zone — solar / lunar ─────────────────── */
+/* same width as left zone — swappable in builder    */
+
+/* solid time card — rise / set */
+.rs-box {
+  width: 112px;
+  background: var(--card-bg);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--card-outer);
+}
+
+.rs-half {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--text);
+  padding: 6px 4px;
+}
+
+.rs-divider {
+  height: 1px;
+  background: var(--divider);
+  flex-shrink: 0;
+}
+
+/* ghost card — transparent, same width, content floats on dark bg */
+.rs-ghost {
+  width: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.rs-icon { font-size: 34px; line-height: 1; }
+.wx-temp { font-size: 20px; font-weight: bold; color: var(--colon-color); }
+
+/* sun-step — progress track between solar and lunar cards */
+.sun-step {
+  width: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sun-track {
+  position: relative;
+  width: 88px;
+  height: 6px;
+  background: var(--track-bg);
+  border-radius: 3px;
+  overflow: visible;          /* dot hangs above the track */
+}
+
+.sun-fill {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  background: var(--track-fill);
+  border-radius: 3px;
+  transition: width 1s linear;
+}
+
+/* dot is sibling of fill — never clipped */
+.sun-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+  transition: left 1s linear;
+}
+
+
+/* BIC cards — same as rs-box, two halves with center line */
+
+
+/* ── bottom zone — forecast row ─────────────────── */
+
+.forecast-row {
+  display: flex;
+  gap: 8px;
+}
+
+.fc-card {
+  flex: 1;
+  height: 80px;
+  background: var(--card-bg);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: var(--card-outer);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.fc-card:hover { background: var(--card-bg-dim); }
+
+.fc-top  { display: flex; align-items: center; gap: 4px; }
+.fc-day  { font-size: 13px; font-weight: bold; color: var(--text-muted);
+           letter-spacing: 0.08em; text-transform: uppercase; }
+.fc-icon { font-size: 30px; line-height: 1; }
+.fc-temp { font-size: 16px; font-weight: bold; color: var(--text);
+           white-space: nowrap; }
+
+
+/* ── hero bars — weather / sky / air ────────────── */
+
+.hero-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  background: var(--card-bg);
+  border-radius: 6px;
+  box-shadow: var(--card-outer);
+  cursor: pointer;
+}
+.hero-bar:hover { background: var(--card-bg-dim); }
+
+.hb-icon { font-size: 22px; line-height: 1; flex-shrink: 0; }
+
+.hb-pill {
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--card-bg-dim);
+  border-radius: 20px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.hb-pill strong { color: var(--text); font-weight: 700; }
+
+/* ── detail overlay ──────────────────────────────── */
+
+.detail-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,8,20,0.88);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.detail-overlay.open { display: flex; }
+
+.detail-box {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 32px 40px;
+  min-width: 280px;
+  text-align: center;
+  color: var(--text);
+}
+.detail-day   { font-size: 13px; letter-spacing: 0.12em;
+                text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.detail-icon  { font-size: 56px; margin-bottom: 8px; }
+.detail-temp  { font-size: 32px; font-weight: bold; margin-bottom: 4px; }
+.detail-desc  { font-size: 18px; color: var(--text-muted); margin-bottom: 16px; }
+.detail-close { font-size: 13px; color: var(--text-muted); cursor: pointer;
+                letter-spacing: 0.1em; text-transform: uppercase; }
+.detail-close:hover { color: var(--text); }
+
+/* controls injected by clock-controls.js */
+</style>
+<link rel="stylesheet" href="lb-wx-hero.css">
+</head>
+<body>
+
+<div class="clock-layout">
+
+  <!-- CENTER ZONE: date → time → bars — single flex column -->
+  <div data-zone="center">
+
+    <div data-widget="date-row">
+      <div class="date-row" id="date-row"></div>
+    </div>
+
+    <div data-widget="time" class="time-bar">
+      <div class="clock">
+        <div class="digit" id="h0"></div>
+        <div class="digit" id="h1"></div>
+        <div class="colon">:</div>
+        <div class="digit" id="m0"></div>
+        <div class="digit" id="m1"></div>
+      </div>
+    </div>
+
+    <div data-widget="forecast">
+      <div class="forecast-row" id="forecast-row"></div>
+    </div>
+    <div data-widget="bar-weather" id="wx-hero-wrap"></div>
+    <div data-widget="bar-sky"     id="wx-sky-wrap"></div>
+    <div data-widget="bar-air"     id="wx-air-wrap"></div>
+
+  </div><!-- /center -->
+
+  <!-- LEFT ZONE: UV / AQI / PM2.5 — stretches to clock height -->
+  <div data-zone="left">
+    <div class="aq-box" data-widget="uv">
+      <div class="aq-label">UV</div>
+      <div class="aq-val" id="aq-uv">—</div>
+    </div>
+    <div class="aq-box" data-widget="aqi">
+      <div class="aq-label"><span class="aq-lung">🫁</span><span id="aq-aqi-dot" class="aq-dot"></span></div>
+      <div class="aq-val" id="aq-aqi">—</div>
+    </div>
+    <div class="aq-box" data-widget="pm25">
+      <div class="aq-label"><span class="aq-icon">🫯</span><span class="aq-sub">2.5</span></div>
+      <div class="aq-val" id="aq-pm">—</div>
+    </div>
+    <div class="aq-box" data-widget="humidity">
+      <div class="aq-label"><span class="aq-icon">💦</span></div>
+      <div class="aq-val" id="aq-hum">—</div>
+    </div>
+    <div class="aq-box" data-widget="wind">
+      <div class="aq-label"><span class="aq-icon aq-wind">🌬️</span></div>
+      <div class="aq-val" id="aq-wind">—</div>
+    </div>
+    <div class="aq-box" data-widget="rain">
+      <div class="aq-label"><span class="aq-icon">🌧️</span><span class="aq-sub">%</span></div>
+      <div class="aq-val" id="aq-rain">—</div>
+    </div>
+    <div class="aq-box" data-widget="feels">
+      <div class="aq-label">feels</div>
+      <div class="aq-val" id="aq-feel">—</div>
+    </div>
+    <div class="aq-box" data-widget="dewpoint">
+      <div class="aq-label"><span class="aq-icon">💧</span></div>
+      <div class="aq-val" id="aq-dp">—</div>
+    </div>
+    <div class="aq-box" data-widget="gusts">
+      <div class="aq-label"><span class="aq-icon aq-wind">🌬️</span></div>
+      <div class="aq-val" id="aq-gust">—</div>
+    </div>
+    <div class="aq-box" data-widget="precip-total">
+      <div class="aq-label" style="display:flex;align-items:center;gap:4px;">
+        <span class="aq-icon">🌧️</span>
+        <svg width="18" height="36" viewBox="0 0 18 36" style="display:block;opacity:0.55;">
+          <line x1="2" y1="0" x2="2" y2="36" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="2" y1="4"  x2="7"  y2="4"  stroke="currentColor" stroke-width="1.2"/>
+          <line x1="2" y1="10" x2="12" y2="10" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="2" y1="16" x2="7"  y2="16" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="2" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="2" y1="28" x2="7"  y2="28" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="2" y1="34" x2="12" y2="34" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="aq-val" id="aq-prcp">—</div>
+    </div>
+    <div class="aq-box" data-widget="hourly-rain">
+      <div class="aq-label"><span class="aq-icon">🌧️⏱️</span></div>
+      <div class="aq-val" id="aq-hrrain">—</div>
+    </div>
+    <div class="aq-box" data-widget="uv-peak">
+      <div class="aq-label">UV</div>
+      <div class="aq-val" id="aq-uvpeak">—</div>
+    </div>
+    <div class="aq-box" data-widget="uv-time">
+      <div class="aq-label">UV</div>
+      <div class="aq-val" id="aq-uvtime">—</div>
+    </div>
+    <div class="aq-box" data-widget="ozone">
+      <div class="aq-label">O3</div>
+      <div class="aq-val" id="aq-o3">—</div>
+    </div>
+    <div class="aq-box" data-widget="pm10">
+      <div class="aq-label"><span class="aq-icon">🫯</span><span class="aq-sub">10</span></div>
+      <div class="aq-val" id="aq-pm10">—</div>
+    </div>
+    <div class="aq-box" data-widget="dust">
+      <div class="aq-label">
+        <svg width="52" height="30" viewBox="0 0 52 30" style="display:block;margin:0 auto;">
+          <!-- ground line -->
+          <line x1="0" y1="28" x2="52" y2="28" stroke="currentColor" stroke-width="1" opacity="0.2"/>
+          <!-- main dust cloud body -->
+          <path d="M4,28 Q3,22 7,20 Q5,12 13,13 Q13,7 20,8 Q24,3 30,7 Q36,4 38,10 Q44,10 46,18 Q50,20 49,28 Z"
+                fill="currentColor" opacity="0.45"/>
+          <!-- softer outer layer -->
+          <path d="M0,28 Q1,24 4,24 Q2,18 7,18 Q6,11 13,12 Q14,5 21,7 Q25,1 32,6 Q38,2 41,9 Q47,9 49,17 Q53,20 52,28 Z"
+                fill="currentColor" opacity="0.18"/>
+          <!-- drifting particles -->
+          <circle cx="6"  cy="26" r="1.8" fill="currentColor" opacity="0.28"/>
+          <circle cx="14" cy="27" r="1.2" fill="currentColor" opacity="0.22"/>
+          <circle cx="40" cy="27" r="1.5" fill="currentColor" opacity="0.25"/>
+          <circle cx="48" cy="25" r="1"   fill="currentColor" opacity="0.18"/>
+          <circle cx="44" cy="22" r="0.8" fill="currentColor" opacity="0.15"/>
+          <circle cx="9"  cy="22" r="0.8" fill="currentColor" opacity="0.15"/>
+        </svg>
+      </div>
+      <div class="aq-val" id="aq-dust">—</div>
+    </div>
+    <div class="aq-box" data-widget="pressure">
+      <div class="aq-label">
+        <svg width="36" height="36" viewBox="0 0 36 36" style="display:block;margin:0 auto;">
+          <!-- gauge face ring -->
+          <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.25"/>
+          <!-- gauge arc: 7:30 → 4:30 clockwise (270°) -->
+          <path d="M 7.4,28.6 A 15,15 0 1,1 28.6,28.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+          <!-- major ticks -->
+          <line x1="7.4"  y1="28.6" x2="10.2" y2="25.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          <line x1="3"    y1="18"   x2="7"    y2="18"   stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          <line x1="7.4"  y1="7.4"  x2="10.2" y2="10.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          <line x1="18"   y1="3"    x2="18"   y2="7"    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+          <line x1="28.6" y1="7.4"  x2="25.8" y2="10.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          <line x1="33"   y1="18"   x2="29"   y2="18"   stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          <line x1="28.6" y1="28.6" x2="25.8" y2="25.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          <!-- needle pointing to ~1:30 (normal pressure) -->
+          <line x1="18" y1="18" x2="25.8" y2="10.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+          <!-- center pin -->
+          <circle cx="18" cy="18" r="2" fill="currentColor" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="aq-val" id="aq-hpa">—</div>
+    </div>
+    <div class="aq-box" data-widget="visibility">
+      <div class="aq-label"><span class="aq-icon">👁</span></div>
+      <div class="aq-val" id="aq-vis">—</div>
+    </div>
+    <div class="aq-box" data-widget="cloudcover">
+      <div class="aq-label"><span class="aq-icon">🌤️</span></div>
+      <div class="aq-val" id="aq-cld">—</div>
+    </div>
+    <div class="aq-box" data-widget="snow-depth">
+      <div class="aq-label" style="display:flex;align-items:center;gap:4px;">
+        <span class="aq-icon">❄️</span>
+        <svg width="18" height="36" viewBox="0 0 18 36" style="display:block;opacity:0.55;">
+          <line x1="2" y1="0" x2="2" y2="36" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="2" y1="4"  x2="7"  y2="4"  stroke="currentColor" stroke-width="1.2"/>
+          <line x1="2" y1="10" x2="12" y2="10" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="2" y1="16" x2="7"  y2="16" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="2" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="2" y1="28" x2="7"  y2="28" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="2" y1="34" x2="12" y2="34" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="aq-val" id="aq-snow">—</div>
+    </div>
+  </div>
+
+  <!-- RIGHT ZONE: ghost icon + solid times, stacked × 2 -->
+  <div data-zone="right">
+    <!-- current BIC state / duration — top -->
+    <div class="rs-box" data-widget="bic-state">
+      <div class="rs-half" id="bic-state">—</div>
+      <div class="rs-divider"></div>
+      <div class="rs-half" id="bic-dur">—</div>
+    </div>
+    <!-- weather icon -->
+    <div class="rs-ghost" data-widget="weather" style="flex-direction:row;">
+      <span class="rs-icon" id="wx-icon">⛅</span>
+      <span class="wx-temp" id="wx-temp">—°</span>
+    </div>
+    <!-- solar times -->
+    <div class="rs-box" data-widget="solar">
+      <div class="rs-half" id="sol-rise">—</div>
+      <div class="rs-divider"></div>
+      <div class="rs-half" id="sol-set">—</div>
+    </div>
+    <!-- sun arc tracker -->
+    <div class="sun-step" data-widget="sun-arc">
+      <div class="sun-track">
+        <div class="sun-fill" id="sun-fill"></div>
+        <div class="sun-dot"  id="sun-dot" style="left:0%">☀️</div>
+      </div>
+    </div>
+
+    <!-- lunar times -->
+    <div class="rs-box" data-widget="lunar">
+      <div class="rs-half" id="lun-rise">—</div>
+      <div class="rs-divider"></div>
+      <div class="rs-half" id="lun-set">—</div>
+    </div>
+    <!-- moon phase -->
+    <div class="rs-ghost" data-widget="moon-phase">
+      <span class="rs-icon" id="moon-icon">🌑</span>
+    </div>
+    <!-- next BIC state / countdown — bottom -->
+    <div class="rs-box" data-widget="bic-next">
+      <div class="rs-half" id="bic-next">—</div>
+      <div class="rs-divider"></div>
+      <div class="rs-half" id="bic-count">—</div>
+    </div>
+  </div>
+
+
+</div><!-- /clock-layout -->
+
+<!-- detail overlay -->
+<div class="detail-overlay" id="detail-overlay">
+  <div class="detail-box">
+    <div class="detail-day"  id="d-day"></div>
+    <div class="detail-icon" id="d-icon"></div>
+    <div class="detail-temp" id="d-temp"></div>
+    <div class="detail-desc" id="d-desc"></div>
+    <div class="detail-close" id="d-close">tap to close</div>
+  </div>
+</div>
+
+<script>
+// ── flip clock ────────────────────────────────────────────
+const digits = {
+  h0: document.getElementById('h0'),
+  h1: document.getElementById('h1'),
+  m0: document.getElementById('m0'),
+  m1: document.getElementById('m1'),
+}
+let prev = { h0: null, h1: null, m0: null, m1: null }
+
+function buildStatic(el, n) {
+  el.innerHTML = `<div class="card-top"><div class="face">${n}</div></div>
+                  <div class="card-bot"><div class="face">${n}</div></div>`
+}
+function flip(el, oldN, newN) {
+  el.innerHTML = `<div class="card-top"><div class="face">${newN}</div></div>
+                  <div class="card-bot"><div class="face">${newN}</div></div>`
+  const ft = document.createElement('div'); ft.className = 'flap-top'
+  ft.innerHTML = `<div class="face">${oldN}</div>`
+  const fb = document.createElement('div'); fb.className = 'flap-bot'
+  fb.innerHTML = `<div class="face">${newN}</div>`
+  el.appendChild(ft); el.appendChild(fb)
+  setTimeout(() => { ft.remove(); fb.remove() }, 600)
+}
+function tick() {
+  const now = new Date()
+  let h = now.getHours() % 12 || 12
+  const cur = {
+    h0: String(Math.floor(h / 10)),
+    h1: String(h % 10),
+    m0: String(Math.floor(now.getMinutes() / 10)),
+    m1: String(now.getMinutes() % 10),
+  }
+  Object.keys(cur).forEach(k => {
+    if (prev[k] === null) buildStatic(digits[k], cur[k])
+    else if (cur[k] !== prev[k]) flip(digits[k], prev[k], cur[k])
+  })
+  prev = { ...cur }
+}
+tick(); setInterval(tick, 1000)
+
+// ── split-flap for date row ───────────────────────────────
+const DAYS_FULL   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
+const MONTHS_FULL = ['January','February','March','April','May','June',
+                     'July','August','September','October','November','December']
+
+const SF_H     = 72
+const SF_WORD  = 46
+const SF_DIGIT = 52
+const SF_WIDTHS = { day: 269, month: 292, d: 135, yr: 247 }
+
+function _sfMake(w, fontSize) {
+  const el = document.createElement('div')
+  el.className = 'sf'
+  el.style.width = w + 'px'
+  el.style.height = SF_H + 'px'
+  el._sfVal    = null
+  el._sfFontSz = fontSize
+  return el
+}
+
+function _sfDraw(el, val) {
+  el.innerHTML = `
+    <div class="sf-top"><div class="sf-face" style="font-size:${el._sfFontSz}px">${val}</div></div>
+    <div class="sf-bot"><div class="sf-face" style="font-size:${el._sfFontSz}px">${val}</div></div>
+  `
+}
+
+function _sfFlip(el, oldVal, newVal) {
+  _sfDraw(el, newVal)
+  const ft = document.createElement('div'); ft.className = 'sf-flap-top'
+  ft.innerHTML = `<div class="sf-face" style="font-size:${el._sfFontSz}px">${oldVal}</div>`
+  const fb = document.createElement('div'); fb.className = 'sf-flap-bot'
+  fb.innerHTML = `<div class="sf-face" style="font-size:${el._sfFontSz}px">${newVal}</div>`
+  el.appendChild(ft); el.appendChild(fb)
+  setTimeout(() => { ft.remove(); fb.remove() }, 600)
+}
+
+function _sfSet(el, val) {
+  const v = String(val)
+  if (el._sfVal === null) { _sfDraw(el, v); el._sfVal = v; return }
+  if (el._sfVal === v) return
+  _sfFlip(el, el._sfVal, v)
+  el._sfVal = v
+}
+
+const dateRow = document.getElementById('date-row')
+const sfDay = _sfMake(SF_WIDTHS.day,   SF_WORD)
+const sfMon = _sfMake(SF_WIDTHS.month, SF_WORD)
+const sfD   = _sfMake(SF_WIDTHS.d,     SF_DIGIT)
+const sfYr  = _sfMake(SF_WIDTHS.yr,    SF_DIGIT)
+
+dateRow.appendChild(sfDay)
+dateRow.appendChild(sfMon)
+dateRow.appendChild(sfD)
+dateRow.appendChild(sfYr)
+
+function updateDate() {
+  const now = new Date()
+  _sfSet(sfDay, DAYS_FULL[now.getDay()])
+  _sfSet(sfMon, MONTHS_FULL[now.getMonth()])
+  _sfSet(sfD,   String(now.getDate()))
+  _sfSet(sfYr,  String(now.getFullYear()))
+}
+updateDate(); setInterval(updateDate, 60000)
+
+// ── geolocation — one chain, lifted to geo.js ────────────
+// _getGeo keeps its {lat,lon} shape for the four callers below.
+// the IP chain + 24h cache now live once, in geo.js.
+function _getGeo() {
+  const [lat, lon] = window.geo.coords()
+  return Promise.resolve({ lat, lon })
+}
+
+// ── weather ───────────────────────────────────────────────
+// weather-code tables → wx-icons.js (one source, complete WMO set)
+const WX_ICON = window.WX_ICON
+const WX_DESC = window.WX_DESC
+
+const overlay = document.getElementById('detail-overlay')
+document.getElementById('d-close').addEventListener('click', () => overlay.classList.remove('open'))
+overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open') })
+
+function showDetail(label, icon, temp, desc) {
+  document.getElementById('d-day').textContent  = label
+  document.getElementById('d-icon').textContent = icon
+  document.getElementById('d-temp').textContent = temp
+  document.getElementById('d-desc').textContent = desc
+  overlay.classList.add('open')
+}
+
+async function fetchWeather() {
+  try {
+    const { lat, lon } = await _getGeo()
+
+    const url = `https://api.open-meteo.com/v1/forecast`
+      + `?latitude=${lat}&longitude=${lon}`
+      + `&current=temperature_2m,weathercode,relative_humidity_2m,apparent_temperature`
+      + `,windspeed_10m,winddirection_10m,windgusts_10m,dewpoint_2m`
+      + `,cloudcover,visibility,surface_pressure,precipitation`
+      + `&hourly=precipitation_probability,uv_index,snow_depth`
+      + `&daily=weathercode,temperature_2m_max,temperature_2m_min`
+      + `,precipitation_probability_max,precipitation_sum`
+      + `&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=8`
+
+    const d   = await fetch(url).then(r => r.json())
+    const row = document.getElementById('forecast-row')
+    row.innerHTML = ''
+
+    const MOON_ICONS = ['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘']
+    const daysSince  = (Date.now() - new Date('2000-01-06').getTime()) / 86400000
+    const moonIdx    = Math.round((daysSince % 29.53) / 29.53 * 8) % 8
+    document.getElementById('moon-icon').textContent = MOON_ICONS[moonIdx]
+
+    const curTemp = Math.round(d.current.temperature_2m)
+    const curCode = d.current.weathercode
+    document.getElementById('wx-icon').textContent = WX_ICON[curCode] || '⛅'
+    document.getElementById('wx-temp').textContent = curTemp + '°'
+    // defer to setW after it's defined below
+
+    const c = d.current
+    const el = id => document.getElementById(id)
+    const rt = v => Math.round(v)
+    // set value + show/hide the parent aq-box
+    // respects clock-widgets settings — never un-hides a disabled widget
+    let _cwCache = null
+    const cwEnabled = w => {
+      if (!_cwCache) try { _cwCache = JSON.parse(localStorage.getItem('clock-widgets')||'{}') } catch { _cwCache = {} }
+      return _cwCache[w] !== false
+    }
+    const setW = (id, val) => {
+      const node = el(id)
+      if (!node) return
+      node.textContent = val ?? '—'
+      const box = node.closest('[data-widget]')
+      if (!box) return
+      const widget = box.dataset.widget
+      const hasData = val != null && val !== ''
+      const enabled = cwEnabled(widget)
+      box.style.display = (hasData && enabled) ? '' : 'none'
+    }
+
+    setW('aq-hum',  c?.relative_humidity_2m != null ? Math.round(c.relative_humidity_2m) + '%'  : null)
+    setW('aq-feel', c?.apparent_temperature != null ? Math.round(c.apparent_temperature) + '°'   : null)
+    setW('aq-wind', c?.windspeed_10m        != null ? Math.round(c.windspeed_10m) + ' mph'       : null)
+    setW('aq-rain', d.daily?.precipitation_probability_max?.[0] != null ? d.daily.precipitation_probability_max[0] + '%' : null)
+    setW('aq-dp',   c?.dewpoint_2m      != null ? rt(c.dewpoint_2m) + '°'                   : null)
+    setW('aq-gust', c?.windgusts_10m    != null ? rt(c.windgusts_10m) + ' mph'               : null)
+    setW('aq-cld',  c?.cloudcover       != null ? rt(c.cloudcover) + '%'                     : null)
+    setW('aq-vis',  c?.visibility       != null ? Math.round(c.visibility / 1609) + ' mi'    : null)
+    setW('aq-hpa',  c?.surface_pressure != null ? rt(c.surface_pressure)                     : null)
+
+    const precipSum = d.daily?.precipitation_sum?.[0]
+    setW('aq-prcp', precipSum != null ? (precipSum > 0 ? precipSum.toFixed(1) + 'mm' : null) : null)
+
+    // hourly: rain windows + uv peak + snow depth — math in wx-derive.js
+    if (d.hourly) {
+      const nowH = new Date().getHours()
+      const fmtH = window.wxDerive.fmtHour
+
+      // rain timing — first window where prob ≥ 30% from now
+      const wins = window.wxDerive.rainWindows(d.hourly.precipitation_probability, nowH)
+      if (wins.length) {
+        const [start, prev] = wins[0]
+        setW('aq-hrrain', start===prev ? fmtH(start) : `${fmtH(start)}–${fmtH(prev)}`)
+      } else {
+        setW('aq-hrrain', null)  // no rain — hide widget
+      }
+
+      // uv peak
+      const { idx: peakI, val: peakV } = window.wxDerive.uvPeak(d.hourly.uv_index)
+      if (peakV != null) {
+        setW('aq-uvpeak', rt(peakV))
+        setW('aq-uvtime', fmtH(peakI % 24))
+      } else {
+        setW('aq-uvpeak', null)
+        setW('aq-uvtime', null)
+      }
+
+      // snow depth — hide when 0
+      const snow = d.hourly.snow_depth?.[nowH] ?? 0
+      setW('aq-snow', snow > 0 ? Math.round(window.wxDerive.snowInches(snow)) + '″' : null)
+    }
+
+    // expose for hero bars
+    window.clockBars = window.clockBars || {}
+    const nowH2  = new Date().getHours()
+    const { idx: pkI, val: pkV } = window.wxDerive.uvPeak(d.hourly?.uv_index)
+    window.clockBars.weather = {
+      temp:       curTemp,
+      code:       curCode,
+      feels:      c?.apparent_temperature != null ? Math.round(c.apparent_temperature) : null,
+      humidity:   c?.relative_humidity_2m != null ? Math.round(c.relative_humidity_2m) : null,
+      dewpoint:   c?.dewpoint_2m          != null ? Math.round(c.dewpoint_2m)           : null,
+      wind:       c?.windspeed_10m        != null ? Math.round(c.windspeed_10m)         : null,
+      windGusts:  c?.windgusts_10m        != null ? Math.round(c.windgusts_10m)         : null,
+      pressure:   c?.surface_pressure     != null ? Math.round(c.surface_pressure)      : null,
+      rain:       d.daily?.precipitation_probability_max?.[0] ?? null,
+      cloudcover: c?.cloudcover           != null ? Math.round(c.cloudcover)            : null,
+      visibility: c?.visibility           != null ? c.visibility                        : null,
+      uv:         d.hourly?.uv_index?.[nowH2]     ?? null,
+      uvPeakVal:  pkV,
+      uvPeakHour: pkV != null ? window.wxDerive.fmtHour(pkI % 24) : null,
+      snowNow:    d.hourly?.snow_depth?.[nowH2] > 0 ? Math.round(window.wxDerive.snowInches(d.hourly.snow_depth[nowH2])) : null,
+    }
+    if (typeof renderClockBars === 'function') renderClockBars()
+
+    const days  = d.daily.time
+    const hi    = d.daily.temperature_2m_max
+    const lo    = d.daily.temperature_2m_min
+    const codes = d.daily.weathercode
+
+    days.forEach((iso, i) => {
+      const date  = new Date(iso + 'T12:00:00')
+      const label = DAYS_FULL[date.getDay()]
+      const icon  = WX_ICON[codes[i]] || '?'
+      const desc  = WX_DESC[codes[i]]  || ''
+      const hiN   = Math.round(hi[i])
+      const loN   = Math.round(lo[i])
+      const card  = document.createElement('div')
+      card.className = 'fc-card'
+      card.innerHTML = `<div class="fc-top">
+                          <div class="fc-day">${label.slice(0,3)}</div>
+                          <div class="fc-icon">${icon}</div>
+                        </div>
+                        <div class="fc-temp">${hiN}° / ${loN}°</div>`
+      card.addEventListener('click', () => showDetail(label, icon, `${hiN}° / ${loN}°`, desc))
+      row.appendChild(card)
+    })
+  } catch (err) { console.warn('weather failed', err) }
+}
+setInterval(fetchWeather, 10 * 60 * 1000)
+
+// ── solar rise/set ────────────────────────────────────────
+async function fetchSolar() {
+  try {
+    const { lat, lon } = await _getGeo()
+    const url = `https://api.open-meteo.com/v1/forecast`
+      + `?latitude=${lat}&longitude=${lon}`
+      + `&daily=sunrise,sunset&timezone=auto&forecast_days=1`
+    const d   = await fetch(url).then(r => r.json())
+    const fmt = window.wxDerive.fmtClock
+    if (d.daily?.sunrise?.[0]) {
+      document.getElementById('sol-rise').textContent = fmt(d.daily.sunrise[0])
+      window._sunRise = new Date(d.daily.sunrise[0])
+    }
+    if (d.daily?.sunset?.[0]) {
+      document.getElementById('sol-set').textContent = fmt(d.daily.sunset[0])
+      window._sunSet = new Date(d.daily.sunset[0])
+    }
+    // share with light bar (same origin — iframe shares localStorage)
+    if (window._sunRise && window._sunSet) {
+      const _toHHMM = d => `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`
+      localStorage.setItem('clock-solar', JSON.stringify({
+        rise: _toHHMM(window._sunRise),
+        set:  _toHHMM(window._sunSet),
+        ts:   Date.now(),
+      }))
+    }
+    // expose for hero bars
+    window.clockBars = window.clockBars || {}
+    window.clockBars.sky = window.clockBars.sky || {}
+    window.clockBars.sky.sunrise = d.daily?.sunrise?.[0] ? fmt(d.daily.sunrise[0]) : null
+    window.clockBars.sky.sunset  = d.daily?.sunset?.[0]  ? fmt(d.daily.sunset[0])  : null
+    if (typeof renderClockBars === 'function') renderClockBars()
+
+    updateSunArc()
+  } catch(e) { console.warn('solar fetch failed', e) }
+}
+
+function updateSunArc() {
+  const fill = document.getElementById('sun-fill')
+  const dot  = document.getElementById('sun-dot')
+  if (!fill || !dot || !window._sunRise || !window._sunSet) return
+  const now  = Date.now()
+  const rise = window._sunRise.getTime()
+  const set  = window._sunSet.getTime()
+  const span = set - rise
+  if (span <= 0) return
+  const pct = Math.max(0, Math.min(100, (now - rise) / span * 100))
+  fill.style.width = pct + '%'
+  dot.style.left   = pct + '%'   // dot is sibling — tracks correctly
+}
+
+
+setInterval(fetchSolar,   60 * 60 * 1000)
+setInterval(updateSunArc, 60 * 1000)
+
+
+// ── lunar rise/set ────────────────────────────────────────
+async function fetchLunar() {
+  try {
+    const { lat, lon } = await _getGeo()
+    const now  = new Date()
+    const date = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`
+    const tz   = -(now.getTimezoneOffset() / 60)
+    const url  = `https://aa.usno.navy.mil/api/rstt/oneday?date=${date}&coords=${lat},${lon}&tz=${tz}`
+    const d    = await fetch(url).then(r => r.json())
+    const { rise, set } = window.wxDerive.usnoRiseSet(d.properties?.data?.moondata)
+    if (rise) document.getElementById('lun-rise').textContent = rise
+    if (set)  document.getElementById('lun-set').textContent  = set
+    // expose for sky hero bar
+    window.clockBars = window.clockBars || {}
+    window.clockBars.sky = window.clockBars.sky || {}
+    window.clockBars.sky.moonRise = rise
+    window.clockBars.sky.moonSet  = set
+    if (typeof renderClockBars === 'function') renderClockBars()
+  } catch(e) { console.warn('lunar fetch failed', e) }
+}
+setInterval(fetchLunar, 60 * 60 * 1000)
+
+// ── air quality ───────────────────────────────────────────
+async function fetchAirQuality() {
+  try {
+    const { lat, lon } = await _getGeo()
+    const url = `https://air-quality-api.open-meteo.com/v1/air-quality`
+      + `?latitude=${lat}&longitude=${lon}`
+      + `&current=uv_index,us_aqi,pm2_5,pm10,ozone,dust&timezone=auto`
+    const d = await fetch(url).then(r => r.json())
+    const c = d.current
+    const rt = v => Math.round(v)
+    const setW = (id, val) => {
+      const node = document.getElementById(id)
+      if (!node) return
+      node.textContent = val ?? '—'
+      const box = node.closest('[data-widget]')
+      if (!box) return
+      let cw = {}
+      try { cw = JSON.parse(localStorage.getItem('clock-widgets')||'{}') } catch {}
+      const enabled = cw[box.dataset.widget] !== false
+      box.style.display = (val != null && val !== '' && enabled) ? '' : 'none'
+    }
+    setW('aq-uv', c?.uv_index != null ? rt(c.uv_index) : null)
+    if (c?.us_aqi != null) {
+      setW('aq-aqi', rt(c.us_aqi))
+      const aqi = c.us_aqi
+      const color = aqi<=50?'#22c55e':aqi<=100?'#eab308':aqi<=150?'#f97316':aqi<=200?'#ef4444':'#7c3aed'
+      const dot = document.getElementById('aq-aqi-dot')
+      if (dot) { dot.style.background = color; dot.style.boxShadow = `0 0 6px ${color}` }
+    } else { setW('aq-aqi', null) }
+    setW('aq-pm',   c?.pm2_5  != null ? rt(c.pm2_5)  : null)
+    setW('aq-pm10', c?.pm10   != null ? rt(c.pm10)   : null)
+    setW('aq-o3',   c?.ozone  != null ? rt(c.ozone)  : null)
+    setW('aq-dust', c?.dust   != null ? rt(c.dust)   : null)
+
+    // expose for hero bars
+    window.clockBars = window.clockBars || {}
+    window.clockBars.air = {
+      uv:   c?.uv_index != null ? rt(c.uv_index) : null,
+      aqi:  c?.us_aqi   != null ? rt(c.us_aqi)   : null,
+      pm25: c?.pm2_5    != null ? rt(c.pm2_5)    : null,
+    }
+    if (typeof renderClockBars === 'function') renderClockBars()
+  } catch(e) { console.warn('air quality fetch failed', e) }
+}
+setInterval(fetchAirQuality, 30 * 60 * 1000)
+
+Promise.all([fetchWeather(), fetchSolar(), fetchLunar(), fetchAirQuality()])
+
+// ── BIC state — reads from light bar localStorage ────────
+// scans for any lb-grp-*-bic key — works regardless of group ID
+
+function _bicRead() {
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i)
+    if (key?.match(/^lb-grp-.+-bic$/)) {
+      try { const v = JSON.parse(localStorage.getItem(key)); if (v?.upBy) return v } catch {}
+    }
+  }
+  return null
+}
+
+// ── BIC — seconds precision, 1s tick ────────────────────
+// state name + time-in-state + countdown to next
+// MM:SS under 60 min · H:MM:SS over 60 min
+// ticks every second → usable as a second hand for timing
+
+function _toSec(hhmm) {
+  if (!hhmm) return null
+  const [h, m] = hhmm.split(':').map(Number)
+  return h * 3600 + m * 60
+}
+
+function _fmtSec(sec) {
+  sec = Math.abs(Math.round(sec))
+  const m = Math.floor(sec / 60)
+  const s = sec % 60
+  return `${m}:${String(s).padStart(2, '0')}`
+}
+
+function updateBic() {
+  const bic = _bicRead()
+  const $ = id => document.getElementById(id)
+
+  if (!bic) {
+    ;['bic-state','bic-dur','bic-next','bic-count'].forEach(id => { const el = $(id); if (el) el.textContent = '—' })
+    return
+  }
+
+  const now    = new Date()
+  const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds()
+  const DAY    = 86400   // seconds in a day
+
+  const upSec   = _toSec(bic.upBy)
+  const funcSec = _toSec(bic.func)
+  const windSec = _toSec(bic.wind)
+  const bedSec  = _toSec(bic.bed)
+
+  const states = [
+    { name: 'WAKE',      start: upSec,   nextName: 'ALERT',     next: funcSec },
+    { name: 'ALERT',     start: funcSec, nextName: 'WIND DOWN', next: windSec },
+    { name: 'WIND DOWN', start: windSec, nextName: 'SLEEP',     next: bedSec  },
+    { name: 'SLEEP',     start: bedSec,  nextName: 'WAKE',      next: upSec   },
+  ]
+
+  let cur = states[3]
+  for (const s of states) {
+    const since   = ((nowSec - s.start) + DAY) % DAY
+    const dur     = ((s.next  - s.start) + DAY) % DAY
+    if (since < dur) { cur = s; break }
+  }
+
+  const since     = ((nowSec - cur.start) + DAY) % DAY
+  const dur       = ((cur.next - cur.start) + DAY) % DAY
+  const remaining = dur - since
+
+  if ($('bic-state'))  $('bic-state').textContent  = cur.name
+  if ($('bic-dur'))    $('bic-dur').textContent    = _fmtSec(since)
+  if ($('bic-next'))   $('bic-next').textContent   = cur.nextName
+  if ($('bic-count'))  $('bic-count').textContent  = _fmtSec(remaining)
+}
+
+updateBic(); setInterval(updateBic, 1000)   // 1s tick — usable as second hand
+
+// ── widget visibility — reads clock-widgets from localStorage ─
+// settings page writes: { "uv": true, "aqi": false, ... }
+// clock reads on load + listens for storage events (live preview)
+
+function applyWidgetState() {
+  let state = {}
+  try { state = JSON.parse(localStorage.getItem('clock-widgets') || '{}') } catch {}
+  document.querySelectorAll('[data-widget]').forEach(el => {
+    const id  = el.dataset.widget
+    const on  = state[id] !== false   // default true if not in state
+    el.style.display = on ? '' : 'none'
+  })
+}
+
+// ── widget order — reads clock-widget-order from localStorage ─
+// left + right zones are flex columns — DOM order = visual order
+// append in saved order → items stack top-to-bottom as dragged
+
+function applyWidgetOrder() {
+  let order = {}
+  try { order = JSON.parse(localStorage.getItem('clock-widget-order') || '{}') } catch {}
+
+  const LEFT  = document.querySelector('[data-zone="left"]')
+  const RIGHT = document.querySelector('[data-zone="right"]')
+
+  // bars: all three map to top / clock / bot in drag order
+  if (order['order-bars']) {
+    const barSlots = ['top', 'clock', 'bot']
+    order['order-bars'].forEach((id, i) => {
+      const el = document.querySelector(`[data-widget="${id}"]`)
+      if (el && barSlots[i]) el.style.gridArea = barSlots[i]
+    })
+  }
+
+  // search whole document — widget may have crossed zones
+  if (order['order-left'] && LEFT) {
+    order['order-left'].forEach(id => {
+      const el = document.querySelector(`[data-widget="${id}"]`)
+      if (el) LEFT.appendChild(el)
+    })
+  }
+  if (order['order-right'] && RIGHT) {
+    order['order-right'].forEach(id => {
+      const el = document.querySelector(`[data-widget="${id}"]`)
+      if (el) RIGHT.appendChild(el)
+    })
+  }
+}
+
+applyWidgetOrder()
+applyWidgetState()
+
+// live update when settings page changes state
+window.addEventListener('storage', e => {
+  if (e.key === 'clock-widgets')      applyWidgetState()
+  if (e.key === 'clock-widget-order') applyWidgetOrder()
+})
+
+// ── center bar order — reads clock-widget-order from settings ─
+;(function applyCenterOrder() {
+  let order = {}
+  try { order = JSON.parse(localStorage.getItem('clock-widget-order') || '{}') } catch {}
+  const ids = order['order-bars']
+  if (!ids || !ids.length) return
+  const center = document.querySelector('[data-zone="center"]')
+  if (!center) return
+  ids.forEach(id => {
+    const el = center.querySelector(`[data-widget="${id}"]`)
+    if (el) center.appendChild(el)   // moves to end in saved order
+  })
+})()
+
+// expose applyTheme globally so clock-controls.js can call it
+let clockTheme = (['flip','mod'].includes(localStorage.getItem('clock-theme'))
+  ? localStorage.getItem('clock-theme') : null) || 'flip'
+
+window.applyTheme = function(t) {
+  clockTheme = t
+  document.documentElement.setAttribute('data-theme', t)
+  localStorage.setItem('clock-theme', t)
+}
+
+// restore theme on load
+window.applyTheme(clockTheme)
+</script>
+<script src="lb-weather-hero.js"></script>
+<script src="lb-weather-sky.js"></script>
+<script src="lb-weather-air.js"></script>
+<script src="lb-clock-bars.js"></script>
+<script src="clock-controls.js"></script>
+</body>
+</html>

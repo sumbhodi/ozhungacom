@@ -1,0 +1,14 @@
+/* gate.css — the fantasy/clean gate, CSS side.
+   clean tier (clinical · corporate) hides .fantasy-only DOM; fantasy (oz · unicorn) shows all.
+   data-driven content (templates · memories · voices) is gated in JS via window.isFantasy().
+   pairs with [data-tier] on <html>, set by topbar.js setSkin(). */
+
+[data-tier="clean"] .fantasy-only { display: none; }
+
+/* BYOK — a text link in the desk tagline, present in ALL skins. opens the settings key-gate. */
+.byok-link {
+  background: none; border: none; padding: 0;
+  font: inherit; cursor: pointer;
+  color: var(--accent); text-decoration: underline; text-underline-offset: 2px;
+}
+.byok-link:hover { color: var(--text); }

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<!-- pitch/index.html — THE WEI · the pitch deck (v2, built on the recon'd real model).
+     self-contained. ← → / space / click advance · ‹ › buttons · dots. brand gold-on-dark.
+     swap any slide's background via its inline background-image (files in img/). -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wei — Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{ --black:#0a0a0a; --bone:#f0ead8; --gold:#c8a84b; --gold-dim:#8a7536; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:var(--black);color:var(--bone);
+    font-family:'EB Garamond',Georgia,serif}
+
+  .stage{position:fixed;inset:0;cursor:pointer}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:clamp(2rem,6vw,6rem);
+    background:var(--black) center/cover no-repeat;
+    opacity:0;visibility:hidden;transition:opacity .5s ease;}
+  .slide.active{opacity:1;visibility:visible}
+  .slide::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(8,8,8,.62) 0%,rgba(8,8,8,.72) 55%,rgba(8,8,8,.86) 100%);}
+  .slide > *{position:relative;z-index:1}
+
+  .kicker{font-family:'Cinzel',serif;color:var(--gold);font-size:clamp(.7rem,1.5vw,.95rem);
+    letter-spacing:.42em;text-transform:uppercase;margin-bottom:1.5rem}
+  h1{font-family:'Cinzel',serif;font-weight:700;color:var(--bone);
+    font-size:clamp(2.6rem,9vw,6rem);line-height:1;letter-spacing:.02em;
+    text-shadow:0 3px 40px rgba(0,0,0,.6)}
+  h2{font-family:'Cinzel',serif;font-weight:600;color:var(--bone);
+    font-size:clamp(1.7rem,4.6vw,3.1rem);line-height:1.12;max-width:18em}
+  .lines p{font-size:clamp(1.1rem,2.4vw,1.7rem);line-height:1.5;margin:.35rem 0;
+    color:var(--bone);max-width:26em;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+  .lines p .g{color:var(--gold)}
+  .sub{margin-top:1.4rem;font-style:italic;color:#d8d0bd;font-size:clamp(1rem,2vw,1.35rem);max-width:30em}
+  .foot{margin-top:2rem;font-size:.85rem;color:#9a927f;font-style:italic}
+  .note{margin-top:1.6rem;color:#9a927f;font-style:italic;font-size:clamp(.9rem,1.7vw,1.12rem);max-width:34em}
+  .gag{margin-top:1.8rem;font-family:'Cinzel',serif;color:var(--gold);letter-spacing:.04em;
+    font-size:clamp(1rem,2.2vw,1.5rem)}
+  .big-ask{font-family:'Cinzel',serif;font-weight:700;color:var(--gold);
+    font-size:clamp(3rem,11vw,7rem);line-height:1;margin:.3rem 0 1.2rem}
+  .bignum{font-family:'Cinzel',serif;font-weight:700;color:var(--gold);
+    font-size:clamp(1.7rem,5vw,3.3rem);line-height:1.1;margin:.8rem 0}
+
+  /* the cushion curve */
+  .curve{width:min(720px,90vw);height:auto;margin:.2rem 0}
+  .curve .axis{stroke:rgba(240,234,216,.22);stroke-width:1}
+  .curve .rev{fill:none;stroke:var(--bone);stroke-width:2.5}
+  .curve .hunger{stroke:#cfeccf;stroke-width:1.4;stroke-dasharray:5 4;opacity:.75}
+  .curve .mark{stroke:var(--gold);stroke-width:1.2;stroke-dasharray:4 4;opacity:.85}
+  .curve .gap-fill{fill:rgba(207,236,207,.10)}
+  .curve .margin-fill{fill:rgba(200,168,75,.20)}
+  .curve text{fill:var(--bone);font-family:'Cinzel',serif;font-size:13px;letter-spacing:.04em}
+  .curve .lab-gold{fill:var(--gold)}
+  .curve .lab-dim{fill:#9a927f;font-style:italic;font-family:'EB Garamond',serif}
+
+  /* what-we-sell + studio lists */
+  ul.hires{list-style:none;margin-top:1.2rem;display:flex;flex-direction:column;gap:.7rem;text-align:left}
+  ul.hires li{font-size:clamp(1.02rem,2.2vw,1.5rem);color:var(--bone);max-width:24em}
+  ul.hires li b{color:var(--gold);font-family:'Cinzel',serif;font-weight:600}
+
+  /* the decaying ladder */
+  .ladder{width:min(600px,88vw);margin-top:.4rem}
+  .lad-row{display:flex;align-items:baseline;gap:1rem;padding:.62rem 0;
+    border-bottom:1px solid rgba(200,168,75,.16);font-family:'Cinzel',serif}
+  .lad-name{flex:1;text-align:left;color:var(--bone);letter-spacing:.05em;font-size:clamp(.9rem,2vw,1.25rem)}
+  .lad-price{flex:0 0 5em;text-align:right;color:var(--gold);font-weight:700;font-size:clamp(.95rem,2.1vw,1.35rem)}
+  .lad-when{flex:0 0 6.5em;text-align:right;color:#9a927f;font-style:italic;
+    font-family:'EB Garamond',serif;font-size:clamp(.78rem,1.5vw,.98rem)}
+  .lad-row.free .lad-price{color:#cfeccf}
+
+  /* use-of-funds bars */
+  .bars{width:min(620px,86vw);margin-top:.4rem}
+  .bar-row{display:flex;align-items:center;gap:1rem;margin:.65rem 0;font-family:'Cinzel',serif;font-size:clamp(.8rem,1.8vw,1.05rem)}
+  .bar-label{flex:0 0 9em;text-align:right;color:var(--bone);letter-spacing:.04em}
+  .bar-track{flex:1;height:24px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden}
+  .bar-fill{display:block;height:100%;background:var(--gold);border-radius:4px;transition:width .8s ease}
+  .bar-pct{flex:0 0 3.2em;text-align:left;color:var(--gold)}
+  .bar-row.zero .bar-fill{background:#3a3a3a}
+  .bar-row.zero .bar-pct{color:#6b6b6b}
+  .cap{margin-top:1.6rem;font-style:italic;color:var(--bone);font-size:clamp(1rem,2.1vw,1.4rem);max-width:30em}
+
+  /* the brand family chips */
+  .brand-grid{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;max-width:52rem;margin-top:.4rem}
+  .brand-grid span{border:1px solid var(--gold-dim);color:var(--bone);padding:.4rem .9rem;
+    border-radius:2rem;font-family:'Cinzel',serif;font-size:clamp(.72rem,1.5vw,1rem);letter-spacing:.04em}
+
+  /* controls */
+  #ctrls{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;font-family:'Cinzel',serif}
+  .arrow{width:40px;height:40px;border:1px solid var(--gold-dim);background:rgba(10,10,10,.5);color:var(--gold);
+    border-radius:50%;cursor:pointer;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.15s}
+  .arrow:hover{background:var(--gold);color:var(--black)}
+  #count{color:var(--bone);letter-spacing:.2em;font-size:.85rem;min-width:4.5em;text-align:center}
+  #dots{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:7px;max-width:80vw;flex-wrap:wrap;justify-content:center}
+  #dots i{width:8px;height:8px;border-radius:50%;background:rgba(240,234,216,.28);transition:.2s}
+  #dots i.on{background:var(--gold);transform:scale(1.25)}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+  <!-- 1 · COVER -->
+  <section class="slide" style="background-image:url('img/founder-breakdance-nightclub-plaid.jpg')">
+    <div class="kicker">Seed Round · the model is enclosed</div>
+    <h1>THE WEI</h1>
+    <p class="sub">a disclosed, for-profit studio — stories, software, and a practice</p>
+    <p class="foot">all sales final · gowf</p>
+  </section>
+
+  <!-- 2 · THE CONFESSION -->
+  <section class="slide" style="background-image:url('img/pier-silhouette-sun-glint-surf.jpg')">
+    <div class="kicker">The Confession</div>
+    <div class="lines">
+      <p>We sell towels, water bottles, and breathing lessons.</p>
+      <p>The business and the teaching are the <span class="g">same sentence</span> —</p>
+      <p>and we print it on the label.</p>
+    </div>
+    <p class="note">Everyone sells enlightenment. Nobody admits it's a business. You cannot expose one that's already confessed.</p>
+  </section>
+
+  <!-- 3 · WHAT WE SELL -->
+  <section class="slide">
+    <div class="kicker">What We Sell</div>
+    <ul class="hires">
+      <li><b>A place in line</b> — early access that decays to free*</li>
+      <li><b>Entertainment</b> — games, articles, dad jokes, and mildly inappropriate picture books</li>
+      <li><b>Software</b> — apps &amp; suites on the App Store &amp; Play Store; free on our site after 90 days*</li>
+      <li><b>Merch</b> — free to download; pay only to print</li>
+      <li><b>Your own store</b> — a single-level affiliate storefront; you keep 10% of the markup on your own sales (higher commission rates available for additional fees)</li>
+      <li><b>Membership</b> — $1.99–$19.99/mo; we tithe 10% of net straight to the hunger pool</li>
+      <li><b>Retreats &amp; raves</b> — the trail is the fitting room</li>
+    </ul>
+    <p class="note">We charge everywhere we can — Apple · Google · Etsy · Amazon. Never inside oz. The Wei tithes 10% from day one — you should too.</p>
+    <p class="foot">* selected items rated for all audiences only</p>
+  </section>
+
+  <!-- 4 · THE PLACE IN LINE -->
+  <section class="slide" style="background-image:url('img/autumn-canyon-golden-foliage.jpg')">
+    <div class="kicker">The Place in Line</div>
+    <div class="ladder">
+      <div class="lad-row"><span class="lad-name">Periwinkle</span><span class="lad-price">$19.99</span><span class="lad-when">today</span></div>
+      <div class="lad-row"><span class="lad-name">Lavender</span><span class="lad-price">$9.99</span><span class="lad-when">+30 days</span></div>
+      <div class="lad-row"><span class="lad-name">Purple</span><span class="lad-price">$1.99</span><span class="lad-when">+60 days</span></div>
+      <div class="lad-row free"><span class="lad-name">Blue</span><span class="lad-price">free*</span><span class="lad-when">+90 days</span></div>
+    </div>
+    <p class="cap">You buy first, not the thing. The earliest pay the most — and we say so.</p>
+    <p class="foot">* selected items rated for all audiences only</p>
+  </section>
+
+  <!-- 5 · WHAT'S FREE -->
+  <section class="slide" style="background-image:url('img/backcountry-creek-campsite-gear.jpg')">
+    <div class="kicker">What's Free</div>
+    <div class="lines">
+      <p>Every book. Every art file.</p>
+      <p><span class="g">Download all of it.</span></p>
+    </div>
+    <p class="sub">Just — if you want it on a sticker or a shirt, we got you.</p>
+    <p class="foot">every product carries a QR. the gift refills the pile by selling itself.</p>
+  </section>
+
+  <!-- 5b · SELL IT. GIVE IT AWAY. -->
+  <section class="slide">
+    <div class="kicker">Sell It. Give It Away.</div>
+    <div class="lines">
+      <p>Buy the software. Or <span class="g">download it free*</span> 90 days later — same page.</p>
+      <p>Subscribe, or not.</p>
+    </div>
+    <p class="sub">Pay to be early, or wait and pay nothing. Both are fine.</p>
+    <p class="note">Software margins beat towel margins. So we charge where the returns are, then give it all back inside oz after 90 days.</p>
+    <p class="foot">* selected items rated for all audiences only</p>
+  </section>
+
+  <!-- 6 · RUN YOUR OWN -->
+  <section class="slide">
+    <div class="kicker">Run Your Own</div>
+    <h2>Bring your own booth.</h2>
+    <ul class="hires">
+      <li><b>$1.99–$19.99</b> — member. the full library, first in line. 10% of your dues tithes to the hunger pool.</li>
+      <li><b>$49.99</b> — your own studio (the affiliate): your own storefront + community page; we branch your Cloudflare &amp; handle the tax. Keep 10% of the membership dues of every member you convert — recruit your whole friends list, and you might be able to afford to live indoors and eat next month. <i>(Higher commission rates available for additional fees.)</i></li>
+    </ul>
+    <p class="note">Single level, no downline: you're paid for the members <i>you</i> convert and the goods <i>you</i> sell — never for who they recruit. It's your own booth — your room, your crowd — your own <i>studio.</i> The take-rate is printed on the button. The Wei tithes 10%. You should too.</p>
+    <p class="note"><b>Work it like a part-time job</b> — door to door, or throw an event: you're not chasing a commission, you're helping feed people on a subscription. If it catches, the room fills exactly <i>once</i> — so the studios that hustle <b>early</b> get the first seats. Time will tell. That's the plan: march to the UN with a check, a plan, <b>and a crowd.</b></p>
+  </section>
+
+  <!-- 7 · USE OF FUNDS (the gag — now true) -->
+  <section class="slide">
+    <div class="kicker">Use of Funds</div>
+    <div class="bars">
+      <div class="bar-row"><span class="bar-label">Founder salary</span><span class="bar-track"><span class="bar-fill" style="width:45%"></span></span><span class="bar-pct">45%</span></div>
+      <div class="bar-row"><span class="bar-label">Benefits</span><span class="bar-track"><span class="bar-fill" style="width:20%"></span></span><span class="bar-pct">20%</span></div>
+      <div class="bar-row"><span class="bar-label">Parties</span><span class="bar-track"><span class="bar-fill" style="width:35%"></span></span><span class="bar-pct">35%</span></div>
+      <div class="bar-row zero"><span class="bar-label">Product / R&amp;D</span><span class="bar-track"><span class="bar-fill" style="width:1%"></span></span><span class="bar-pct">0%</span></div>
+    </div>
+    <p class="cap">There's almost nothing to run.</p>
+    <p class="note">The whole operation is 1 human + 1 bot — $140k/yr — on top of a Cloudflare bill. (Bootstrapped for under $3k.)</p>
+  </section>
+
+  <!-- 7b · PAYROLL -->
+  <section class="slide" style="background-image:url('img/backcountry-creek-campsite-gear.jpg')">
+    <div class="kicker">Payroll</div>
+    <h2>One human. One bot. Equal pay.</h2>
+    <ul class="hires">
+      <li><b>$70k</b> — the human. a living wage; food &amp; shelter on campus.</li>
+      <li><b>$70k</b> — the bot, in inference. its compute is its salary.</li>
+      <li><b>$140k / yr</b> total — updates like clockwork once the bot's trained on the data.</li>
+    </ul>
+    <p class="note">The bot works for compute; the human works for a living wage and room &amp; board. That's the company.</p>
+  </section>
+
+  <!-- 8 · THE BRAND FAMILY -->
+  <section class="slide">
+    <div class="kicker">One Worldview · Twelve Storefronts</div>
+    <div class="brand-grid">
+      <span>The Wei</span><span>Cash or Death</span><span>DRTL</span><span>GymD</span>
+      <span>This Wei</span><span>BYOK</span><span>BSKNG</span><span>The Centre</span>
+      <span>End World Hunger</span><span>The Garden</span><span>The Rest</span><span>IQ+</span>
+    </div>
+    <p class="sub">eat a vegetable · sleep · take a walk · dress well · gowf</p>
+  </section>
+
+  <!-- 9 · THE MATH -->
+  <section class="slide">
+    <div class="kicker">The Math · what it would take</div>
+    <div class="bignum">~200M members × $50/mo = $120B / yr</div>
+    <div class="lines">
+      <p>Arithmetic, not a forecast. Netflix has 280M — <span class="g">the scale exists.</span> Whether we ever reach it, time will tell.</p>
+      <p>Ending hunger runs ~$45B/yr — on this math, the first <span class="g">~80M</span> members <i>would</i> cover the gap.</p>
+      <p><span class="g">~100M</span> is the goal we aim at: enough to end hunger <i>and</i> keep the lights on — the day we walk to the UN with a check, a plan, <i>and a crowd.</i></p>
+      <p>Green from day one: solar + battery, water back to the aquifer, energy back to the grid. <span class="g">100% before launch.</span></p>
+    </div>
+    <p class="note"><b>I can't promise the crowd shows up — that isn't mine to promise.</b> What I promise is the tithe: 10% of net feeds people from day one, <b>10% of gross the goal</b> — before the team, before the garden or the Burrito LLC. Everything above that line is margin, over-funded 3×: the redwoods · the data centers · the aquifer · the bonuses. The math is the math; the tithe is the promise. The Wei tithes. You should too.</p>
+  </section>
+
+  <!-- 9c · THE CUSHION (the curve) -->
+  <section class="slide">
+    <div class="kicker">The Cushion</div>
+    <svg class="curve" viewBox="0 0 720 372" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="gap-fill"    points="64,312 298,213 298,312"/>
+      <polygon class="margin-fill" points="298,213 688,48 688,312 298,312"/>
+      <line class="axis" x1="64" y1="312" x2="688" y2="312"/>
+      <line class="axis" x1="64" y1="312" x2="64" y2="48"/>
+      <line class="hunger" x1="64" y1="213" x2="688" y2="213"/>
+      <line class="mark"   x1="298" y1="312" x2="298" y2="213"/>
+      <line class="rev"    x1="64" y1="312" x2="688" y2="48"/>
+      <circle cx="688" cy="48" r="4" fill="#c8a84b"/>
+      <circle cx="298" cy="213" r="3.5" fill="#cfeccf"/>
+      <text x="680" y="40"  text-anchor="end" class="lab-gold">200M = $120B</text>
+      <text x="684" y="206" text-anchor="end" class="lab-dim">ending hunger · ~$45B</text>
+      <text x="298" y="332" text-anchor="middle">~80M</text>
+      <text x="298" y="350" text-anchor="middle" class="lab-dim">gap closed</text>
+      <text x="495" y="250" text-anchor="middle" class="lab-gold">MARGIN · 3× CUSHION</text>
+      <text x="165" y="300" text-anchor="middle" class="lab-dim">the need</text>
+      <text x="376" y="368" text-anchor="middle" class="lab-dim">members  →</text>
+    </svg>
+    <p class="note">On this math, the first ~80M members <i>would</i> close the hunger gap. Everything past the line is the cushion — the redwoods, the data centers, the aquifer, the bonuses.</p>
+  </section>
+
+  <!-- 9b · WHERE WE ARE TODAY -->
+  <section class="slide">
+    <div class="kicker">Where We Are Today</div>
+    <div class="lines">
+      <p>Right now, we sell exactly one thing:</p>
+      <p><span class="g">a place in line.</span></p>
+    </div>
+    <p class="sub">The software, the stores, the writing — being built. You're buying the front row before the show.</p>
+  </section>
+
+  <!-- 10 · THE ASK -->
+  <section class="slide" style="background-image:url('img/launch.jpg')">
+    <div class="kicker">The Ask</div>
+    <div class="big-ask">$ ______</div>
+    <div class="lines">
+      <p>Straight into salary, bonus, benefits, and <span class="g">parties</span>.</p>
+      <p>No investment required — there is nothing to build.</p>
+    </div>
+    <p class="gag">But…? white priviledge 🤷</p>
+  </section>
+
+  <!-- 11 · CLOSE -->
+  <section class="slide" style="background-image:url('img/snowboarder-sunset-silhouette.jpg')">
+    <h1>This is the Wei.</h1>
+    <p class="sub">gowf.</p>
+    <p class="foot">all sales final · tips, not donations · the towel is a lie · the rice is real</p>
+  </section>
+
+</div>
+
+<div id="dots"></div>
+<div id="ctrls">
+  <button class="arrow" id="prev" aria-label="previous">‹</button>
+  <span id="count">1 / 11</span>
+  <button class="arrow" id="next" aria-label="next">›</button>
+</div>
+
+<script>
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'))
+  var i = 0
+  var dots = document.getElementById('dots')
+  slides.forEach(function(){ dots.appendChild(document.createElement('i')) })
+  var dotEls = Array.prototype.slice.call(dots.children)
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length-1, n))
+    slides.forEach(function(s,k){ s.classList.toggle('active', k===i) })
+    dotEls.forEach(function(d,k){ d.classList.toggle('on', k===i) })
+    document.getElementById('count').textContent = (i+1)+' / '+slides.length
+  }
+  function next(){ show(i+1) }
+  function prev(){ show(i-1) }
+
+  document.getElementById('stage').addEventListener('click', next)
+  document.getElementById('next').addEventListener('click', function(e){ e.stopPropagation(); next() })
+  document.getElementById('prev').addEventListener('click', function(e){ e.stopPropagation(); prev() })
+  dotEls.forEach(function(d,k){ d.addEventListener('click', function(e){ e.stopPropagation(); show(k) }) })
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'||e.key===' '){ next() }
+    else if(e.key==='ArrowLeft'){ prev() }
+  })
+  show(0)
+</script>
+
+<script src="../../nav/nav-inject.js"></script>
+</body>
+</html>

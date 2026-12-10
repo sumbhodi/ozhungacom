@@ -1,0 +1,43 @@
+{
+  "id": "pa",
+  "name": "PA",
+  "icon": {
+    "img": "agents/pa/personal-assistant.png"
+  },
+  "nav": [
+    "email",
+    "calendar"
+  ],
+  "also": "all",
+  "tools": [
+    "email_in_to",
+    "email_in_cc",
+    "email_in_subject",
+    "email_in_body",
+    "email_attach_add",
+    "email_draft_show",
+    "email_draft_clear",
+    "email_send",
+    "email_list",
+    "email_read",
+    "email_search",
+    "email_mark_read",
+    "email_trash",
+    "doc_new",
+    "doc_heading",
+    "doc_append",
+    "doc_read",
+    "cal_in_title",
+    "cal_in_start",
+    "cal_in_end",
+    "cal_in_calendar",
+    "cal_in_location",
+    "cal_in_desc",
+    "cal_in_allday",
+    "cal_save",
+    "cal_draft_clear",
+    "cal_read",
+    "cal_event_delete",
+    "cal_event_move"
+  ]
+}
