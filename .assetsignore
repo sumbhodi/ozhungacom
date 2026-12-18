@@ -12,3 +12,6 @@ _parked
 **/_parked
 **/_parked/**
 *.py
+_recycle
+**/_recycle
+**/_recycle/**
