@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eat me, drink me · Rocket Boots codex</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261210203256">
+    <link rel="stylesheet" href="tokens.css?v=20261210203256">
+    <link rel="stylesheet" href="buttons.css?v=20261210203256">
+    <link rel="stylesheet" href="cards.css?v=20261210203256">
+    <link rel="stylesheet" href="wings.css?v=20261210203256">
+    <link rel="stylesheet" href="zoom.css?v=20261210203256">
+    <link rel="stylesheet" href="skins.css?v=20261210203256">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <script src="rocket-boots.js?v=20261210203256" defer></script>
+    <script src="spatial.js?v=20261210203256" defer></script>
+    <script src="wings.js?v=20261210203256" defer></script>
+    <script src="zoom.js?v=20261210203256" defer></script>
+    <script src="skins.js?v=20261210203256" defer></script>
+  </head>
+  <body>
+    <div class="app-panel" style="margin:0;padding:0;border-radius:0;overflow:hidden;height:100vh;height:100dvh">
+<div id="zoom-root" data-skin="oz">
+  <div class="app-head" style="border-radius:0;flex:0 0 auto;flex-wrap:wrap">
+    <span class="who">The whole app, in a browser</span>
+    <div class="skin-pick" role="group" aria-label="Skin"><button data-skin-pick="oz">oz</button><button data-skin-pick="unicorn">unicorn</button><button data-skin-pick="clinical">clinical</button><button data-skin-pick="corporate">corporate</button></div>
+    <button class="zoom-btn eat" data-eat="in"><img src="img/zoom/strawberry.png" alt=""></button>
+    <button class="zoom-btn drink" data-eat="out"><img src="img/zoom/blueberry.png" alt=""></button>
+  </div>
+<div id="desk" style="flex: 1 1 auto">
+  <div class="zone" data-edge="top"></div>
+  <div class="zone" data-edge="left"></div>
+  <div id="main-col">
+    <div id="card-stack">
+    <section class="card">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">📝</span><span class="card-title">Notes</span>
+        <div class="card-ctrls"><button class="btn">Save</button></div>
+      <span class="card-jewels" role="img" aria-label="idle"><span class="cj cj-g"></span><span class="cj cj-a"></span><span class="cj cj-r"></span></span>
+      <button class="card-stop" aria-label="Stop: nothing running"></button>
+      </div>
+      <div class="card-body"><p>An open card fills the desk. Press a folded one to open it; this one folds.</p></div>
+    </section>
+    <section class="card collapsed">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">🧪</span><span class="card-title">Lab</span>
+        <div class="card-ctrls"><button class="btn">Save</button></div>
+      <span class="card-jewels" role="img" aria-label="running"><span class="cj cj-g lit"></span><span class="cj cj-a"></span><span class="cj cj-r"></span></span>
+      <button class="card-stop armed" aria-label="Stop the run"></button>
+      </div>
+      <div class="card-body"><p>The lab card. Drag its head to an edge to dock it.</p></div>
+    </section>
+    <section class="card collapsed">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">🎬</span><span class="card-title">Film</span>
+        <div class="card-ctrls"><button class="btn">Save</button></div>
+      <span class="card-jewels" role="img" aria-label="waiting"><span class="cj cj-g"></span><span class="cj cj-a lit blink"></span><span class="cj cj-r"></span></span>
+      <button class="card-stop" aria-label="Stop: nothing running"></button>
+      </div>
+      <div class="card-body"><p>The film card, waiting on you.</p></div>
+    </section>
+    <section class="card" data-edge="left">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">🗂️</span><span class="card-title">Files</span>
+        <div class="card-ctrls"><button class="btn">Save</button></div>
+      <span class="card-jewels" role="img" aria-label="idle"><span class="cj cj-g"></span><span class="cj cj-a"></span><span class="cj cj-r"></span></span>
+      <button class="card-stop" aria-label="Stop: nothing running"></button>
+      </div>
+      <div class="card-body"><p>This card starts docked in the left wing. Drag its ⇔ slider to size it.</p></div>
+    </section>
+    </div>
+  </div>
+  <div class="zone" data-edge="right"></div>
+  <div class="zone" data-edge="bottom"></div>
+</div>
+</div>
+    </div>
+    <div class="wrapper codex">
+      <p class="lead">The page above is the apps' own glass, made of the kit's parts: the tokens, the buttons, the desk cards, the wings,
+        and eat me / drink me. The big strawberry grows the whole stage, the small blueberry shrinks it, 70% to 200%, and it
+        remembers. It is a transform, not CSS zoom, so a frame inside the stage fills instead of letterboxing. The kit's own A− A+
+        dial grows rem sizes; the apps' parts are in px, so they ride this one.</p>
+      <p class="label">link it</p>
+      <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/zoom.css&quot;&gt;
+&lt;script src=&quot;rocket-boots/zoom.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+      <p class="label">the stage around the app, and the two buttons</p>
+      <pre><code>&lt;div id=&quot;zoom-root&quot;&gt;
+  &lt;button class=&quot;zoom-btn eat&quot; data-eat=&quot;in&quot;&gt;&lt;img src=&quot;rocket-boots/img/zoom/strawberry.png&quot; alt=&quot;&quot;&gt;&lt;/button&gt;
+  &lt;button class=&quot;zoom-btn drink&quot; data-eat=&quot;out&quot;&gt;&lt;img src=&quot;rocket-boots/img/zoom/blueberry.png&quot; alt=&quot;&quot;&gt;&lt;/button&gt;
+  &lt;!-- the app: the desk, the cards --&gt;
+&lt;/div&gt;</code></pre>
+      <p class="label">the unicorn skin's pair, Alice's cake and vial</p>
+      <pre><code>rocket-boots/img/zoom/cake.png · rocket-boots/img/zoom/potion.png</code></pre>
+      <p><a href="codex.html">← the codex</a> · <a href="index.html">the kit's first page</a></p>
+    </div>
+  </body>
+</html>

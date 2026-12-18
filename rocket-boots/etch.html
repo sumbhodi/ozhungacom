@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The etch · Rocket Boots codex</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261210203256">
+    <link rel="stylesheet" href="stage.css?v=20261210203256">
+    <link rel="stylesheet" href="etch.css?v=20261210203256">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <script src="rocket-boots.js?v=20261210203256" defer></script>
+    <script src="spatial.js?v=20261210203256" defer></script>
+  </head>
+  <body>
+    <main class="stage">
+      <nav class="bar" aria-label="this page">
+        <a class="home" href="codex.html"><img src="img/hero-lab-AI.jpg" alt=""><span>⌂ Codex</span></a>
+        <h1 class="name">The etch</h1>
+        <div class="tools">
+          <button data-zoom="out" aria-label="smaller">A−</button>
+          <button data-zoom="in" aria-label="bigger">A+</button>
+          <button id="mode-toggle" aria-expanded="false" aria-controls="mode-menu">☰ Mode</button>
+          <ul id="mode-menu" hidden>
+            <li><button data-pick="auto">Auto</button></li>
+            <li><button data-pick="phone">Phone</button></li>
+            <li><button data-pick="tablet">Tablet</button></li>
+            <li><button data-pick="desk">Desk</button></li>
+            <li><button data-pick="spatial">Spatial</button></li>
+          </ul>
+        </div>
+      </nav>
+      <img class="art" src="img/launch-party-AI.jpg" alt="The lab as a launch party, string lights over a dancing crowd (made with AI)">
+      <ul class="tags" style="position:absolute;top:4.4rem;left:0;right:0;z-index:5" aria-label="tags">
+        <li>Laser etch</li><li>No pills</li><li>No rings</li><li><a href="ink.html">Next: ink</a></li>
+      </ul>
+    </main>
+    <div class="wrapper codex">
+      <p class="lead">His rule: <i>no gold ring and rounded corners, laser etch into the plate.</i> Every control and label is a warm
+        metal colour with a dark lip above and a faint lit edge below, as if light falls into a groove. The bar above is the kit's
+        own zoom and ☰ mode picker, etched.</p>
+      <p class="label">link it</p>
+      <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/etch.css&quot;&gt;</code></pre>
+      <p class="label">the bar (inside a .stage it floats on the picture)</p>
+      <pre><code>&lt;nav class=&quot;bar&quot; aria-label=&quot;this page&quot;&gt;
+  &lt;a class=&quot;home&quot; href=&quot;index.html&quot;&gt;&lt;img src=&quot;home.jpg&quot; alt=&quot;&quot;&gt;&lt;span&gt;⌂ Home&lt;/span&gt;&lt;/a&gt;
+  &lt;h1 class=&quot;name&quot;&gt;The page&lt;/h1&gt;
+  &lt;div class=&quot;tools&quot;&gt;
+    &lt;button data-zoom=&quot;out&quot; aria-label=&quot;smaller&quot;&gt;A−&lt;/button&gt;
+    &lt;button data-zoom=&quot;in&quot; aria-label=&quot;bigger&quot;&gt;A+&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+      <p class="label">a row of tags</p>
+      <pre><code>&lt;ul class=&quot;tags&quot; aria-label=&quot;tags&quot;&gt;
+  &lt;li&gt;One phrase&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;page.html&quot;&gt;A link&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+      <p class="label">etch any words</p>
+      <pre><code>&lt;p class=&quot;etch&quot;&gt;Cut into the plate.&lt;/p&gt;</code></pre>
+      <p><a href="codex.html">← the codex</a> · <a href="index.html">the kit's first page</a></p>
+    </div>
+  </body>
+</html>

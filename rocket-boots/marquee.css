@@ -1,0 +1,60 @@
+/* marquee.css — ROCKET BOOTS PART · THE MARQUEE: the site's top, as a theatre front. Every nav button is a little lit marquee sign
+   with a ring of bulbs, and the signs wrap and stack like signs painted onto a building. On the front page it is the whole first
+   screen (a picture with the signs across its top and the big name in the middle); on every other page it drops to one strip.
+   OWNS     .marquee · .marquee.full · .marquee.bar · .marquee-signs · .sign · .marquee-name
+   DIALS    --bulb (the bulbs' colour) · --sign-bg (the sign's face) · --sign-ink · --marquee-h (the front page's height, a full
+            screen by default). THE PICTURE: set it on the element itself, style="background-image: url(art.jpg)". ⚠ Not as a
+            custom property: a url() inside one resolves against THIS stylesheet's folder, not the page's (found 10 Dec, the picture
+            went missing that way).
+   NEEDS    nothing; tokens.css gives it --hit if the page links it (the sign keeps that height or more)
+   LINK     <link rel="stylesheet" href="rocket-boots/marquee.css">
+   SHOWN    rocket-boots/marquee.html
+   FROM     the 0z theatre, 10 Dec 2026, Jaims: "more mini marquees for each button so they can wrap … the marquee at top is full
+            height on main, and drops to a bar of buttons on other pages … use that topbar across site" */
+
+:root { --bulb: #ffd58a; --sign-bg: #f6efdc; --sign-ink: #1c1712; --marquee-h: 100vh; }
+
+/* the strip of signs: they wrap onto new rows and stack, centred, like signs on a facade */
+.marquee-signs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .9rem 1rem; margin: 0;
+  padding: .8rem 1rem; list-style: none; }
+
+/* one sign: a lit face, a dark frame, and a ring of bulbs drawn as dots in the frame */
+.sign { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: var(--hit, 32px);
+  padding: .5rem 1rem; border-radius: 6px; background: var(--sign-bg); color: var(--sign-ink); text-decoration: none;
+  font: 700 .95rem/1 "Bebas Neue", Oswald, "Arial Narrow", Impact, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: 0 0 0 7px #3b1a12, 0 0 22px 4px rgba(255, 190, 90, .35); transition: transform .15s, box-shadow .15s; }
+/* the bulbs: a dotted ring sitting in the frame, cut out of a box 7px bigger than the face */
+.sign::before { content: ""; position: absolute; inset: -7px; border-radius: 9px; padding: 7px; pointer-events: none;
+  background: radial-gradient(circle, var(--bulb) 0 2.1px, transparent 2.7px) 0 0 / 11px 11px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.sign:hover, .sign:focus-visible { transform: translateY(-2px); box-shadow: 0 0 0 7px #5a2416, 0 0 34px 8px rgba(255, 200, 110, .55); outline: none; }
+.sign:focus-visible { outline: 3px solid #fff; outline-offset: 10px; }
+/* the page you are on is the one whose bulbs chase */
+.sign[aria-current="page"]::before { animation: bulbs 1.2s steps(2) infinite; }
+@keyframes bulbs { to { background-position: 5.5px 0; } }
+@media (prefers-reduced-motion: reduce) { .sign[aria-current="page"]::before { animation: none; } .sign { transition: none; } }
+
+/* the big name in the middle of the front page: the 0z in bulbs */
+.marquee-name { margin: 0; text-align: center; font: 700 clamp(4rem, 14vw, 11rem)/1 "Bebas Neue", Oswald, Impact, sans-serif;
+  letter-spacing: .06em; color: #fff1cf; text-shadow: 0 0 8px #ffcf73, 0 0 28px #ff9d2e, 0 0 60px rgba(255, 140, 40, .6); }
+
+/* the FRONT PAGE: a full screen of picture, the signs across its top, the name in the middle */
+.marquee.full { position: relative; min-height: var(--marquee-h); display: grid; grid-template-rows: auto 1fr auto;
+  background-color: #0b0809; background-position: center; background-size: cover; background-repeat: no-repeat; }
+.marquee.full::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(rgba(8, 6, 8, .6), transparent 28%, transparent 70%, rgba(8, 6, 8, .85)); }
+.marquee.full > * { position: relative; z-index: 1; }
+.marquee.full .marquee-name { align-self: center; }
+
+/* EVERY OTHER PAGE: the same signs as one strip that stays at the top */
+.marquee.bar { position: sticky; top: 0; z-index: 20; background: #0c0809; border-bottom: 2px solid #6e1423;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .5); }
+.marquee.bar .marquee-signs { padding: .7rem 1rem .9rem; }
+.marquee.bar .sign { font-size: .85rem; padding: .45rem .85rem; }
+
+/* a narrow screen: the signs get smaller and still wrap; nothing scrolls sideways */
+@media (max-width: 40em) {
+  .marquee-signs { gap: .8rem .7rem; padding: .7rem .6rem; }
+  .sign { font-size: .8rem; padding: .45rem .7rem; }
+}

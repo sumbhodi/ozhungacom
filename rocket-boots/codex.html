@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The codex · Rocket Boots codex</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261210203256">
+    <link rel="stylesheet" href="stage.css?v=20261210203256">
+    <link rel="stylesheet" href="etch.css?v=20261210203256">
+    <link rel="stylesheet" href="ink.css?v=20261210203256">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <script src="rocket-boots.js?v=20261210203256" defer></script>
+    <script src="spatial.js?v=20261210203256" defer></script>
+  </head>
+  <body>
+    <main class="stage">
+      <nav class="bar" aria-label="this page">
+        <a class="home" href="codex.html"><img src="img/hero-lab-AI.jpg" alt=""><span>⌂ Codex</span></a>
+        <h1 class="name">Rocket Boots</h1>
+        <div class="tools">
+          <button data-zoom="out" aria-label="smaller">A−</button>
+          <button data-zoom="in" aria-label="bigger">A+</button>
+          <button id="mode-toggle" aria-expanded="false" aria-controls="mode-menu">☰ Mode</button>
+          <ul id="mode-menu" hidden>
+            <li><button data-pick="auto">Auto</button></li>
+            <li><button data-pick="phone">Phone</button></li>
+            <li><button data-pick="tablet">Tablet</button></li>
+            <li><button data-pick="desk">Desk</button></li>
+            <li><button data-pick="spatial">Spatial</button></li>
+          </ul>
+        </div>
+      </nav>
+      <img class="art" src="img/beach-cooler-AI.jpg" alt="A copper solar cooler on a striped towel on the beach (made with AI)">
+      <div class="inks">
+        <div class="ink banner" style="--x:8%;--y:12%;--w:84%"><b>Rocket Boots: the codex.</b>
+          <span>Every part, working, with the lines to paste. Link only the parts you want; nothing changes a page that does not ask.</span></div>
+      </div>
+    </main>
+    <div class="wrapper codex">
+      <p class="lead">The kit is <code>rocket-boots.css</code> and <code>rocket-boots.js</code>: the dials, the frame, the cards, the
+        board, the zoom and the ☰ mode picker. These parts sit on top of it, each one a file you link when a page wants it.</p>
+      <ul class="parts">
+        <li><a href="stage.html"><b>The stage</b>the whole picture, never cropped, with doors and hotspots locked to spots on it</a></li>
+        <li><a href="etch.html"><b>The etch</b>words and controls cut into the picture: a bar, tags, no pills, no rings</a></li>
+        <li><a href="ink.html"><b>Ink</b>words set straight on the picture: dark ink, etched ink, the tall boy, beat words, the fit pair</a></li>
+        <li><a href="credit.html"><b>The credit</b>nested disclaimers, finer and finer print, and the cascade down the art</a></li>
+        <li><a href="topband.html"><b>The top band</b>a short picture with a page nav of thumbs, so the next part peeks in</a></li>
+        <li><a href="viewer.html"><b>The reader</b>closed cards that open whole in one overlay, close pinned on screen</a></li>
+        <li><a href="tokens.html"><b>The tokens</b>the apps' spacing, T-shirt type, radii, the hit floor, the skip link, chunky and airy modes</a></li>
+        <li><a href="buttons.html"><b>The buttons</b>the physical button, the big green and the big red, the jewels that are shapes</a></li>
+        <li><a href="bars.html"><b>The bars</b>folding bars that hold the buttons, and the big buttons over them</a></li>
+        <li><a href="slider.html"><b>The slider</b>a big, named range with its value said beside its name</a></li>
+        <li><a href="wings.html"><b>The wings</b>a desk with four edges: cards dock, fold to rails, and size by their edge, by mouse, finger or keyboard</a></li>
+        <li><a href="zoom.html"><b>Eat me, drink me</b>the whole app grows and shrinks as one; the apps' glass, built from the kit</a></li>
+        <li><a href="skins.html"><b>The skins</b>oz, unicorn, clinical, corporate: the apps' four looks as color tokens, on the page or one box</a></li>
+        <li><a href="marquee.html"><b>The marquee</b>the nav as little lit marquee signs that wrap and stack; a full screen on the front page, a strip on the rest</a></li>
+        <li><a href="hero.html"><b>The hero</b>the full-screen "now playing" band streamers open with; shows take turns, with dots and a pause</a></li>
+        <li><a href="rows.html"><b>The rows</b>things sorted into named rows of three to seven that slide sideways, with arrows, a swipe or Tab</a></li>
+        <li><a href="screen.html"><b>The screen</b>a theatre whose screen plays trailers; tap again for the film in border mode, then full screen</a></li>
+      </ul>
+      <h2>The conventions</h2>
+      <p>One part, one concern, one file, under 300 lines. Every part file opens with the same header: <b>OWNS</b> (the class
+        names it claims) · <b>DIALS</b> (what you turn instead of rewriting) · <b>NEEDS</b> (the parts it leans on) · <b>LINK</b> (the
+        line to paste) · <b>SHOWN</b> (its page here) · <b>FROM</b> (where it was built, in whose words). Comments sit on their own
+        line, above the code. <code>.board</code> and <code>.grid</code> belong to the kit. Every picture here is made with AI.</p>
+      <h2>The credit</h2>
+      <p>The kit grew out of Stone Cold's web class: his frame, his phone line, his rule that no picture is wider than its box,
+        built step by step in the order he taught them. The parts on top are ours; the foundation is his. Thank you, Stone Cold.</p>
+      <p class="label">every page starts with the kit</p>
+      <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/rocket-boots.css&quot;&gt;
+&lt;script src=&quot;rocket-boots/rocket-boots.js&quot; defer&gt;&lt;/script&gt;
+&lt;script src=&quot;rocket-boots/spatial.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+      <p class="label">add a part</p>
+      <pre><code>python3 rocket-boots/make-codex.py</code></pre>
+      <p><a href="codex.html">← the codex</a> · <a href="index.html">the kit's first page</a></p>
+    </div>
+  </body>
+</html>

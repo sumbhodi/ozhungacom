@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The rows · Rocket Boots codex</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261210203256">
+    <link rel="stylesheet" href="rows.css?v=20261210203256">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <script src="rocket-boots.js?v=20261210203256" defer></script>
+    <script src="spatial.js?v=20261210203256" defer></script>
+    <script src="rows.js?v=20261210203256" defer></script>
+  </head>
+  <body>
+    <div class="rows" style="background:#120e0a">
+      <section class="row" aria-label="The parts"><div class="row-head"><h2 class="row-title">The parts</h2><a href="codex.html">See all</a></div>
+        <ul class="row-track"><li><a class="row-card" href="stage.html"><img src="img/hero-lab-AI.jpg" alt="(made with AI)" loading="lazy"><b>The stage</b><span>a part of the kit</span></a></li><li><a class="row-card" href="ink.html"><img src="img/beach-cooler-AI.jpg" alt="(made with AI)" loading="lazy"><b>Ink</b><span>a part of the kit</span></a></li><li><a class="row-card" href="etch.html"><img src="img/alchemist-at-work-AI.jpg" alt="(made with AI)" loading="lazy"><b>The etch</b><span>a part of the kit</span></a></li><li><a class="row-card" href="credit.html"><img src="img/frog-sunbathing-AI.jpg" alt="(made with AI)" loading="lazy"><b>The credit</b><span>a part of the kit</span></a></li><li><a class="row-card" href="topband.html"><img src="img/tin-woodsman-studio-AI.jpg" alt="(made with AI)" loading="lazy"><b>The top band</b><span>a part of the kit</span></a></li><li><a class="row-card" href="viewer.html"><img src="img/leo-paparazzi-AI.jpg" alt="(made with AI)" loading="lazy"><b>The reader</b><span>a part of the kit</span></a></li><li><a class="row-card" href="bars.html"><img src="img/launch-party-AI.jpg" alt="(made with AI)" loading="lazy"><b>The bars</b><span>a part of the kit</span></a></li></ul></section>
+      <section class="row" aria-label="Three only"><div class="row-head"><h2 class="row-title">Three only</h2></div>
+        <ul class="row-track"><li><a class="row-card" href="stage.html"><img src="img/hero-lab-AI.jpg" alt="(made with AI)" loading="lazy"><b>The stage</b><span>a part of the kit</span></a></li><li><a class="row-card" href="ink.html"><img src="img/beach-cooler-AI.jpg" alt="(made with AI)" loading="lazy"><b>Ink</b><span>a part of the kit</span></a></li><li><a class="row-card" href="etch.html"><img src="img/alchemist-at-work-AI.jpg" alt="(made with AI)" loading="lazy"><b>The etch</b><span>a part of the kit</span></a></li></ul></section>
+    </div>
+    <div class="wrapper codex">
+      <p class="lead">What streaming services put under the hero: things sorted into named rows, three to seven to a row. A row that
+        holds more than fits slides sideways and snaps to a card; the ‹ › arrows step it a screen at a time and hide at the ends,
+        a finger or trackpad swipes, and Tab walks card to card. A row that fits gets no arrows.</p>
+      <p class="label">link it</p>
+      <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/rows.css&quot;&gt;
+&lt;script src=&quot;rocket-boots/rows.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+      <p class="label">a row: a head, then the track of cards</p>
+      <pre><code>&lt;div class=&quot;rows&quot;&gt;
+  &lt;section class=&quot;row&quot; aria-label=&quot;Now playing&quot;&gt;
+    &lt;div class=&quot;row-head&quot;&gt;&lt;h2 class=&quot;row-title&quot;&gt;Now playing&lt;/h2&gt;&lt;a href=&quot;all.html&quot;&gt;See all&lt;/a&gt;&lt;/div&gt;
+    &lt;ul class=&quot;row-track&quot;&gt;
+      &lt;li&gt;&lt;a class=&quot;row-card&quot; href=&quot;one.html&quot;&gt;&lt;img src=&quot;one.jpg&quot; alt=&quot;…&quot;&gt;&lt;b&gt;One&lt;/b&gt;&lt;span&gt;a line&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+      <p><a href="codex.html">← the codex</a> · <a href="index.html">the kit's first page</a></p>
+    </div>
+  </body>
+</html>

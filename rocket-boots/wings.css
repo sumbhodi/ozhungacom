@@ -1,0 +1,142 @@
+/* wings.css — ROCKET BOOTS PART · THE WINGS: a desk with four edges; a card docks to any edge, folds to a rail or a strip, and resizes by its edge
+   OWNS     #desk · .zone[data-edge] · #main-col · #card-stack · .card-resize · #desk.docking (the dock glow) · a card's look inside a wing
+   DIALS    --ab-size (a docked card's width on a side wing, its height on top or bottom; wings.js sets it as you drag) · --accent (the dock glow)
+   NEEDS    cards.css (the card it holds); wings.js (folding, docking, resizing, the keyboard grab)
+   LINK     <link rel="stylesheet" href="rocket-boots/wings.css">
+   SHOWN    rocket-boots/wings.html
+   FROM     the 0z apps' desk, copied: 0zweb/oz/shell/desk.css (the grid of four edge zones and the centre, a card docked to a wing, the fold on
+            the wing's own axis, the 30px wing slider, the dock hint). His words in it: "sides collapse to x not y; top not collapsing" ·
+            "keep width when collapse top/bottom, fill" · a slider you cannot miss on a shaky day.
+   ⚠ NAMES  the ids are the apps' own (one desk per page, as in the apps), so an app can link this file instead of its copy. */
+
+/* the desk: four edge zones around the centre. An empty zone takes no room */
+#desk {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "t t t" "l m r" "b b b";
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg, #08080a);
+}
+.zone {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+.zone[data-edge="top"] { grid-area: t; flex-direction: row; }
+.zone[data-edge="bottom"] { grid-area: b; flex-direction: row; }
+.zone[data-edge="left"] { grid-area: l; flex-direction: column; }
+.zone[data-edge="right"] { grid-area: r; flex-direction: column; }
+.zone:empty { display: none; }
+/* side wings scroll when they hold more than fits */
+.zone[data-edge="left"], .zone[data-edge="right"] { overflow-y: auto; overflow-anchor: none; }
+
+/* the centre: one stack of cards, the open one fills, the rest are bars */
+#main-col {
+  grid-area: m;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#card-stack {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* a card docked to a wing: sized by --ab-size, fills the zone, drops the desk margin */
+.zone .card { position: relative; margin: 0; }
+.zone[data-edge="left"] .card, .zone[data-edge="right"] .card { width: var(--ab-size, 340px); min-width: 280px; flex: 1 1 auto; min-height: 0; }
+.zone[data-edge="top"] .card, .zone[data-edge="bottom"] .card { height: var(--ab-size, 240px); flex: 1 1 auto; min-height: 0; }
+
+/* folded in a wing, on the wing's own axis: a side wing makes a thin upright rail, top and bottom a strip that keeps its width */
+.zone[data-edge="left"] .card.collapsed,
+.zone[data-edge="right"] .card.collapsed { width: 46px; min-width: 46px; flex: 1 1 auto; }
+.zone[data-edge="left"] .card.collapsed .card-head,
+.zone[data-edge="right"] .card.collapsed .card-head { height: 100%; flex-direction: column; justify-content: flex-start; padding: 12px 4px; gap: 8px; }
+.zone[data-edge="left"] .card.collapsed .card-icon,
+.zone[data-edge="right"] .card.collapsed .card-icon,
+.zone[data-edge="left"] .card.collapsed .card-icon-img,
+.zone[data-edge="right"] .card.collapsed .card-icon-img { min-width: 0; }
+.zone[data-edge="left"] .card.collapsed .card-jewels,
+.zone[data-edge="right"] .card.collapsed .card-jewels { flex-direction: column; margin-left: 0; margin-top: auto; }
+.zone[data-edge="top"] .card.collapsed,
+.zone[data-edge="bottom"] .card.collapsed { height: 46px; flex: 1 1 auto; width: auto; }
+
+/* the wing slider: the same gray edge handle everywhere, 30px, a bold ⇔ or ⇕. Only on an open card in a wing */
+.card-resize {
+  display: none;
+  position: absolute;
+  z-index: 4;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2, #1b1b20);
+  color: var(--text, #f1ede4);
+  font-size: var(--fs-ui, 20px);
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 0 9px -3px rgba(255, 255, 255, .18);
+  transition: background .12s, box-shadow .12s;
+  touch-action: none;
+}
+.card-resize:hover { background: var(--line, #2a2a31); box-shadow: inset 0 0 12px -2px rgba(255, 255, 255, .34); }
+.card-resize:focus-visible { outline: 3px solid var(--focus-ring, #57e0c8); outline-offset: -3px; }
+.zone[data-edge="left"] .card:not(.collapsed) > .card-resize { display: flex; top: 0; bottom: 0; right: 0; width: 30px; cursor: col-resize; }
+.zone[data-edge="right"] .card:not(.collapsed) > .card-resize { display: flex; top: 0; bottom: 0; left: 0; width: 30px; cursor: col-resize; }
+.zone[data-edge="top"] .card:not(.collapsed) > .card-resize { display: flex; left: 0; right: 0; bottom: 0; height: 30px; cursor: row-resize; }
+.zone[data-edge="bottom"] .card:not(.collapsed) > .card-resize { display: flex; left: 0; right: 0; top: 0; height: 30px; cursor: row-resize; }
+.zone[data-edge="left"] .card > .card-resize::before,
+.zone[data-edge="right"] .card > .card-resize::before { content: '⇔'; }
+.zone[data-edge="top"] .card > .card-resize::before,
+.zone[data-edge="bottom"] .card > .card-resize::before { content: '⇕'; }
+/* the open card's content steps out of the slider's 30px gutter, so the handle never covers it */
+.zone[data-edge="left"] .card:not(.collapsed) { padding-right: 30px; }
+.zone[data-edge="right"] .card:not(.collapsed) { padding-left: 30px; }
+.zone[data-edge="top"] .card:not(.collapsed) { padding-bottom: 30px; }
+.zone[data-edge="bottom"] .card:not(.collapsed) { padding-top: 30px; }
+
+/* while you drag: the edge it will dock to glows */
+#desk.docking { cursor: grabbing; }
+#desk::after {
+  content: '';
+  position: absolute;
+  background: var(--accent, #e34234);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .1s;
+  z-index: 40;
+}
+#desk.docking[data-dock-hint="left"]::after { left: 0; top: 0; bottom: 0; width: 6px; opacity: .9; }
+#desk.docking[data-dock-hint="right"]::after { right: 0; top: 0; bottom: 0; width: 6px; opacity: .9; }
+#desk.docking[data-dock-hint="top"]::after { left: 0; right: 0; top: 0; height: 6px; opacity: .9; }
+#desk.docking[data-dock-hint="bottom"]::after { left: 0; right: 0; bottom: 0; height: 6px; opacity: .9; }
+/* dragging a wing card to the middle: the desk lights up so you know you found it */
+#desk.docking[data-dock-hint="center"]::before {
+  content: 'back to desk';
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 32%;
+  bottom: 32%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px dashed var(--accent, #e34234);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .06);
+  color: var(--text, #f1ede4);
+  font: 800 16px/1 var(--font, system-ui);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  z-index: 60;
+  pointer-events: none;
+}
+/* while any slider is held, a frame inside a card cannot swallow the drag */
+body.resizing iframe { pointer-events: none; }

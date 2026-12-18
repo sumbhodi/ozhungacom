@@ -1,0 +1,145 @@
+/* cards.css — ROCKET BOOTS PART · THE DESK CARD: a panel with a head bar (icon · controls · jewels · stop) that folds to just its head
+   OWNS     .card-head (+ .has-art) · .card-icon · .card-icon-img · .card-title · .card-ctrls · .card-body · .card.collapsed · the desk-card .card look
+   DIALS    --bar-h (the head's height) · --head-icon (the icon slot every head reserves, so controls line up) · --head-icon-h (the icon's size)
+            · --surface --surface-2 (the card and its head) · --line (the seam)
+   NEEDS    tokens.css (--space-xs, --r-md); buttons.css for the jewels and the big red in the head; wings.js to fold, dock and resize
+   LINK     <link rel="stylesheet" href="rocket-boots/cards.css">
+   SHOWN    rocket-boots/wings.html (a card is what a wing holds)
+   FROM     the 0z apps' desk card, copied: 0zweb/oz/shell/desk.css (the head standard, the head pieces, the card, the fold, the head that wears
+            art) and the markup makeCard builds in shell/cards.js. His rules ride along: the whole head is the handle (press folds, drag docks);
+            the icon is the identity and the name is the tooltip; a folded card keeps only its icon, its jewels and its stop.
+   ⚠ NAMES  .card is also the kit's (rocket-boots.css: the class cards in a .card-box). A desk card must never sit inside a .card-box,
+            or the kit's container rule lays its head beside its body. */
+
+/* the head standard: one icon slot, one bar height, so every head lines up */
+:root {
+  --bar-h: 46px;
+  --head-icon: 64px;
+  --head-icon-h: 40px;
+  --surface: #121215;
+  --surface-2: #1b1b20;
+}
+
+/* the card: a panel resting on the desk */
+/* border-box, as the apps' base.css sets for everything: a card's size includes its padding, so the wing slider's math holds */
+.card:has(> .card-head) {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-xs, 4px);
+  background: var(--surface);
+  border: 1px solid var(--line, #2a2a31);
+  border-radius: var(--r-md, 10px);
+  overflow: hidden;
+}
+/* an open card fills the desk; it keeps 260px so it stays usable under a stack of folded bars */
+.card:has(> .card-body) {
+  flex: 1 1 auto;
+  min-height: 260px;
+}
+/* folded: a bar, just the head */
+.card.collapsed {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+.card.collapsed > *:not(.card-head) {
+  display: none;
+}
+
+/* the head is a grab: press folds it, drag docks it */
+.card-head {
+  flex-shrink: 0;
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line, #2a2a31);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.card-head:active {
+  cursor: grabbing;
+}
+.card.collapsed .card-head {
+  border-bottom: none;
+}
+
+/* the head pieces, in order: icon · title · your controls (they grow) · jewels · stop */
+.card-icon {
+  font-size: 34px;
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: var(--head-icon);
+  text-align: center;
+}
+.card-icon-img {
+  width: var(--head-icon-h);
+  height: var(--head-icon-h);
+  min-width: var(--head-icon);
+  object-fit: contain;
+  flex-shrink: 0;
+  -webkit-user-drag: none;
+}
+/* icon only: the name is the head's tooltip. Changed from the apps' display: none, which hid the name from screen readers too;
+   here it is clipped to nothing on screen and still read aloud */
+.card-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* on a narrow card the controls clip rather than run under the jewels and the stop */
+.card-ctrls {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* a folded card is identity and run controls only; the emptied head is the big press-to-open target */
+.card.collapsed .card-ctrls {
+  display: none;
+}
+.card.collapsed .card-jewels {
+  margin-left: auto;
+}
+
+/* the body scrolls inside the card, never the page */
+.card-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-md, 16px);
+}
+
+/* a head that wears art: the bar is the picture; the icon sits on a scrim so it never fights it */
+.card-head.has-art {
+  height: 64px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  position: relative;
+}
+.card-head.has-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 7, 6, .72) 0%, rgba(10, 7, 6, .3) 40%, rgba(10, 7, 6, .55) 100%);
+  pointer-events: none;
+}
+.card-head.has-art > * {
+  position: relative;
+}
+
+/* a card grabbed from the keyboard lifts off the desk (G latches it, arrows dock it) */
+.card.kbd-grab {
+  outline: 3px solid var(--focus-ring, #57e0c8);
+  outline-offset: 2px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .55);
+}

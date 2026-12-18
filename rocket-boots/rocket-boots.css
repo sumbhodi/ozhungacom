@@ -1,0 +1,207 @@
+/* rocket-boots.css — ROCKET BOOTS · THE KIT: the dials, the frame, the cards, the board, the screen-size layers, the mode picks
+   OWNS     .wrapper · .grid · .card-box · .card · .board · .board .cell · html[data-mode] · body.spatial
+   DIALS    --max --edge --gap --text --cols --zoom --tap --focus · the theme: --paper --ink --accent --line · the board: --cell --line-width
+   NEEDS    nothing; every part leans on this one
+   LINK     <link rel="stylesheet" href="rocket-boots/rocket-boots.css">
+   SHOWN    rocket-boots/index.html (the kit's first page) · rocket-boots/codex.html (every part, working)
+   FROM     the web class, built step by step (the STEP numbers below are the class's order)
+   CREDIT   Stone Cold, our web teacher: his web class, his frame, his phone line, his picture rule. The foundation is his.
+   ⚠ NAMES  .board and .grid are the kit's. A part must never reuse them (a stage called .board was squeezed to 128 px).
+   THE CONVENTIONS, for this file and every part: one concern per file, under 300 lines; a header like this one; comments on their
+   own line, above the code, in plain words; the parts are opt-in, a page gets one only by linking it. The long form: make-codex.py. */
+
+/* the dials: every rule below reads these; phone sizes first */
+:root {
+  --max: 75rem;
+  --edge: 1rem;
+  --gap: 1rem;
+  --text: 1rem;
+  --cols: 1;
+  --zoom: 1;
+  --tap: 3rem;
+  --focus: 3px solid currentColor;
+  /* the theme: change these four and the whole build changes color */
+  --paper: honeydew;
+  --ink: #333;
+  --accent: green;
+  --line: #333;
+  /* the board: cell size and line width, in rem so zoom scales them */
+  --cell: 8rem;
+  --line-width: 0.3rem;
+}
+
+/* the scale of the page follows the zoom dial */
+html {
+  font-size: calc(100% * var(--zoom));
+}
+
+/* the text size follows its dial */
+body {
+  font-size: var(--text);
+}
+
+/* visible focus ring for keyboard users */
+:focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+
+/* Stone Cold's frame: the page stops at --max and sits in the middle */
+.wrapper {
+  /* fallback for old browsers: Stone Cold's main-wrapper */
+  max-width: var(--max);
+  margin: 0 auto;
+  /* modern: full width minus an edge on each side, never wider than --max */
+  width: min(100% - 2 * var(--edge), var(--max));
+}
+
+/* Stone Cold's rule: no picture wider than its box */
+img {
+  max-width: 100%;
+}
+
+/* the cards: --cols equal columns, --gap between them */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: var(--gap);
+}
+
+/* THE BOARD: buildGrid in rocket-boots.js makes the cells, these rules paint them */
+.board {
+  display: grid;
+  /* --board-cols is set by buildGrid */
+  grid-template-columns: repeat(var(--board-cols, 3), var(--cell));
+  /* the gap shows the background through, which draws the grid lines */
+  gap: var(--line-width);
+  background: var(--line);
+  width: max-content;
+  margin: 0 auto;
+}
+
+/* one cell: a square button in the theme's colors */
+.board .cell {
+  width: var(--cell);
+  height: var(--cell);
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: calc(var(--cell) * 0.6);
+  cursor: pointer;
+}
+
+/* a picked cell keeps its mark and stops looking clickable */
+.board .cell:disabled {
+  cursor: default;
+  color: var(--ink);
+}
+
+/* tablet: 48em is about 768px */
+@media (min-width: 48em) {
+  :root {
+    --cols: 2;
+    --edge: 1.5rem;
+  }
+}
+
+/* desk: 75em is about 1200px, and a mouse that can hover */
+@media (min-width: 75em) and (hover: hover) and (pointer: fine) {
+  :root {
+    --cols: 3;
+    --gap: 1.5rem;
+  }
+}
+
+
+/* STEP 5 · a phone on its side: short screen, landscape */
+/* width alone would call it a tablet, so the height check catches it */
+@media (orientation: landscape) and (max-height: 30em) {
+  :root {
+    --cols: 2;
+  }
+}
+
+
+/* STEP 6 · the aspect-ratio backups: odd screens the size layers guess wrong */
+/* an ultra-wide monitor gets four columns */
+@media (min-aspect-ratio: 21/9) {
+  :root {
+    --cols: 4;
+  }
+}
+
+/* a very tall, thin screen goes back to one */
+@media (max-aspect-ratio: 9/16) {
+  :root {
+    --cols: 1;
+  }
+}
+
+/* STEP 7 · fat fingers: on a touch screen, everything you tap is at least --tap */
+/* --tap is rem, so the targets grow with the zoom dial (the plan's 44px would not) */
+@media (pointer: coarse) {
+  button,
+  a,
+  input,
+  select {
+    min-height: var(--tap);
+    min-width: var(--tap);
+  }
+}
+
+/* STEP 8 · the card brain: each card-box measures its own width */
+/* @media asks how big the screen is; @container asks how big this box is */
+.card-box {
+  container-type: inline-size;
+}
+
+/* a wide card: heading beside the text */
+@container (min-width: 30em) {
+  .card {
+    display: flex;
+    gap: var(--gap);
+  }
+}
+
+/* STEP 9 · the z-axis: 3D depth, only if the browser can and the user has not asked for less motion */
+/* only browsers that can do 3D */
+@supports (transform-style: preserve-3d) {
+  /* only users who have not asked for less motion */
+  @media (prefers-reduced-motion: no-preference) {
+    /* a headset (spatial.js adds body.spatial), or the user picked Spatial */
+    body.spatial .grid,
+    html[data-mode="spatial"] .grid {
+      perspective: 1000px;
+      transform-style: preserve-3d;
+    }
+
+    /* the card glides when it moves */
+    body.spatial .card,
+    html[data-mode="spatial"] .card {
+      transition: transform 0.3s;
+    }
+
+    /* the card floats toward you when you point at it or tab into it */
+    body.spatial .card:hover,
+    body.spatial .card:focus-within,
+    html[data-mode="spatial"] .card:hover,
+    html[data-mode="spatial"] .card:focus-within {
+      transform: translateZ(2.5rem);
+    }
+  }
+}
+
+/* STEP 10 · the user's pick wins: keep this LAST in the file */
+/* html[data-mode] is more specific than :root, so it beats every auto layer above */
+html[data-mode="phone"] {
+  --cols: 1;
+}
+
+html[data-mode="tablet"] {
+  --cols: 2;
+}
+
+html[data-mode="desk"] {
+  --cols: 3;
+}

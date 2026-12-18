@@ -1,0 +1,133 @@
+/* bars.css — ROCKET BOOTS PART · THE BARS: folding bars that hold the buttons, and the big buttons over them
+   OWNS     .abar · .abar-hint · .abar-body · .gear-btns · .gear-btn · .gear-btn-ico · .gear-btn-word
+   DIALS    --gear-n (how many big buttons in the row; 4 unset) · --amber (the pressed and open color) · --line-2 · --text-soft · --text-dim
+   NEEDS    nothing; a bar is a plain <details>, so it folds with no script and a keyboard opens it with Enter
+   LINK     <link rel="stylesheet" href="rocket-boots/bars.css">
+   SHOWN    rocket-boots/bars.html
+   FROM     the 0z apps' one gear, copied: 0zweb/oz/shell/desk.css (the folding bars, copied there from Leonardo's assistant.css, his
+            favourite look, and the four big buttons over them). Unscoped here: in the apps they live inside the gear panel only.
+            His rule: if there is a command, there is a button for it somewhere, in bars that fold, never every button at once. */
+
+/* one folding bar: a row you press to open; closed, it is one line with its chosen value */
+.abar {
+  border-bottom: 1px solid var(--line-2, #37393d);
+  font-size: .95em;
+}
+.abar > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  min-height: 40px;
+  cursor: pointer;
+  color: var(--text-soft, #d4d5d7);
+}
+/* hide the browser's own triangle; the bar draws its own at the far end */
+.abar > summary::-webkit-details-marker {
+  display: none;
+}
+.abar > summary::marker {
+  content: '';
+}
+.abar > summary::after {
+  content: '▾';
+  margin-left: auto;
+  color: var(--text-dim, #b3b6ba);
+  transition: transform .15s;
+}
+.abar[open] > summary::after {
+  transform: rotate(180deg);
+}
+/* the bar's name, in the amber; it shortens with an ellipsis rather than wrapping */
+.abar > summary > span:first-of-type {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--amber, #e0a54a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* the hint: what is chosen now, dim, on the same line */
+.abar .abar-hint {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--text-dim, #b3b6ba);
+  font-size: .82em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.abar > .abar-body {
+  padding: 6px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.abar > summary:focus-visible {
+  outline: 2px solid var(--amber, #e0a54a);
+  outline-offset: -2px;
+}
+
+/* the big buttons over the bars: icon over its word, 72px tall; the pressed one stays big, the rest step back */
+.gear-btns {
+  display: grid;
+  grid-template-columns: repeat(var(--gear-n, 4), minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-2, #37393d);
+  container-type: inline-size;
+}
+.gear-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2, #37393d);
+  background: rgba(255, 255, 255, .04);
+  color: var(--text-soft, #d4d5d7);
+  font: inherit;
+  cursor: pointer;
+  transition: min-height .15s, opacity .15s;
+}
+.gear-btn-ico {
+  font-size: 26px;
+  line-height: 1;
+}
+.gear-btn-word {
+  font-size: .9em;
+  font-weight: 600;
+}
+.gear-btn[aria-pressed="true"] {
+  border-color: var(--amber, #e0a54a);
+  color: var(--amber, #e0a54a);
+  background: rgba(224, 165, 74, .08);
+}
+.gear-btn[aria-disabled="true"] {
+  opacity: .4;
+  cursor: default;
+}
+.gear-btn:focus-visible {
+  outline: 2px solid var(--amber, #e0a54a);
+  outline-offset: 2px;
+}
+/* once one is pressed (data-on names it), the others step back: smaller, dimmer, still in their seats */
+.gear-btns:not([data-on=""]) .gear-btn {
+  min-height: 48px;
+}
+.gear-btns:not([data-on=""]) .gear-btn[aria-pressed="false"] {
+  opacity: .55;
+}
+.gear-btns:not([data-on=""]) .gear-btn[aria-pressed="false"] .gear-btn-ico {
+  font-size: 18px;
+}
+/* a narrow strip: the words shrink before they spill past their border */
+@container (max-width: 340px) {
+  .gear-btn-word { font-size: .72em; }
+  .gear-btn { padding: 8px 2px; }
+}

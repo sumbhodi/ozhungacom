@@ -1,0 +1,66 @@
+/* ink.css — ROCKET BOOTS PART · INK: words set straight on the picture, placed in percent like a door
+   OWNS     .inks · .ink · .ink.banner · .ink.panel · .ink.etched · .ink.tallboy · .ink.beat-words · .fitpair · .fit · .kick · .big
+   DIALS    --x --y --w   where a block of words sits on the art, in percent of the picture
+            the type is sized in cqw (a percent of the stage's width), so it stays the same size against the art at any screen width
+   NEEDS    stage.css (the .stage is the container cqw measures); fit.js for .fitpair
+   LINK     <link rel="stylesheet" href="rocket-boots/ink.css">
+   SHOWN    rocket-boots/ink.html
+   FROM     the Two Savants site, site.css passes 14, 15, 19, 22 and 23 (7 Dec 2026). Four inks, one per kind of art:
+            DARK INK on light art (sky, sea, sand, a pale wall) · ETCHED on dark art · THE TALL BOY, a simple cream box standing up out
+            of a thing in the picture, when the art is too busy for bare words · BEAT WORDS, one big idea on the open part of a still */
+
+/* the layer: the size of the picture, see-through, never in the way of a click */
+.inks { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: var(--art, 1.791); pointer-events: none; }
+
+/* DARK INK: dark letters with a soft white halo (a glow, not a background), readable over waves and stripes */
+.ink { position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: 0; text-align: center; color: #10151c;
+  font-family: -apple-system, "Helvetica Neue", Inter, Arial, sans-serif; line-height: 1.15;
+  text-shadow: 0 0 .5em rgba(255,255,255,.75), 0 0 1.2em rgba(255,255,255,.55); }
+.ink b, .ink span { display: block; }
+
+/* THE BANNER: a big hook and a short paragraph, like a banner pulled across the sky */
+.ink.banner b { font-size: clamp(1.5rem, 4.2cqw, 4rem); font-weight: 800; letter-spacing: -.02em; }
+.ink.banner span { margin: .5em auto 0; max-width: 46em; font-size: clamp(.8rem, 1.45cqw, 1.35rem); font-weight: 600; line-height: 1.4; }
+
+/* THE PANEL: one line on an object in the picture (the mirror's silver band) */
+.ink.panel b { font-size: clamp(1.1rem, 2.6cqw, 2.4rem); font-weight: 800; letter-spacing: -.01em; }
+
+/* ETCHED INK, for dark art: the metal of etch.css instead of dark ink with a halo */
+.ink.etched { color: var(--etch, #e9d9bb); text-shadow: 0 -1px 1px rgba(0,0,0,.95), 0 1px 0 rgba(255,236,200,.22), 0 0 .6em rgba(0,0,0,.85), 0 0 1.4em rgba(0,0,0,.7); }
+.ink.etched.banner b { font-size: clamp(1.6rem, 4.6cqw, 4.4rem); }
+.ink.etched.banner span { margin-top: .3em; font-size: clamp(.85rem, 1.6cqw, 1.5rem); font-weight: 700; }
+.ink.etched.banner.right { text-align: left; }
+.ink.etched.banner.right span { margin-left: 0; }
+.ink.etched.side { text-align: left; font-size: clamp(.85rem, 1.6cqw, 1.5rem); font-weight: 700; line-height: 1.3; }
+
+/* THE FIT PAIR: two lines made the same width (fit.js sizes each .fit to fill the box) */
+.ink .fit { display: inline-block; white-space: nowrap; font-weight: 800; letter-spacing: -.01em; }
+.ink .fit + .fit { margin-top: .15em; }
+
+/* THE TALL BOY: one simple box, cream paper and dark ink, square corners, standing up out of something in the picture */
+.ink.tallboy { box-sizing: border-box; padding: 1.1em 1.2em 1.2em; text-align: left; color: #14181f; text-shadow: none;
+  background: rgba(250,245,234,.9); border: 1px solid rgba(20,24,31,.25); box-shadow: 0 .8em 1.6em rgba(0,0,0,.18);
+  font-size: clamp(.85rem, 2.3cqw, 1.3rem); line-height: 1.4; }
+.ink.tallboy h2 { margin: 0 0 .35em; font: 800 2.2em/1.05 -apple-system, "Helvetica Neue", Inter, Arial, sans-serif; letter-spacing: -.02em; }
+.ink.tallboy p { margin: 0; }
+.ink.tallboy .big { margin: 0 0 .5em; font-weight: 800; font-size: 1.15em; }
+.ink.tallboy ul { margin: .2em 0 0; padding-left: 1.1em; }
+
+/* BEAT WORDS: one idea per picture, big dark ink on the open part of the still */
+.ink.beat-words { text-align: left; line-height: 1.3; font-size: clamp(.85rem, 2.1cqw, 1.45rem); }
+.ink.beat-words.roomy { font-size: clamp(.95rem, 2.9cqw, 1.9rem); }
+.ink.beat-words h2 { margin: 0 0 .45em; font: 800 2.5em/1.02 -apple-system, "Helvetica Neue", Inter, Arial, sans-serif; letter-spacing: -.02em; }
+.ink.beat-words p { margin: 0 0 .6em; font-weight: 500; }
+.ink.beat-words ul { margin: 0; padding-left: 1.1em; font-weight: 600; }
+
+/* the small line over a beat ("1 · THE PRESSURE"), and the closing line */
+.ink.beat-words h3, .ink.tallboy h3 { margin: 0 0 .4em; font: 700 .8em/1.2 -apple-system, "Helvetica Neue", Inter, Arial, sans-serif;
+  letter-spacing: .14em; text-transform: uppercase; color: #7a4a14; }
+.ink .kick { margin-top: .8em; font-weight: 800; font-size: 1.25em; }
+
+/* A PHONE HELD UPRIGHT: the words would be too small on the band of art, so they drop below it, plain */
+@media (max-width: 47.99em) and (orientation: portrait) {
+  .inks { position: static; aspect-ratio: auto; padding: var(--edge) 0; }
+  .ink { position: static; width: auto; margin: .8rem 0; color: var(--ink); text-shadow: none; }
+  .ink.tallboy { color: #14181f; font-size: 1rem; }
+}

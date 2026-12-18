@@ -1,0 +1,71 @@
+/* stage.css — ROCKET BOOTS PART · THE STAGE: the whole picture, never cropped, with things locked to spots on it
+   OWNS     .stage · .stage > img.art · .stage > .bar · .doors · .door · .hits · .hotspot · .hotspot.pop · .hotspot.tagonly
+   DIALS    --art   the picture's shape, width ÷ height (1920 × 1072 is 1.791); set it on .stage for a picture of another shape
+            --x --y --w --h   a spot on the art, in PERCENT of the picture, from its top-left (a door needs x y w; a hotspot all four)
+            --lx    where a hotspot's tag sits across its box, in percent (default 50%)
+   NEEDS    rocket-boots.css (the dials: --paper --ink --accent --line --edge --gap --tap)
+   LINK     <link rel="stylesheet" href="rocket-boots/stage.css">
+   SHOWN    rocket-boots/stage.html
+   FROM     the Two Savants site, site.css passes 4, 5, 6, 14 and 17 (7 Dec 2026); the last pass of each rule is the one kept
+   ⚠ NAMES  .board and .grid belong to rocket-boots.css (the tic-tac-toe grid and the cards). A stage called .board was squeezed to
+            128 px wide on the beach; this part never uses either name. */
+
+/* THE STAGE: as wide as the screen allows AND short enough to fit the screen, keeping the picture's own shape. It is a container,
+   so words on it can be sized in cqw (a percent of the picture's width) and stay put against the art. */
+.stage {
+  position: relative;
+  width: min(100%, calc(100vh * var(--art, 1.791)));
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+/* the picture itself: whole, never cropped */
+.stage > img.art { display: block; width: 100%; aspect-ratio: var(--art, 1.791); object-fit: contain; }
+
+/* a bar inside the stage floats on the picture's top edge on a soft fade, so there is no strip above the art */
+.stage > .bar { position: absolute; top: 0; left: 0; right: 0; z-index: 6;
+  background: linear-gradient(to bottom, rgba(0,0,0,.65), rgba(0,0,0,0)); }
+
+/* THE LAYERS: .doors (cards that sit on the art) and .hits (parts of the art that ARE buttons). Same size as the picture, see-through. */
+.doors, .hits { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: var(--art, 1.791); pointer-events: none; }
+
+/* A DOOR: a picture card pinned to its spot. Square, no outline; it sits on the art like a print, with only a shadow. */
+.door {
+  position: absolute; left: var(--x); top: var(--y); width: var(--w); pointer-events: auto;
+  display: block; overflow: hidden; color: var(--ink); text-decoration: none;
+  background: rgba(8,7,6,.78); box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.55); transition: transform .2s;
+  font-size: clamp(.7rem, 1.1vw, 1.05rem);
+}
+.door:hover, .door:focus-visible { transform: translateY(-.25rem); }
+.door img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.door .label { display: block; padding: .4em .6em .5em; line-height: 1.3; }
+.door .label small { display: block; color: var(--accent); font-size: .75em; letter-spacing: .06em; text-transform: uppercase; }
+
+/* A HOTSPOT: a part of the art that is a button. Invisible until pointed at or tabbed to; then its name shows. */
+.hotspot { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); pointer-events: auto;
+  outline: none; text-decoration: none; }
+.hotspot span { position: absolute; left: var(--lx, 50%); bottom: 6%; transform: translateX(-50%); white-space: nowrap;
+  opacity: 0; transition: opacity .2s; font: 700 clamp(.85rem, 1.3vw, 1.2rem)/1.2 -apple-system, "Helvetica Neue", Inter, Arial, sans-serif;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--etch, #e9d9bb);
+  text-shadow: 0 -1px 1px rgba(0,0,0,.95), 0 1px 0 rgba(255,236,200,.22), 0 0 .5em rgba(0,0,0,.55); }
+.hotspot:hover span, .hotspot:focus-visible span { opacity: 1; }
+.hotspot:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+
+/* .tagonly: no ring at all, only the tag, which rides above the box (the sunglasses and the book on the beach) */
+.hotspot.tagonly:hover, .hotspot.tagonly:focus-visible { box-shadow: none; }
+.hotspot.tagonly span { bottom: auto; top: -2.2em; }
+
+/* .pop: the hotspot carries a CUT-OUT of its own piece of the art (a transparent PNG, the same box), exactly over the picture, so it
+   is invisible at rest; pointed at, it grows from its base and lifts off with a warm glow. Make the cut-out with macOS Vision. */
+.hotspot.pop:hover, .hotspot.pop:focus-visible { z-index: 5; box-shadow: none; }
+.hotspot.pop img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: var(--lx, 50%) 100%; transition: transform .25s, filter .25s; }
+.hotspot.pop:hover img, .hotspot.pop:focus-visible img { transform: scale(1.12) translateY(-2%);
+  filter: drop-shadow(0 .8rem 1.4rem rgba(0,0,0,.7)) drop-shadow(0 0 1.6rem rgba(242,169,59,.75)); }
+.hotspot.pop span { bottom: 34%; }
+@media (prefers-reduced-motion: reduce) { .hotspot.pop img { transition: none; } }
+
+/* A PHONE HELD UPRIGHT: the picture is a band across the top, too small for doors, so they drop below it in a plain list */
+@media (max-width: 47.99em) and (orientation: portrait) {
+  .doors { position: static; aspect-ratio: auto; pointer-events: auto; padding: var(--edge) 0; display: grid; gap: var(--gap); }
+  .doors .door { position: static; width: auto; font-size: 1rem; }
+}

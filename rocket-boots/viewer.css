@@ -1,0 +1,47 @@
+/* viewer.css — ROCKET BOOTS PART · THE READER: closed cards that open whole in one overlay
+   OWNS     .readers · .reader (.op) · .reader .page · .open-hint · .vp · .vp-sheet · .vp-x
+   DIALS    none; the paper colours are written in (cream #f7f1e4, ink #1a1d22, rust #7a4a14)
+   NEEDS    viewer.js (the opening and closing); the page puts its own #vp markup in (see viewer.html)
+   LINK     <link rel="stylesheet" href="rocket-boots/viewer.css">
+   SHOWN    rocket-boots/viewer.html
+   FROM     COPIED from his paper's viewer (~/Local/0z-extra2/cards/scroll/paper.html, "THE VIEWER. One overlay. It is a viewport and
+            nothing else"), then the Two Savants book, pass 26 (his: "start readers closed, click to expand, full-length scroll with the
+            collapse button always on screen"). One change from the paper: the close button is STICKY, so it never leaves the screen. */
+
+/* THE SHELF: closed cards, three across on a desk, two on a tablet, one on a phone */
+.readers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1.2rem;
+  width: min(100% - 2 * var(--edge), 90rem); margin: 0 auto 2rem; }
+
+/* A CLOSED CARD: its title, its source, and its first lines fading out */
+.reader { display: flex; flex-direction: column; background: #f7f1e4; color: #1a1d22; cursor: pointer;
+  box-shadow: 0 1rem 2rem rgba(0,0,0,.35); transition: transform .15s, box-shadow .15s; }
+.reader:hover, .reader:focus-visible { transform: translateY(-3px); box-shadow: 0 1.4rem 2.4rem rgba(0,0,0,.45); outline: none; }
+.reader:focus-visible { box-shadow: 0 0 0 3px #fff3dc, 0 1.4rem 2.4rem rgba(0,0,0,.45); }
+.reader header { padding: .9rem 1.2rem .7rem; border-bottom: 1px solid rgba(26,29,34,.15); }
+.reader header .eyebrow { margin: 0; color: #7a4a14; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; }
+.reader header h3 { margin: .15rem 0 .2rem; font: 700 1.25rem/1.2 "Iowan Old Style", Georgia, serif; color: #1a1d22; }
+.reader header a { font-size: .78rem; color: #7a4a14; }
+.reader .page { max-height: 11.5em; overflow: hidden; padding: .4rem 1.2rem 0; font: 1rem/1.6 "Iowan Old Style", Georgia, serif;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.reader .open-hint { padding: .5rem 1.2rem .9rem; font: 700 .78rem/1 -apple-system, "Helvetica Neue", Inter, Arial, sans-serif;
+  letter-spacing: .14em; text-transform: uppercase; color: #7a4a14; }
+
+/* THE OVERLAY: one sheet over a dimmed page; the sheet scrolls with the overlay, full length */
+.vp { position: fixed; inset: 0; z-index: 100; background: rgba(8,7,6,.72); overflow-y: auto; padding: 5vh 4vw; }
+.vp[hidden] { display: none; }
+.vp-sheet { max-width: 46rem; margin: 0 auto; background: #f7f1e4; color: #1a1d22; padding: 0 2.5rem 2.5rem; position: relative;
+  box-shadow: 0 12px 60px rgba(0,0,0,.6); font: 1.05rem/1.65 "Iowan Old Style", Georgia, serif; }
+
+/* CLOSE, PINNED: sticky at the top of the overlay, so it rides down with you the whole length */
+.vp-x { position: sticky; top: 0; float: right; margin: 0 -1.5rem 0 0; z-index: 2; font: 700 .75rem/1 -apple-system, "Helvetica Neue", Inter, Arial, sans-serif;
+  letter-spacing: .14em; text-transform: uppercase; background: #1a1d22; color: #f7f1e4; border: 0; padding: .8rem 1rem; cursor: pointer;
+  min-height: var(--tap, 3rem); }
+.vp-x:hover, .vp-x:focus-visible { background: #7a4a14; outline: none; }
+.vp-sheet .k { display: block; padding-top: 2.2rem; font: 700 .75rem/1 -apple-system, "Helvetica Neue", Inter, Arial, sans-serif;
+  letter-spacing: .14em; text-transform: uppercase; color: #7a4a14; }
+.vp-sheet h2 { margin: .4rem 0 .3rem; font: 700 2rem/1.15 "Iowan Old Style", Georgia, serif; color: #1a1d22; }
+.vp-sheet .sig { margin: 0 0 1.2rem; font-size: .8rem; }
+.vp-sheet .sig a { color: #7a4a14; }
+.vp-sheet code { color: #7a4a14; }
+.vp-sheet hr { border: 0; border-top: 1px dashed rgba(26,29,34,.25); margin: 1.2rem 0; }
+@media (max-width: 700px) { .vp { padding: 0; } .vp-sheet { padding: 0 1.2rem 2rem; min-height: 100vh; } .vp-x { margin-right: -.6rem; } }

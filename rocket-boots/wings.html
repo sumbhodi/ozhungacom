@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The wings · Rocket Boots codex</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261210203256">
+    <link rel="stylesheet" href="stage.css?v=20261210203256">
+    <link rel="stylesheet" href="etch.css?v=20261210203256">
+    <link rel="stylesheet" href="tokens.css?v=20261210203256">
+    <link rel="stylesheet" href="buttons.css?v=20261210203256">
+    <link rel="stylesheet" href="cards.css?v=20261210203256">
+    <link rel="stylesheet" href="wings.css?v=20261210203256">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <script src="rocket-boots.js?v=20261210203256" defer></script>
+    <script src="spatial.js?v=20261210203256" defer></script>
+    <script src="wings.js?v=20261210203256" defer></script>
+  </head>
+  <body>
+    <main class="stage">
+      <nav class="bar" aria-label="this page">
+        <a class="home" href="codex.html"><img src="img/hero-lab-AI.jpg" alt=""><span>⌂ Codex</span></a>
+        <h1 class="name">The wings</h1>
+        <div class="tools">
+          <button data-zoom="out" aria-label="smaller">A−</button>
+          <button data-zoom="in" aria-label="bigger">A+</button>
+          <button id="mode-toggle" aria-expanded="false" aria-controls="mode-menu">☰ Mode</button>
+          <ul id="mode-menu" hidden>
+            <li><button data-pick="auto">Auto</button></li>
+            <li><button data-pick="phone">Phone</button></li>
+            <li><button data-pick="tablet">Tablet</button></li>
+            <li><button data-pick="desk">Desk</button></li>
+            <li><button data-pick="spatial">Spatial</button></li>
+          </ul>
+        </div>
+      </nav>
+      <img class="art" src="img/geyser-cut-AI.png" alt="The lab's flask gushing over, cut out (made with AI)" style="background:#120e0a">
+    </main>
+    <div class="wrapper codex">
+      <p class="lead">The desk has four edges and a middle. Press a card's head to open or fold it: on the desk, one card is open at a
+        time. Drag a head to an edge and it docks there as a wing; drag it back to the middle and it comes home. A card in a wing gets
+        a 30px slider on its inner edge. Folded, a side wing card is an upright rail and a top or bottom one a strip that keeps its
+        width. By keyboard: Tab to a head, Enter folds it, G grabs it, the arrows dock it, the arrow away from its wing brings it home,
+        G again lets go. Tab to a slider and the arrows size it.</p>
+      <div class="app-panel" style="padding:0">
+<div id="desk" style="height: 70vh; border-radius: 12px">
+  <div class="zone" data-edge="top"></div>
+  <div class="zone" data-edge="left"></div>
+  <div id="main-col">
+    <div id="card-stack">
+    <section class="card">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">📝</span><span class="card-title">Notes</span>
+        <div class="card-ctrls"><button class="btn">Save</button></div>
+      <span class="card-jewels" role="img" aria-label="idle"><span class="cj cj-g"></span><span class="cj cj-a"></span><span class="cj cj-r"></span></span>
+      <button class="card-stop" aria-label="Stop: nothing running"></button>
+      </div>
+      <div class="card-body"><p>An open card fills the desk. Press a folded one to open it; this one folds.</p></div>
+    </section>
+    <section class="card collapsed">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">🧪</span><span class="card-title">Lab</span>
+        <div class="card-ctrls"><button class="btn">Save</button></div>
+      <span class="card-jewels" role="img" aria-label="running"><span class="cj cj-g lit"></span><span class="cj cj-a"></span><span class="cj cj-r"></span></span>
+      <button class="card-stop armed" aria-label="Stop the run"></button>
+      </div>
+      <div class="card-body"><p>The lab card. Drag its head to an edge to dock it.</p></div>
+    </section>
+    <section class="card collapsed">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">🎬</span><span class="card-title">Film</span>
+        <div class="card-ctrls"><button class="btn">Save</button></div>
+      <span class="card-jewels" role="img" aria-label="waiting"><span class="cj cj-g"></span><span class="cj cj-a lit blink"></span><span class="cj cj-r"></span></span>
+      <button class="card-stop" aria-label="Stop: nothing running"></button>
+      </div>
+      <div class="card-body"><p>The film card, waiting on you.</p></div>
+    </section>
+    <section class="card" data-edge="left">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">🗂️</span><span class="card-title">Files</span>
+        <div class="card-ctrls"><button class="btn">Save</button></div>
+      <span class="card-jewels" role="img" aria-label="idle"><span class="cj cj-g"></span><span class="cj cj-a"></span><span class="cj cj-r"></span></span>
+      <button class="card-stop" aria-label="Stop: nothing running"></button>
+      </div>
+      <div class="card-body"><p>This card starts docked in the left wing. Drag its ⇔ slider to size it.</p></div>
+    </section>
+    </div>
+  </div>
+  <div class="zone" data-edge="right"></div>
+  <div class="zone" data-edge="bottom"></div>
+</div>
+      </div>
+      <p class="label">link them</p>
+      <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/cards.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/wings.css&quot;&gt;
+&lt;script src=&quot;rocket-boots/wings.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+      <p class="label">the desk: four zones and the middle stack (give it a height)</p>
+      <pre><code>&lt;div id=&quot;desk&quot; style=&quot;height: 100vh&quot;&gt;
+  &lt;div class=&quot;zone&quot; data-edge=&quot;top&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;zone&quot; data-edge=&quot;left&quot;&gt;&lt;/div&gt;
+  &lt;div id=&quot;main-col&quot;&gt;
+    &lt;div id=&quot;card-stack&quot;&gt;
+      &lt;!-- the cards go here --&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;zone&quot; data-edge=&quot;right&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;zone&quot; data-edge=&quot;bottom&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <p class="label">a card (add class " collapsed" to start it folded, data-edge="left" to start it in a wing)</p>
+      <pre><code>&lt;section class=&quot;card&quot;&gt;
+      &lt;div class=&quot;card-head&quot;&gt;
+        &lt;span class=&quot;card-icon&quot; aria-hidden=&quot;true&quot;&gt;📝&lt;/span&gt;&lt;span class=&quot;card-title&quot;&gt;Notes&lt;/span&gt;
+        &lt;div class=&quot;card-ctrls&quot;&gt;&lt;button class=&quot;btn&quot;&gt;Save&lt;/button&gt;&lt;/div&gt;
+      &lt;span class=&quot;card-jewels&quot; role=&quot;img&quot; aria-label=&quot;idle&quot;&gt;&lt;span class=&quot;cj cj-g&quot;&gt;&lt;/span&gt;&lt;span class=&quot;cj cj-a&quot;&gt;&lt;/span&gt;&lt;span class=&quot;cj cj-r&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;button class=&quot;card-stop&quot; aria-label=&quot;Stop: nothing running&quot;&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;card-body&quot;&gt;&lt;p&gt;The card&#x27;s content.&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;</code></pre>
+      <p><a href="codex.html">← the codex</a> · <a href="index.html">the kit's first page</a></p>
+    </div>
+  </body>
+</html>

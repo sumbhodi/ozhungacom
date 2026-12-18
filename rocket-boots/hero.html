@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The hero · Rocket Boots codex</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261210203256">
+    <link rel="stylesheet" href="hero.css?v=20261210203256">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <script src="rocket-boots.js?v=20261210203256" defer></script>
+    <script src="spatial.js?v=20261210203256" defer></script>
+    <script src="hero.js?v=20261210203256" defer></script>
+  </head>
+  <body>
+    <section class="hero" aria-label="Now playing" style="--hero-h: 70vh">
+      <article class="hero-slide"><img src="img/hero-lab-AI.jpg" alt="A candle-lit lab (made with AI)">
+        <div class="hero-copy"><p class="hero-kicker">Now playing</p><h2 class="hero-title">The Lab</h2>
+          <p class="hero-line">Two savants, one flask, and a glass funnel catching the spray.</p>
+          <p class="hero-actions"><a class="btn" href="stage.html">See the show</a></p></div></article>
+      <article class="hero-slide"><img src="img/beach-cooler-AI.jpg" alt="A copper solar cooler on a beach towel (made with AI)">
+        <div class="hero-copy"><p class="hero-kicker">Now playing</p><h2 class="hero-title">The Beach</h2>
+          <p class="hero-line">A solar beer cooler, myth plausible, not busted.</p>
+          <p class="hero-actions"><a class="btn" href="ink.html">See the show</a></p></div></article>
+    </section>
+    <div class="wrapper codex">
+      <p class="lead">The full-screen band streaming services open with, for what you most want seen: a big picture, a kicker, a
+        title, one line, the buttons. Two shows or more take turns every eight seconds, with a dot for each and a pause; it holds
+        still while a pointer or the keyboard is inside it, and never moves for anyone who asks for less motion. One show needs no
+        script.</p>
+      <p class="label">link it (and the script, for two shows or more)</p>
+      <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/hero.css&quot;&gt;
+&lt;script src=&quot;rocket-boots/hero.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+      <p class="label">the band: one article per show; data-every sets the turn in milliseconds</p>
+      <pre><code>&lt;section class=&quot;hero&quot; aria-label=&quot;Now playing&quot; data-every=&quot;8000&quot;&gt;
+  &lt;article class=&quot;hero-slide&quot;&gt;
+    &lt;img src=&quot;show.jpg&quot; alt=&quot;what the picture shows&quot;&gt;
+    &lt;div class=&quot;hero-copy&quot;&gt;
+      &lt;p class=&quot;hero-kicker&quot;&gt;Now playing&lt;/p&gt;
+      &lt;h2 class=&quot;hero-title&quot;&gt;The show&lt;/h2&gt;
+      &lt;p class=&quot;hero-line&quot;&gt;One line about it.&lt;/p&gt;
+      &lt;p class=&quot;hero-actions&quot;&gt;&lt;a class=&quot;btn&quot; href=&quot;show.html&quot;&gt;See the show&lt;/a&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/section&gt;</code></pre>
+      <p><a href="codex.html">← the codex</a> · <a href="index.html">the kit's first page</a></p>
+    </div>
+  </body>
+</html>

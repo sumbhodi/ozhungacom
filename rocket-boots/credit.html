@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The credit · Rocket Boots codex</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261210203256">
+    <link rel="stylesheet" href="stage.css?v=20261210203256">
+    <link rel="stylesheet" href="etch.css?v=20261210203256">
+    <link rel="stylesheet" href="credit.css?v=20261210203256">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <script src="rocket-boots.js?v=20261210203256" defer></script>
+    <script src="spatial.js?v=20261210203256" defer></script>
+  </head>
+  <body>
+    <main class="stage">
+      <nav class="bar" aria-label="this page">
+        <a class="home" href="codex.html"><img src="img/hero-lab-AI.jpg" alt=""><span>⌂ Codex</span></a>
+        <h1 class="name">The credit</h1>
+        <div class="tools">
+          <button data-zoom="out" aria-label="smaller">A−</button>
+          <button data-zoom="in" aria-label="bigger">A+</button>
+          <button id="mode-toggle" aria-expanded="false" aria-controls="mode-menu">☰ Mode</button>
+          <ul id="mode-menu" hidden>
+            <li><button data-pick="auto">Auto</button></li>
+            <li><button data-pick="phone">Phone</button></li>
+            <li><button data-pick="tablet">Tablet</button></li>
+            <li><button data-pick="desk">Desk</button></li>
+            <li><button data-pick="spatial">Spatial</button></li>
+          </ul>
+        </div>
+      </nav>
+      <img class="art" src="img/hero-lab-AI.jpg" alt="A candle-lit lab with a gushing flask (made with AI)">
+      <div class="credit cascade" role="note" aria-label="made with the assistance of AI, in the cloud, hopefully not burning coal">
+        <p class="c1"><img class="r1" src="img/rwo.png" alt="">Made with the assistance of AI<img class="r2" src="img/rwo.png" alt=""></p>
+        <p class="c2"><img class="r2" src="img/rwo.png" alt="">in the cloud,<img class="r3" src="img/rwo.png" alt=""></p>
+        <p class="c3"><img class="r3" src="img/rwo.png" alt="">hopefully not burning coal<img class="r4" src="img/rwo.png" alt=""></p>
+      </div>
+    </main>
+    <div class="credit" role="note" aria-label="made with the assistance of AI, in the cloud, hopefully not burning coal">
+        <p class="c1"><img class="r1" src="img/rwo.png" alt="">Made with the assistance of AI<img class="r2" src="img/rwo.png" alt=""></p>
+        <p class="c2"><img class="r2" src="img/rwo.png" alt="">in the cloud,<img class="r3" src="img/rwo.png" alt=""></p>
+        <p class="c3"><img class="r3" src="img/rwo.png" alt="">hopefully not burning coal<img class="r4" src="img/rwo.png" alt=""></p>
+      </div>
+    <div class="wrapper codex">
+      <p class="lead">Nested disclaimers, finer and finer print. A citrus at both ends of every line, and the end of each line is the
+        size the next one starts with: 32 · 16 · 6 · 2 px. In a band under the picture it sits centred (just above); with
+        <b>.cascade</b> it spills down the art itself and lands on a spot you choose (on the lab, the flask).</p>
+      <p class="label">link it</p>
+      <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/credit.css&quot;&gt;</code></pre>
+      <p class="label">the credit (add " cascade" to the class, inside a .stage, to spill it down the art)</p>
+      <pre><code>&lt;div class=&quot;credit&quot; role=&quot;note&quot; aria-label=&quot;made with the assistance of AI, in the cloud, hopefully not burning coal&quot;&gt;
+        &lt;p class=&quot;c1&quot;&gt;&lt;img class=&quot;r1&quot; src=&quot;img/rwo.png&quot; alt=&quot;&quot;&gt;Made with the assistance of AI&lt;img class=&quot;r2&quot; src=&quot;img/rwo.png&quot; alt=&quot;&quot;&gt;&lt;/p&gt;
+        &lt;p class=&quot;c2&quot;&gt;&lt;img class=&quot;r2&quot; src=&quot;img/rwo.png&quot; alt=&quot;&quot;&gt;in the cloud,&lt;img class=&quot;r3&quot; src=&quot;img/rwo.png&quot; alt=&quot;&quot;&gt;&lt;/p&gt;
+        &lt;p class=&quot;c3&quot;&gt;&lt;img class=&quot;r3&quot; src=&quot;img/rwo.png&quot; alt=&quot;&quot;&gt;hopefully not burning coal&lt;img class=&quot;r4&quot; src=&quot;img/rwo.png&quot; alt=&quot;&quot;&gt;&lt;/p&gt;
+      &lt;/div&gt;</code></pre>
+      <p class="label">where the cascade lands, in percent of the picture</p>
+      <pre><code>&lt;style&gt;.stage &gt; .credit.cascade { --cx: 23.5%; --cy: 87.6%; }&lt;/style&gt;</code></pre>
+      <p><a href="codex.html">← the codex</a> · <a href="index.html">the kit's first page</a></p>
+    </div>
+  </body>
+</html>

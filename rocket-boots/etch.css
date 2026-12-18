@@ -1,0 +1,43 @@
+/* etch.css — ROCKET BOOTS PART · THE LASER ETCH: words and controls cut INTO the picture, not laid on it
+   OWNS     .etch · .bar · .bar .name · .bar .home · .bar .tools · .bar button · #mode-menu · .tags
+   DIALS    --etch (the metal), --etch-hi (the metal when lit), --bar (the bar's height)
+   NEEDS    rocket-boots.css (the ☰ mode picker it styles lives there and in rocket-boots.js)
+   LINK     <link rel="stylesheet" href="rocket-boots/etch.css">
+   SHOWN    rocket-boots/etch.html
+   FROM     the Two Savants site, site.css pass 17, his: "no gold ring and rounded corners, laser etch into the plate; if it is too noisy
+            we make something that doesn't look like AI made this". A warm metal tone, a dark lip above the cut and a faint lit edge below
+            it: light falls from above into a groove. No pills, no rings, no boxes. */
+
+:root { --etch: #e9d9bb; --etch-hi: #fff3dc; --bar: 4rem; }
+
+/* the cut: one text-shadow, the whole look */
+.etch, .bar .name, .bar button, .bar .home span, .tags li, .tags a {
+  color: var(--etch); text-shadow: 0 -1px 1px rgba(0,0,0,.95), 0 1px 0 rgba(255,236,200,.22), 0 0 .5em rgba(0,0,0,.55);
+}
+
+/* THE BAR: the way home, the page's name, and the kit's own zoom and ☰ mode picker, as words, not chips */
+.bar { position: relative; z-index: 3; min-height: var(--bar); display: flex; align-items: center; gap: var(--gap); flex-wrap: wrap;
+  padding: .5rem var(--edge); }
+.bar .name { margin: 0; font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase; }
+.bar .tools { margin-left: auto; display: flex; gap: .5rem; align-items: center; }
+.bar button, .bar .home { background: none; border: 0; border-radius: 0; box-shadow: none; padding: .35rem .5rem; }
+.bar button { font: 600 .95rem/1 -apple-system, "Helvetica Neue", Inter, Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.bar .home { display: inline-flex; align-items: center; gap: .45rem; padding-left: 0; text-decoration: none; min-height: var(--tap); }
+.bar .home img { width: 2rem; height: 2rem; object-fit: cover; box-shadow: inset 0 0 0 1px rgba(0,0,0,.6), 0 1px 0 rgba(255,236,200,.15); }
+.bar .home span { font: 600 .95rem/1 -apple-system, "Helvetica Neue", Inter, Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+/* lit: pointed at or tabbed to */
+.bar button:hover, .bar .home:hover span, .bar button:focus-visible, .bar .home:focus-visible span {
+  color: var(--etch-hi); text-shadow: 0 -1px 1px #000, 0 0 .9em rgba(255,200,120,.45); }
+.bar button:focus-visible, .bar .home:focus-visible { outline: 2px solid var(--etch-hi); outline-offset: 3px; }
+/* the ☰ menu: a dark plate under the bar */
+#mode-menu { position: absolute; right: var(--edge); top: calc(var(--bar) - .4rem); list-style: none; margin: 0; padding: .4rem;
+  background: rgba(8,7,6,.92); z-index: 7; }
+#mode-menu button { display: block; width: 100%; text-align: left; margin: .15rem 0; }
+
+/* THE TAGS: a row of phrases and links etched under the bar, separated by small dots */
+.tags { display: flex; flex-wrap: wrap; gap: 0 .2rem; list-style: none; margin: 0; padding: 0 var(--edge); }
+.tags li { padding: .2rem .5rem; font: 600 clamp(.72rem, 1vw, .95rem)/1.2 -apple-system, "Helvetica Neue", Inter, Arial, sans-serif;
+  letter-spacing: .14em; text-transform: uppercase; }
+.tags li + li::before { content: "·"; margin-right: .7rem; opacity: .6; }
+.tags a { text-decoration: none; }
+.tags a:hover, .tags a:focus-visible { color: var(--etch-hi); }

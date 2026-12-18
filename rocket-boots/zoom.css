@@ -1,0 +1,47 @@
+/* zoom.css — ROCKET BOOTS PART · EAT ME / DRINK ME: the whole app grows and shrinks as one, pictures and frames and all
+   OWNS     #zoom-root · .zoom-btn (+ .eat .drink)
+   DIALS    the floor (360 × 480, in the stage's own px, so it grows with eat me) · the steps live in zoom.js
+   NEEDS    zoom.js (it sizes the stage to 100/z and scales it by z)
+   LINK     <link rel="stylesheet" href="rocket-boots/zoom.css">
+   SHOWN    rocket-boots/zoom.html
+   FROM     the 0z apps, copied: 0zweb/oz/skin/base.css (#zoom-root, the window floor) and the berries from shell/zoom/ (shell/topbar.js:
+            "the size tells the story: strawberry big = grow · blueberry small = shrink"; Alice's cake and vial for the unicorn skin).
+   WHY      the kit's own --zoom dial (rocket-boots.css) grows the rem sizes only. The apps' parts are in px, so they need this one:
+            a transform scales everything inside the stage at once, and a frame inside it fills instead of letterboxing in white. */
+
+/* the stage: holds the whole app. zoom.js sets its width and height to 100/z and scales it by z, so it lands exactly on the window */
+#zoom-root {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 360px;
+  min-height: 480px;
+  overflow: hidden;
+  transform-origin: 0 0;
+  flex-shrink: 0;
+}
+
+/* the two buttons: a big strawberry grows it, a small blueberry shrinks it */
+.zoom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--hit, 44px);
+  min-height: var(--hit, 44px);
+  padding: 2px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.zoom-btn:hover {
+  background: rgba(255, 255, 255, .08);
+}
+.zoom-btn img {
+  display: block;
+  object-fit: contain;
+}
+.zoom-btn.eat img { width: 34px; height: 34px; }
+.zoom-btn.drink img { width: 22px; height: 22px; }

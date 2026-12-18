@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <!-- Stone Cold's phone line: the page is as wide as the screen -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to work with AI · Rocket Boots</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261215163022">
+    <link rel="stylesheet" href="stage.css?v=20261215163022">
+    <link rel="stylesheet" href="etch.css?v=20261215163022">
+    <link rel="stylesheet" href="ink.css?v=20261215163022">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <style>
+      /* the guide's own few lines: the status tag on a card and a page, the steps, and the door line.
+         ⚠ .doorline, not .door: stage.css OWNS .door (a spot on the art, position absolute). The first build used .door and the line sat on top of the page. */
+      .codex .tag { display: block; margin: .5rem 0 0; font: 700 .7rem/1 -apple-system, Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+      .codex ol.steps { padding-left: 1.4rem; max-width: 44em; }
+      .codex ol.steps li { margin: .45rem 0; }
+      .codex .doorline { font-size: 1.25rem; max-width: 40em; border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; }
+      .codex .long a { display: inline-block; min-height: 44px; line-height: 44px; }
+    </style>
+    <script src="rocket-boots.js?v=20261215163022" defer></script>
+    <script src="spatial.js?v=20261215163022" defer></script>
+  </head>
+  <body>
+    <!-- How to work with AI · status: draft · source: ~/Local/intelligence-coding/README.md and building-with-ai.md · written by make-guide.py; change the IDEAS list there, not this file -->
+    <main class="stage">
+      <nav class="bar" aria-label="this page">
+        <a class="home" href="index.html"><img src="img/hero-lab-AI.jpg" alt=""><span>⌂ Rocket Boots</span></a>
+        <h1 class="name">How to work with AI</h1>
+        <div class="tools">
+          <button data-zoom="out" aria-label="smaller">A−</button>
+          <button data-zoom="in" aria-label="bigger">A+</button>
+          <button id="mode-toggle" aria-expanded="false" aria-controls="mode-menu">☰ Mode</button>
+          <ul id="mode-menu" hidden>
+            <li><button data-pick="auto">Auto</button></li>
+            <li><button data-pick="phone">Phone</button></li>
+            <li><button data-pick="tablet">Tablet</button></li>
+            <li><button data-pick="desk">Desk</button></li>
+            <li><button data-pick="spatial">Spatial</button></li>
+          </ul>
+        </div>
+      </nav>
+      <img class="art" src="img/beach-cooler-AI.jpg" alt="A copper solar cooler on a striped towel on the beach (made with AI)">
+      <div class="inks">
+        <div class="ink banner" style="--x:8%;--y:12%;--w:84%"><b>How to work with AI</b>
+          <span>Nails first. One at a time. Check that each one holds.</span></div>
+      </div>
+    </main>
+    <div class="wrapper codex">
+      <p class="tag">draft</p>
+      <p class="lead">There is a way to work with an AI that produces the barn you needed, and another way that produces a structure sized for a robot that does not exist. The difference is not the model. The difference is the sequence.</p>
+      <p>Intelligence Coding is the method written down: write code for every intelligence that reads it. The machine is fluent. The human is not. Design for the human.</p>
+      <h2>To reproduce</h2>
+      <ol class="steps">
+        <li>One nail at a time: make one small change.</li>
+        <li>Hammer it, then verify it holds before the next one.</li>
+        <li>Write the code so the next reader, human or machine, can follow it cold.</li>
+      </ol>
+      <h2>The long form</h2>
+      <p class="long"><a href="https://github.com/sumbhodi/intelligence-coding">Intelligence Coding, the whole repo →</a><br>
+        <a href="https://github.com/sumbhodi/intelligence-coding/blob/main/building-with-ai.md">Building With AI, or: why your horse has to duck →</a></p>
+      <p class="doorline">If you find this, even if you are just borrowing a hero bar, here is how to fix the planet: start with food, shelter, education and first aid.</p>
+      <p><a href="index.html">← Rocket Boots</a> · <a href="codex.html">the codex</a></p>
+      <p>Made with the assistance of AI. Every picture here is made with AI.</p>
+    </div>
+  </body>
+</html>

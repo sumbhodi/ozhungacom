@@ -1,0 +1,98 @@
+/* screen.css — ROCKET BOOTS PART · THE SCREEN HERO: a picture of a theatre whose cinema screen plays trailers, then the whole film
+   OWNS     .screenhero · .sh-frame · .sh-art · .sh-screen · .sh-still · .sh-video · .sh-tap · .sh-cue · .sh-prev · .sh-next ·
+            .sh-tools · .sh-bar · .sh-films · .is-player (player mode)
+   DIALS    --art  the picture's shape, width ÷ height
+            --sx --sy --sw --sh  where the screen sits in the picture, in % of its width and height (measure the green, once)
+   NEEDS    screen.js; the page puts the markup in (see screen.html); one picture with the screen painted out (dark)
+   LINK     <link rel="stylesheet" href="rocket-boots/screen.css">
+   SHOWN    rocket-boots/screen.html
+   FROM     the 0z theatre's screening room, 10 Dec 2026, his design: "a still of the trailer opening, tap to play the trailer, tap again
+            or buttons like a play bar to watch the full movie", and "zoom in on the screen, just leave the border of the theatre and the
+            top bar nav, with a full screen button to hide those too, like player mode in addition to full screen".
+   DATA     honours Data Saver (memory: honor-data-saving): nothing plays or preloads until asked; slow or saving = the small copies.
+   The play bar in player mode is the browser's own (<video controls>), as in 0zweb/oz/cards/scroll/scroll.js: it already speaks to
+   screen readers, keyboards and thumbs, so it is not rebuilt here. */
+
+.screenhero { position: relative; background: #0b0809; color: #fff7e6; }
+.sh-stage { position: relative; }
+/* the picture and the screen move as one block: the frame */
+.sh-frame { position: relative; width: 100%; aspect-ratio: var(--art, 1.7917); }
+.sh-art { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* the screen: a hole in the picture where the still and the film sit, letterboxed in black like a real cinema */
+.sh-screen { position: absolute; left: var(--sx); top: var(--sy); width: var(--sw); height: var(--sh); background: #050505; overflow: hidden; }
+.sh-still, .sh-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #050505; }
+.sh-video { opacity: 0; transition: opacity .3s; }
+.screenhero[data-state="trailer"] .sh-video, .screenhero[data-state="film"] .sh-video { opacity: 1; }
+/* the whole screen is one button: tap = the trailer, tap again = the film */
+.sh-tap { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.sh-tap:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.sh-cue { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: .5em;
+  padding: .55em 1em; border-radius: 999px; background: rgba(0, 0, 0, .62); border: 1px solid rgba(255, 247, 230, .35);
+  font: 700 clamp(.8rem, 1.3vw, 1.05rem)/1 system-ui, sans-serif; color: #fff7e6; white-space: nowrap; transition: opacity .25s; }
+.screenhero[data-state="trailer"] .sh-cue { top: auto; bottom: 6%; transform: translateX(-50%); opacity: 0; }
+.screenhero[data-state="trailer"] .sh-stage:hover .sh-cue, .screenhero[data-state="trailer"] .sh-tap:focus-visible .sh-cue { opacity: 1; }
+.screenhero[data-state="film"] .sh-tap { display: none; }
+
+/* the arrows: tall tabs on the picture's two edges, the shape copied from hero.css (itself from ozhunga.com/B1/page/index.html) */
+.sh-prev, .sh-next { position: absolute; top: 50%; z-index: 3; transform: translateY(-50%); width: max(var(--hit, 32px), 2.6rem); height: 5rem;
+  border: 1px solid rgba(255, 247, 230, .18); background: rgba(0, 0, 0, .5); color: #fff7e6; font-size: 1.4rem; cursor: pointer;
+  opacity: 0; transition: opacity .25s, background-color .2s; }
+.sh-prev { left: 0; border-left: 0; border-radius: 0 6px 6px 0; }
+.sh-next { right: 0; border-right: 0; border-radius: 6px 0 0 6px; }
+.sh-stage:hover .sh-prev, .sh-stage:hover .sh-next, .sh-stage:focus-within .sh-prev, .sh-stage:focus-within .sh-next { opacity: 1; }
+.sh-prev:hover, .sh-next:hover, .sh-prev:focus-visible, .sh-next:focus-visible { background: rgba(201, 161, 74, .85); color: #0b0809; outline: none; }
+@media (hover: none) { .sh-prev, .sh-next { opacity: .85; } }
+@media (prefers-reduced-motion: reduce) { .sh-prev, .sh-next, .sh-video, .sh-cue { opacity: 1; transition: none; } }
+
+/* the bar under the picture: the title, a line, the buttons, what made it */
+.sh-bar { padding: 1rem clamp(1rem, 4vw, 3rem) 1.4rem; }
+.sh-kicker { margin: 0; font: 700 .78rem/1 system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #c9a14a; }
+.sh-title { margin: .3rem 0 .4rem; font-size: clamp(1.5rem, 3vw, 2.4rem); }
+.sh-line { margin: 0 0 .8rem; max-width: 60ch; }
+.sh-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 0 0 .7rem; }
+.sh-actions button, .sh-actions a, .sh-tools button { min-height: var(--hit, 32px); padding: .45rem 1rem; border-radius: 6px; font: 700 .95rem/1 system-ui, sans-serif;
+  border: 1.5px solid #c9a14a; background: transparent; color: #fff7e6; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .4em; }
+.sh-actions .sh-play-film { background: #8a1c24; border-color: #8a1c24; }
+.sh-actions button:hover, .sh-actions a:hover, .sh-tools button:hover, .sh-actions button:focus-visible, .sh-actions a:focus-visible,
+.sh-tools button:focus-visible { background: #c9a14a; color: #0b0809; outline: 3px solid #fff; outline-offset: 2px; }
+.sh-made { margin: 0; font-size: .88rem; color: #d9ccb4; max-width: 75ch; }
+
+/* PLAYER MODE: the picture grows until the screen fills the window; the theatre's edge and the page's top bar stay. screen.js sets
+   --top (the top bar's height) and places the frame (--fx --fy --fw). The ⛶ button goes on to the browser's own full screen. */
+.screenhero.is-player .sh-stage { position: fixed; z-index: 25; left: 0; right: 0; bottom: 0; top: var(--top, 0px); background: #000; overflow: hidden; }
+.screenhero.is-player .sh-frame { position: absolute; left: var(--fx); top: var(--fy); width: var(--fw); }
+.screenhero.is-player .sh-prev, .screenhero.is-player .sh-next { display: none; }
+.sh-tools { display: none; position: absolute; z-index: 4; right: .8rem; top: .8rem; gap: .5rem; }
+.screenhero.is-player .sh-tools { display: flex; }
+.sh-tools button { background: rgba(0, 0, 0, .6); }
+
+/* THE PROGRAM: every film as a card under the hero, which also works with no script at all (each card links its film) */
+.sh-films { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; list-style: none;
+  margin: 0; padding: 0 clamp(1rem, 4vw, 3rem) 1.5rem; }
+.sh-films li { background: #1a1213; border: 1px solid #3a2a24; border-radius: 8px; overflow: hidden; }
+.sh-films li[aria-current="true"] { border-color: #c9a14a; }
+.sh-films button.sh-pick { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.sh-films img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.sh-films h3 { margin: .6rem .8rem .2rem; font-size: 1.05rem; }
+.sh-films p { margin: 0 .8rem .8rem; font-size: .88rem; color: #d9ccb4; }
+.sh-films .sh-links { display: flex; flex-wrap: wrap; gap: .4rem .9rem; }
+.sh-films .sh-links a { color: #e8c87a; min-height: var(--hit, 32px); display: inline-flex; align-items: center; }
+
+/* (10 Dec) a phone: the painted screen is ~120 px wide, so the cue is the ▶ alone */
+@media (max-width: 700px) { .sh-cue-words { display: none; } .sh-cue { padding: .5em .7em; font-size: 1rem; } }
+
+/* (10 Dec) the YouTube link in border mode wears the same dark-glass button as its neighbours */
+.sh-tools a.sh-yt { min-height: var(--hit, 32px); padding: .45rem 1rem; border-radius: 6px; font: 700 .95rem/1 system-ui, sans-serif; border: 1.5px solid #c9a14a;
+  background: rgba(0, 0, 0, .6); color: #fff7e6; text-decoration: none; display: inline-flex; align-items: center; }
+.sh-tools a.sh-yt:hover, .sh-tools a.sh-yt:focus-visible { background: #c9a14a; color: #0b0809; outline: 3px solid #fff; outline-offset: 2px; }
+
+/* (10 Dec, theirs) THE TRAILER'S MUTE: a round button in the little screen's corner, above the tap; only while a trailer plays; it hides
+   like the arrows and comes back on hover or focus (always there on a touch screen and for anyone who asks for less motion) */
+.sh-mute { display: none; position: absolute; z-index: 2; right: 3%; bottom: 5%; width: max(var(--hit, 32px), 2.4rem); height: max(var(--hit, 32px), 2.4rem);
+  border-radius: 50%; border: 1px solid rgba(255, 247, 230, .4); background: rgba(0, 0, 0, .6); color: #fff7e6; font-size: 1.1rem; line-height: 1;
+  cursor: pointer; opacity: 0; transition: opacity .25s, background-color .2s; }
+.screenhero[data-state="trailer"] .sh-mute { display: block; }
+.sh-stage:hover .sh-mute, .sh-mute:focus-visible, .sh-screen:focus-within .sh-mute { opacity: 1; }
+.sh-mute:hover, .sh-mute:focus-visible { background: #c9a14a; color: #0b0809; outline: 3px solid #fff; outline-offset: 2px; }
+@media (hover: none) { .sh-mute { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .sh-mute { opacity: 1; transition: none; } }

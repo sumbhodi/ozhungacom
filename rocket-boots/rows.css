@@ -1,0 +1,51 @@
+/* rows.css — ROCKET BOOTS PART · THE ROWS: what streaming services put under the hero. Things sorted into named rows, three to
+   seven to a row, and a row slides sideways when it holds more than fits. Arrow buttons step it a screen at a time (rows.js);
+   a finger or a trackpad just swipes, and the keyboard tabs card to card.
+   OWNS     .rows · .row · .row-head · .row-title · .row-track · .row-card · .row-arrow
+   DIALS    --card-w (a card's width) · --row-gap
+   NEEDS    rows.js for the arrow buttons (the row still scrolls without it)
+   LINK     <link rel="stylesheet" href="rocket-boots/rows.css">   <script src="rocket-boots/rows.js" defer></script>
+   SHOWN    rocket-boots/rows.html
+   FROM     the 0z theatre, 10 Dec 2026, Jaims: "more like a streaming service below hero … rows that scroll … categorize, our
+            3–7 things to choose from on a row" */
+
+:root { --card-w: clamp(13rem, 24vw, 19rem); --row-gap: .9rem; }
+
+.rows { display: grid; gap: 2.2rem; padding: 2rem 0 3rem; }
+/* min-width 0: a grid child will not shrink below its content without it, so a long row would widen the page instead of
+   scrolling (found 10 Dec in the codex: the arrows saw nothing to scroll) */
+.row { position: relative; min-width: 0; }
+.row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0 clamp(1rem, 4vw, 3rem) .5rem; }
+.row-title { margin: 0; font: 700 1.35rem/1.2 Georgia, "Times New Roman", serif; color: #f3e6cc; }
+.row-head a { font-size: .95rem; }
+
+/* the track: one line of cards that slides sideways and snaps to a card's edge */
+.row-track { display: flex; gap: var(--row-gap); margin: 0; padding: .4rem clamp(1rem, 4vw, 3rem) .9rem; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 clamp(1rem, 4vw, 3rem); scrollbar-width: thin;
+  overscroll-behavior-x: contain; }
+.row-track > li { flex: 0 0 var(--card-w); scroll-snap-align: start; }
+
+/* one card: a 16:9 picture, a name, a line */
+.row-card { display: block; height: 100%; text-decoration: none; color: #f3e6cc; background: #1b1416; border: 1px solid #3a2a2c;
+  border-radius: 8px; overflow: hidden; transition: transform .15s, border-color .15s; }
+.row-card:hover, .row-card:focus-visible { transform: translateY(-3px); border-color: #ffcf73; outline: none; }
+.row-card:focus-visible { box-shadow: 0 0 0 3px #fff; }
+.row-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.row-card b { display: block; padding: .6rem .8rem 0; font: 700 1.05rem/1.25 Georgia, serif; color: #ffcf73; }
+.row-card span { display: block; padding: .2rem .8rem .8rem; font-size: .9rem; line-height: 1.4; color: #cdbfa6; }
+
+/* the arrows, added by rows.js at each end of a row that overflows */
+.row-arrow { position: absolute; z-index: 2; top: 50%; width: var(--hit, 32px); height: 4.5rem; display: grid; place-items: center;
+  border: 0; border-radius: 6px; background: rgba(12, 8, 9, .78); color: #fff7e6; font-size: 1.6rem; cursor: pointer; }
+.row-arrow.prev { left: .3rem; }
+.row-arrow.next { right: .3rem; }
+.row-arrow[hidden] { display: none; }
+.row-arrow:focus-visible { outline: 3px solid #fff; }
+
+@media (prefers-reduced-motion: reduce) { .row-card { transition: none; } }
+@media (max-width: 40em) { :root { --card-w: 72vw; } }
+
+/* (10 Dec, theirs) "hide the scroll bars on rows, the streamers are not so generous". Hidden, not gone: a row still scrolls by
+   wheel, trackpad, touch, the keyboard, and the arrows rows.js adds, which are the visible way across */
+.row-track { scrollbar-width: none; }
+.row-track::-webkit-scrollbar { display: none; }

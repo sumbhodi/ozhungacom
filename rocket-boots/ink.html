@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ink · Rocket Boots codex</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261210203256">
+    <link rel="stylesheet" href="stage.css?v=20261210203256">
+    <link rel="stylesheet" href="etch.css?v=20261210203256">
+    <link rel="stylesheet" href="ink.css?v=20261210203256">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <script src="rocket-boots.js?v=20261210203256" defer></script>
+    <script src="spatial.js?v=20261210203256" defer></script>
+    <script src="fit.js?v=20261210203256" defer></script>
+  </head>
+  <body>
+    <main class="stage">
+      <nav class="bar" aria-label="this page">
+        <a class="home" href="codex.html"><img src="img/hero-lab-AI.jpg" alt=""><span>⌂ Codex</span></a>
+        <h1 class="name">Ink</h1>
+        <div class="tools">
+          <button data-zoom="out" aria-label="smaller">A−</button>
+          <button data-zoom="in" aria-label="bigger">A+</button>
+          <button id="mode-toggle" aria-expanded="false" aria-controls="mode-menu">☰ Mode</button>
+          <ul id="mode-menu" hidden>
+            <li><button data-pick="auto">Auto</button></li>
+            <li><button data-pick="phone">Phone</button></li>
+            <li><button data-pick="tablet">Tablet</button></li>
+            <li><button data-pick="desk">Desk</button></li>
+            <li><button data-pick="spatial">Spatial</button></li>
+          </ul>
+        </div>
+      </nav>
+      <img class="art" src="img/beach-cooler-AI.jpg" alt="A copper solar cooler on a striped towel on the beach (made with AI)">
+      <div class="inks">
+        <div class="ink banner" style="--x:8%;--y:9%;--w:84%"><b>Dark ink, a banner over the sea.</b>
+          <span>A soft white glow, not a background, keeps dark letters readable over waves and stripes.</span></div>
+        <p class="ink panel" style="--x:34%;--y:35.5%;--w:33%"><b>A panel.</b></p>
+        <p class="ink fitpair" style="--x:30%;--y:80%;--w:47%"><span class="fit">Close Loop; Open Source.</span><span class="fit">The monetization funnel is a Klein Bottle</span></p>
+      </div>
+    </main>
+    <div class="demo-gap"></div>
+    <section class="stage" style="--art:0.8396" aria-label="the tall boy">
+      <img class="art" src="img/coil-crop-AI.jpg" alt="The cooler's hot copper coil, close up, with a bright sky above (made with AI)">
+      <div class="inks">
+        <div class="ink tallboy" style="--x:6%;--y:6%;--w:50%"><h3>The tall boy</h3><h2>A box that stands up out of the thing.</h2>
+          <p>When the art is too busy for bare words: cream paper, dark ink, square corners, rising out of something in the picture.</p></div>
+      </div>
+    </section>
+    <div class="demo-gap"></div>
+    <section class="stage" style="--art:1" aria-label="beat words">
+      <img class="art" src="img/frog-sunbathing-AI.jpg" alt="A green frog sunbathing on a tiny striped towel with a sun reflector (made with AI)">
+      <div class="inks">
+        <div class="ink beat-words roomy" style="--x:5%;--y:6%;--w:62%"><h3>Beat words</h3><h2>One idea per picture.</h2>
+          <p>Big dark ink on the open part of the still.</p><p class="kick">Pick your own heat.</p></div>
+      </div>
+    </section>
+    <div class="wrapper codex">
+      <p class="lead">Words set straight on the picture, placed in percent like a door, and sized in <b>cqw</b>: a percent of the
+        picture's width, so the words stay the same size against the art on any screen. Four inks, one per kind of art: <b>dark ink</b>
+        on light art, <b>etched</b> on dark art, <b>the tall boy</b> when the art is busy, <b>beat words</b> on a still with room. On a
+        phone held upright, the words drop below the picture.</p>
+      <p class="label">link it (fit.js only for the fitted pair)</p>
+      <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/ink.css&quot;&gt;
+&lt;script src=&quot;rocket-boots/fit.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+      <p class="label">the ink layer goes inside the .stage, after the picture</p>
+      <pre><code>&lt;div class=&quot;inks&quot;&gt;
+  &lt;div class=&quot;ink banner&quot; style=&quot;--x:8%;--y:9%;--w:84%&quot;&gt;&lt;b&gt;The hook.&lt;/b&gt;&lt;span&gt;A short paragraph.&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <p class="label">etched ink, for dark art</p>
+      <pre><code>&lt;div class=&quot;ink etched banner&quot; style=&quot;--x:24%;--y:4%;--w:52%&quot;&gt;&lt;b&gt;Software and shows.&lt;/b&gt;&lt;/div&gt;</code></pre>
+      <p class="label">the tall boy</p>
+      <pre><code>&lt;div class=&quot;ink tallboy&quot; style=&quot;--x:6%;--y:8%;--w:50%&quot;&gt;
+  &lt;h3&gt;1 · The pressure&lt;/h3&gt;&lt;h2&gt;The water is getting hot.&lt;/h2&gt;&lt;p&gt;The words.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      <p class="label">beat words</p>
+      <pre><code>&lt;div class=&quot;ink beat-words&quot; style=&quot;--x:5%;--y:7%;--w:50%&quot;&gt;
+  &lt;h3&gt;2 · The squeeze&lt;/h3&gt;&lt;h2&gt;Generous first. Then the squeeze.&lt;/h2&gt;&lt;p&gt;The words.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      <p class="label">two lines the same width (pick two of about the same length: each is stretched to the box)</p>
+      <pre><code>&lt;p class=&quot;ink fitpair&quot; style=&quot;--x:30%;--y:80%;--w:47%&quot;&gt;&lt;span class=&quot;fit&quot;&gt;Line one&lt;/span&gt;&lt;span class=&quot;fit&quot;&gt;Line two, longer&lt;/span&gt;&lt;/p&gt;</code></pre>
+      <p><a href="codex.html">← the codex</a> · <a href="index.html">the kit's first page</a></p>
+    </div>
+  </body>
+</html>

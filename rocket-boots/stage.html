@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The stage · Rocket Boots codex</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261210203256">
+    <link rel="stylesheet" href="stage.css?v=20261210203256">
+    <link rel="stylesheet" href="etch.css?v=20261210203256">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <script src="rocket-boots.js?v=20261210203256" defer></script>
+    <script src="spatial.js?v=20261210203256" defer></script>
+  </head>
+  <body>
+    <main class="stage">
+      <nav class="bar" aria-label="this page">
+        <a class="home" href="codex.html"><img src="img/hero-lab-AI.jpg" alt=""><span>⌂ Codex</span></a>
+        <h1 class="name">The stage</h1>
+        <div class="tools">
+          <button data-zoom="out" aria-label="smaller">A−</button>
+          <button data-zoom="in" aria-label="bigger">A+</button>
+          <button id="mode-toggle" aria-expanded="false" aria-controls="mode-menu">☰ Mode</button>
+          <ul id="mode-menu" hidden>
+            <li><button data-pick="auto">Auto</button></li>
+            <li><button data-pick="phone">Phone</button></li>
+            <li><button data-pick="tablet">Tablet</button></li>
+            <li><button data-pick="desk">Desk</button></li>
+            <li><button data-pick="spatial">Spatial</button></li>
+          </ul>
+        </div>
+      </nav>
+      <img class="art" src="img/hero-lab-AI.jpg" alt="A candle-lit lab: the Alchemist jumps back from a flask gushing amber while T Woodsman catches the spray in a glass funnel (made with AI)">
+      <div class="doors">
+        <a class="door" href="topband.html" style="--x:58%;--y:2%;--w:16%"><img src="img/tin-woodsman-studio-AI.jpg" alt="T Woodsman at his whiteboard"><span class="label">A door<small>x 58 · y 2 · w 16</small></span></a>
+      </div>
+      <div class="hits">
+        <a class="hotspot pop" href="ink.html" style="--x:36%;--y:20%;--w:30%;--h:80%;--lx:45.5%" aria-label="A hotspot that pops"><img src="img/geyser-cut-AI.png" alt=""><span>A hotspot that pops ↗</span></a>
+      </div>
+    </main>
+    <div class="wrapper codex">
+      <p class="lead">The picture is shown whole, as big as the screen allows, keeping its shape. A <b>door</b> is pinned to a spot in
+        percent of the picture, so it stays on the same spot of the art at any size. A <b>hotspot</b> is a part of the art that is a
+        button; <b>.pop</b> gives it a cut-out of its own piece, which lifts off when you point at it (try the flask). On a phone held
+        upright the doors drop below the picture.</p>
+      <p class="label">link it</p>
+      <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/stage.css&quot;&gt;</code></pre>
+      <p class="label">the stage and its picture (set --art when the picture is not 1920 × 1072)</p>
+      <pre><code>&lt;main class=&quot;stage&quot; style=&quot;--art:1.791&quot;&gt;
+  &lt;img class=&quot;art&quot; src=&quot;lab.jpg&quot; alt=&quot;what the picture shows&quot;&gt;
+&lt;/main&gt;</code></pre>
+      <p class="label">a door, pinned in percent: x from the left, y from the top, w wide</p>
+      <pre><code>&lt;div class=&quot;doors&quot;&gt;
+  &lt;a class=&quot;door&quot; href=&quot;room.html&quot; style=&quot;--x:58%;--y:2%;--w:16%&quot;&gt;
+    &lt;img src=&quot;room.jpg&quot; alt=&quot;the room&quot;&gt;&lt;span class=&quot;label&quot;&gt;Room&lt;small&gt;what it is&lt;/small&gt;&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/div&gt;</code></pre>
+      <p class="label">a hotspot that pops (the cut-out is the same box, cut from the same picture)</p>
+      <pre><code>&lt;div class=&quot;hits&quot;&gt;
+  &lt;a class=&quot;hotspot pop&quot; href=&quot;next.html&quot; style=&quot;--x:36%;--y:20%;--w:30%;--h:80%;--lx:45%&quot; aria-label=&quot;its name&quot;&gt;
+    &lt;img src=&quot;flask-cut.png&quot; alt=&quot;&quot;&gt;&lt;span&gt;Its name ↗&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/div&gt;</code></pre>
+      <p class="label">a hotspot with only its tag, no ring</p>
+      <pre><code>&lt;a class=&quot;hotspot tagonly&quot; href=&quot;book.html&quot; style=&quot;--x:78%;--y:74%;--w:22%;--h:24%&quot; aria-label=&quot;Read the book&quot;&gt;&lt;span&gt;Read the book ↗&lt;/span&gt;&lt;/a&gt;</code></pre>
+      <p><a href="codex.html">← the codex</a> · <a href="index.html">the kit's first page</a></p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+/* credit.css — ROCKET BOOTS PART · THE CREDIT: nested disclaimers, finer and finer print
+   OWNS     .credit · .credit .c1 .c2 .c3 · .credit img.r1 .r2 .r3 .r4 · .credit.cascade
+   DIALS    the four citrus sizes (r1–r4) and, for the cascade, its spot on the art (left · top on .stage > .credit.cascade)
+   NEEDS    stage.css for .cascade (it spills down the picture); a small logo picture for the citrus (ours is RWO's)
+   LINK     <link rel="stylesheet" href="rocket-boots/credit.css">
+   SHOWN    rocket-boots/credit.html
+   FROM     the Two Savants site, site.css passes 7–11. His words: "*Made with the assistance of AI … in the cloud, hopefully not
+            burning coal · three sizes of the art, nested disclaimers, finer and finer print, start big" · then "remove the asterisk, just
+            smaller logos start and end, so it steps down, in each line" · then "faster steps, smaller each time". The end of each line is
+            the size the next line starts with: 32 · 16 · 6 · 2 px. */
+
+/* the block: lines stepping in and down a size, centred under whatever it credits */
+.credit { width: max-content; max-width: 100%; margin: .8rem auto 1.2rem; text-align: left; color: #d8ccb3; }
+.credit p { margin: 0; display: flex; align-items: center; gap: .4em; line-height: 1.3; }
+.credit .c1 { font-size: 1.15rem; }
+.credit .c2 { font-size: .85rem; margin-left: 2.2rem; opacity: .85; }
+.credit .c3 { font-size: .62rem; margin-left: 4.2rem; opacity: .7; }
+
+/* the citrus at both ends of every line, each a harder drop than the last */
+.credit img.r1 { width: 2rem; height: 2rem; }
+.credit img.r2 { width: 1rem; height: 1rem; }
+.credit img.r3 { width: .375rem; height: .375rem; }
+.credit img.r4 { width: .125rem; height: .125rem; }
+
+/* THE CASCADE: the credit leaves the band and spills down the picture, each line a step right, readable by its own dark glow.
+   Place it by measurement: on the lab, "AI" lands on the wide base of the flask at left 23.5%, top 87.6%. */
+.stage > .credit.cascade { position: absolute; left: var(--cx, 23.5%); top: var(--cy, 87.6%); margin: 0; z-index: 4; pointer-events: none;
+  text-shadow: 0 0 .4rem #000, 0 0 .9rem #000; color: #f3ead8; }
+.credit.cascade .c1 { font-size: 1.4rem; }
+.credit.cascade .c2 { font-size: 1.1rem; margin: .5cqw 0 0 7cqw; }
+.credit.cascade .c3 { font-size: .87rem; margin: .5cqw 0 0 10.5cqw; }
+
+/* a phone held upright: no room on the band of art, so the cascade goes back under it */
+@media (max-width: 47.99em) and (orientation: portrait) {
+  .stage > .credit.cascade { position: static; margin: .4rem 0 1rem; }
+  .credit.cascade .c2 { margin: 0 0 0 2.2rem; } .credit.cascade .c3 { margin: 0 0 0 4.2rem; }
+}

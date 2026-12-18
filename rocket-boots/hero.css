@@ -1,0 +1,58 @@
+/* hero.css — ROCKET BOOTS PART · THE HERO: the full-screen "now playing" band every streaming service opens with, for the thing
+   you most want seen. A big picture, a title, one line, two buttons. More than one show takes turns, with a dot for each and a
+   pause button (hero.js); one show just sits there.
+   OWNS     .hero · .hero-slide · .hero-copy · .hero-kicker · .hero-title · .hero-line · .hero-actions · .hero-dots · .hero-pause
+   DIALS    --hero-h (its height, most of a screen) · --hero-fade (how dark the bottom gets under the words)
+   NEEDS    hero.js only when there is more than one slide; buttons.css or any .btn for the actions
+   LINK     <link rel="stylesheet" href="rocket-boots/hero.css">   (and, for slides: <script src="rocket-boots/hero.js" defer></script>)
+   SHOWN    rocket-boots/hero.html
+   FROM     the 0z theatre, 10 Dec 2026, Jaims: "under main, the hero bar full screen every streamer uses to advertise their money
+            makers … now playing, let's make that a hero bar and add it to rocket boots" */
+
+:root { --hero-h: 82vh; --hero-fade: .92; }
+
+.hero { position: relative; min-height: var(--hero-h); overflow: hidden; background: #0b0809; color: #fff7e6; }
+/* one show: its picture fills the band, its words sit at the bottom left over a fade */
+.hero-slide { position: absolute; inset: 0; display: flex; align-items: flex-end; opacity: 0; visibility: hidden;
+  transition: opacity .8s ease, visibility 0s linear .8s; }
+.hero-slide.on, .hero-slide:only-of-type { opacity: 1; visibility: visible; transition: opacity .8s ease; }
+.hero-slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-slide::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(8, 6, 8, var(--hero-fade)), rgba(8, 6, 8, .35) 55%, transparent),
+              linear-gradient(transparent 55%, rgba(8, 6, 8, var(--hero-fade))); }
+
+.hero-copy { position: relative; z-index: 1; max-width: 38rem; padding: 0 clamp(1rem, 5vw, 4rem) clamp(3.5rem, 9vh, 6rem); }
+.hero-kicker { margin: 0 0 .4rem; font: 700 .8rem/1 -apple-system, Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #ffcf73; }
+.hero-title { margin: 0 0 .5rem; font: 700 clamp(2.4rem, 6vw, 4.6rem)/1 Georgia, "Times New Roman", serif; text-shadow: 0 2px 18px rgba(0, 0, 0, .6); }
+.hero-line { margin: 0 0 1.2rem; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.45; color: #f3e6cc; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+/* the dots and the pause, bottom right; hero.js adds them only when there are two shows or more */
+.hero-dots { position: absolute; z-index: 2; right: clamp(1rem, 4vw, 3rem); bottom: 1.4rem; display: flex; align-items: center; gap: .5rem; }
+.hero-dots button { min-width: var(--hit, 32px); min-height: var(--hit, 32px); display: grid; place-items: center; padding: 0;
+  border: 0; background: none; cursor: pointer; color: #fff7e6; }
+.hero-dots button span { display: block; width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 247, 230, .35); }
+.hero-dots button[aria-current="true"] span { background: #ffcf73; box-shadow: 0 0 10px #ffcf73; }
+.hero-dots button:focus-visible, .hero-pause:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.hero-pause { font-size: 1rem; }
+
+@media (prefers-reduced-motion: reduce) { .hero-slide, .hero-slide.on { transition: none; } }
+@media (max-width: 40em) { .hero { --hero-h: 72vh; } .hero-copy { padding-bottom: 4.5rem; } }
+
+/* (10 Dec, theirs) the arrows, either side of the dots: one press, the next show at once */
+.hero-arrow { width: var(--hit, 32px); height: var(--hit, 32px); border-radius: 50%; border: 1px solid rgba(255, 247, 230, .5);
+  background: rgba(11, 8, 9, .55); color: #fff7e6; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.hero-arrow:hover, .hero-arrow:focus-visible { background: #c9a14a; color: #0b0809; outline: 3px solid #fff; outline-offset: 2px; }
+
+/* CORRECTION 10 Dec, theirs: the arrows moved UP, onto the picture's sides, and hide until wanted. The shape is copied from
+   ozhunga.com/B1/page/index.html (.hero-arrow: a tall tab on each edge, centred, dark glass). Shown when a pointer is over the
+   hero or the keyboard is inside it; always shown on a touch screen (no hover there) and when motion is reduced. */
+.hero > .hero-arrow { position: absolute; top: 50%; z-index: 5; transform: translateY(-50%); width: max(var(--hit, 32px), 2.6rem);
+  height: 5rem; border-radius: 0; border: 1px solid rgba(255, 247, 230, .18); background: rgba(0, 0, 0, .5); font-size: 1.4rem;
+  display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .25s, background-color .2s; }
+.hero > .hero-arrow.prev { left: 0; border-left: 0; border-radius: 0 6px 6px 0; }
+.hero > .hero-arrow.next { right: 0; border-right: 0; border-radius: 6px 0 0 6px; }
+.hero:hover > .hero-arrow, .hero:focus-within > .hero-arrow { opacity: 1; }
+.hero > .hero-arrow:hover, .hero > .hero-arrow:focus-visible { background: rgba(201, 161, 74, .85); color: #0b0809; }
+@media (hover: none) { .hero > .hero-arrow { opacity: .85; } }
+@media (prefers-reduced-motion: reduce) { .hero > .hero-arrow { opacity: 1; transition: none; } }

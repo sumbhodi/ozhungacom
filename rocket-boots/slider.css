@@ -1,0 +1,53 @@
+/* slider.css — ROCKET BOOTS PART · THE SLIDER: a big, named range with its value said out loud
+   OWNS     .slider · .slider-top · .slider-val · .slider-ends
+   DIALS    --slider-h (the track's hit height; the hit floor unset) · --thumb (the knob's size) · --accent (its color)
+   NEEDS    tokens.css for --hit (falls back to 44px); slider.js to keep the number beside the name in step
+   LINK     <link rel="stylesheet" href="rocket-boots/slider.css">
+   SHOWN    rocket-boots/slider.html
+   FROM     the 0z apps' adjust rows, copied and grown: Leonardo's .ed-adj-row (0zweb/oz/cards/easel/leo-edit.css: the name and the
+            value on one line, the range under them, the accent on the knob) and the AIOL prefs' value beside the dial (skin/aiol.css).
+            Grown to the apps' rules: every control named, nothing under the hit floor, large print. */
+
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 var(--space-md, 16px);
+}
+/* the name on the left, the number on the right, one line */
+.slider-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  font-size: var(--fs-ui, 1.1rem);
+}
+.slider-val {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent, #e0a54a);
+}
+/* the range itself: as tall as the hit floor, so the whole strip takes a finger */
+.slider input[type="range"] {
+  width: 100%;
+  height: var(--slider-h, var(--hit, 44px));
+  margin: 0;
+  accent-color: var(--accent, #e0a54a);
+  cursor: pointer;
+}
+/* a bigger knob where the browser lets us draw one */
+.slider input[type="range"]::-webkit-slider-thumb {
+  width: var(--thumb, 28px);
+  height: var(--thumb, 28px);
+}
+.slider input[type="range"]::-moz-range-thumb {
+  width: var(--thumb, 28px);
+  height: var(--thumb, 28px);
+}
+/* the two ends, in words, under the track */
+.slider-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: .85em;
+  opacity: .8;
+}

@@ -326,6 +326,9 @@
 .icon-btn:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
 .icon-btn:active { transform: translateY(2px);  box-shadow: none; }
 .icon-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* (17 Dec 2026) the boots are a cut-out, taller than wide: show all of them, no tile behind */
+.icon-boots { background: none; box-shadow: none; overflow: visible; }
+.icon-boots img { object-fit: contain; }
 
 /* ── bar icons ──────────────────────────────────── */
 
@@ -596,9 +599,11 @@
         </div>
 
         <!-- right: the Jar -->
+        <!-- CORRECTION 17 Dec 2026 (main, Jaims: "this jar was a dated demo … link to rocket boots on ozhunga"): the jar (files/lav jar.png → C2/)
+             gave its spot to Rocket Boots, the kit, now at /rocket-boots/. The jar's files and C2/ stay where they are. -->
         <div class="col col-right">
-          <a class="icon-btn" href="../../C2/index.html">
-            <img src="files/lav jar.png" alt="The Jar">
+          <a class="icon-btn icon-boots" href="../../rocket-boots/index.html">
+            <img src="files/rocket-boots-AI.png" alt="Rocket Boots: the kit">
           </a>
         </div>
 

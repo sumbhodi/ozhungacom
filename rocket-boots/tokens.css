@@ -1,0 +1,81 @@
+/* tokens.css — ROCKET BOOTS PART · THE TOKENS: the apps' structure (spacing, the T-shirt type scale, radii, the hit floor) and the a11y layer
+   OWNS     .skip-link · body.chunky · body.dyslexia-air · the reduced-motion rule · the tokens below
+   DIALS    --space-xs … --space-xl · --fs-xl --fs-huge --fs-chrome · --r-sm --r-md --r-lg · --hit · --font · --focus-ring
+   NEEDS    rocket-boots.css (its :focus-visible ring and --zoom stay the kit's; nothing here repeats them)
+   LINK     <link rel="stylesheet" href="rocket-boots/tokens.css">
+   SHOWN    rocket-boots/tokens.html
+   FROM     the 0z apps' shared skin, copied: 0zweb/oz/skin/base.css (:root, the a11y layer, chunky mode, airy letters).
+            His rules ride along: large print is the baseline, not a setting; the hit floor is the palsy rule; no color lives here. */
+
+/* the tokens: change one here and everything that reads it follows */
+:root {
+  /* spacing, the invisible grid */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  /* type: the T-shirt scale. XL is the workhorse, the floor for anything read or clicked; HUGE is the rare shout */
+  --fs-xl: 20px;
+  --fs-huge: 28px;
+  --fs-chrome: 18px;
+  --fs-body: var(--fs-xl);
+  --fs-title: var(--fs-huge);
+  --fs-ui: var(--fs-xl);
+  /* radii */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  /* the hit floor, the palsy rule: never below 30px; 44 is the apps' number */
+  --hit: 44px;
+  /* the focus color the skip link and the chunky rings wear */
+  --focus-ring: #57e0c8;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* the skip link: invisible until a keyboard lands on it, then a clear banner that jumps the chrome */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 99999;
+  padding: 10px 18px;
+  border-radius: var(--r-md);
+  background: var(--focus-ring);
+  color: #08211c;
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top .12s;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* reduced motion: the OS setting wins. Near zero, not zero, so the end-of-animation events still fire and scripts finish */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* chunky mode: fatter targets, same layout. Zoom grows the world; chunky only makes it easier to hit */
+body.chunky {
+  --hit: 60px;
+}
+/* every control on the page reads the hit floor */
+body.chunky :is(button, a, input, select, summary) {
+  min-height: var(--hit);
+}
+
+/* airy letters: the dyslexia-friendly spacing. Big type is already the law; this lets the letterforms breathe */
+body.dyslexia-air {
+  letter-spacing: .035em;
+  word-spacing: .1em;
+}
+body.dyslexia-air p {
+  line-height: 1.7;
+}

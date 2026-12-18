@@ -1,0 +1,150 @@
+/* buttons.css — ROCKET BOOTS PART · THE BUTTONS: the physical button, the bevel, the big green and the big red, the jewels
+   OWNS     .btn · .bevel · .ab-bless (the green) · .card-stop (the red) · .card-jewels · .cj .cj-g .cj-a .cj-r · .armed .lit .blink
+   DIALS    --run-btn-w --run-btn-h (one size for every green and red) · --btn --btn-sh --bevel-light --bevel-dark (the skin's colors)
+   NEEDS    tokens.css (--hit, --r-md); the four pictures in rocket-boots/img/bar/
+   LINK     <link rel="stylesheet" href="rocket-boots/buttons.css">
+   SHOWN    rocket-boots/buttons.html
+   FROM     the 0z apps, copied: .btn and .bevel from 0zweb/oz/skin/base.css; the green and red and their glow from shell/clioz.css;
+            the jewels from shell/desk.css; the jewel colors from skin/oz.css. His safety rule: the big green and the big red are where
+            a bot's act waits for a human hand. Both are dim until they need you. Jewels are shapes, not only colors (green circle ·
+            amber triangle · red square), so a colorblind reader can tell them apart.
+   ⚠ NAMES  the class names are the apps' own, on purpose: an app can link this file instead of its copy, and nothing else changes. */
+
+/* the colors a skin would set; these are the 0z skin's */
+:root {
+  --btn: #3a3f47;
+  --btn-sh: #1a1d22;
+  --bevel-light: rgba(255, 255, 255, .18);
+  --bevel-dark: rgba(0, 0, 0, .45);
+  --run-btn-w: 44px;
+  --run-btn-h: 34px;
+  --cj-off: #2a2a32;
+  --cj-green: #2ecc40;
+  --cj-amber: #ffb000;
+  --cj-red: #ff4136;
+}
+
+/* the bevel: one definition, used everywhere. The offsets are structure; the colors are the skin's */
+.bevel {
+  box-shadow: inset 1px 1px 0 var(--bevel-light), inset -1px -1px 0 var(--bevel-dark);
+}
+
+/* the button is a physical object with mass: it sits up on a shadow and goes down when pressed */
+.btn {
+  background: var(--btn);
+  color: inherit;
+  border: none;
+  border-radius: var(--r-md, 10px);
+  box-shadow: 0 3px 0 var(--btn-sh);
+  min-height: var(--hit, 44px);
+  padding: 0 var(--space-md, 16px);
+  font: inherit;
+  cursor: pointer;
+}
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--btn-sh);
+}
+
+/* the big green: always there, dim; it glows and breathes only when something waits on you */
+.ab-bless {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--run-btn-w);
+  min-width: var(--run-btn-w);
+  height: var(--run-btn-h);
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent url(img/bar/btn-green-off.png) center / contain no-repeat;
+  cursor: pointer;
+  transition: box-shadow .18s ease;
+}
+/* armed: a run wants your OK. "Press green when it glows." */
+.ab-bless.armed {
+  background-image: url(img/bar/btn-green-on.png);
+  animation: ab-bless-pulse 2.6s ease-in-out infinite;
+}
+@keyframes ab-bless-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(47, 174, 90, .5); }
+  50% { box-shadow: 0 0 12px 3px rgba(47, 174, 90, .9); }
+}
+/* a little count when more than one ask is stacked up */
+.ab-bless[data-n]:not([data-n=""])::after {
+  content: attr(data-n);
+  position: absolute;
+  top: -4px;
+  right: -3px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 7px;
+  background: #2fae5a;
+  color: #04220f;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 14px;
+  text-align: center;
+}
+
+/* the big red: dark at rest, glows red only while a run is live */
+.card-stop {
+  flex-shrink: 0;
+  width: var(--run-btn-w);
+  min-width: var(--run-btn-w);
+  height: var(--run-btn-h);
+  padding: 0;
+  border: none;
+  background: transparent url(img/bar/btn-red-off.png) center / contain no-repeat;
+  cursor: pointer;
+}
+.card-stop.armed {
+  background-image: url(img/bar/btn-red-on.png);
+  animation: ab-stop-pulse 1.15s ease-in-out infinite;
+  border-radius: 7px;
+}
+.card-stop:active {
+  transform: translateY(2px);
+}
+@keyframes ab-stop-pulse {
+  0%, 100% { box-shadow: 0 0 7px 1px rgba(214, 69, 69, .5); }
+  50% { box-shadow: 0 0 16px 4px rgba(214, 69, 69, .95); }
+}
+
+/* the jewels: three small lights between the green and the red */
+.card-jewels {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.cj {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--cj-off);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6);
+}
+/* amber is a triangle, red is a square: the shape survives any color blindness */
+.cj-a {
+  border-radius: 2px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.cj-r {
+  border-radius: 2px;
+}
+.cj-g.lit { background: var(--cj-green); box-shadow: 0 0 7px rgba(46, 204, 64, .85); }
+.cj-a.lit { background: var(--cj-amber); box-shadow: 0 0 7px rgba(255, 176, 0, .85); }
+.cj-r.lit { background: var(--cj-red); box-shadow: 0 0 7px rgba(255, 65, 54, .85); }
+/* the wait glow breathes: slow and gentle, a "come here", not an alarm */
+.cj.blink {
+  animation: cj-breathe 2.6s ease-in-out infinite;
+}
+@keyframes cj-breathe {
+  0%, 100% { opacity: .45; filter: brightness(.7); }
+  50% { opacity: 1; filter: brightness(1.15); }
+}

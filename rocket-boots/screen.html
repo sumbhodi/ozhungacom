@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The screen · Rocket Boots codex</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261210203256">
+    <link rel="stylesheet" href="screen.css?v=20261210203256">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <script src="rocket-boots.js?v=20261210203256" defer></script>
+    <script src="spatial.js?v=20261210203256" defer></script>
+    <script src="screen.js?v=20261210203256" defer></script>
+  </head>
+  <body>
+    <section class="screenhero" data-under=".bar" aria-label="Now showing" style="--art:1.7917; --sx:40.516%; --sy:23.242%; --sw:32.594%; --sh:39.193%">
+      <div class="sh-stage"><div class="sh-frame">
+        <picture><source media="(max-width: 700px)" srcset="img/screen/house-small-AI.jpg"><img class="sh-art" src="img/screen/house-AI.jpg" alt="Inside a theatre: a full house of bots and tools in red velvet seats facing the screen, and two critics, a lion and a tin robot, in the box (made with AI)"></picture>
+        <div class="sh-screen"><img class="sh-still" alt=""><video class="sh-video" playsinline preload="none"></video>
+          <button class="sh-tap" type="button"><span class="sh-cue"></span></button></div></div>
+        <button class="sh-prev" type="button" aria-label="the film before">❮</button><button class="sh-next" type="button" aria-label="the next film">❯</button>
+        <div class="sh-tools"><a class="sh-yt" href="#">▶ Watch it on YouTube</a><button class="sh-sound" type="button" aria-pressed="false">🔇 Sound off</button><button class="sh-full" type="button">⛶ Full screen</button><button class="sh-close" type="button">✕ Close</button></div>
+      </div>
+      <div class="sh-bar"><p class="sh-kicker">Now showing</p><h2 class="sh-title"></h2><p class="sh-line"></p>
+        <p class="sh-actions"><button class="sh-play-trailer" type="button">▶ Trailer</button> <button class="sh-play-film" type="button">▶ Watch the full film</button> <a class="sh-yt" href="#">▶ Watch it on YouTube</a></p>
+        <p class="sh-made"></p></div>
+      <ol class="sh-films"><li data-title="theWhiteBears_Dream" data-line="The dream remix, bass-boosted. Try not to think of a white bear." data-made="The song in PAWS · stills in Nano Banana · dream clips in Gemini Omni." data-youtube="https://youtu.be/s_736QoZmio" data-poster="img/screen/theWhiteBears_Dream-poster-AI.jpg" data-trailer="img/screen/theWhiteBears_Dream-trailer-small-AI.mp4" data-trailer-small="img/screen/theWhiteBears_Dream-trailer-small-AI.mp4" data-film="img/screen/theWhiteBears_Dream-trailer-small-AI.mp4"><button class="sh-pick" type="button"><img src="img/screen/theWhiteBears_Dream-poster-AI.jpg" alt="" loading="lazy"><h3>theWhiteBears_Dream</h3></button><p>The dream remix, bass-boosted. Try not to think of a white bear.</p><p class="sh-links"><a href="img/screen/theWhiteBears_Dream-trailer-small-AI.mp4">Watch the film</a> <a href="https://youtu.be/s_736QoZmio">Watch it on YouTube</a></p></li><li data-title="theMakingOf³" data-line="T. Woodsman sits for the interview. "I used abiotic intelligence."" data-made="Edited by Python, mostly · second unit Gemini Omni · performance OmniHuman." data-youtube="https://youtu.be/6KHUkT3jbsM" data-poster="img/screen/theMakingOf3-poster-AI.jpg" data-trailer="img/screen/theMakingOf3-trailer-small-AI.mp4" data-trailer-small="img/screen/theMakingOf3-trailer-small-AI.mp4" data-film="img/screen/theMakingOf3-trailer-small-AI.mp4"><button class="sh-pick" type="button"><img src="img/screen/theMakingOf3-poster-AI.jpg" alt="" loading="lazy"><h3>theMakingOf³</h3></button><p>T. Woodsman sits for the interview. "I used abiotic intelligence."</p><p class="sh-links"><a href="img/screen/theMakingOf3-trailer-small-AI.mp4">Watch the film</a> <a href="https://youtu.be/6KHUkT3jbsM">Watch it on YouTube</a></p></li></ol>
+    </section>
+    <div class="wrapper codex">
+      <p class="lead">A picture of a theatre whose cinema screen plays the trailers. Three ways to watch: <b>in the picture</b> (tap the
+        screen: the trailer plays on it, sound off until 🔊), <b>border mode</b> (tap again, or ▶ Watch the full film: the picture grows
+        until its screen fills the window, keeping the theatre's edge and the page's top bar, and the film plays with sound and the
+        browser's own play bar), and <b>full screen</b> (⛶). ✕ or Escape comes back, and focus lands where you were. ❮ ❯ step between
+        films; the program cards under it pick one, and their links work with no script at all.</p>
+      <p>It honours Data Saver: nothing plays or loads until asked. On Data Saver, a slow line or a small screen, it plays the small
+        copy. It never guesses who you are from your device, only how much you asked for.</p>
+      <p>To set one up: paint the screen in the picture solid green, measure the green box once (its left, top, width and height
+        in % of the picture), then black it out. Those four numbers are the dials.</p>
+      <p class="label">link it</p>
+      <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/screen.css&quot;&gt;
+&lt;script src=&quot;rocket-boots/screen.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+      <p class="label">the dials, on the section: the picture's shape, and where its screen sits (% of its width and height)</p>
+      <pre><code>--art: 1.7917;  --sx: 40.516%;  --sy: 23.242%;  --sw: 32.594%;  --sh: 39.193%</code></pre>
+      <p class="label">data-under: the top bar border mode keeps (a CSS selector)</p>
+      <pre><code>data-under=&quot;.topart&quot;</code></pre>
+      <p class="label">the whole part</p>
+      <pre><code>&lt;section class=&quot;screenhero&quot; data-under=&quot;.bar&quot; aria-label=&quot;Now showing&quot;
+         style=&quot;--art:1.7917; --sx:40.516%; --sy:23.242%; --sw:32.594%; --sh:39.193%&quot;&gt;
+  &lt;div class=&quot;sh-stage&quot;&gt;
+    &lt;div class=&quot;sh-frame&quot;&gt;
+      &lt;picture&gt;&lt;source media=&quot;(max-width: 700px)&quot; srcset=&quot;house-small.jpg&quot;&gt;&lt;img class=&quot;sh-art&quot; src=&quot;house.jpg&quot; alt=&quot;…&quot;&gt;&lt;/picture&gt;
+      &lt;div class=&quot;sh-screen&quot;&gt;
+        &lt;img class=&quot;sh-still&quot; alt=&quot;&quot;&gt;&lt;video class=&quot;sh-video&quot; playsinline preload=&quot;none&quot;&gt;&lt;/video&gt;
+        &lt;button class=&quot;sh-tap&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;sh-cue&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;sh-prev&quot; type=&quot;button&quot; aria-label=&quot;the film before&quot;&gt;❮&lt;/button&gt;
+    &lt;button class=&quot;sh-next&quot; type=&quot;button&quot; aria-label=&quot;the next film&quot;&gt;❯&lt;/button&gt;
+    &lt;div class=&quot;sh-tools&quot;&gt;
+      &lt;a class=&quot;sh-yt&quot; href=&quot;#&quot;&gt;▶ Watch it on YouTube&lt;/a&gt;
+      &lt;button class=&quot;sh-sound&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;🔇 Sound off&lt;/button&gt;
+      &lt;button class=&quot;sh-full&quot; type=&quot;button&quot;&gt;⛶ Full screen&lt;/button&gt;
+      &lt;button class=&quot;sh-close&quot; type=&quot;button&quot;&gt;✕ Close&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;sh-bar&quot;&gt;
+    &lt;p class=&quot;sh-kicker&quot;&gt;Now showing&lt;/p&gt;&lt;h2 class=&quot;sh-title&quot;&gt;&lt;/h2&gt;&lt;p class=&quot;sh-line&quot;&gt;&lt;/p&gt;
+    &lt;p class=&quot;sh-actions&quot;&gt;
+      &lt;button class=&quot;sh-play-trailer&quot; type=&quot;button&quot;&gt;▶ Trailer&lt;/button&gt;
+      &lt;button class=&quot;sh-play-film&quot; type=&quot;button&quot;&gt;▶ Watch the full film&lt;/button&gt;
+      &lt;a class=&quot;sh-yt&quot; href=&quot;#&quot;&gt;▶ Watch it on YouTube&lt;/a&gt;
+    &lt;/p&gt;
+    &lt;p class=&quot;sh-made&quot;&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;ol class=&quot;sh-films&quot;&gt; …one li per film (below)… &lt;/ol&gt;
+&lt;/section&gt;</code></pre>
+      <p class="label">one film in the program</p>
+      <pre><code>&lt;li data-title=&quot;The film&quot; data-line=&quot;One line about it.&quot; data-made=&quot;What made it.&quot;
+    data-youtube=&quot;https://youtu.be/…&quot; data-poster=&quot;film-poster.jpg&quot;
+    data-trailer=&quot;film-trailer.mp4&quot; data-trailer-small=&quot;film-trailer-small.mp4&quot; data-film=&quot;film.mp4&quot;&gt;
+  &lt;button class=&quot;sh-pick&quot; type=&quot;button&quot;&gt;&lt;img src=&quot;film-poster.jpg&quot; alt=&quot;&quot; loading=&quot;lazy&quot;&gt;&lt;h3&gt;The film&lt;/h3&gt;&lt;/button&gt;
+  &lt;p&gt;One line about it.&lt;/p&gt;
+  &lt;p class=&quot;sh-links&quot;&gt;&lt;a href=&quot;film.mp4&quot;&gt;Watch the film&lt;/a&gt; &lt;a href=&quot;https://youtu.be/…&quot;&gt;Watch it on YouTube&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;</code></pre>
+      <p><a href="codex.html">← the codex</a> · <a href="index.html">the kit's first page</a></p>
+    </div>
+  </body>
+</html>

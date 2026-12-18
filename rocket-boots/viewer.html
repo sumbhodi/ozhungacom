@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The reader · Rocket Boots codex</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261210203256">
+    <link rel="stylesheet" href="stage.css?v=20261210203256">
+    <link rel="stylesheet" href="etch.css?v=20261210203256">
+    <link rel="stylesheet" href="viewer.css?v=20261210203256">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <script src="rocket-boots.js?v=20261210203256" defer></script>
+    <script src="spatial.js?v=20261210203256" defer></script>
+    <script src="viewer.js?v=20261210203256" defer></script>
+  </head>
+  <body>
+    <main class="stage">
+      <nav class="bar" aria-label="this page">
+        <a class="home" href="codex.html"><img src="img/hero-lab-AI.jpg" alt=""><span>⌂ Codex</span></a>
+        <h1 class="name">The reader</h1>
+        <div class="tools">
+          <button data-zoom="out" aria-label="smaller">A−</button>
+          <button data-zoom="in" aria-label="bigger">A+</button>
+          <button id="mode-toggle" aria-expanded="false" aria-controls="mode-menu">☰ Mode</button>
+          <ul id="mode-menu" hidden>
+            <li><button data-pick="auto">Auto</button></li>
+            <li><button data-pick="phone">Phone</button></li>
+            <li><button data-pick="tablet">Tablet</button></li>
+            <li><button data-pick="desk">Desk</button></li>
+            <li><button data-pick="spatial">Spatial</button></li>
+          </ul>
+        </div>
+      </nav>
+      <img class="art" src="img/leo-paparazzi-AI.jpg" alt="Leo the lion in aviators steps out of a car with a coffee and a script while photographers fire flashes (made with AI)" style="aspect-ratio:1">
+    </main>
+    <div class="wrapper codex">
+      <p class="lead">Closed cards that open whole in one overlay, copied from his paper's own viewer: focus goes into the sheet and
+        comes back to the card you left, Tab stays inside, and the close button is pinned so it is always on screen. Any card with
+        <b>class="op"</b> opens; it reads its own text, so there is no data file.</p>
+    </div>
+    <div class="readers">
+        <section class="reader op" id="r1" tabindex="0" role="button" aria-label="Open A long page">
+          <header><p class="eyebrow">Try it</p><h3>A long page</h3><a href="codex.html">the codex ↗</a></header>
+          <div class="page"><p>A reader starts closed: its title, its source and its first lines, fading out. Press it, or tab to it and press Enter.</p><p>Line 1 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 2 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 3 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 4 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 5 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 6 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 7 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 8 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 9 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 10 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 11 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 12 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 13 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 14 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 15 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 16 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 17 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 18 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 19 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 20 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 21 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 22 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 23 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p><p>Line 24 of a long page. The overlay scrolls the whole length; the close button rides down with you and never leaves the screen. Escape closes it too, and so does a press on the dark margin.</p></div>
+          <span class="open-hint">read it →</span>
+        </section>
+        <section class="reader op" id="r2" tabindex="0" role="button" aria-label="Open A short page">
+          <header><p class="eyebrow">Try it</p><h3>A short page</h3><a href="codex.html">the codex ↗</a></header>
+          <div class="page"><p>Short ones open the same way.</p></div>
+          <span class="open-hint">read it →</span>
+        </section>
+        <section class="reader op" id="r3" tabindex="0" role="button" aria-label="Open Keyboard">
+          <header><p class="eyebrow">Try it</p><h3>Keyboard</h3><a href="codex.html">the codex ↗</a></header>
+          <div class="page"><p>Tab to a card, press Enter. Press Escape to close. Your focus comes back to this card.</p></div>
+          <span class="open-hint">read it →</span>
+        </section>
+    </div>
+    <div class="vp" id="vp" hidden role="dialog" aria-modal="true" aria-labelledby="vp-title">
+  <div class="vp-sheet">
+    <button class="vp-x" id="vp-x" aria-label="Close the reader">close ✕</button>
+    <span class="k" id="vp-kick"></span>
+    <h2 id="vp-title"></h2>
+    <p class="sig"><a id="vp-link" href="#"></a></p>
+    <div id="vp-body"></div>
+  </div>
+</div>
+    <div class="wrapper codex">
+      <p class="label">link it</p>
+      <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/viewer.css&quot;&gt;
+&lt;script src=&quot;rocket-boots/viewer.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+      <p class="label">a card (a shelf of them goes in <div class="readers">)</p>
+      <pre><code>&lt;section class=&quot;reader op&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Open The title&quot;&gt;
+  &lt;header&gt;&lt;p class=&quot;eyebrow&quot;&gt;The kind&lt;/p&gt;&lt;h3&gt;The title&lt;/h3&gt;&lt;a href=&quot;source.html&quot;&gt;the source ↗&lt;/a&gt;&lt;/header&gt;
+  &lt;div class=&quot;page&quot;&gt;&lt;p&gt;The whole text goes here; the card shows the first lines.&lt;/p&gt;&lt;/div&gt;
+  &lt;span class=&quot;open-hint&quot;&gt;read it →&lt;/span&gt;
+&lt;/section&gt;</code></pre>
+      <p class="label">the overlay, once per page</p>
+      <pre><code>&lt;div class=&quot;vp&quot; id=&quot;vp&quot; hidden role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;vp-title&quot;&gt;
+  &lt;div class=&quot;vp-sheet&quot;&gt;
+    &lt;button class=&quot;vp-x&quot; id=&quot;vp-x&quot; aria-label=&quot;Close the reader&quot;&gt;close ✕&lt;/button&gt;
+    &lt;span class=&quot;k&quot; id=&quot;vp-kick&quot;&gt;&lt;/span&gt;
+    &lt;h2 id=&quot;vp-title&quot;&gt;&lt;/h2&gt;
+    &lt;p class=&quot;sig&quot;&gt;&lt;a id=&quot;vp-link&quot; href=&quot;#&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+    &lt;div id=&quot;vp-body&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <p><a href="codex.html">← the codex</a> · <a href="index.html">the kit's first page</a></p>
+    </div>
+  </body>
+</html>

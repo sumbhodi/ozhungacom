@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The marquee · Rocket Boots codex</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261210203256">
+    <link rel="stylesheet" href="marquee.css?v=20261210203256">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <script src="rocket-boots.js?v=20261210203256" defer></script>
+    <script src="spatial.js?v=20261210203256" defer></script>
+  </head>
+  <body>
+    <header class="marquee full" style="--marquee-h: 70vh; background-image: url(img/launch-party-AI.jpg)">
+      <nav aria-label="this kit"><ul class="marquee-signs">
+          <li><a class="sign" href="codex.html">Codex</a></li>
+          <li><a class="sign" href="marquee.html" aria-current="page">The marquee</a></li>
+          <li><a class="sign" href="hero.html">The hero</a></li>
+          <li><a class="sign" href="rows.html">The rows</a></li>
+        </ul></nav>
+      <h1 class="marquee-name">0z</h1>
+      <p style="margin:0;padding:0 1rem 1.2rem;text-align:center;color:#fff1cf">the full screen, for a front page</p>
+    </header>
+    <div class="demo-gap"></div>
+    <header class="marquee bar"><nav aria-label="this kit, as a strip"><ul class="marquee-signs">
+          <li><a class="sign" href="codex.html">Codex</a></li>
+          <li><a class="sign" href="marquee.html" aria-current="page">The marquee</a></li>
+          <li><a class="sign" href="hero.html">The hero</a></li>
+          <li><a class="sign" href="rows.html">The rows</a></li>
+        </ul></nav></header>
+    <div class="wrapper codex">
+      <p class="lead">Every nav button is a little lit marquee sign with a ring of bulbs, and the signs wrap and stack like signs
+        painted on a building. On the front page the marquee is the whole first screen: your picture behind, the signs across its
+        top, the name in the middle. On every other page the same signs drop to one strip that stays at the top. The page you are
+        on is the sign whose bulbs chase (they hold still for anyone who asks for less motion).</p>
+      <p class="label">link it</p>
+      <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/marquee.css&quot;&gt;</code></pre>
+      <p class="label">the signs: one list, the same on every page</p>
+      <pre><code>&lt;ul class=&quot;marquee-signs&quot;&gt;
+  &lt;li&gt;&lt;a class=&quot;sign&quot; href=&quot;index.html&quot;&gt;0z&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a class=&quot;sign&quot; href=&quot;shows.html&quot; aria-current=&quot;page&quot;&gt;The shows&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+      <p class="label">the front page: put the picture on the element itself (a url() in a custom property resolves against the stylesheet)</p>
+      <pre><code>&lt;header class=&quot;marquee full&quot; style=&quot;background-image: url(front.jpg)&quot;&gt;
+  &lt;nav aria-label=&quot;the site&quot;&gt; …the signs… &lt;/nav&gt;
+  &lt;h1 class=&quot;marquee-name&quot;&gt;0z&lt;/h1&gt;
+&lt;/header&gt;</code></pre>
+      <p class="label">every other page</p>
+      <pre><code>&lt;header class=&quot;marquee bar&quot;&gt;&lt;nav aria-label=&quot;the site&quot;&gt; …the signs… &lt;/nav&gt;&lt;/header&gt;</code></pre>
+      <p><a href="codex.html">← the codex</a> · <a href="index.html">the kit's first page</a></p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+/* topband.css — ROCKET BOOTS PART · THE TOP BAND: a picture with a page nav of thumbs on its left, short enough that the next
+   section peeks in under it and asks for a scroll
+   OWNS     .topband · .pagenav · .pagenav img.pos-* (where a thumb crops a shared picture)
+   DIALS    --band (the band's height; 66vh on a long page, taller for an upright picture)
+   NEEDS    stage.css (the picture in the band is a .stage)
+   LINK     <link rel="stylesheet" href="rocket-boots/topband.css">
+   SHOWN    rocket-boots/topband.html
+   FROM     the Two Savants pitch, pass 21 (his: "shrink the lab and put a box on left side for nav with thumbs of the rest of pages,
+            make the whole thing shorter so the top of the beach shows on screen to encourage scrolling"), and pass 24 (the book). */
+
+:root { --band: 66vh; }
+
+/* the band: the nav on the left, the picture beside it; the nav's list sits in an absolute box, so the PICTURE sets the height */
+.topband { display: flex; justify-content: center; gap: .9rem; padding: .6rem var(--edge) 0; }
+.topband > .stage { width: min(100% - 13.9rem, calc(var(--band) * var(--art, 1.791))); margin: 0; flex: 0 1 auto; }
+.pagenav { position: relative; flex: 0 0 13rem; }
+.pagenav ul { position: absolute; inset: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem;
+  align-content: start; scrollbar-width: thin; }
+
+/* one page: a small picture and its name, etched */
+.pagenav a { display: grid; grid-template-columns: 4.2rem 1fr; gap: .6rem; align-items: center; text-decoration: none; padding: .25rem;
+  background: rgba(8,7,6,.6); transition: background .15s; }
+.pagenav a:hover, .pagenav a:focus-visible { background: rgba(40,30,18,.9); outline: none; }
+.pagenav a:focus-visible { box-shadow: 0 0 0 2px var(--etch-hi, #fff3dc); }
+.pagenav img { display: block; width: 4.2rem; aspect-ratio: 4 / 3; object-fit: cover; }
+.pagenav span { font: 600 .78rem/1.25 -apple-system, "Helvetica Neue", Inter, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--etch, #e9d9bb); text-shadow: 0 -1px 1px rgba(0,0,0,.95), 0 1px 0 rgba(255,236,200,.18); }
+
+/* a narrow screen: the nav becomes a row of thumbs under the picture, scrolling sideways */
+@media (max-width: 60em) {
+  .topband { flex-direction: column-reverse; }
+  .topband > .stage { width: 100%; }
+  .pagenav { flex: none; }
+  .pagenav ul { position: static; display: flex; overflow-x: auto; padding-bottom: .3rem; }
+  .pagenav li { flex: 0 0 11rem; }
+}
