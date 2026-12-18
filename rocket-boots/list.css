@@ -1,0 +1,17 @@
+/* list.css — ROCKET BOOTS PART · THE LIST's card: the look of a card fillList writes (list.js). Leave it out and write your own.
+   OWNS     .list-card
+   DIALS    --list-pic (the picture's height)
+   NEEDS    list.js · rocket-boots.css (the .grid the cards sit in)
+   LINK     <link rel="stylesheet" href="rocket-boots/list.css">
+   SHOWN    rocket-boots/list.html
+   FROM     the portfolio's project cards (13 Dec 2026): a picture, a name, one line, the whole card one link */
+
+:root { --list-pic: 9rem; }
+
+.list-card { position: relative; display: flex; flex-direction: column; background: #1b1510; border: 1px solid #3a2f22; border-radius: .5rem; overflow: hidden; }
+.list-card img { width: 100%; height: var(--list-pic); object-fit: cover; display: block; }
+.list-card h3 { margin: .7rem .9rem .2rem; font-size: 1.1rem; }
+.list-card p { margin: 0 .9rem .9rem; font-size: .95rem; opacity: .85; }
+/* the whole card is one target: the name's link stretches over it (Bootstrap's stretched-link, from the portfolio) */
+.list-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.list-card:focus-within { outline: 3px solid var(--focus, #f2a93b); outline-offset: 2px; }

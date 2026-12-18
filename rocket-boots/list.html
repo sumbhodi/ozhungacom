@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The list · Rocket Boots codex</title>
+    <link rel="stylesheet" href="rocket-boots.css?v=20261217174649">
+    <link rel="stylesheet" href="list.css?v=20261217174649">
+    <style>
+      :root { --paper: #120e0a; --ink: #f3ead8; --accent: #f2a93b; --line: #3a2f22; }
+      html, body { margin: 0; }
+      body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
+      a { color: var(--accent); }
+      .codex { padding: 1.5rem 0 3rem; }
+      .codex h2 { margin: 2.2rem 0 .5rem; font-size: 1.4rem; }
+      .codex .lead { font-size: 1.2rem; max-width: 44em; }
+      .codex pre { margin: .4rem 0 1rem; padding: .9rem 1rem; overflow-x: auto; background: #1b1510; border-left: 3px solid var(--accent);
+        font: .9rem/1.5 ui-monospace, Menlo, monospace; color: #f3ead8; }
+      .codex .label { margin: 1rem 0 0; font: 700 .75rem/1 -apple-system, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+      .codex .parts { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+      .codex .parts a { display: block; padding: .9rem 1rem; background: #1b1510; text-decoration: none; color: var(--ink); }
+      .codex .parts b { display: block; color: var(--accent); font-size: 1.1rem; }
+      .demo-gap { height: 1rem; }
+      /* the apps' dark desk, so the parts lifted from them are shown on the ground they were made for */
+      .app-panel { margin: 1rem 0 1.5rem; padding: 1rem; background: #16181d; color: #eef1f5; border-radius: 12px; font-family: system-ui, sans-serif; }
+      .app-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; background: var(--topbar-bg, #23262d); color: var(--text, #eef1f5); border-radius: 8px; }
+      .app-head .who { margin-right: auto; font-weight: 700; }
+      .app-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: .6rem 0; }
+    </style>
+    <script src="rocket-boots.js?v=20261217174649" defer></script>
+    <script src="spatial.js?v=20261217174649" defer></script>
+    <script src="list.js?v=20261217174649" defer></script>
+  </head>
+  <body>
+    <div class="wrapper" style="padding-top:1.5rem">
+      <div id="part-cards"></div>
+      <script>document.addEventListener('DOMContentLoaded', () => fillList('part-cards', [{"name": "The stage", "line": "a part of the kit", "href": "stage.html", "img": "img/hero-lab-AI.jpg", "alt": "(made with AI)"}, {"name": "Ink", "line": "a part of the kit", "href": "ink.html", "img": "img/beach-cooler-AI.jpg", "alt": "(made with AI)"}, {"name": "The etch", "line": "a part of the kit", "href": "etch.html", "img": "img/alchemist-at-work-AI.jpg", "alt": "(made with AI)"}, {"name": "The credit", "line": "a part of the kit", "href": "credit.html", "img": "img/frog-sunbathing-AI.jpg", "alt": "(made with AI)"}, {"name": "The top band", "line": "a part of the kit", "href": "topband.html", "img": "img/tin-woodsman-studio-AI.jpg", "alt": "(made with AI)"}, {"name": "The reader", "line": "a part of the kit", "href": "viewer.html", "img": "img/leo-paparazzi-AI.jpg", "alt": "(made with AI)"}, {"name": "The bars", "line": "a part of the kit", "href": "bars.html", "img": "img/launch-party-AI.jpg", "alt": "(made with AI)"}]));</script>
+    </div>
+    <div class="wrapper codex">
+      <p class="lead">One list of things, and the page's cards are written from it. Add a line to the list and a card appears;
+        nobody copies a card by hand again. The tic-tac-toe lesson, grown up: JS builds the boxes, CSS paints them. One loop builds
+        the whole string and writes it once. Keep the links that matter in the HTML too, so they work if the script never runs.</p>
+      <p class="label">link it</p>
+      <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;rocket-boots/list.css&quot;&gt;
+&lt;script src=&quot;rocket-boots/list.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+      <p class="label">a box for the cards</p>
+      <pre><code>&lt;div id=&quot;my-cards&quot;&gt;&lt;/div&gt;</code></pre>
+      <p class="label">the list, then one call</p>
+      <pre><code>&lt;script&gt;
+  const things = [
+    { name: &quot;Tic Tac Toe&quot;, line: &quot;two players and a bitwise win check&quot;, href: &quot;ttt/index.html&quot;, img: &quot;img/ttt.jpg&quot;, alt: &quot;the board&quot; },
+    { name: &quot;Mad Libs&quot;, line: &quot;your words, straight into the page&quot;, href: &quot;madlibs/index.html&quot; }
+  ];
+  document.addEventListener(&quot;DOMContentLoaded&quot;, () =&gt; fillList(&quot;my-cards&quot;, things));
+&lt;/script&gt;</code></pre>
+      <p class="label">or no script at all: the list on the box</p>
+      <pre><code>&lt;div data-list=&#x27;[{&quot;name&quot;:&quot;One&quot;,&quot;line&quot;:&quot;first&quot;},{&quot;name&quot;:&quot;Two&quot;,&quot;line&quot;:&quot;second&quot;}]&#x27;&gt;&lt;/div&gt;</code></pre>
+      <p class="label">your own card: pass a function</p>
+      <pre><code>function frameFor(thing, i) {
+  return &#x27;&lt;a class=&quot;frame&quot; href=&quot;&#x27; + thing.href + &#x27;&quot;&gt;&#x27; + thing.name + &#x27;&lt;/a&gt;&#x27;;
+}
+fillList(&quot;reel&quot;, things, frameFor);</code></pre>
+      <p><a href="codex.html">← the codex</a> · <a href="index.html">the kit's first page</a></p>
+    </div>
+  </body>
+</html>
